@@ -12,6 +12,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Correct type so browsers treat it as an installable web app manifest.
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
 # The service worker and page must always be revalidated so updates roll out.
 /sw.js
   Cache-Control: no-cache
