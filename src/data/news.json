@@ -1,0 +1,83 @@
+[
+  {
+    "id": "n-101",
+    "title": "Finals field nearly locked as the last Master event approaches",
+    "summary": "With one Master-tier stop left, only four Finals slots remain open. We break down every scenario for the players sitting on the bubble.",
+    "category": "Esports",
+    "author": "Mira Sato",
+    "publishedAt": "2026-11-17T14:00:00Z",
+    "readMinutes": 6,
+    "url": "#rankings",
+    "featured": true
+  },
+  {
+    "id": "n-102",
+    "title": "Balance patch 3.10 notes: Dragunov and Reina adjusted",
+    "summary": "Frame data changes for two of the most-picked characters in the points race, plus wall-carry tweaks across the cast.",
+    "category": "Patch",
+    "author": "Devon Clarke",
+    "publishedAt": "2026-11-16T10:30:00Z",
+    "readMinutes": 4,
+    "url": "#news"
+  },
+  {
+    "id": "n-103",
+    "title": "Ronin takes Lahore Clash in a reset grand final",
+    "summary": "Down 0-2 in the second set, Ronin's Jin rallied for three straight games to lift the trophy and climb to first in the standings.",
+    "category": "Esports",
+    "author": "Mira Sato",
+    "publishedAt": "2026-11-15T21:45:00Z",
+    "readMinutes": 5,
+    "url": "#matches"
+  },
+  {
+    "id": "n-104",
+    "title": "Community spotlight: the grassroots weeklies feeding the pro scene",
+    "summary": "From Cairo to Manila, local weeklies are producing the next wave of Finals contenders. Organisers share what makes them work.",
+    "category": "Community",
+    "author": "Aisha Rahman",
+    "publishedAt": "2026-11-14T08:00:00Z",
+    "readMinutes": 8,
+    "url": "#news"
+  },
+  {
+    "id": "n-105",
+    "title": "Frame-data deep dive: why Feng is the sleeper pick for Finals",
+    "summary": "A new content series breaks down the punishers and pressure tools that made Feng a top-10 pick in the back half of the season.",
+    "category": "Content",
+    "author": "Leo Martins",
+    "publishedAt": "2026-11-13T17:20:00Z",
+    "readMinutes": 7,
+    "url": "#news"
+  },
+  {
+    "id": "n-106",
+    "title": "Season Finals venue and ticketing details announced",
+    "summary": "The year-end Finals will run across two days with a 16-player field. Early-bird tickets open next week.",
+    "category": "Esports",
+    "author": "Devon Clarke",
+    "publishedAt": "2026-11-12T12:00:00Z",
+    "readMinutes": 3,
+    "url": "#showdowns"
+  },
+  {
+    "id": "n-107",
+    "title": "Hotfix addresses online rollback desync",
+    "summary": "A server-side hotfix resolves the rare desync reported in ranked matches since the last update.",
+    "category": "Patch",
+    "author": "Leo Martins",
+    "publishedAt": "2026-11-10T09:15:00Z",
+    "readMinutes": 2,
+    "url": "#news"
+  },
+  {
+    "id": "n-108",
+    "title": "Creator roundup: the best combo videos of the month",
+    "summary": "Wall-splat routes, okizeme setups and a ten-hit Yoshimitsu masterpiece — our picks from the community.",
+    "category": "Content",
+    "author": "Aisha Rahman",
+    "publishedAt": "2026-11-08T15:00:00Z",
+    "readMinutes": 4,
+    "url": "#news"
+  }
+]

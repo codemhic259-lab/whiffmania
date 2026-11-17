@@ -1,0 +1,54 @@
+[
+  {
+    "id": "b-lahore",
+    "event": "Lahore Clash — Top 8",
+    "rounds": [
+      {
+        "name": "Quarter-finals",
+        "sets": [
+          { "p1": "Ronin", "p2": "Sable", "s1": 3, "s2": 1 },
+          { "p1": "Blaze", "p2": "Cobalt", "s1": 3, "s2": 2 },
+          { "p1": "Mirage", "p2": "Hanzo", "s1": 3, "s2": 0 },
+          { "p1": "Volt", "p2": "Juno", "s1": 3, "s2": 2 }
+        ]
+      },
+      {
+        "name": "Semi-finals",
+        "sets": [
+          { "p1": "Ronin", "p2": "Blaze", "s1": 3, "s2": 1 },
+          { "p1": "Mirage", "p2": "Volt", "s1": 3, "s2": 1 }
+        ]
+      },
+      {
+        "name": "Final",
+        "sets": [{ "p1": "Ronin", "p2": "Mirage", "s1": 3, "s2": 2 }]
+      }
+    ]
+  },
+  {
+    "id": "b-atlantic",
+    "event": "Atlantic Brawl — Top 8",
+    "rounds": [
+      {
+        "name": "Quarter-finals",
+        "sets": [
+          { "p1": "Kairo", "p2": "Quill", "s1": 3, "s2": 0 },
+          { "p1": "Orbit", "p2": "Ember", "s1": 2, "s2": 3 },
+          { "p1": "Nyx", "p2": "Atlas", "s1": 3, "s2": 1 },
+          { "p1": "Juno", "p2": "Cobalt", "s1": 1, "s2": 3 }
+        ]
+      },
+      {
+        "name": "Semi-finals",
+        "sets": [
+          { "p1": "Kairo", "p2": "Ember", "s1": 3, "s2": 2 },
+          { "p1": "Nyx", "p2": "Cobalt", "s1": 3, "s2": 2 }
+        ]
+      },
+      {
+        "name": "Final",
+        "sets": [{ "p1": "Kairo", "p2": "Nyx", "s1": 3, "s2": 0 }]
+      }
+    ]
+  }
+]

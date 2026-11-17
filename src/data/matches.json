@@ -1,0 +1,50 @@
+[
+  {
+    "id": "m-01",
+    "event": "Lahore Clash",
+    "round": "Grand Final (Reset)",
+    "playedAt": "2026-11-15T20:30:00Z",
+    "p1": { "name": "Ronin", "character": "Jin", "score": 3 },
+    "p2": { "name": "Mirage", "character": "Feng", "score": 2 }
+  },
+  {
+    "id": "m-02",
+    "event": "Lahore Clash",
+    "round": "Grand Final",
+    "playedAt": "2026-11-15T19:50:00Z",
+    "p1": { "name": "Mirage", "character": "Feng", "score": 1 },
+    "p2": { "name": "Ronin", "character": "Jin", "score": 3 }
+  },
+  {
+    "id": "m-03",
+    "event": "Lahore Clash",
+    "round": "Losers Final",
+    "playedAt": "2026-11-15T18:40:00Z",
+    "p1": { "name": "Ronin", "character": "Jin", "score": 3 },
+    "p2": { "name": "Blaze", "character": "King", "score": 1 }
+  },
+  {
+    "id": "m-04",
+    "event": "Lahore Clash",
+    "round": "Winners Final",
+    "playedAt": "2026-11-15T17:30:00Z",
+    "p1": { "name": "Mirage", "character": "Feng", "score": 3 },
+    "p2": { "name": "Ronin", "character": "Jin", "score": 2 }
+  },
+  {
+    "id": "m-05",
+    "event": "Atlantic Brawl",
+    "round": "Grand Final",
+    "playedAt": "2026-11-09T22:10:00Z",
+    "p1": { "name": "Kairo", "character": "Bryan", "score": 3 },
+    "p2": { "name": "Nyx", "character": "Lars", "score": 0 }
+  },
+  {
+    "id": "m-06",
+    "event": "Atlantic Brawl",
+    "round": "Losers Final",
+    "playedAt": "2026-11-09T21:00:00Z",
+    "p1": { "name": "Nyx", "character": "Lars", "score": 3 },
+    "p2": { "name": "Ember", "character": "Lee", "score": 2 }
+  }
+]

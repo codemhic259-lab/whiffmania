@@ -1,0 +1,52 @@
+[
+  {
+    "id": "s-01",
+    "name": "Neon Gauntlet",
+    "tier": "Master",
+    "city": "Seoul",
+    "country": "South Korea",
+    "startsAt": "2026-11-28T08:00:00Z",
+    "entrants": 1024,
+    "url": "#showdowns"
+  },
+  {
+    "id": "s-02",
+    "name": "Desert Storm Invitational",
+    "tier": "Challenger",
+    "city": "Riyadh",
+    "country": "Saudi Arabia",
+    "startsAt": "2026-12-05T15:00:00Z",
+    "entrants": 512,
+    "url": "#showdowns"
+  },
+  {
+    "id": "s-03",
+    "name": "Ronin vs Vexa — First to 10",
+    "tier": "Exhibition",
+    "city": "Online",
+    "country": "Global",
+    "startsAt": "2026-12-12T18:00:00Z",
+    "entrants": 2,
+    "url": "#showdowns"
+  },
+  {
+    "id": "s-04",
+    "name": "Last Chance Qualifier",
+    "tier": "Challenger",
+    "city": "Paris",
+    "country": "France",
+    "startsAt": "2027-01-10T10:00:00Z",
+    "entrants": 768,
+    "url": "#showdowns"
+  },
+  {
+    "id": "s-05",
+    "name": "Season Finals 2026",
+    "tier": "Finals",
+    "city": "Tokyo",
+    "country": "Japan",
+    "startsAt": "2027-01-23T16:00:00Z",
+    "entrants": 16,
+    "url": "#rankings"
+  }
+]

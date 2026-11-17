@@ -1,0 +1,60 @@
+[
+  {
+    "id": "i-01",
+    "player": "Ronin",
+    "role": "Lahore Clash champion",
+    "headline": "“I stopped playing the scoreboard and started playing the player.”",
+    "quote": "Down two games in the reset, I just slowed everything down.",
+    "publishedAt": "2026-11-16T12:00:00Z",
+    "qa": [
+      {
+        "q": "You were 0-2 down in the reset. What changed?",
+        "a": "I stopped thinking about points. Mirage was reading my wall pressure, so I went back to neutral and made him come to me."
+      },
+      {
+        "q": "You're now first in the points race. Does that add pressure?",
+        "a": "A bit, but first place doesn't win Finals. I want to arrive in Tokyo with my best Jin, not my most nervous one."
+      },
+      {
+        "q": "Any thoughts on the upcoming Dragunov changes?",
+        "a": "Every top player adapts. If Vexa switches, he'll still be dangerous."
+      }
+    ]
+  },
+  {
+    "id": "i-02",
+    "player": "Kairo",
+    "role": "Atlantic Brawl champion",
+    "headline": "Kairo on the Americas' push for a Finals podium",
+    "quote": "The region is hungrier than ever. We train like it's the Finals every weekend.",
+    "publishedAt": "2026-11-11T16:30:00Z",
+    "qa": [
+      {
+        "q": "A clean 3-0 in grand finals — did you expect that?",
+        "a": "No. Nyx beat me twice this year. I studied his Lars round starts for a week straight."
+      },
+      {
+        "q": "What's the state of the Americas scene?",
+        "a": "Deeper than people think. Ember is a problem and there are more names coming."
+      }
+    ]
+  },
+  {
+    "id": "i-03",
+    "player": "Sable",
+    "role": "Bubble contender",
+    "headline": "Sable on surviving the qualification bubble",
+    "quote": "Twelfth is still in. That's all I need to remember.",
+    "publishedAt": "2026-11-07T09:00:00Z",
+    "qa": [
+      {
+        "q": "You're sitting right on the cutoff. How do you handle it?",
+        "a": "I treat it like a ladder. One event at a time, one set at a time."
+      },
+      {
+        "q": "Why Alisa?",
+        "a": "She rewards patience. People get impatient against her and that's when I win."
+      }
+    ]
+  }
+]
