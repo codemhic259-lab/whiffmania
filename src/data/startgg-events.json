@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "b-evo-sg-lcq",
+    "slug": "tournament/evo-singapore-2027/event/tekken-world-tour-2026-last-chance-qualifier-ps5",
+    "tier": "LCQ"
+  },
+  {
+    "id": "b-evo-france-2026",
+    "slug": "tournament/evo-france-2026/event/tekken-8-ps5",
+    "tier": "Master+"
+  },
+  { "id": "b-evo-2026", "slug": "tournament/evo-2026/event/tekken-8", "tier": "Master+" },
+  { "id": "b-ceo-2026", "slug": "tournament/ceo-2026/event/tekken-8", "tier": "Master" }
+]

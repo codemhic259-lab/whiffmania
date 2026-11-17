@@ -79,7 +79,13 @@ async function main() {
     if (i > 0) await sleep(DELAY_BETWEEN_REQUESTS_MS);
     try {
       const event = await fetchEvent(token, entry.slug);
-      brackets.push(toBracket(event, entry));
+      const bracket = toBracket(event, entry);
+      if (!bracket.placements.length) {
+        // Not started yet (e.g. a future qualifier): don't show an empty card.
+        console.log(`[start.gg] – ${entry.slug}: no standings yet, skipped`);
+        continue;
+      }
+      brackets.push(bracket);
       console.log(`[start.gg] ✓ ${entry.slug}`);
     } catch (err) {
       // One bad event shouldn't block the others or the build.
