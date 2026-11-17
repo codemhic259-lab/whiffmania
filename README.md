@@ -69,21 +69,71 @@ that serves the page network-first and hashed assets cache-first, so the last lo
 news, standings and brackets stay readable offline. Bump `CACHE_VERSION` in `sw.js` to
 drop old caches.
 
+## Pages
+
+| URL            | File                    | Content                                       |
+| -------------- | ----------------------- | --------------------------------------------- |
+| `/`            | `index.html`            | Summary, latest news, podium, events, results |
+| `/news/`       | `news/index.html`       | All news with category filters and search     |
+| `/rankings/`   | `rankings/index.html`   | TWT 2026 podium, full standings, FAQ          |
+| `/events/`     | `events/index.html`     | Upcoming events with countdowns, Finals FAQ   |
+| `/results/`    | `results/index.html`    | Recent matches                                |
+| `/brackets/`   | `brackets/index.html`   | Every top-8 bracket and final standings       |
+| `/interviews/` | `interviews/index.html` | Verbatim player quotes                        |
+| `/about/`      | `about/index.html`      | Editorial policy, sources, corrections form   |
+| —              | `404.html`              | Not-found page (served by Netlify)            |
+
+Page titles, descriptions and headings live in `build/pages.js`. To add a page: copy an
+existing `*/index.html`, add an entry to `PAGES`, and place sections with
+`<div data-section="name" data-limit="N"></div>`.
+
+## SEO, AEO & GEO
+
+Built for search engines, answer engines and AI assistants:
+
+- **Prerendered HTML.** At build time every section is rendered with the same code the
+  browser uses (`build/prerender.js`, happy-dom), so crawlers that don't run JavaScript
+  (including most AI crawlers) see all content. The browser then re-renders for
+  interactivity and fresh countdowns.
+- **Per-page metadata** from `build/pages.js`: title, description, canonical, robots,
+  Open Graph/Twitter cards, one `<h1>`, visible breadcrumbs.
+- **Structured data (JSON-LD)** in `build/structured-data.js`: Organization, WebSite,
+  WebPage/CollectionPage/AboutPage, BreadcrumbList, FAQPage, ItemLists of SportsEvent,
+  Person and Quotation, with `dateModified`.
+- **Answer-first content.** Each page opens with a factual summary and pages carry FAQs,
+  both generated from the data in `src/lib/content.js`, so they are never stale.
+- **Crawler files:** `sitemap.xml` (all pages), `robots.txt` (explicitly welcomes
+  GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others), `llms.txt` (factual
+  overview for LLMs) and `feed.xml`.
+- **Trust signals (E-E-A-T):** source links on every item, update timestamps, an
+  editorial policy and a corrections form on `/about/`.
+
+The corrections form uses **Netlify Forms**: enable _Forms → Form detection_ in the
+Netlify dashboard once; submissions then appear under _Forms_.
+
 ## Project structure
 
 ```
-index.html              Page shell and section landmarks
-public/_headers         Security + caching headers (Netlify / Cloudflare Pages)
-public/sw.js            Service worker (offline support)
-build/site-files.js     Build plugin: RSS feed, sitemap, robots.txt, absolute meta tags
-tests/                  Vitest unit + content guard-rail tests
-.github/workflows/      CI: lint, format, test, build, audit
-src/main.js             Bootstraps the app and renders each section
-src/services/api.js     Data access layer — swap JSON for a real API here
-src/data/*.json         Content: news, rankings, showdowns, matches, interviews, brackets
-src/sections/*.js       One render module per section
-src/lib/                Safe DOM builder, URL sanitiser, formatters
-src/styles/main.css     Design tokens (15px radius, colours, type) + components
+index.html, */index.html  Page skeletons (sections declared with data-section)
+partials/                 Shared header and footer, included at build time
+build/pages.js            Page registry: URLs, titles, descriptions, headings
+build/html.js             Includes partials, head tags, breadcrumbs, nav state
+build/prerender.js        Static HTML generation + JSON-LD injection
+build/structured-data.js  schema.org builders
+build/site-files.js       feed.xml, sitemap.xml, robots.txt, llms.txt
+build/data.js             Loads src/data for the build
+public/_headers           Security + caching headers (Netlify / Cloudflare Pages)
+public/sw.js              Service worker (offline support)
+src/main.js               Browser entry: renders the page's sections
+src/sections/index.js     Section registry shared by browser and prerenderer
+src/sections/*.js         One render module per section
+src/services/             Data loading (api.js) and shared preparation (prepare.js)
+src/lib/                  Safe DOM builder, URL sanitiser, formatters, answer content
+src/data/*.json           Content: news, rankings, showdowns, matches, interviews,
+                          brackets, faq
+src/styles/main.css       Design tokens (solid colours, 15px radius) + components
+tests/                    Vitest unit, SEO and content guard-rail tests
+.github/workflows/        CI: lint, format, test, build, audit
 ```
 
 ## Updating content

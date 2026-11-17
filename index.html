@@ -1,202 +1,80 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- CSP -->
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0b0d14" />
-    <meta
-      name="description"
-      content="Iron Fist Wire — the latest Tekken news, esports standings, finals points race, showdowns, match results, interviews and brackets."
-    />
-    <meta property="og:title" content="Iron Fist Wire — Tekken News & Esports" />
-    <meta
-      property="og:description"
-      content="Tekken news, finals points race, results, interviews and brackets in one place."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Iron Fist Wire" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <!-- ABSOLUTE:START -->
-    <link rel="canonical" href="%SITE_URL%/" />
-    <meta property="og:url" content="%SITE_URL%/" />
-    <meta property="og:image" content="%SITE_URL%/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Iron Fist Wire — Tekken news, points race, results and brackets"
-    />
-    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
-    <link rel="alternate" type="application/rss+xml" title="Iron Fist Wire" href="/feed.xml" />
-    <!-- ABSOLUTE:END -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Iron Fist Wire — Tekken News & Esports</title>
+    <!-- HEAD -->
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header" data-header>
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Iron Fist Wire home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">Iron Fist <strong>Wire</strong></span>
-        </a>
-
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          data-nav-toggle
-        >
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="visually-hidden">Menu</span>
-        </button>
-
-        <nav id="site-nav" class="site-nav" aria-label="Primary" data-nav>
-          <ul>
-            <li><a href="#news">News</a></li>
-            <li><a href="#rankings">Points Race</a></li>
-            <li><a href="#showdowns">Showdowns</a></li>
-            <li><a href="#matches">Matches</a></li>
-            <li><a href="#interviews">Interviews</a></li>
-            <li><a href="#brackets">Brackets</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="home">
+    <!-- include:header -->
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="page-title">
         <div class="container hero-inner">
-          <p class="eyebrow">TEKKEN World Tour 2026 · Road to Singapore</p>
-          <h1 id="hero-title" class="hero-title">
-            Every hit. Every upset.<br /><span class="text-gradient">Every point.</span>
-          </h1>
-          <p class="hero-lede">
-            The latest Tekken news, the finals points race, upcoming showdowns, results, interviews
-            and brackets — all in one place.
-          </p>
-          <div class="hero-stats" data-hero-stats aria-live="polite"></div>
+          <div class="hero-copy">
+            <p class="eyebrow">TEKKEN World Tour 2026 · Road to Singapore</p>
+            <h1 id="page-title" class="hero-title"><!-- H1 --></h1>
+            <p class="hero-tagline">Every hit. Every upset. Every point.</p>
+            <p class="lede" data-section="summary"></p>
+          </div>
+          <div class="hero-stats" data-section="hero-stats"></div>
         </div>
       </section>
 
-      <section class="section" id="news" aria-labelledby="news-title">
+      <section class="section" aria-labelledby="home-news">
         <div class="container">
           <header class="section-head">
-            <div>
-              <p class="eyebrow">Latest</p>
-              <h2 id="news-title">News</h2>
-            </div>
-            <div class="toolbar">
-              <div
-                class="chips"
-                role="group"
-                aria-label="Filter news by category"
-                data-news-filters
-              ></div>
-              <label class="search">
-                <span class="visually-hidden">Search news</span>
-                <input type="search" placeholder="Search news…" maxlength="80" data-news-search />
-              </label>
-            </div>
+            <h2 id="home-news">Latest news</h2>
+            <a class="section-link" href="/news/">All news <span aria-hidden="true">→</span></a>
           </header>
-          <div data-section="news" aria-live="polite"></div>
+          <div data-section="news" data-limit="4"></div>
         </div>
       </section>
 
-      <section class="section section-alt" id="rankings" aria-labelledby="rankings-title">
+      <section class="section section-alt" aria-labelledby="home-rankings">
         <div class="container">
           <header class="section-head">
-            <div>
-              <p class="eyebrow">TWT 2026 Global Leaderboard</p>
-              <h2 id="rankings-title">Points Race</h2>
-              <p class="section-sub" data-rankings-sub></p>
-            </div>
+            <h2 id="home-rankings">TWT 2026 points race</h2>
+            <a class="section-link" href="/rankings/"
+              >Full standings <span aria-hidden="true">→</span></a
+            >
           </header>
-          <div data-section="rankings"></div>
+          <div data-section="podium"></div>
+          <div data-section="rankings" data-from="3" data-limit="8"></div>
         </div>
       </section>
 
-      <section class="section" id="showdowns" aria-labelledby="showdowns-title">
+      <section class="section" aria-labelledby="home-events">
         <div class="container">
           <header class="section-head">
-            <div>
-              <p class="eyebrow">Coming Up</p>
-              <h2 id="showdowns-title">Showdowns</h2>
-            </div>
+            <h2 id="home-events">Coming up</h2>
+            <a class="section-link" href="/events/">All events <span aria-hidden="true">→</span></a>
           </header>
-          <div data-section="showdowns"></div>
+          <div data-section="showdowns" data-limit="3"></div>
         </div>
       </section>
 
-      <section class="section section-alt" id="matches" aria-labelledby="matches-title">
+      <section class="section section-alt" aria-labelledby="home-results">
         <div class="container">
           <header class="section-head">
-            <div>
-              <p class="eyebrow">Results</p>
-              <h2 id="matches-title">Recent Matches</h2>
-            </div>
+            <h2 id="home-results">Latest results</h2>
+            <a class="section-link" href="/results/"
+              >All results <span aria-hidden="true">→</span></a
+            >
           </header>
-          <div data-section="matches"></div>
+          <div data-section="matches" data-limit="3"></div>
         </div>
       </section>
 
-      <section class="section" id="interviews" aria-labelledby="interviews-title">
-        <div class="container">
+      <section class="section" aria-labelledby="home-faq">
+        <div class="container container-narrow">
           <header class="section-head">
-            <div>
-              <p class="eyebrow">In Their Words</p>
-              <h2 id="interviews-title">Interviews</h2>
-            </div>
+            <h2 id="home-faq">Quick answers</h2>
           </header>
-          <div data-section="interviews"></div>
-        </div>
-      </section>
-
-      <section class="section section-alt" id="brackets" aria-labelledby="brackets-title">
-        <div class="container">
-          <header class="section-head">
-            <div>
-              <p class="eyebrow">Top Cut &amp; Standings</p>
-              <h2 id="brackets-title">Brackets</h2>
-            </div>
-            <label class="select">
-              <span class="visually-hidden">Choose event</span>
-              <select data-bracket-select></select>
-            </label>
-          </header>
-          <div data-section="brackets"></div>
+          <div data-section="faq"></div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="brand-text">Iron Fist <strong>Wire</strong></p>
-        <p class="muted">
-          Fan-run site. Not affiliated with or endorsed by Bandai Namco Entertainment. TEKKEN is a
-          trademark of its respective owner.
-        </p>
-        <p class="muted small" data-updated></p>
-      </div>
-    </footer>
-
-    <dialog class="modal" data-interview-dialog aria-labelledby="dialog-title">
-      <div class="modal-inner">
-        <button class="modal-close" type="button" data-dialog-close aria-label="Close interview">
-          ×
-        </button>
-        <div data-dialog-body></div>
-      </div>
-    </dialog>
-
+    <!-- include:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

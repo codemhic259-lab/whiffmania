@@ -6,67 +6,79 @@ import { formatNumber } from '../lib/format.js';
  *  - `sections`: bracket parts (e.g. Winners / Losers / Grand Final), each with round columns
  *  - `placements`: final standings
  * Either is optional, so partial data from a source still renders cleanly.
- * @param {{ container: HTMLElement, select: HTMLSelectElement }} els
+ *
+ * All brackets (newest first, or the first `limit`) are rendered into the page so every
+ * result is in the HTML for search and answer engines. An optional event picker
+ * ([data-bracket-select] in `root`) jumps to a bracket; each card has a linkable #id.
+ * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderBrackets({ container, select }, brackets) {
+export function renderBrackets(container, brackets, { limit, root = document } = {}) {
+  const select = root.querySelector('[data-bracket-select]');
   if (!brackets.length) {
     mount(container, emptyState('No brackets available yet.'));
-    select.hidden = true;
+    if (select) select.hidden = true;
     return;
   }
+
+  mount(container, brackets.slice(0, limit ?? Infinity).map(bracketCard));
+  if (!select) return;
 
   mount(
     select,
     brackets.map((b) => h('option', { value: b.id }, b.event)),
   );
-  select.addEventListener('change', () => draw(select.value));
+  const fromHash = brackets.find((b) => `#${b.id}` === window.location.hash)?.id;
+  if (fromHash) select.value = fromHash;
+  if (!select.dataset.wired) {
+    select.dataset.wired = 'true';
+    select.addEventListener('change', () => {
+      const target = container.querySelector(`#${CSS.escape(select.value)}`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', `#${select.value}`);
+    });
+  }
+}
 
-  function draw(id) {
-    const b = brackets.find((x) => x.id === id) ?? brackets[0];
-    const facts = [
-      b.tier,
-      b.location,
-      b.dateLabel,
-      b.entrants && `${formatNumber(b.entrants)} entrants`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+function bracketCard(b) {
+  const facts = [
+    b.tier,
+    b.location,
+    b.dateLabel,
+    b.entrants && `${formatNumber(b.entrants)} entrants`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
-    mount(
-      container,
+  return h(
+    'article',
+    { class: 'card bracket-card', id: b.id },
+    h(
+      'header',
+      { class: 'bracket-head' },
       h(
         'div',
-        { class: 'card bracket-card' },
-        h(
-          'div',
-          { class: 'bracket-head' },
-          b.champion &&
-            h(
-              'p',
-              { class: 'champion' },
-              h('span', { class: 'muted small' }, 'Champion'),
-              h('strong', {}, b.champion),
-            ),
+        {},
+        h('h2', { class: 'bracket-title' }, b.event),
+        h('p', { class: 'muted small' }, facts),
+        b.source &&
           h(
-            'div',
-            {},
-            h('p', { class: 'muted small' }, facts),
-            b.source &&
-              h(
-                'p',
-                { class: 'small' },
-                'Source: ',
-                h('a', { href: b.source.url, class: 'text-link' }, `${b.source.name} ↗`),
-              ),
+            'p',
+            { class: 'small' },
+            'Source: ',
+            h('a', { href: b.source.url, class: 'text-link' }, `${b.source.name} ↗`),
           ),
-        ),
-        b.sections?.map(sectionView),
-        b.placements?.length > 0 && placementsView(b.placements),
       ),
-    );
-  }
-
-  draw(brackets[0].id);
+      b.champion &&
+        h(
+          'p',
+          { class: 'champion' },
+          h('span', { class: 'champion-label' }, 'Champion'),
+          h('strong', {}, b.champion),
+        ),
+    ),
+    b.sections?.map(sectionView),
+    b.placements?.length > 0 && placementsView(b.placements),
+  );
 }
 
 function sectionView(section) {
@@ -117,7 +129,12 @@ function placementsView(placements) {
           h(
             'span',
             { class: 'player-info' },
-            h('strong', {}, p.team ? `${p.team} | ${p.player}` : p.player),
+            h(
+              'strong',
+              {},
+              p.player,
+              p.team && h('span', { class: 'placement-team' }, ` ${p.team}`),
+            ),
             p.characters?.length > 0 &&
               h('span', { class: 'muted small' }, p.characters.join(', ')),
           ),

@@ -1,9 +1,10 @@
 import { h, mount } from '../lib/dom.js';
 import { formatDateTime, formatNumber, countdownParts, toDate } from '../lib/format.js';
+import { finalsWindow } from '../lib/content.js';
 
-const DESKTOP_NAV_QUERY = '(min-width: 860px)';
+const DESKTOP_NAV_QUERY = '(min-width: 900px)';
 
-/** Mobile navigation toggle + scroll-spy highlighting of the current section. */
+/** Mobile navigation toggle and header shadow on scroll. */
 export function initNavigation() {
   const toggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-nav]');
@@ -17,9 +18,6 @@ export function initNavigation() {
   };
 
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setOpen(false);
-  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) {
       setOpen(false);
@@ -28,49 +26,28 @@ export function initNavigation() {
   });
   window.matchMedia(DESKTOP_NAV_QUERY).addEventListener('change', () => setOpen(false));
 
-  // Header shadow once the page scrolls past the hero.
-  const hero = document.querySelector('.hero');
-  if (hero && header) {
-    new IntersectionObserver(
-      ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
-      { rootMargin: '-80px 0px 0px 0px' },
-    ).observe(hero);
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
-
-  // Scroll-spy.
-  const links = new Map(
-    [...nav.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]),
-  );
-  const spy = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        links.forEach((a) => a.removeAttribute('aria-current'));
-        links.get(entry.target.id)?.setAttribute('aria-current', 'true');
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  links.forEach((_a, id) => {
-    const section = document.getElementById(id);
-    if (section) spy.observe(section);
-  });
 }
 
 /** Hero quick stats derived from the loaded data. */
-export function renderHeroStats(container, { meta, rankings, showdowns }) {
+export function renderHeroStats(container, { meta, rankings, showdowns, brackets }) {
   const leader = rankings.standings[0];
   const finals = toDate(meta.finalsDate);
   const days = finals ? countdownParts(finals.getTime() - Date.now()).days : null;
-  const nextEvent = showdowns.find((s) => (toDate(s.startsAt)?.getTime() ?? 0) > Date.now());
+  const window_ = finalsWindow(showdowns);
+  const champion = brackets?.[0];
 
-  const stat = (label, value, hint) =>
+  const stat = (label, value, hint, href) =>
     h(
-      'div',
-      { class: 'stat card' },
+      href ? 'a' : 'div',
+      { class: 'stat', href },
       h('span', { class: 'stat-label' }, label),
       h('strong', { class: 'stat-value' }, value),
-      hint && h('span', { class: 'muted small' }, hint),
+      hint && h('span', { class: 'stat-hint' }, hint),
     );
 
   mount(
@@ -80,23 +57,25 @@ export function renderHeroStats(container, { meta, rankings, showdowns }) {
         'Points leader',
         leader.player,
         [leader.team, `${formatNumber(leader.points)} pts`].filter(Boolean).join(' · '),
+        '/rankings/',
       ),
-    days !== null && stat('Finals in', `${days} days`, `${meta.finalsName} · ${meta.finalsCity}`),
-    nextEvent && stat('Next up', nextEvent.name, nextEvent.city),
+    days !== null &&
+      stat(
+        'Global Finals in',
+        `${days} days`,
+        window_ ? `${window_.label} · ${window_.city}` : meta.finalsCity,
+        '/events/',
+      ),
+    champion?.champion &&
+      stat('Latest champion', champion.champion, champion.event, `/brackets/#${champion.id}`),
   );
 }
 
-export function renderFooterMeta(container, meta) {
-  const parts = [`Data updated ${formatDateTime(meta.updatedAt)}.`];
-  if (meta.isSampleData) parts.push('Sample data for preview — players and events are fictional.');
-
+export function renderUpdated(container, { meta }) {
   mount(
     container,
-    h('span', {}, `${parts.join(' ')} Sources: `),
-    (meta.sources ?? []).flatMap((s, i) => [
-      i > 0 && ', ',
-      h('a', { href: s.url, class: 'text-link' }, s.name),
-    ]),
-    '.',
+    'Data updated ',
+    h('time', { datetime: meta.updatedAt }, formatDateTime(meta.updatedAt)),
+    meta.isSampleData ? ' · Sample data for preview.' : '',
   );
 }

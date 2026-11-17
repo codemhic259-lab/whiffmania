@@ -6,52 +6,62 @@ const MAX_QUERY = 80;
 const SEARCH_DEBOUNCE_MS = 150;
 
 /**
- * Renders the news section with category chips and debounced search.
- * Each story links out to its original source.
- * @param {{ container: HTMLElement, filters: HTMLElement, search: HTMLInputElement }} els
+ * News list. On the News page, category chips and search (found in `root` via
+ * [data-news-filters] / [data-news-search]) make it interactive; elsewhere `limit`
+ * shows a short, static list. Every story links to its original source.
+ * @param {HTMLElement} container
  * @param {Array} articles
+ * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderNews({ container, filters, search }, articles) {
-  const categories = [ALL, ...new Set(articles.map((a) => a.category))];
+export function renderNews(container, articles, { limit, root = document } = {}) {
+  const filters = root.querySelector('[data-news-filters]');
+  const search = root.querySelector('[data-news-search]');
   const state = { category: ALL, query: '' };
 
-  const chips = categories.map((cat) =>
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'chip',
-        'aria-pressed': String(cat === ALL),
-        on: {
-          click: () => {
-            state.category = cat;
-            chips.forEach((c) => c.setAttribute('aria-pressed', String(c.textContent === cat)));
-            update();
+  if (filters) {
+    const categories = [ALL, ...new Set(articles.map((a) => a.category))];
+    const chips = categories.map((cat) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'chip',
+          'aria-pressed': String(cat === ALL),
+          on: {
+            click: () => {
+              state.category = cat;
+              chips.forEach((c) => c.setAttribute('aria-pressed', String(c.textContent === cat)));
+              update();
+            },
           },
         },
-      },
-      cat,
-    ),
-  );
-  mount(filters, chips);
+        cat,
+      ),
+    );
+    mount(filters, chips);
+  }
 
-  let timer;
-  search.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      state.query = search.value.slice(0, MAX_QUERY).trim().toLowerCase();
-      update();
-    }, SEARCH_DEBOUNCE_MS);
-  });
+  if (search) {
+    let timer;
+    search.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        state.query = search.value.slice(0, MAX_QUERY).trim().toLowerCase();
+        update();
+      }, SEARCH_DEBOUNCE_MS);
+    });
+  }
 
   function update() {
-    const visible = articles.filter(
-      (a) =>
-        (state.category === ALL || a.category === state.category) &&
-        (!state.query ||
-          a.title.toLowerCase().includes(state.query) ||
-          a.summary.toLowerCase().includes(state.query)),
-    );
+    const visible = articles
+      .filter(
+        (a) =>
+          (state.category === ALL || a.category === state.category) &&
+          (!state.query ||
+            a.title.toLowerCase().includes(state.query) ||
+            a.summary.toLowerCase().includes(state.query)),
+      )
+      .slice(0, limit ?? Infinity);
 
     if (!visible.length) {
       mount(container, emptyState('No stories match your filters yet.'));
@@ -85,7 +95,7 @@ export function renderNews({ container, filters, search }, articles) {
 function articleCard(article, featured = false) {
   return h(
     'article',
-    { class: ['card', 'news-card', featured && 'news-card-featured'] },
+    { class: ['card', 'news-card', featured && 'news-card-featured'], id: article.id },
     h(
       'div',
       { class: 'news-meta' },
@@ -108,8 +118,11 @@ function articleCard(article, featured = false) {
     h('p', { class: 'news-summary' }, article.summary),
     h(
       'p',
-      { class: 'news-byline muted small' },
-      `Source: ${article.source?.name ?? 'Unknown'} · ${article.readMinutes} min read ↗`,
+      { class: 'news-byline' },
+      h('span', { class: 'source-name' }, article.source?.name ?? 'Unknown source'),
+      h('span', { 'aria-hidden': 'true' }, ' · '),
+      `${article.readMinutes} min read`,
+      h('span', { class: 'ext', 'aria-hidden': 'true' }, ' ↗'),
     ),
   );
 }

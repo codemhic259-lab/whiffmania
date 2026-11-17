@@ -1,5 +1,48 @@
 import { describe, expect, it } from 'vitest';
-import { buildSections, dateLabelFromUnix, toBracket } from '../scripts/startgg/transform.js';
+import {
+  buildSections,
+  dateLabelFromUnix,
+  splitTag,
+  toBracket,
+} from '../scripts/startgg/transform.js';
+
+describe('splitTag', () => {
+  it('separates sponsor tags from the player name', () => {
+    expect(splitTag('VIT | JeonDDing')).toEqual({ player: 'JeonDDing', team: 'VIT' });
+    expect(splitTag('TM | RB | Arslan Ash')).toEqual({ player: 'Arslan Ash', team: 'TM | RB' });
+    expect(splitTag('Yagami')).toEqual({ player: 'Yagami', team: null });
+  });
+
+  it('strips tags from bracket sets and placements', () => {
+    const tagged = {
+      startAt: 0,
+      standings: {
+        nodes: [
+          { placement: 1, entrant: { name: 'VIT | A' } },
+          { placement: 2, entrant: { name: 'B' } },
+        ],
+      },
+      sets: {
+        nodes: [
+          {
+            id: 1,
+            round: 3,
+            fullRoundText: 'Grand Final',
+            slots: [
+              { entrant: { name: 'VIT | A' }, standing: { stats: { score: { value: 3 } } } },
+              { entrant: { name: 'B' }, standing: { stats: { score: { value: 0 } } } },
+            ],
+          },
+        ],
+      },
+    };
+    const b = toBracket(tagged, { id: 'x', slug: 'tournament/a/event/b' });
+    expect(b.champion).toBe('A');
+    expect(b.placements[0]).toMatchObject({ player: 'A', team: 'VIT' });
+    expect(b.sections[0].rounds[0].sets[0]).toMatchObject({ p1: 'A', p2: 'B' });
+    expect(b.sortDate).toBe('1970-01-01');
+  });
+});
 
 const slot = (name, score) => ({
   entrant: { name },

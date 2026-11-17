@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="about">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">About</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <p class="lede">
+            Iron Fist Wire is an independent, fan-run site covering Tekken 8 esports: the TEKKEN
+            World Tour points race, tournament results, brackets, upcoming events and what players
+            are saying. It is not affiliated with Bandai Namco Entertainment.
+          </p>
+        </div>
+      </header>
+
+      <section class="section section-tight">
+        <div class="container prose">
+          <h2 id="policy">Editorial policy</h2>
+          <ul>
+            <li>
+              <strong>Every fact has a source.</strong> Each story, result, standing and quote links
+              to where it came from, usually the official TEKKEN World Tour leaderboard, Bandai
+              Namco, start.gg or an established esports outlet.
+            </li>
+            <li>
+              <strong>Nothing is guessed.</strong> If sources disagree or something can't be
+              verified, it is left out. When a source gives only a month, the site shows only the
+              month.
+            </li>
+            <li>
+              <strong>Quotes are verbatim.</strong> Interview quotes are reproduced word for word
+              and attributed, with a link to the original.
+            </li>
+            <li>
+              <strong>Summaries, not copies.</strong> News items are short summaries written in our
+              own words. The full story is always one click away at the source.
+            </li>
+            <li>
+              <strong>Updated daily.</strong> Standings, results and news are checked every day.
+              Each page shows when its data was last updated.
+            </li>
+          </ul>
+
+          <h2 id="sources">Where the data comes from</h2>
+          <ul>
+            <li>
+              Points race:
+              <a class="text-link" href="https://tekken-esports.bn-ent.net/ranking?lang=en"
+                >official TEKKEN World Tour leaderboard</a
+              >
+            </li>
+            <li>
+              Brackets and standings:
+              <a class="text-link" href="https://www.start.gg/">start.gg</a> and official TWT
+              results recaps from
+              <a class="text-link" href="https://www.bandainamcoent.com/">Bandai Namco</a>
+            </li>
+            <li>Game news: <a class="text-link" href="https://tekken.com/news">tekken.com</a></li>
+            <li>
+              Tournament coverage:
+              <a class="text-link" href="https://www.eventhubs.com/">EventHubs</a>,
+              <a class="text-link" href="https://insider-gaming.com/">Insider Gaming</a> and the
+              <a class="text-link" href="https://esportsworldcup.com/">Esports World Cup</a>
+            </li>
+          </ul>
+
+          <h2 id="corrections">Report a correction</h2>
+          <p>
+            Spotted a wrong score, name or date? Tell us what's wrong and, if you can, link a
+            source. Corrections are reviewed and applied quickly.
+          </p>
+          <form
+            class="form card"
+            name="corrections"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="company"
+          >
+            <input type="hidden" name="form-name" value="corrections" />
+            <p hidden>
+              <label
+                >Leave this empty: <input name="company" tabindex="-1" autocomplete="off"
+              /></label>
+            </p>
+            <label class="field">
+              <span>Page or item</span>
+              <input name="item" required maxlength="200" placeholder="e.g. Rankings, #12 Mangja" />
+            </label>
+            <label class="field">
+              <span>What's wrong, and what's correct?</span>
+              <textarea name="details" required maxlength="2000" rows="5"></textarea>
+            </label>
+            <label class="field">
+              <span>Source link <em>(optional)</em></span>
+              <input type="url" name="source" maxlength="500" placeholder="https://" />
+            </label>
+            <label class="field">
+              <span>Your email <em>(optional, only used to follow up)</em></span>
+              <input type="email" name="email" maxlength="200" autocomplete="email" />
+            </label>
+            <button class="btn" type="submit">Send correction</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

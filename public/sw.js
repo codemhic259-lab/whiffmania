@@ -10,9 +10,10 @@
  *
  * Bump CACHE_VERSION to force old caches to be dropped.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE = `ifw-${CACHE_VERSION}`;
-const PRECACHE = ['/', '/manifest.webmanifest', '/favicon.svg'];
+const PAGES = ['/', '/news/', '/rankings/', '/events/', '/results/', '/brackets/', '/interviews/'];
+const PRECACHE = [...PAGES, '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -40,12 +41,17 @@ const isCacheable = (response) => response && response.ok && response.type === '
 
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
+  // Each page is cached under its own URL (query strings ignored), falling back to the
+  // home page when an uncached page is opened offline.
+  const key = new URL(request.url);
+  key.search = '';
+  key.hash = '';
   try {
     const response = await fetch(request);
-    if (isCacheable(response)) cache.put('/', response.clone());
+    if (isCacheable(response)) cache.put(key.href, response.clone());
     return response;
   } catch {
-    return (await cache.match('/')) ?? Response.error();
+    return (await cache.match(key.href)) ?? (await cache.match('/')) ?? Response.error();
   }
 }
 

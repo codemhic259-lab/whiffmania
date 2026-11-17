@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="news">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">Latest</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <p class="lede" data-section="summary"></p>
+        </div>
+      </header>
+
+      <section class="section section-tight" aria-labelledby="page-title">
+        <div class="container">
+          <div class="toolbar">
+            <div
+              class="chips"
+              role="group"
+              aria-label="Filter news by category"
+              data-news-filters
+            ></div>
+            <label class="search">
+              <span class="visually-hidden">Search news</span>
+              <input type="search" placeholder="Search news…" maxlength="80" data-news-search />
+            </label>
+          </div>
+          <div data-section="news" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

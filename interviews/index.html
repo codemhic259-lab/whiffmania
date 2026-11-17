@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="interviews">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">In their words</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <p class="lede" data-section="summary"></p>
+        </div>
+      </header>
+
+      <section class="section section-tight" aria-labelledby="page-title">
+        <div class="container">
+          <div data-section="interviews"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" data-interview-dialog aria-labelledby="dialog-title">
+      <div class="modal-inner">
+        <button class="modal-close" type="button" data-dialog-close aria-label="Close">×</button>
+        <div data-dialog-body></div>
+      </div>
+    </dialog>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

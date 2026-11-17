@@ -1,12 +1,14 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDate } from '../lib/format.js';
 
-export function renderMatches(container, matches) {
-  if (!matches.length) {
+/** @param {{ limit?: number }} [options] */
+export function renderMatches(container, matches, { limit } = {}) {
+  const shown = matches.slice(0, limit ?? Infinity);
+  if (!shown.length) {
     mount(container, emptyState('No results yet.'));
     return;
   }
-  mount(container, h('div', { class: 'match-grid' }, matches.map(matchCard)));
+  mount(container, h('div', { class: 'match-grid' }, shown.map(matchCard)));
 }
 
 function side(p, won) {
@@ -32,6 +34,7 @@ function matchCard(m) {
     'article',
     {
       class: ['card', 'match-card'],
+      id: m.id,
       'aria-label': `${m.event}, ${m.round}: ${m.p1.name} versus ${m.p2.name}, ${winner} wins`,
     },
     h(

@@ -2,28 +2,52 @@ import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDate } from '../lib/format.js';
 
 /**
- * Interview cards. The full set of quotes opens in a native <dialog>, which gives focus
- * trapping, Esc-to-close and an inert background for free. Quotes are verbatim and each
- * interview links to its original source.
+ * Interview cards. All quotes are rendered in the page (so they are readable by search
+ * and answer engines); the native <dialog>, when present in `root`, offers a focused
+ * reading view. Quotes are verbatim and every interview links to its source.
+ * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderInterviews(container, interviews, dialog) {
-  const body = dialog.querySelector('[data-dialog-body]');
-  dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
-  // Close when clicking the backdrop (the dialog element itself, outside .modal-inner).
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-
-  if (!interviews.length) {
+export function renderInterviews(container, interviews, { limit, root = document } = {}) {
+  const shown = interviews.slice(0, limit ?? Infinity);
+  if (!shown.length) {
     mount(container, emptyState('No interviews published yet.'));
     return;
   }
+
+  const dialog = root.querySelector('[data-interview-dialog]');
+  const body = dialog?.querySelector('[data-dialog-body]');
+  if (dialog && !dialog.dataset.wired) {
+    dialog.dataset.wired = 'true';
+    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  const quoteList = (iv) =>
+    h(
+      'div',
+      { class: 'quote-list' },
+      iv.quotes.map((q) =>
+        h(
+          'figure',
+          { class: 'quote' },
+          h('blockquote', {}, h('p', {}, `“${q.text}”`)),
+          h(
+            'figcaption',
+            {},
+            h('span', { class: 'quote-who' }, iv.player),
+            q.context && h('span', { class: 'muted' }, ` — ${q.context}`),
+          ),
+        ),
+      ),
+    );
 
   const open = (iv, trigger) => {
     mount(
       body,
       h('p', { class: 'eyebrow' }, `${iv.player} · ${iv.role}`),
-      h('h3', { id: 'dialog-title', class: 'modal-title' }, iv.headline),
+      h('h2', { id: 'dialog-title', class: 'modal-title' }, iv.headline),
       h(
         'p',
         { class: 'muted small' },
@@ -31,18 +55,7 @@ export function renderInterviews(container, interviews, dialog) {
         ` · ${iv.source.name}`,
       ),
       h('p', { class: 'modal-summary' }, iv.summary),
-      h(
-        'div',
-        { class: 'quote-list' },
-        iv.quotes.map((q) =>
-          h(
-            'figure',
-            { class: 'quote' },
-            h('blockquote', {}, h('p', {}, `“${q.text}”`)),
-            q.context && h('figcaption', { class: 'muted small' }, q.context),
-          ),
-        ),
-      ),
+      quoteList(iv),
       h('a', { href: iv.source.url, class: 'btn' }, `Read the full story on ${iv.source.name} ↗`),
     );
     dialog.showModal();
@@ -54,12 +67,17 @@ export function renderInterviews(container, interviews, dialog) {
     h(
       'div',
       { class: 'interview-grid' },
-      interviews.map((iv) => {
-        const btn = h('button', { type: 'button', class: 'btn' }, 'Read quotes');
-        btn.addEventListener('click', () => open(iv, btn));
+      shown.map((iv) => {
+        const btn =
+          dialog &&
+          h(
+            'button',
+            { type: 'button', class: 'btn btn-ghost', on: { click: () => open(iv, btn) } },
+            'Focus view',
+          );
         return h(
           'article',
-          { class: ['card', 'interview-card'] },
+          { class: ['card', 'interview-card'], id: iv.id },
           h(
             'div',
             { class: 'interview-who' },
@@ -72,9 +90,18 @@ export function renderInterviews(container, interviews, dialog) {
             ),
           ),
           h('h3', { class: 'interview-headline' }, iv.headline),
-          h('blockquote', {}, h('p', {}, `“${iv.quotes[0]?.text ?? ''}”`)),
-          h('p', { class: 'muted small' }, `Source: ${iv.source.name}`),
-          btn,
+          h('p', { class: 'muted' }, iv.summary),
+          quoteList(iv),
+          h(
+            'div',
+            { class: 'interview-foot' },
+            h(
+              'a',
+              { href: iv.source.url, class: 'text-link' },
+              `${iv.source.name}, ${formatDate(iv.publishedAt)} ↗`,
+            ),
+            btn,
+          ),
         );
       }),
     ),

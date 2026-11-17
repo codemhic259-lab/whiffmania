@@ -1,0 +1,169 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { PAGES, indexablePages, pageById } from '../build/pages.js';
+import { breadcrumbs, headTags, pageForPath, transformPage } from '../build/html.js';
+import { jsonLdScript, structuredData } from '../build/structured-data.js';
+import { buildLlmsTxt, buildRobots, AI_CRAWLERS } from '../build/site-files.js';
+import { loadBuildData } from '../build/data.js';
+import { prerenderPage } from '../build/prerender.js';
+import { faqFor, finalsWindow, summaryFor } from '../src/lib/content.js';
+
+const SITE = 'https://site.example';
+const data = loadBuildData();
+
+describe('page registry', () => {
+  it('has unique ids, paths and files, and an HTML file for each page', () => {
+    for (const key of ['id', 'path', 'file']) {
+      expect(new Set(PAGES.map((p) => p[key])).size).toBe(PAGES.length);
+    }
+    for (const p of PAGES) expect(() => readFileSync(p.file, 'utf8')).not.toThrow();
+  });
+
+  it('keeps titles and descriptions within search-friendly lengths', () => {
+    for (const p of indexablePages()) {
+      expect(p.title.length, p.id).toBeLessThanOrEqual(80);
+      expect(p.description.length, p.id).toBeGreaterThanOrEqual(70);
+      expect(p.description.length, p.id).toBeLessThanOrEqual(170);
+    }
+  });
+
+  it('maps Vite request paths to pages', () => {
+    expect(pageForPath('/index.html').id).toBe('home');
+    expect(pageForPath('/news/index.html').id).toBe('news');
+    expect(() => pageForPath('/nope.html')).toThrow();
+  });
+});
+
+describe('head tags', () => {
+  it('adds canonical, og:url and og:image only when a site URL is known', () => {
+    const page = pageById('rankings');
+    const withUrl = headTags(page, SITE);
+    expect(withUrl).toContain(`<link rel="canonical" href="${SITE}/rankings/" />`);
+    expect(withUrl).toContain(`<meta property="og:image" content="${SITE}/og-image.png" />`);
+    expect(headTags(page, '')).not.toContain('canonical');
+  });
+
+  it('marks the 404 page noindex and gives it no canonical', () => {
+    const tags = headTags(pageById('404'), SITE);
+    expect(tags).toContain('content="noindex, follow"');
+    expect(tags).not.toContain('canonical');
+  });
+
+  it('escapes attribute values', () => {
+    const tags = headTags({ ...pageById('news'), description: 'a "quote" & <tag>' }, SITE);
+    expect(tags).toContain('content="a &quot;quote&quot; &amp; &lt;tag&gt;"');
+  });
+});
+
+describe('page transform', () => {
+  it('includes partials, fills the h1, breadcrumbs and current nav item', () => {
+    const page = pageById('events');
+    const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
+    expect(html).not.toMatch(/<!-- (include:|HEAD|H1|BREADCRUMBS)/);
+    expect(html).toContain(`>${page.heading}</h1>`);
+    expect(html).toContain('data-nav-link="events" aria-current="page"');
+    expect((html.match(/<h1[\s>]/g) ?? []).length).toBe(1);
+  });
+
+  it('has no breadcrumbs on the home page', () => {
+    expect(breadcrumbs(pageById('home'))).toBe('');
+    expect(breadcrumbs(pageById('news'))).toContain('aria-current="page"');
+  });
+});
+
+describe('answer-first content', () => {
+  it('derives the Finals window from the schedule', () => {
+    expect(finalsWindow(data.showdowns)).toMatchObject({
+      label: '14–17 January 2027',
+      city: 'Singapore',
+    });
+  });
+
+  it('states the leader and points in the rankings summary', () => {
+    const lead = data.rankings.standings[0];
+    const text = summaryFor('rankings', data);
+    expect(text).toContain(lead.player);
+    expect(text).toContain(lead.points.toLocaleString('en-US'));
+  });
+
+  it('builds page FAQs with computed and curated answers', () => {
+    const home = faqFor('home', data);
+    expect(home.map((f) => f.id)).toEqual(
+      expect.arrayContaining(['faq-leader', 'faq-finals', 'faq-latest-winner', 'faq-qualify']),
+    );
+    expect(faqFor('news', data)).toEqual([]);
+  });
+});
+
+describe('structured data', () => {
+  it('builds a linked graph with breadcrumbs and FAQ', () => {
+    const page = pageById('rankings');
+    const ld = structuredData(page, data, SITE, faqFor('rankings', data));
+    const types = ld['@graph'].map((n) => n['@type']);
+    expect(types).toEqual(
+      expect.arrayContaining([
+        'Organization',
+        'WebSite',
+        'CollectionPage',
+        'BreadcrumbList',
+        'FAQPage',
+      ]),
+    );
+    const web = ld['@graph'].find((n) => n['@type'] === 'CollectionPage');
+    expect(web.url).toBe(`${SITE}/rankings/`);
+    expect(web.mainEntity.itemListElement).toHaveLength(data.rankings.standings.length);
+  });
+
+  it('describes upcoming events as SportsEvent with location and date', () => {
+    const ld = structuredData(pageById('events'), data, SITE);
+    const list = ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity;
+    for (const { item } of list.itemListElement) {
+      expect(item['@type']).toBe('SportsEvent');
+      expect(item.startDate).toMatch(/^\d{4}-\d{2}-\d{2}/);
+      expect(item.location).toBeTruthy();
+    }
+  });
+
+  it('cannot break out of its script tag', () => {
+    const script = jsonLdScript({ text: '</script><script>alert(1)</script>' });
+    expect(script.match(/<\/script>/g)).toHaveLength(1);
+  });
+});
+
+describe('crawler files', () => {
+  it('robots.txt welcomes AI crawlers and lists the sitemap', () => {
+    const robots = buildRobots(SITE);
+    for (const bot of AI_CRAWLERS) expect(robots).toContain(`User-agent: ${bot}`);
+    expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+    expect(robots).not.toMatch(/Disallow: \/\s/);
+  });
+
+  it('llms.txt lists pages and key facts', () => {
+    const txt = buildLlmsTxt(SITE, data);
+    expect(txt).toMatch(/^# Iron Fist Wire/);
+    expect(txt).toContain(`${SITE}/rankings/`);
+    expect(txt).toContain(data.rankings.standings[0].player);
+  });
+});
+
+describe('prerendering', () => {
+  it('writes section content and JSON-LD into the page HTML', async () => {
+    const page = pageById('rankings');
+    const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
+    const out = await prerenderPage(html, page, SITE, data);
+
+    expect((out.match(/class="rank-row/g) ?? []).length).toBe(data.rankings.standings.length);
+    expect(out).toContain(data.rankings.standings[0].player);
+    expect(out).toContain('application/ld+json');
+    expect(out).toContain('class="faq-item"');
+    // No inline style attributes (strict CSP).
+    expect(out).not.toMatch(/\sstyle="/);
+  });
+
+  it('renders every bracket on the brackets page', async () => {
+    const page = pageById('brackets');
+    const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
+    const out = await prerenderPage(html, page, SITE, data);
+    expect((out.match(/class="card bracket-card"/g) ?? []).length).toBe(data.brackets.length);
+  });
+});

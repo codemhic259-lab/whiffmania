@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="rankings">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">Global Leaderboard</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <p class="lede" data-section="summary"></p>
+        </div>
+      </header>
+
+      <section class="section section-tight" aria-labelledby="podium-title">
+        <div class="container">
+          <h2 id="podium-title" class="visually-hidden">Top 3</h2>
+          <div data-section="podium"></div>
+        </div>
+      </section>
+
+      <section class="section section-tight" aria-labelledby="standings-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="standings-title">Full standings</h2>
+          </header>
+          <div data-section="rankings"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="faq-title">
+        <div class="container container-narrow">
+          <header class="section-head">
+            <h2 id="faq-title">Points race FAQ</h2>
+          </header>
+          <div data-section="faq"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

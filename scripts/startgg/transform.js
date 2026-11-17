@@ -16,6 +16,21 @@ export function dateLabelFromUnix(seconds) {
 
 const scoreOf = (slot) => slot?.standing?.stats?.score?.value;
 
+/**
+ * start.gg entrant names carry sponsor tags: "VIT | JeonDDing", "TM | RB | Arslan Ash".
+ * The last segment is the player; anything before it is the team.
+ */
+export function splitTag(name) {
+  const parts = str(name)
+    .split('|')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const player = parts.pop() ?? '';
+  return { player, team: parts.length ? parts.join(' | ') : null };
+}
+
+const playerOf = (name) => splitTag(name).player;
+
 /** Section a set belongs to, based on start.gg's signed round numbers. */
 function sectionOf(set) {
   const text = str(set.fullRoundText).toLowerCase();
@@ -53,8 +68,8 @@ export function buildSections(sets, topCutNames) {
     const roundName = str(set.fullRoundText) || `Round ${set.round}`;
     if (!rounds.has(roundName)) rounds.set(roundName, []);
     rounds.get(roundName).push({
-      p1: str(a.entrant.name),
-      p2: str(b.entrant.name),
+      p1: playerOf(a.entrant.name),
+      p2: playerOf(b.entrant.name),
       s1: scoreOf(a),
       s2: scoreOf(b),
     });
@@ -78,10 +93,15 @@ export function buildSections(sets, topCutNames) {
 export function toBracket(event, config) {
   if (!event || typeof event !== 'object') throw new Error(`No event data for ${config.slug}`);
 
-  const placements = (event.standings?.nodes ?? [])
+  const standings = (event.standings?.nodes ?? [])
     .filter((n) => Number.isInteger(n?.placement) && str(n?.entrant?.name))
-    .sort((a, b) => a.placement - b.placement)
-    .map((n) => ({ place: String(n.placement), player: str(n.entrant.name), team: null }));
+    .sort((a, b) => a.placement - b.placement);
+  const placements = standings.map((n) => ({
+    place: String(n.placement),
+    ...splitTag(n.entrant.name),
+  }));
+  // Sets are matched on the full start.gg names, then displayed without team tags.
+  const topCutNames = new Set(standings.map((n) => str(n.entrant.name)));
 
   // Only use sets from the last phase (the top cut), not pools.
   const sets = event.sets?.nodes ?? [];
@@ -98,10 +118,13 @@ export function toBracket(event, config) {
     tier: config.tier,
     location: location || undefined,
     dateLabel: dateLabelFromUnix(event.startAt),
+    sortDate: Number.isFinite(event.startAt)
+      ? new Date(event.startAt * 1000).toISOString().slice(0, 10)
+      : undefined,
     entrants: Number.isInteger(event.numEntrants) ? event.numEntrants : undefined,
     champion: placements.find((p) => p.place === '1')?.player,
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
-    sections: buildSections(finalPhaseSets, new Set(placements.map((p) => p.player))),
+    sections: buildSections(finalPhaseSets, topCutNames),
     placements,
   };
 }

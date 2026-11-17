@@ -14,14 +14,15 @@ const ALL_DAY_MS = 24 * 60 * 60 * 1000;
 /**
  * Upcoming events with live countdowns. Only the countdown text nodes update each
  * second; the cards are rendered once.
+ * @param {{ limit?: number, now?: () => number }} [options]
  * @returns {() => void} cleanup function that stops the timer
  */
-export function renderShowdowns(container, showdowns, now = () => Date.now()) {
+export function renderShowdowns(container, showdowns, { limit, now = () => Date.now() } = {}) {
   const endOf = (s) => (toDate(s.startsAt)?.getTime() ?? 0) + (s.allDay ? ALL_DAY_MS : 0);
-  const upcoming = showdowns.filter((s) => endOf(s) > now());
+  const upcoming = showdowns.filter((s) => endOf(s) > now()).slice(0, limit ?? Infinity);
 
   if (!upcoming.length) {
-    mount(container, emptyState('No showdowns scheduled right now — check back soon.'));
+    mount(container, emptyState('No events scheduled right now — check back soon.'));
     return () => {};
   }
 
@@ -32,7 +33,7 @@ export function renderShowdowns(container, showdowns, now = () => Date.now()) {
 
     return h(
       'article',
-      { class: ['card', 'showdown-card'], dataset: { tier: s.tier.toLowerCase() } },
+      { class: ['card', 'showdown-card'], dataset: { tier: s.tier.toLowerCase() }, id: s.id },
       h('span', { class: 'tag tier-tag' }, s.tier),
       h('h3', {}, h('a', { href: s.url, class: 'stretched-link' }, s.name)),
       h('p', { class: 'muted' }, `${s.city} · ${s.country}`),
@@ -57,7 +58,7 @@ export function renderShowdowns(container, showdowns, now = () => Date.now()) {
           ? h('div', {}, h('dt', {}, 'Entrants'), h('dd', {}, formatNumber(s.entrants)))
           : s.detail && h('div', {}, h('dt', {}, 'Format'), h('dd', {}, s.detail)),
       ),
-      h('p', { class: 'countdown' }, h('span', { class: 'muted small' }, 'Starts in'), clock),
+      h('p', { class: 'countdown' }, h('span', { class: 'countdown-label' }, 'Starts in'), clock),
     );
   });
 

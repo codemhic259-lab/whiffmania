@@ -1,24 +1,34 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { loadBuildData } from './data.js';
+import { indexablePages, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { faqFor, summaryFor } from '../src/lib/content.js';
 
 /**
- * Vite plugin that generates crawler/sharing files from the content JSON at build time:
- *   - feed.xml    RSS 2.0 feed of news stories
- *   - sitemap.xml
- *   - robots.txt
- * and fills absolute URLs (og:url, og:image, canonical) into index.html.
+ * Generates crawler and AI-discovery files from the content at build time:
+ *   - feed.xml     RSS 2.0 feed of news stories
+ *   - sitemap.xml  every indexable page with lastmod
+ *   - robots.txt   open to search and AI crawlers, points at the sitemap
+ *   - llms.txt     concise, factual Markdown overview for LLM/answer engines
  *
  * The public site URL comes from SITE_URL, or the URL env vars that Netlify (URL) and
  * Cloudflare Pages (CF_PAGES_URL) set automatically. Without one, URL-dependent output
  * is skipped so local builds never ship wrong absolute links.
  */
 
-const SITE_NAME = 'Iron Fist Wire';
-const SITE_DESCRIPTION =
-  'Tekken news, the TEKKEN World Tour points race, results, interviews and brackets.';
-
-const readJson = (rel) =>
-  JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8'));
+// Search and AI crawlers explicitly welcomed (all are also covered by "*").
+export const AI_CRAWLERS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Bingbot',
+  'DuckAssistBot',
+];
 
 /** Escape text for XML element content and attribute values. */
 export function xmlEscape(value) {
@@ -48,7 +58,7 @@ export function buildFeed(siteUrl, articles) {
       (a) => `    <item>
       <title>${xmlEscape(a.title)}</title>
       <link>${xmlEscape(a.source.url)}</link>
-      <guid isPermaLink="false">${xmlEscape(`${siteUrl}/#${a.id}`)}</guid>
+      <guid isPermaLink="false">${xmlEscape(`${siteUrl}/news/#${a.id}`)}</guid>
       <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
       <category>${xmlEscape(a.category)}</category>
       <description>${xmlEscape(`${a.summary} (Source: ${a.source.name})`)}</description>
@@ -70,54 +80,99 @@ ${items}
 `;
 }
 
-export function buildSitemap(siteUrl, lastmod) {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${xmlEscape(siteUrl)}/</loc>
+export function buildSitemap(siteUrl, lastmod, pages = indexablePages()) {
+  const urls = pages
+    .map(
+      (p) => `  <url>
+    <loc>${xmlEscape(`${siteUrl}${p.path}`)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
-  </url>
+    <priority>${p.id === 'home' ? '1.0' : '0.8'}</priority>
+  </url>`,
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
 </urlset>
 `;
 }
 
-export function siteFiles() {
-  const siteUrl = resolveSiteUrl();
+export function buildRobots(siteUrl) {
+  const lines = ['User-agent: *', 'Allow: /', '', '# Search and AI answer engines are welcome.'];
+  for (const bot of AI_CRAWLERS) lines.push(`User-agent: ${bot}`);
+  lines.push('Allow: /');
+  if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
+  return `${lines.join('\n')}\n`;
+}
 
+/** llms.txt (https://llmstxt.org): what the site is, its pages, and today's key facts. */
+export function buildLlmsTxt(siteUrl, data) {
+  const link = (p) => `${siteUrl}${p.path}`;
+  const pages = indexablePages().filter((p) => p.id !== 'home');
+  const top = data.rankings.standings.slice(0, 10);
+  const upcoming = data.showdowns.filter((s) => new Date(s.startsAt) > new Date());
+  const faq = faqFor('home', data);
+
+  return `# ${SITE_NAME}
+
+> ${SITE_DESCRIPTION}
+
+Data last updated: ${data.meta.updatedAt}. Every fact on the site links to its original source.
+
+${summaryFor('home', data)}
+
+## Pages
+
+${pages.map((p) => `- [${p.nav ?? p.heading}](${link(p)}): ${p.description}`).join('\n')}
+
+## TEKKEN World Tour 2026 Global Leaderboard (top 10)
+
+Source: ${data.rankings.source.url}
+
+${top.map((s) => `${s.rank}. ${s.player}${s.team ? ` (${s.team})` : ''}: ${s.points} points`).join('\n')}
+
+## Upcoming
+
+${upcoming.map((s) => `- ${s.name}: ${s.startsAt.slice(0, 10)}, ${s.city}${s.detail ? ` (${s.detail})` : ''}`).join('\n')}
+
+## Recent champions
+
+${data.brackets
+  .filter((b) => b.champion)
+  .map(
+    (b) =>
+      `- ${b.event}${b.dateLabel ? ` (${b.dateLabel})` : ''}: ${b.champion}. Source: ${b.source?.url ?? 'n/a'}`,
+  )
+  .join('\n')}
+
+## FAQ
+
+${faq.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
+`;
+}
+
+export function siteFiles({ siteUrl }) {
   return {
     name: 'site-files',
     apply: 'build',
-
-    transformIndexHtml(html) {
-      if (!siteUrl) {
-        // Drop tags that require absolute URLs rather than emitting broken ones.
-        return html.replace(/^\s*<!-- ABSOLUTE:START -->[\s\S]*?<!-- ABSOLUTE:END -->\n/m, '');
-      }
-      return html
-        .replaceAll('%SITE_URL%', siteUrl)
-        .replace(/^\s*<!-- ABSOLUTE:(START|END) -->\n/gm, '');
-    },
-
     generateBundle() {
-      const meta = readJson('../src/data/meta.json');
-      const lastmod = new Date(meta.updatedAt).toISOString().slice(0, 10);
-      const robots = ['User-agent: *', 'Allow: /'];
+      const data = loadBuildData();
+      const lastmod = new Date(data.meta.updatedAt).toISOString().slice(0, 10);
 
-      if (siteUrl) {
-        const news = readJson('../src/data/news.json');
-        this.emitFile({ type: 'asset', fileName: 'feed.xml', source: buildFeed(siteUrl, news) });
-        this.emitFile({
-          type: 'asset',
-          fileName: 'sitemap.xml',
-          source: buildSitemap(siteUrl, lastmod),
-        });
-        robots.push(`Sitemap: ${siteUrl}/sitemap.xml`);
-      } else {
-        this.warn('No SITE_URL/URL/CF_PAGES_URL set: skipping feed.xml, sitemap.xml and og:url.');
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(siteUrl) });
+
+      if (!siteUrl) {
+        this.warn('No SITE_URL/URL/CF_PAGES_URL set: skipping feed.xml, sitemap.xml, llms.txt.');
+        return;
       }
-
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `${robots.join('\n')}\n` });
+      this.emitFile({ type: 'asset', fileName: 'feed.xml', source: buildFeed(siteUrl, data.news) });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: buildSitemap(siteUrl, lastmod),
+      });
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: buildLlmsTxt(siteUrl, data) });
     },
   };
 }

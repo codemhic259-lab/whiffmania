@@ -1,0 +1,39 @@
+[
+  {
+    "id": "faq-qualify",
+    "pages": ["home", "rankings", "events"],
+    "question": "How do players qualify for the TEKKEN World Tour 2026 Global Finals?",
+    "answer": "There are five routes: winning one of the three Master+ events, winning the Esports World Cup 2026, placing in the top 16 of the Global Leaderboard, earning one of 15 Regional Leaderboard spots, or winning the Last Chance Qualifier on 16 January 2027.",
+    "source": { "name": "TEKKEN World Tour", "url": "https://tekkenworldtour.com/finals" }
+  },
+  {
+    "id": "faq-points",
+    "pages": ["rankings"],
+    "question": "How are TEKKEN World Tour 2026 Global Leaderboard points counted?",
+    "answer": "A player's best 4 Master or Master+ results, best 2 Challenger results and best 2 Dojo results count towards their Global Leaderboard total.",
+    "source": {
+      "name": "Liquipedia",
+      "url": "https://liquipedia.net/fighters/Tekken_World_Tour/2026/Points"
+    }
+  },
+  {
+    "id": "faq-lcq",
+    "pages": ["home", "events"],
+    "question": "How do I enter the TWT 2026 Last Chance Qualifier?",
+    "answer": "Buy an Evo Singapore 2027 venue pass, then register separately for the Last Chance Qualifier on start.gg. LCQ registration closes on 15 December 2026, and the winner goes straight to the Final Bracket.",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
+    }
+  },
+  {
+    "id": "faq-tickets",
+    "pages": ["events"],
+    "question": "Where can I get tickets for the TWT 2026 Global Finals?",
+    "answer": "The Global Finals run inside Evo Singapore 2027, so you need an Evo Singapore venue pass, sold at evosingapore.gg/tickets.",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
+    }
+  }
+]

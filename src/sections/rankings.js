@@ -4,30 +4,17 @@ import { formatDateTime, formatNumber } from '../lib/format.js';
 const COLS = 5;
 
 /**
- * Points race table (rendered as cards on small screens via CSS).
- * Supports any number of qualification cutoffs; movement and events are optional fields.
- * @param {{ container: HTMLElement, sub: HTMLElement }} els
- * @param {{ cutoffs: Array<{rank:number,label:string,status:string}>, standings: Array }} data
+ * Points race table (cards on small screens via CSS). Any number of qualification
+ * cutoffs is supported; movement (previousRank) and events are optional fields.
+ * Bars use <progress> so no inline styles are needed (strict CSP friendly).
+ * @param {HTMLElement} container
+ * @param {{ cutoffs?: Array, standings: Array, source?: object, asOf?: string, note?: string }} data
+ * @param {{ limit?: number, from?: number }} [options] `from` skips the first N rows
  */
-export function renderRankings({ container, sub }, data) {
-  const { standings, source, asOf, note } = data;
+export function renderRankings(container, data, { limit, from = 0 } = {}) {
+  const standings = data.standings.slice(from, limit ?? undefined);
   const cutoffs = [...(data.cutoffs ?? [])].sort((a, b) => a.rank - b.rank);
-  const leaderPoints = standings[0]?.points || 1;
-
-  mount(
-    sub,
-    h('span', {}, `${note ?? ''} `),
-    source &&
-      h(
-        'span',
-        {},
-        'Standings as of ',
-        h('time', { datetime: asOf }, formatDateTime(asOf)),
-        ' from the ',
-        h('a', { href: source.url, class: 'text-link' }, source.name),
-        '.',
-      ),
-  );
+  const leaderPoints = data.standings[0]?.points || 1;
 
   if (!standings.length) {
     mount(container, emptyState('Standings will appear once the season starts.'));
@@ -40,7 +27,6 @@ export function renderRankings({ container, sub }, data) {
   standings.forEach((s, i) => {
     body.push(row(s, statusFor(s.rank), leaderPoints));
     const next = standings[i + 1];
-    // Draw a cutoff line between the last player inside a cutoff and the first outside it.
     for (const c of cutoffs) {
       if (s.rank <= c.rank && next && next.rank > c.rank) {
         body.push(
@@ -79,6 +65,55 @@ export function renderRankings({ container, sub }, data) {
         h('tbody', {}, body),
       ),
     ),
+    data.source &&
+      h(
+        'p',
+        { class: 'source-line' },
+        'Standings as of ',
+        h('time', { datetime: data.asOf }, formatDateTime(data.asOf)),
+        ' · Source: ',
+        h('a', { href: data.source.url, class: 'text-link' }, data.source.name),
+        data.note ? ` · ${data.note}` : '',
+      ),
+  );
+}
+
+/** Top-3 podium: 2nd, 1st, 3rd so the leader sits in the middle. */
+export function renderPodium(container, data) {
+  const [first, second, third] = data.standings;
+  if (!first) {
+    mount(container);
+    return;
+  }
+  const step = (s, place) =>
+    s &&
+    h(
+      'li',
+      { class: ['podium-step', `podium-${place}`] },
+      h(
+        'div',
+        { class: 'podium-player' },
+        avatar(s.player, 'lg'),
+        h('strong', { class: 'podium-name' }, s.player),
+        s.team && h('span', { class: 'podium-team' }, s.team),
+        h('span', { class: 'podium-points' }, `${formatNumber(s.points)} pts`),
+      ),
+      h(
+        'div',
+        { class: 'podium-block', 'aria-hidden': 'true' },
+        h('span', { class: 'podium-rank' }, place),
+      ),
+    );
+
+  mount(
+    container,
+    h(
+      'ol',
+      { class: 'podium', 'aria-label': 'Top 3 of the points race' },
+      step(second, 2),
+      step(first, 1),
+      step(third, 3),
+    ),
   );
 }
 
@@ -91,10 +126,6 @@ function movement(s) {
 }
 
 function row(s, status, leaderPoints) {
-  const pct = Math.max(4, Math.round((s.points / leaderPoints) * 100));
-  const bar = h('span', { class: 'bar-fill' });
-  bar.style.setProperty('--pct', `${pct}%`);
-
   return h(
     'tr',
     { class: ['rank-row', status && 'is-qualified', s.rank <= 3 && `top-${s.rank}`] },
@@ -115,7 +146,12 @@ function row(s, status, leaderPoints) {
       'td',
       { class: 'num points-cell', 'data-label': 'Points' },
       h('strong', {}, formatNumber(s.points)),
-      h('span', { class: 'bar', 'aria-hidden': 'true' }, bar),
+      h('progress', {
+        class: 'bar',
+        max: String(leaderPoints),
+        value: String(s.points),
+        'aria-hidden': 'true',
+      }),
     ),
     h(
       'td',
