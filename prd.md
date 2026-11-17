@@ -1,11 +1,11 @@
 # Product Requirements Document — Iron Fist Wire (Tekken News Website)
 
-| Field        | Value                         |
-| ------------ | ----------------------------- |
-| Status       | Draft v1.0                    |
-| Last updated | 2026-11-18                    |
-| Owner        | Harris                        |
-| Platform     | Static website (HTML/CSS/JS)  |
+| Field        | Value                        |
+| ------------ | ---------------------------- |
+| Status       | Draft v1.0                   |
+| Last updated | 2026-11-18                   |
+| Owner        | Harris                       |
+| Platform     | Static website (HTML/CSS/JS) |
 
 ---
 
@@ -41,27 +41,30 @@ Tekken esports information is spread across social media, stream VODs, start.gg 
 
 ## 4. Target users
 
-| Persona            | Needs                                                                 |
-| ------------------ | --------------------------------------------------------------------- |
-| Competitive fan    | Standings, results, brackets, upcoming events at a glance.            |
-| Casual player      | Headlines, patch notes summaries, highlight interviews.               |
-| Competitor / coach | Exact points totals, qualification cutoff, events counted.            |
-| Content editor     | A simple, documented way to publish news and update standings.        |
+| Persona            | Needs                                                          |
+| ------------------ | -------------------------------------------------------------- |
+| Competitive fan    | Standings, results, brackets, upcoming events at a glance.     |
+| Casual player      | Headlines, patch notes summaries, highlight interviews.        |
+| Competitor / coach | Exact points totals, qualification cutoff, events counted.     |
+| Content editor     | A simple, documented way to publish news and update standings. |
 
 ## 5. Features & requirements
 
 ### 5.1 Navigation & layout
+
 - Sticky header with brand and section links; collapses into an accessible menu button below 860px.
 - Single-page layout with anchored sections; active section highlighted while scrolling.
 - Footer with disclaimer and data-freshness timestamp.
 
 ### 5.2 Latest news
+
 - Featured (lead) story plus a grid of recent stories.
 - Filter by category (All, Esports, Patch, Community, Content) and free-text search.
 - Each card shows category, title, summary, author, date and read time.
 - Empty state when no story matches.
 
 ### 5.3 Points race (finals qualification)
+
 - Ranked table: rank, player, region, main character, events counted, points.
 - Visual progress bar of points relative to the leader.
 - Clear qualification cutoff line (top N qualify, N configured in data).
@@ -69,31 +72,35 @@ Tekken esports information is spread across social media, stream VODs, start.gg 
 - On mobile the table becomes a card list (no horizontal scrolling).
 
 ### 5.4 Showdowns (upcoming events)
+
 - Cards with event name, tier (Master / Challenger / Exhibition), location, date, entrants and a live countdown.
 - Countdown updates every second without re-rendering the whole section.
 
 ### 5.5 Recent matches
+
 - Result cards: event, round, both players and characters, score, winner highlighted, date.
 
 ### 5.6 Interviews
+
 - Card list with player, headline and pull quote.
 - "Read interview" opens an accessible modal (native `<dialog>`) with the full Q&A.
 
 ### 5.7 Brackets
+
 - Event selector; bracket rendered as rounds columns (single elimination top cut).
 - Winner of each set highlighted; horizontally scrollable inside its own container on small screens.
 
 ## 6. Non-functional requirements
 
-| Area           | Requirement                                                                                         |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| Mobile         | Mobile-first CSS; works from 320px wide; touch targets ≥ 44px.                                       |
-| Design         | Dark esports theme with light-mode support; **15px border radius** on all cards, buttons and panels. |
-| Typography     | Display font *Rajdhani* for headings, *Inter Variable* for body; self-hosted (no third-party CDN).  |
-| Accessibility  | WCAG 2.2 AA contrast; semantic landmarks; keyboard navigable; `prefers-reduced-motion` respected.  |
-| Performance    | No framework runtime; bundled & minified by Vite; fonts subset via Fontsource.                     |
-| Security       | See §7.                                                                                             |
-| Browser support| Last 2 versions of evergreen browsers.                                                              |
+| Area            | Requirement                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------------- |
+| Mobile          | Mobile-first CSS; works from 320px wide; touch targets ≥ 44px.                                       |
+| Design          | Dark esports theme with light-mode support; **15px border radius** on all cards, buttons and panels. |
+| Typography      | Display font _Rajdhani_ for headings, _Inter Variable_ for body; self-hosted (no third-party CDN).   |
+| Accessibility   | WCAG 2.2 AA contrast; semantic landmarks; keyboard navigable; `prefers-reduced-motion` respected.    |
+| Performance     | No framework runtime; bundled & minified by Vite; fonts subset via Fontsource.                       |
+| Security        | See §7.                                                                                              |
+| Browser support | Last 2 versions of evergreen browsers.                                                               |
 
 ## 7. Security
 
@@ -123,14 +130,14 @@ public/                    Static files copied as-is (_headers, favicon)
 
 ## 9. Content model (summary)
 
-| Entity     | Key fields                                                                |
-| ---------- | ------------------------------------------------------------------------- |
-| Article    | id, title, summary, category, author, publishedAt, readMinutes, url, featured |
-| Standing   | rank, previousRank, player, region, main, points, events                  |
-| Showdown   | id, name, tier, city, country, startsAt, entrants, url                    |
-| Match      | id, event, round, playedAt, p1 {name, character, score}, p2 {…}           |
-| Interview  | id, player, headline, quote, publishedAt, qa[] {q, a}                     |
-| Bracket    | id, event, rounds[] {name, sets[] {p1, p2, s1, s2}}                       |
+| Entity    | Key fields                                                                    |
+| --------- | ----------------------------------------------------------------------------- |
+| Article   | id, title, summary, category, author, publishedAt, readMinutes, url, featured |
+| Standing  | rank, previousRank, player, region, main, points, events                      |
+| Showdown  | id, name, tier, city, country, startsAt, entrants, url                        |
+| Match     | id, event, round, playedAt, p1 {name, character, score}, p2 {…}               |
+| Interview | id, player, headline, quote, publishedAt, qa[] {q, a}                         |
+| Bracket   | id, event, rounds[] {name, sets[] {p1, p2, s1, s2}}                           |
 
 ## 10. Success metrics
 
@@ -140,12 +147,12 @@ public/                    Static files copied as-is (_headers, favicon)
 
 ## 11. Roadmap
 
-| Phase | Scope                                                                  |
-| ----- | ---------------------------------------------------------------------- |
-| v1    | Static site, JSON data, all sections above (this document).           |
-| v1.1  | Article detail pages, RSS feed, Open Graph images.                     |
-| v2    | Headless CMS + start.gg API integration for live brackets & results.   |
-| v2.1  | Notifications for followed players, PWA offline support.               |
+| Phase | Scope                                                                |
+| ----- | -------------------------------------------------------------------- |
+| v1    | Static site, JSON data, all sections above (this document).          |
+| v1.1  | Article detail pages, RSS feed, Open Graph images.                   |
+| v2    | Headless CMS + start.gg API integration for live brackets & results. |
+| v2.1  | Notifications for followed players, PWA offline support.             |
 
 ## 12. Open questions
 

@@ -1,21 +1,165 @@
 {
   "qualifyCount": 12,
   "standings": [
-    { "rank": 1, "previousRank": 2, "player": "Ronin", "region": "Asia", "country": "PK", "main": "Jin", "points": 1840, "events": 7 },
-    { "rank": 2, "previousRank": 1, "player": "Vexa", "region": "Asia", "country": "KR", "main": "Dragunov", "points": 1775, "events": 8 },
-    { "rank": 3, "previousRank": 3, "player": "Tidebreaker", "region": "Asia", "country": "JP", "main": "Reina", "points": 1610, "events": 6 },
-    { "rank": 4, "previousRank": 6, "player": "Kairo", "region": "Americas", "country": "US", "main": "Bryan", "points": 1420, "events": 7 },
-    { "rank": 5, "previousRank": 4, "player": "Nyx", "region": "Europe", "country": "FR", "main": "Lars", "points": 1395, "events": 8 },
-    { "rank": 6, "previousRank": 5, "player": "Mirage", "region": "Asia", "country": "PK", "main": "Feng", "points": 1310, "events": 6 },
-    { "rank": 7, "previousRank": 9, "player": "Blaze", "region": "Middle East", "country": "SA", "main": "King", "points": 1185, "events": 5 },
-    { "rank": 8, "previousRank": 7, "player": "Cobalt", "region": "Asia", "country": "KR", "main": "Hwoarang", "points": 1150, "events": 7 },
-    { "rank": 9, "previousRank": 8, "player": "Orbit", "region": "Europe", "country": "GB", "main": "Devil Jin", "points": 1090, "events": 6 },
-    { "rank": 10, "previousRank": 12, "player": "Ember", "region": "Americas", "country": "MX", "main": "Lee", "points": 980, "events": 5 },
-    { "rank": 11, "previousRank": 10, "player": "Hanzo", "region": "Asia", "country": "JP", "main": "Yoshimitsu", "points": 955, "events": 6 },
-    { "rank": 12, "previousRank": 11, "player": "Sable", "region": "Asia", "country": "PH", "main": "Alisa", "points": 910, "events": 5 },
-    { "rank": 13, "previousRank": 15, "player": "Volt", "region": "Middle East", "country": "EG", "main": "Claudio", "points": 875, "events": 4 },
-    { "rank": 14, "previousRank": 13, "player": "Quill", "region": "Europe", "country": "DE", "main": "Victor", "points": 840, "events": 6 },
-    { "rank": 15, "previousRank": 14, "player": "Juno", "region": "Asia", "country": "TW", "main": "Nina", "points": 805, "events": 5 },
-    { "rank": 16, "previousRank": 16, "player": "Atlas", "region": "Oceania", "country": "AU", "main": "Kazuya", "points": 760, "events": 4 }
+    {
+      "rank": 1,
+      "previousRank": 2,
+      "player": "Ronin",
+      "region": "Asia",
+      "country": "PK",
+      "main": "Jin",
+      "points": 1840,
+      "events": 7
+    },
+    {
+      "rank": 2,
+      "previousRank": 1,
+      "player": "Vexa",
+      "region": "Asia",
+      "country": "KR",
+      "main": "Dragunov",
+      "points": 1775,
+      "events": 8
+    },
+    {
+      "rank": 3,
+      "previousRank": 3,
+      "player": "Tidebreaker",
+      "region": "Asia",
+      "country": "JP",
+      "main": "Reina",
+      "points": 1610,
+      "events": 6
+    },
+    {
+      "rank": 4,
+      "previousRank": 6,
+      "player": "Kairo",
+      "region": "Americas",
+      "country": "US",
+      "main": "Bryan",
+      "points": 1420,
+      "events": 7
+    },
+    {
+      "rank": 5,
+      "previousRank": 4,
+      "player": "Nyx",
+      "region": "Europe",
+      "country": "FR",
+      "main": "Lars",
+      "points": 1395,
+      "events": 8
+    },
+    {
+      "rank": 6,
+      "previousRank": 5,
+      "player": "Mirage",
+      "region": "Asia",
+      "country": "PK",
+      "main": "Feng",
+      "points": 1310,
+      "events": 6
+    },
+    {
+      "rank": 7,
+      "previousRank": 9,
+      "player": "Blaze",
+      "region": "Middle East",
+      "country": "SA",
+      "main": "King",
+      "points": 1185,
+      "events": 5
+    },
+    {
+      "rank": 8,
+      "previousRank": 7,
+      "player": "Cobalt",
+      "region": "Asia",
+      "country": "KR",
+      "main": "Hwoarang",
+      "points": 1150,
+      "events": 7
+    },
+    {
+      "rank": 9,
+      "previousRank": 8,
+      "player": "Orbit",
+      "region": "Europe",
+      "country": "GB",
+      "main": "Devil Jin",
+      "points": 1090,
+      "events": 6
+    },
+    {
+      "rank": 10,
+      "previousRank": 12,
+      "player": "Ember",
+      "region": "Americas",
+      "country": "MX",
+      "main": "Lee",
+      "points": 980,
+      "events": 5
+    },
+    {
+      "rank": 11,
+      "previousRank": 10,
+      "player": "Hanzo",
+      "region": "Asia",
+      "country": "JP",
+      "main": "Yoshimitsu",
+      "points": 955,
+      "events": 6
+    },
+    {
+      "rank": 12,
+      "previousRank": 11,
+      "player": "Sable",
+      "region": "Asia",
+      "country": "PH",
+      "main": "Alisa",
+      "points": 910,
+      "events": 5
+    },
+    {
+      "rank": 13,
+      "previousRank": 15,
+      "player": "Volt",
+      "region": "Middle East",
+      "country": "EG",
+      "main": "Claudio",
+      "points": 875,
+      "events": 4
+    },
+    {
+      "rank": 14,
+      "previousRank": 13,
+      "player": "Quill",
+      "region": "Europe",
+      "country": "DE",
+      "main": "Victor",
+      "points": 840,
+      "events": 6
+    },
+    {
+      "rank": 15,
+      "previousRank": 14,
+      "player": "Juno",
+      "region": "Asia",
+      "country": "TW",
+      "main": "Nina",
+      "points": 805,
+      "events": 5
+    },
+    {
+      "rank": 16,
+      "previousRank": 16,
+      "player": "Atlas",
+      "region": "Oceania",
+      "country": "AU",
+      "main": "Kazuya",
+      "points": 760,
+      "events": 4
+    }
   ]
 }

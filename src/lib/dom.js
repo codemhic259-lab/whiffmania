@@ -86,5 +86,9 @@ export function avatar(name, size = 'md') {
     .toUpperCase();
   let hash = 0;
   for (const ch of String(name)) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return h('span', { class: `avatar avatar-${size}`, dataset: { hue: String(hash % 6) }, 'aria-hidden': 'true' }, initials);
+  return h(
+    'span',
+    { class: `avatar avatar-${size}`, dataset: { hue: String(hash % 6) }, 'aria-hidden': 'true' },
+    initials,
+  );
 }
