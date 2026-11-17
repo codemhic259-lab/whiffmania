@@ -27,11 +27,38 @@ npm run lint
 npm run format
 ```
 
+`npm run check` runs everything CI runs: lint, format check, tests and build.
+
+## Deploying
+
+The repo is ready for **Netlify** (`netlify.toml`) or **Cloudflare Pages**
+(build command `npm run build`, output `dist`, Node 24). Both apply the security and
+caching headers in `public/_headers`.
+
+| Variable        | Required | Purpose                                                                      |
+| --------------- | -------- | ---------------------------------------------------------------------------- |
+| `SITE_URL`      | No\*     | Public https URL. Enables `feed.xml`, `sitemap.xml`, canonical and og: tags. |
+| `STARTGG_TOKEN` | No       | start.gg API token for `npm run fetch:startgg` (see below). Never committed. |
+
+\* Netlify (`URL`) and Cloudflare Pages (`CF_PAGES_URL`) provide the site URL
+automatically; set `SITE_URL` only for a custom domain.
+
+## Installable & offline
+
+The site is a PWA: `public/manifest.webmanifest` plus a service worker (`public/sw.js`)
+that serves the page network-first and hashed assets cache-first, so the last loaded
+news, standings and brackets stay readable offline. Bump `CACHE_VERSION` in `sw.js` to
+drop old caches.
+
 ## Project structure
 
 ```
 index.html              Page shell and section landmarks
-public/_headers         Security headers (Netlify / Cloudflare Pages)
+public/_headers         Security + caching headers (Netlify / Cloudflare Pages)
+public/sw.js            Service worker (offline support)
+build/site-files.js     Build plugin: RSS feed, sitemap, robots.txt, absolute meta tags
+tests/                  Vitest unit + content guard-rail tests
+.github/workflows/      CI: lint, format, test, build, audit
 src/main.js             Bootstraps the app and renders each section
 src/services/api.js     Data access layer — swap JSON for a real API here
 src/data/*.json         Content: news, rankings, showdowns, matches, interviews, brackets

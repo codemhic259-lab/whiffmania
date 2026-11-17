@@ -1,0 +1,7 @@
+# Netlify build settings. Security/caching headers live in public/_headers.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

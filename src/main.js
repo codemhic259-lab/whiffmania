@@ -77,3 +77,12 @@ async function bootstrap() {
 }
 
 bootstrap().catch((err) => console.error('App failed to start', err));
+
+// Offline support. Production only, so the dev server is never served stale files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .catch((err) => console.warn('Service worker registration failed', err));
+  });
+}

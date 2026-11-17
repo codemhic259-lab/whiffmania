@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { siteFiles } from './build/site-files.js';
 
 /**
  * Content Security Policy applied to the production build.
@@ -11,6 +12,8 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -32,7 +35,7 @@ function cspPlugin() {
 }
 
 export default defineConfig({
-  plugins: [cspPlugin()],
+  plugins: [cspPlugin(), siteFiles()],
   build: {
     target: 'es2022',
     // Keep all assets as files so the strict CSP never needs data: fonts/scripts.
