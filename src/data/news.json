@@ -1,83 +1,123 @@
 [
   {
-    "id": "n-101",
-    "title": "Finals field nearly locked as the last Master event approaches",
-    "summary": "With one Master-tier stop left, only four Finals slots remain open. We break down every scenario for the players sitting on the bubble.",
+    "id": "n-tgu-2026",
+    "title": "Atif sweeps Meo-IL twice to win Thaiger Uppercut 2026",
+    "summary": "Falcons' Atif came through the losers bracket on Bob, eliminating Mangja and Mulgold before beating NIP's Meo-IL 3-0, 3-0 in a reset grand final at the Master-tier event in Thailand.",
     "category": "Esports",
-    "author": "Mira Sato",
-    "publishedAt": "2026-11-17T14:00:00Z",
-    "readMinutes": 6,
-    "url": "#rankings",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
+    },
+    "publishedAt": "2026-11-15T13:42:00Z",
+    "readMinutes": 3,
     "featured": true
   },
   {
-    "id": "n-102",
-    "title": "Balance patch 3.10 notes: Dragunov and Reina adjusted",
-    "summary": "Frame data changes for two of the most-picked characters in the points race, plus wall-carry tweaks across the cast.",
+    "id": "n-roger-jr",
+    "title": "Roger Jr. now available to all TEKKEN 8 players",
+    "summary": "The kicking 'Pocket Commander' opened early access to Season 3 Pass holders on November 11 and went on sale for everyone on November 16, alongside new Nike x TEKKEN in-game items.",
+    "category": "Game",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items"
+    },
+    "publishedAt": "2026-11-10T17:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-patch-30301",
+    "title": "Patch v3.03.01 fixes whiffing attacks and positioning bugs",
+    "summary": "The latest update targets attacks that unintentionally whiffed in specific situations and cases where the positional relationship between fighters differed from what was intended.",
     "category": "Patch",
-    "author": "Devon Clarke",
-    "publishedAt": "2026-11-16T10:30:00Z",
-    "readMinutes": 4,
-    "url": "#news"
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01"
+    },
+    "publishedAt": "2026-11-12T09:00:00Z",
+    "readMinutes": 4
   },
   {
-    "id": "n-103",
-    "title": "Ronin takes Lahore Clash in a reset grand final",
-    "summary": "Down 0-2 in the second set, Ronin's Jin rallied for three straight games to lift the trophy and climb to first in the standings.",
-    "category": "Esports",
-    "author": "Mira Sato",
-    "publishedAt": "2026-11-15T21:45:00Z",
-    "readMinutes": 5,
-    "url": "#matches"
-  },
-  {
-    "id": "n-104",
-    "title": "Community spotlight: the grassroots weeklies feeding the pro scene",
-    "summary": "From Cairo to Manila, local weeklies are producing the next wave of Finals contenders. Organisers share what makes them work.",
+    "id": "n-martinski",
+    "title": "13-year-old Martinski beats Pinya on the way to 25th at TGU",
+    "summary": "Team ELITE's young Filipino player took a win off Japanese pro Pinya on day one and finished 25th of 187 entrants at Thaiger Uppercut 2026.",
     "category": "Community",
-    "author": "Aisha Rahman",
-    "publishedAt": "2026-11-14T08:00:00Z",
-    "readMinutes": 8,
-    "url": "#news"
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/"
+    },
+    "publishedAt": "2026-11-15T22:30:00Z",
+    "readMinutes": 4
   },
   {
-    "id": "n-105",
-    "title": "Frame-data deep dive: why Feng is the sleeper pick for Finals",
-    "summary": "A new content series breaks down the punishers and pressure tools that made Feng a top-10 pick in the back half of the season.",
-    "category": "Content",
-    "author": "Leo Martins",
-    "publishedAt": "2026-11-13T17:20:00Z",
-    "readMinutes": 7,
-    "url": "#news"
-  },
-  {
-    "id": "n-106",
-    "title": "Season Finals venue and ticketing details announced",
-    "summary": "The year-end Finals will run across two days with a 16-player field. Early-bird tickets open next week.",
+    "id": "n-headstomper-2026",
+    "title": "M. Zubair wins Headstomper 2026 in Malmö",
+    "summary": "The reigning EWC champion beat Falcons' Usama Abbasi 3-2 and 3-1 across a reset grand final, with Mulgold third and Qasim Meer fourth.",
     "category": "Esports",
-    "author": "Devon Clarke",
-    "publishedAt": "2026-11-12T12:00:00Z",
-    "readMinutes": 3,
-    "url": "#showdowns"
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
+    },
+    "publishedAt": "2026-11-08T21:08:00Z",
+    "readMinutes": 3
   },
   {
-    "id": "n-107",
-    "title": "Hotfix addresses online rollback desync",
-    "summary": "A server-side hotfix resolves the rare desync reported in ranked matches since the last update.",
-    "category": "Patch",
-    "author": "Leo Martins",
-    "publishedAt": "2026-11-10T09:15:00Z",
-    "readMinutes": 2,
-    "url": "#news"
+    "id": "n-evo-france",
+    "title": "JeonDDing claims his first Evo title at Evo France 2026",
+    "summary": "Team Vitality's JeonDDing won TEKKEN 8 in Nice, earning €15,300 and a place at the Global Finals. LowHigh finished second and ULSAN third.",
+    "category": "Esports",
+    "source": {
+      "name": "Insider Gaming",
+      "url": "https://insider-gaming.com/evo-france-2026-all-tournament-winners/"
+    },
+    "publishedAt": "2026-10-12T10:00:00Z",
+    "readMinutes": 3
   },
   {
-    "id": "n-108",
-    "title": "Creator roundup: the best combo videos of the month",
-    "summary": "Wall-splat routes, okizeme setups and a ten-hit Yoshimitsu masterpiece — our picks from the community.",
-    "category": "Content",
-    "author": "Aisha Rahman",
-    "publishedAt": "2026-11-08T15:00:00Z",
-    "readMinutes": 4,
-    "url": "#news"
+    "id": "n-arslan-ff",
+    "title": "Arslan Ash skipped Evo France, citing personal commitments",
+    "summary": "The Evo Las Vegas 2026 champion announced on X that he would miss Evo France. He has also been competing in Fatal Fury: City of the Wolves.",
+    "category": "Esports",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/"
+    },
+    "publishedAt": "2026-10-10T13:14:00Z",
+    "readMinutes": 4
+  },
+  {
+    "id": "n-finals-reg",
+    "title": "Global Finals at Evo Singapore: passes and LCQ registration open",
+    "summary": "The TWT 2026 Global Finals run January 14–17, 2027 at Marina Bay Sands. Last Chance Qualifier entry needs a venue pass plus a separate start.gg registration, which closes December 15.",
+    "category": "Esports",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
+    },
+    "publishedAt": "2026-09-16T16:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-ewc-2026",
+    "title": "M. Zubair goes from Last Chance Qualifier to EWC 2026 champion",
+    "summary": "AG.AL's M. Zubair came through a 444-player LCQ, beat Arslan Ash twice, and defeated LowHigh in the grand final in Paris to win $250,000.",
+    "category": "Esports",
+    "source": {
+      "name": "Esports World Cup",
+      "url": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
+    },
+    "publishedAt": "2026-08-08T20:00:00Z",
+    "readMinutes": 4
+  },
+  {
+    "id": "n-ceo-2026",
+    "title": "Atif wins CEO 2026 in Orlando",
+    "summary": "Falcons' Atif topped the Master-tier event ahead of JoeCrush, REST and Shadow 20z, according to the official August TWT results recap.",
+    "category": "Esports",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-event-results-august-2026"
+    },
+    "publishedAt": "2026-09-03T16:00:00Z",
+    "readMinutes": 2
   }
 ]

@@ -1,6 +1,8 @@
 import { h, mount } from '../lib/dom.js';
 import { formatDateTime, formatNumber, countdownParts, toDate } from '../lib/format.js';
 
+const DESKTOP_NAV_QUERY = '(min-width: 860px)';
+
 /** Mobile navigation toggle + scroll-spy highlighting of the current section. */
 export function initNavigation() {
   const toggle = document.querySelector('[data-nav-toggle]');
@@ -24,17 +26,15 @@ export function initNavigation() {
       toggle.focus();
     }
   });
-  window.matchMedia('(min-width: 860px)').addEventListener('change', () => setOpen(false));
+  window.matchMedia(DESKTOP_NAV_QUERY).addEventListener('change', () => setOpen(false));
 
-  // Header shadow once the page scrolls.
-  const sentinel = document.querySelector('.hero');
-  if (sentinel && header) {
+  // Header shadow once the page scrolls past the hero.
+  const hero = document.querySelector('.hero');
+  if (hero && header) {
     new IntersectionObserver(
       ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
-      {
-        rootMargin: '-80px 0px 0px 0px',
-      },
-    ).observe(sentinel);
+      { rootMargin: '-80px 0px 0px 0px' },
+    ).observe(hero);
   }
 
   // Scroll-spy.
@@ -76,14 +76,27 @@ export function renderHeroStats(container, { meta, rankings, showdowns }) {
   mount(
     container,
     leader &&
-      stat('Points leader', leader.player, `${formatNumber(leader.points)} pts · ${leader.main}`),
-    days !== null && stat('Finals in', `${days} days`, meta.finalsName),
-    nextEvent && stat('Next showdown', nextEvent.name, nextEvent.city),
+      stat(
+        'Points leader',
+        leader.player,
+        [leader.team, `${formatNumber(leader.points)} pts`].filter(Boolean).join(' · '),
+      ),
+    days !== null && stat('Finals in', `${days} days`, `${meta.finalsName} · ${meta.finalsCity}`),
+    nextEvent && stat('Next up', nextEvent.name, nextEvent.city),
   );
 }
 
 export function renderFooterMeta(container, meta) {
-  const parts = [`Data updated ${formatDateTime(meta.updatedAt)}`];
+  const parts = [`Data updated ${formatDateTime(meta.updatedAt)}.`];
   if (meta.isSampleData) parts.push('Sample data for preview — players and events are fictional.');
-  container.textContent = parts.join(' · ');
+
+  mount(
+    container,
+    h('span', {}, `${parts.join(' ')} Sources: `),
+    (meta.sources ?? []).flatMap((s, i) => [
+      i > 0 && ', ',
+      h('a', { href: s.url, class: 'text-link' }, s.name),
+    ]),
+    '.',
+  );
 }

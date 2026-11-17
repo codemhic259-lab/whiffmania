@@ -1,165 +1,35 @@
 {
-  "qualifyCount": 12,
+  "title": "TWT 2026 Global Leaderboard",
+  "asOf": "2026-11-18T09:00:00Z",
+  "source": {
+    "name": "Official TWT leaderboard",
+    "url": "https://tekken-esports.bn-ent.net/ranking?lang=en"
+  },
+  "note": "Players are ranked on their best 4 Master/Master+, best 2 Challenger and best 2 Dojo results. Qualification shown here is provisional; check the official board, which updates twice a day.",
+  "cutoffs": [
+    { "rank": 4, "label": "Top 4 · Final Bracket spots", "status": "Top 4" },
+    { "rank": 16, "label": "Top 16 · Global Leaderboard Finals spots", "status": "Top 16" }
+  ],
   "standings": [
-    {
-      "rank": 1,
-      "previousRank": 2,
-      "player": "Ronin",
-      "region": "Asia",
-      "country": "PK",
-      "main": "Jin",
-      "points": 1840,
-      "events": 7
-    },
-    {
-      "rank": 2,
-      "previousRank": 1,
-      "player": "Vexa",
-      "region": "Asia",
-      "country": "KR",
-      "main": "Dragunov",
-      "points": 1775,
-      "events": 8
-    },
-    {
-      "rank": 3,
-      "previousRank": 3,
-      "player": "Tidebreaker",
-      "region": "Asia",
-      "country": "JP",
-      "main": "Reina",
-      "points": 1610,
-      "events": 6
-    },
-    {
-      "rank": 4,
-      "previousRank": 6,
-      "player": "Kairo",
-      "region": "Americas",
-      "country": "US",
-      "main": "Bryan",
-      "points": 1420,
-      "events": 7
-    },
-    {
-      "rank": 5,
-      "previousRank": 4,
-      "player": "Nyx",
-      "region": "Europe",
-      "country": "FR",
-      "main": "Lars",
-      "points": 1395,
-      "events": 8
-    },
-    {
-      "rank": 6,
-      "previousRank": 5,
-      "player": "Mirage",
-      "region": "Asia",
-      "country": "PK",
-      "main": "Feng",
-      "points": 1310,
-      "events": 6
-    },
-    {
-      "rank": 7,
-      "previousRank": 9,
-      "player": "Blaze",
-      "region": "Middle East",
-      "country": "SA",
-      "main": "King",
-      "points": 1185,
-      "events": 5
-    },
-    {
-      "rank": 8,
-      "previousRank": 7,
-      "player": "Cobalt",
-      "region": "Asia",
-      "country": "KR",
-      "main": "Hwoarang",
-      "points": 1150,
-      "events": 7
-    },
-    {
-      "rank": 9,
-      "previousRank": 8,
-      "player": "Orbit",
-      "region": "Europe",
-      "country": "GB",
-      "main": "Devil Jin",
-      "points": 1090,
-      "events": 6
-    },
-    {
-      "rank": 10,
-      "previousRank": 12,
-      "player": "Ember",
-      "region": "Americas",
-      "country": "MX",
-      "main": "Lee",
-      "points": 980,
-      "events": 5
-    },
-    {
-      "rank": 11,
-      "previousRank": 10,
-      "player": "Hanzo",
-      "region": "Asia",
-      "country": "JP",
-      "main": "Yoshimitsu",
-      "points": 955,
-      "events": 6
-    },
-    {
-      "rank": 12,
-      "previousRank": 11,
-      "player": "Sable",
-      "region": "Asia",
-      "country": "PH",
-      "main": "Alisa",
-      "points": 910,
-      "events": 5
-    },
-    {
-      "rank": 13,
-      "previousRank": 15,
-      "player": "Volt",
-      "region": "Middle East",
-      "country": "EG",
-      "main": "Claudio",
-      "points": 875,
-      "events": 4
-    },
-    {
-      "rank": 14,
-      "previousRank": 13,
-      "player": "Quill",
-      "region": "Europe",
-      "country": "DE",
-      "main": "Victor",
-      "points": 840,
-      "events": 6
-    },
-    {
-      "rank": 15,
-      "previousRank": 14,
-      "player": "Juno",
-      "region": "Asia",
-      "country": "TW",
-      "main": "Nina",
-      "points": 805,
-      "events": 5
-    },
-    {
-      "rank": 16,
-      "previousRank": 16,
-      "player": "Atlas",
-      "region": "Oceania",
-      "country": "AU",
-      "main": "Kazuya",
-      "points": 760,
-      "events": 4
-    }
+    { "rank": 1, "player": "Farzeen", "team": "Falcons", "points": 2065 },
+    { "rank": 2, "player": "Mulgold", "team": "GEN", "points": 2060 },
+    { "rank": 3, "player": "Atif", "team": "Falcons", "points": 2050 },
+    { "rank": 4, "player": "Rangchu", "team": "VARREL", "points": 1940 },
+    { "rank": 5, "player": "LowHigh", "team": "KRX", "points": 1940 },
+    { "rank": 6, "player": "JeonDDing", "team": "Vitality", "points": 1910 },
+    { "rank": 7, "player": "Arslan Ash", "team": "RB / TM", "points": 1790 },
+    { "rank": 8, "player": "ULSAN", "team": "DNS", "points": 1560 },
+    { "rank": 9, "player": "NOBI", "team": "Team YAMASA", "points": 1550 },
+    { "rank": 10, "player": "KNEE", "team": "DRX", "points": 1500 },
+    { "rank": 11, "player": "CBM", "team": "DNS", "points": 1460 },
+    { "rank": 12, "player": "Mangja", "team": "Virtus.pro", "points": 1455 },
+    { "rank": 13, "player": "Meo-IL", "team": "NIP", "points": 1440 },
+    { "rank": 14, "player": "kkokkoma", "team": null, "points": 1400 },
+    { "rank": 15, "player": "Yagami", "team": null, "points": 1350 },
+    { "rank": 16, "player": "Tetsu", "team": null, "points": 1340 },
+    { "rank": 17, "player": "EDGE", "team": "T1", "points": 1320 },
+    { "rank": 18, "player": "JoeCrush", "team": "PAR", "points": 1300 },
+    { "rank": 19, "player": "AK", "team": null, "points": 1230 },
+    { "rank": 20, "player": "KingReyJr", "team": "VIT", "points": 1170 }
   ]
 }

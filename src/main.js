@@ -60,14 +60,7 @@ async function bootstrap() {
       ),
     ),
     safely('rankings', () =>
-      renderRankings(
-        {
-          container: section('rankings'),
-          regionSelect: $('[data-rankings-region]'),
-          sub: $('[data-rankings-sub]'),
-        },
-        rankings,
-      ),
+      renderRankings({ container: section('rankings'), sub: $('[data-rankings-sub]') }, rankings),
     ),
     safely('showdowns', () => renderShowdowns(section('showdowns'), showdowns)),
     safely('matches', () => renderMatches(section('matches'), matches)),

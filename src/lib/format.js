@@ -1,8 +1,13 @@
-const dateFmt = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
+const DATE_OPTS = { day: 'numeric', month: 'short', year: 'numeric' };
+const dateFmtCache = new Map();
+const dateFmtFor = (timeZone) => {
+  const key = timeZone ?? 'local';
+  if (!dateFmtCache.has(key)) {
+    dateFmtCache.set(key, new Intl.DateTimeFormat('en-GB', { ...DATE_OPTS, timeZone }));
+  }
+  return dateFmtCache.get(key);
+};
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -18,9 +23,17 @@ export function toDate(value) {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-export const formatDate = (v) => {
+/**
+ * Format a calendar date.
+ * - Date-only strings ("2026-11-15") are calendar days, so they're shown in UTC to avoid
+ *   shifting a day for viewers west of Greenwich.
+ * - Pass `timeZone` (IANA name) to show an event's date as it is where it takes place.
+ */
+export const formatDate = (v, timeZone) => {
   const d = toDate(v);
-  return d ? dateFmt.format(d) : '—';
+  if (!d) return '—';
+  const zone = timeZone ?? (typeof v === 'string' && DATE_ONLY.test(v) ? 'UTC' : undefined);
+  return dateFmtFor(zone).format(d);
 };
 
 export const formatDateTime = (v) => {

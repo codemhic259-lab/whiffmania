@@ -3,9 +3,11 @@ import { formatDate, formatRelative } from '../lib/format.js';
 
 const ALL = 'All';
 const MAX_QUERY = 80;
+const SEARCH_DEBOUNCE_MS = 150;
 
 /**
  * Renders the news section with category chips and debounced search.
+ * Each story links out to its original source.
  * @param {{ container: HTMLElement, filters: HTMLElement, search: HTMLInputElement }} els
  * @param {Array} articles
  */
@@ -39,7 +41,7 @@ export function renderNews({ container, filters, search }, articles) {
     timer = setTimeout(() => {
       state.query = search.value.slice(0, MAX_QUERY).trim().toLowerCase();
       update();
-    }, 150);
+    }, SEARCH_DEBOUNCE_MS);
   });
 
   function update() {
@@ -101,13 +103,13 @@ function articleCard(article, featured = false) {
     h(
       'h3',
       { class: featured ? 'news-title news-title-lg' : 'news-title' },
-      h('a', { href: article.url, class: 'stretched-link' }, article.title),
+      h('a', { href: article.source?.url, class: 'stretched-link' }, article.title),
     ),
     h('p', { class: 'news-summary' }, article.summary),
     h(
       'p',
       { class: 'news-byline muted small' },
-      `By ${article.author} · ${article.readMinutes} min read`,
+      `Source: ${article.source?.name ?? 'Unknown'} · ${article.readMinutes} min read ↗`,
     ),
   );
 }

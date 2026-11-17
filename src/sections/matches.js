@@ -1,5 +1,5 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
-import { formatRelative, formatDateTime } from '../lib/format.js';
+import { formatDate } from '../lib/format.js';
 
 export function renderMatches(container, matches) {
   if (!matches.length) {
@@ -10,6 +10,7 @@ export function renderMatches(container, matches) {
 }
 
 function side(p, won) {
+  const detail = [p.team, p.characters?.join(', ')].filter(Boolean).join(' · ');
   return h(
     'div',
     { class: ['match-side', won && 'is-winner'] },
@@ -18,7 +19,7 @@ function side(p, won) {
       'span',
       { class: 'player-info' },
       h('strong', {}, p.name),
-      h('span', { class: 'muted small' }, p.character),
+      detail && h('span', { class: 'muted small' }, detail),
     ),
     h('span', { class: 'match-score', 'aria-label': `${p.score} games` }, p.score),
   );
@@ -31,7 +32,7 @@ function matchCard(m) {
     'article',
     {
       class: ['card', 'match-card'],
-      'aria-label': `${m.p1.name} versus ${m.p2.name}, ${winner} wins`,
+      'aria-label': `${m.event}, ${m.round}: ${m.p1.name} versus ${m.p2.name}, ${winner} wins`,
     },
     h(
       'header',
@@ -43,12 +44,9 @@ function matchCard(m) {
     side(m.p2, !p1Won),
     h(
       'footer',
-      { class: 'muted small' },
-      h(
-        'time',
-        { datetime: m.playedAt, title: formatDateTime(m.playedAt) },
-        formatRelative(m.playedAt),
-      ),
+      { class: 'match-foot muted small' },
+      h('time', { datetime: m.playedOn }, formatDate(m.playedOn)),
+      m.source && h('a', { href: m.source, class: 'text-link' }, 'Source ↗'),
     ),
   );
 }

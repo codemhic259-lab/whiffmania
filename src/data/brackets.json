@@ -1,54 +1,196 @@
 [
   {
-    "id": "b-lahore",
-    "event": "Lahore Clash — Top 8",
-    "rounds": [
+    "id": "b-tgu-2026",
+    "event": "Thaiger Uppercut 2026",
+    "tier": "Master",
+    "location": "Pak Kret, Thailand",
+    "dateLabel": "14–15 Nov 2026",
+    "entrants": 187,
+    "champion": "Atif",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
+    },
+    "sections": [
       {
-        "name": "Quarter-finals",
-        "sets": [
-          { "p1": "Ronin", "p2": "Sable", "s1": 3, "s2": 1 },
-          { "p1": "Blaze", "p2": "Cobalt", "s1": 3, "s2": 2 },
-          { "p1": "Mirage", "p2": "Hanzo", "s1": 3, "s2": 0 },
-          { "p1": "Volt", "p2": "Juno", "s1": 3, "s2": 2 }
+        "name": "Winners side",
+        "rounds": [
+          {
+            "name": "Winners Semi-finals",
+            "sets": [
+              { "p1": "Meo-IL", "p2": "XCC", "s1": 3, "s2": 0 },
+              { "p1": "Mulgold", "p2": "Mangja", "s1": 3, "s2": 2 }
+            ]
+          },
+          {
+            "name": "Winners Final",
+            "sets": [{ "p1": "Meo-IL", "p2": "Mulgold", "s1": 3, "s2": 1 }]
+          }
         ]
       },
       {
-        "name": "Semi-finals",
-        "sets": [
-          { "p1": "Ronin", "p2": "Blaze", "s1": 3, "s2": 1 },
-          { "p1": "Mirage", "p2": "Volt", "s1": 3, "s2": 1 }
+        "name": "Losers side",
+        "rounds": [
+          {
+            "name": "Losers Semi-final",
+            "sets": [{ "p1": "Atif", "p2": "Mangja", "s1": 3, "s2": 1 }]
+          },
+          { "name": "Losers Final", "sets": [{ "p1": "Atif", "p2": "Mulgold", "s1": 3, "s2": 2 }] }
         ]
       },
       {
-        "name": "Final",
-        "sets": [{ "p1": "Ronin", "p2": "Mirage", "s1": 3, "s2": 2 }]
+        "name": "Grand Final",
+        "rounds": [
+          { "name": "Set 1", "sets": [{ "p1": "Meo-IL", "p2": "Atif", "s1": 0, "s2": 3 }] },
+          { "name": "Reset", "sets": [{ "p1": "Meo-IL", "p2": "Atif", "s1": 0, "s2": 3 }] }
+        ]
       }
+    ],
+    "placements": [
+      { "place": "1", "player": "Atif", "team": "Falcons", "characters": ["Bob", "Dragunov"] },
+      { "place": "2", "player": "Meo-IL", "team": "NIP", "characters": ["JACK-8"] },
+      {
+        "place": "3",
+        "player": "Mulgold",
+        "team": "GEN",
+        "characters": ["Claudio", "Feng", "Fahkumram", "Dragunov"]
+      },
+      { "place": "4", "player": "Mangja", "team": "VP", "characters": ["Law"] },
+      { "place": "5", "player": "Crescent", "team": "KRX", "characters": ["Clive"] },
+      { "place": "5", "player": "XCC", "team": "WBG", "characters": ["Law", "Kunimitsu"] },
+      { "place": "7", "player": "AK", "team": null, "characters": ["Shaheen"] },
+      { "place": "7", "player": "Knee", "team": "KRX", "characters": ["Bryan", "Paul", "Heihachi"] }
     ]
   },
   {
-    "id": "b-atlantic",
-    "event": "Atlantic Brawl — Top 8",
-    "rounds": [
+    "id": "b-headstomper-2026",
+    "event": "Headstomper 2026",
+    "tier": "Open",
+    "location": "Malmö, Sweden",
+    "dateLabel": "7–8 Nov 2026",
+    "champion": "M. Zubair",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
+    },
+    "sections": [
       {
-        "name": "Quarter-finals",
-        "sets": [
-          { "p1": "Kairo", "p2": "Quill", "s1": 3, "s2": 0 },
-          { "p1": "Orbit", "p2": "Ember", "s1": 2, "s2": 3 },
-          { "p1": "Nyx", "p2": "Atlas", "s1": 3, "s2": 1 },
-          { "p1": "Juno", "p2": "Cobalt", "s1": 1, "s2": 3 }
+        "name": "Grand Final",
+        "rounds": [
+          {
+            "name": "Set 1",
+            "sets": [{ "p1": "Usama Abbasi", "p2": "M. Zubair", "s1": 2, "s2": 3 }]
+          },
+          {
+            "name": "Reset",
+            "sets": [{ "p1": "Usama Abbasi", "p2": "M. Zubair", "s1": 1, "s2": 3 }]
+          }
         ]
-      },
-      {
-        "name": "Semi-finals",
-        "sets": [
-          { "p1": "Kairo", "p2": "Ember", "s1": 3, "s2": 2 },
-          { "p1": "Nyx", "p2": "Cobalt", "s1": 3, "s2": 2 }
-        ]
-      },
-      {
-        "name": "Final",
-        "sets": [{ "p1": "Kairo", "p2": "Nyx", "s1": 3, "s2": 0 }]
       }
+    ],
+    "placements": [
+      {
+        "place": "1",
+        "player": "M. Zubair",
+        "team": "AG",
+        "characters": ["Dragunov", "Paul", "Bob"]
+      },
+      {
+        "place": "2",
+        "player": "Usama Abbasi",
+        "team": "Falcons",
+        "characters": ["Eddy", "Dragunov"]
+      },
+      { "place": "3", "player": "Mulgold", "team": "GEN", "characters": ["Feng", "Claudio"] },
+      {
+        "place": "4",
+        "player": "Qasim Meer",
+        "team": "Vicious",
+        "characters": ["Zafina", "Azucena", "Anna"]
+      },
+      { "place": "5", "player": "CuddleCore", "team": "RB", "characters": ["Alisa", "Xiaoyu"] },
+      { "place": "5", "player": "Fran", "team": null, "characters": ["Anna", "Alisa"] },
+      { "place": "7", "player": "JacobKaas", "team": null, "characters": ["Raven"] },
+      { "place": "7", "player": "Mangja", "team": "VP", "characters": ["Law"] }
+    ]
+  },
+  {
+    "id": "b-evo-france-2026",
+    "event": "Evo France 2026",
+    "tier": "Master+",
+    "location": "Nice, France",
+    "dateLabel": "9–11 Oct 2026",
+    "champion": "JeonDDing",
+    "source": {
+      "name": "Insider Gaming",
+      "url": "https://insider-gaming.com/evo-france-2026-all-tournament-winners/"
+    },
+    "placements": [
+      { "place": "1", "player": "JeonDDing", "team": "Vitality" },
+      { "place": "2", "player": "LowHigh", "team": "KRX" },
+      { "place": "3", "player": "ULSAN", "team": "DNS" }
+    ]
+  },
+  {
+    "id": "b-ewc-2026",
+    "event": "Esports World Cup 2026",
+    "tier": "EWC",
+    "location": "Paris, France",
+    "dateLabel": "Aug 2026",
+    "champion": "M. Zubair",
+    "source": {
+      "name": "Esports World Cup",
+      "url": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
+    },
+    "placements": [
+      { "place": "1", "player": "M. Zubair", "team": "AG.AL" },
+      { "place": "2", "player": "LowHigh", "team": "Kiwoom DRX" },
+      { "place": "3", "player": "Yagami", "team": null },
+      { "place": "4", "player": "Arslan Ash", "team": "RB / TM" }
+    ]
+  },
+  {
+    "id": "b-evo-2026",
+    "event": "Evo 2026 (Las Vegas)",
+    "tier": "Master+",
+    "location": "Las Vegas, USA",
+    "dateLabel": "Jun 2026",
+    "champion": "Arslan Ash",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-event-results-june-2026"
+    },
+    "placements": [
+      { "place": "1", "player": "Arslan Ash", "team": "TM / RB" },
+      { "place": "2", "player": "Rangchu", "team": "VARREL" },
+      { "place": "3", "player": "LowHigh", "team": "KRX" },
+      { "place": "4", "player": "JeonDDing", "team": "VIT" },
+      { "place": "5", "player": "Meo-IL", "team": "NIP" },
+      { "place": "5", "player": "Qasim Meer", "team": "Vicious" },
+      { "place": "7", "player": "NOBI", "team": "Team YAMASA" },
+      { "place": "7", "player": "Ninjakilla_212", "team": "SYN" }
+    ]
+  },
+  {
+    "id": "b-ceo-2026",
+    "event": "CEO 2026",
+    "tier": "Master",
+    "location": "Orlando, USA",
+    "dateLabel": "Aug 2026",
+    "champion": "Atif",
+    "source": {
+      "name": "Bandai Namco",
+      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-event-results-august-2026"
+    },
+    "placements": [
+      { "place": "1", "player": "Atif", "team": "Falcons" },
+      { "place": "2", "player": "JoeCrush", "team": "PAR" },
+      { "place": "3", "player": "REST", "team": "ONIC" },
+      { "place": "4", "player": "Shadow 20z", "team": "Kanme" },
+      { "place": "5", "player": "Reborn", "team": "LS" },
+      { "place": "5", "player": "KingReyJr", "team": "VIT" },
+      { "place": "7", "player": "Hendo", "team": null },
+      { "place": "7", "player": "Ninjakilla_212", "team": "SYN" }
     ]
   }
 ]

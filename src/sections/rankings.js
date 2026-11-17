@@ -1,96 +1,103 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
-import { formatNumber } from '../lib/format.js';
+import { formatDateTime, formatNumber } from '../lib/format.js';
 
-const ALL = 'All regions';
+const COLS = 5;
 
 /**
  * Points race table (rendered as cards on small screens via CSS).
- * @param {{ container: HTMLElement, regionSelect: HTMLSelectElement, sub: HTMLElement }} els
- * @param {{ qualifyCount: number, standings: Array }} data
+ * Supports any number of qualification cutoffs; movement and events are optional fields.
+ * @param {{ container: HTMLElement, sub: HTMLElement }} els
+ * @param {{ cutoffs: Array<{rank:number,label:string,status:string}>, standings: Array }} data
  */
-export function renderRankings({ container, regionSelect, sub }, data) {
-  const { qualifyCount, standings } = data;
+export function renderRankings({ container, sub }, data) {
+  const { standings, source, asOf, note } = data;
+  const cutoffs = [...(data.cutoffs ?? [])].sort((a, b) => a.rank - b.rank);
   const leaderPoints = standings[0]?.points || 1;
-  const regions = [ALL, ...[...new Set(standings.map((s) => s.region))].sort()];
 
-  sub.textContent = `Top ${qualifyCount} after the final event qualify for the Finals.`;
   mount(
-    regionSelect,
-    regions.map((r) => h('option', { value: r }, r)),
+    sub,
+    h('span', {}, `${note ?? ''} `),
+    source &&
+      h(
+        'span',
+        {},
+        'Standings as of ',
+        h('time', { datetime: asOf }, formatDateTime(asOf)),
+        ' from the ',
+        h('a', { href: source.url, class: 'text-link' }, source.name),
+        '.',
+      ),
   );
-  regionSelect.addEventListener('change', () => update(regionSelect.value));
 
-  function update(region) {
-    const rows = region === ALL ? standings : standings.filter((s) => s.region === region);
-    if (!rows.length) {
-      mount(container, emptyState('No players in this region yet.'));
-      return;
-    }
+  if (!standings.length) {
+    mount(container, emptyState('Standings will appear once the season starts.'));
+    return;
+  }
 
-    const body = [];
-    rows.forEach((s, i) => {
-      const prev = rows[i - 1];
-      // Draw the cutoff line between the last qualifier and the first non-qualifier.
-      if (prev && prev.rank <= qualifyCount && s.rank > qualifyCount) {
+  const statusFor = (rank) => cutoffs.find((c) => rank <= c.rank)?.status ?? null;
+
+  const body = [];
+  standings.forEach((s, i) => {
+    body.push(row(s, statusFor(s.rank), leaderPoints));
+    const next = standings[i + 1];
+    // Draw a cutoff line between the last player inside a cutoff and the first outside it.
+    for (const c of cutoffs) {
+      if (s.rank <= c.rank && next && next.rank > c.rank) {
         body.push(
           h(
             'tr',
             { class: 'cutoff-row' },
-            h('td', { colspan: '6' }, h('span', {}, `Qualification cutoff · Top ${qualifyCount}`)),
+            h('td', { colspan: String(COLS) }, h('span', {}, c.label)),
           ),
         );
       }
-      body.push(row(s, qualifyCount, leaderPoints));
-    });
+    }
+  });
 
-    mount(
-      container,
+  mount(
+    container,
+    h(
+      'div',
+      { class: 'card table-card' },
       h(
-        'div',
-        { class: 'card table-card' },
+        'table',
+        { class: 'rank-table' },
+        h('caption', { class: 'visually-hidden' }, data.title ?? 'Points standings'),
         h(
-          'table',
-          { class: 'rank-table' },
-          h('caption', { class: 'visually-hidden' }, 'Finals points race standings'),
+          'thead',
+          {},
           h(
-            'thead',
+            'tr',
             {},
-            h(
-              'tr',
-              {},
-              h('th', { scope: 'col' }, '#'),
-              h('th', { scope: 'col' }, 'Player'),
-              h('th', { scope: 'col' }, 'Region'),
-              h('th', { scope: 'col', class: 'num' }, 'Events'),
-              h('th', { scope: 'col', class: 'num' }, 'Points'),
-              h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Status')),
-            ),
+            h('th', { scope: 'col' }, '#'),
+            h('th', { scope: 'col' }, 'Player'),
+            h('th', { scope: 'col' }, 'Team'),
+            h('th', { scope: 'col', class: 'num' }, 'Points'),
+            h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Status')),
           ),
-          h('tbody', {}, body),
         ),
+        h('tbody', {}, body),
       ),
-    );
-  }
-
-  update(ALL);
+    ),
+  );
 }
 
 function movement(s) {
+  if (typeof s.previousRank !== 'number') return null;
   const diff = s.previousRank - s.rank;
   if (diff > 0) return h('span', { class: 'move up', title: `Up ${diff}` }, `▲${diff}`);
   if (diff < 0) return h('span', { class: 'move down', title: `Down ${-diff}` }, `▼${-diff}`);
   return h('span', { class: 'move same', title: 'No change' }, '–');
 }
 
-function row(s, qualifyCount, leaderPoints) {
-  const qualified = s.rank <= qualifyCount;
+function row(s, status, leaderPoints) {
   const pct = Math.max(4, Math.round((s.points / leaderPoints) * 100));
   const bar = h('span', { class: 'bar-fill' });
   bar.style.setProperty('--pct', `${pct}%`);
 
   return h(
     'tr',
-    { class: ['rank-row', qualified && 'is-qualified', s.rank <= 3 && `top-${s.rank}`] },
+    { class: ['rank-row', status && 'is-qualified', s.rank <= 3 && `top-${s.rank}`] },
     h('td', { class: 'rank-cell' }, h('span', { class: 'rank-num' }, s.rank), movement(s)),
     h(
       'td',
@@ -100,11 +107,10 @@ function row(s, qualifyCount, leaderPoints) {
         'span',
         { class: 'player-info' },
         h('strong', {}, s.player),
-        h('span', { class: 'muted small' }, `${s.main} · ${s.country}`),
+        typeof s.events === 'number' && h('span', { class: 'muted small' }, `${s.events} events`),
       ),
     ),
-    h('td', { 'data-label': 'Region' }, s.region),
-    h('td', { class: 'num', 'data-label': 'Events' }, s.events),
+    h('td', { 'data-label': 'Team' }, s.team ?? '—'),
     h(
       'td',
       { class: 'num points-cell', 'data-label': 'Points' },
@@ -114,11 +120,7 @@ function row(s, qualifyCount, leaderPoints) {
     h(
       'td',
       { class: 'status-cell' },
-      h(
-        'span',
-        { class: ['tag', qualified ? 'tag-success' : 'tag-muted'] },
-        qualified ? 'In' : 'Chasing',
-      ),
+      h('span', { class: ['tag', status ? 'tag-success' : 'tag-muted'] }, status ?? 'Outside'),
     ),
   );
 }

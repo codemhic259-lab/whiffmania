@@ -1,7 +1,17 @@
 {
-  "isSampleData": true,
+  "isSampleData": false,
   "season": "2026",
-  "finalsName": "Season Finals 2026",
-  "finalsDate": "2027-01-23T16:00:00Z",
-  "updatedAt": "2026-11-18T09:00:00Z"
+  "finalsName": "TWT 2026 Global Finals",
+  "finalsDate": "2027-01-14T00:00:00+08:00",
+  "finalsCity": "Singapore",
+  "updatedAt": "2026-11-18T09:00:00Z",
+  "sources": [
+    {
+      "name": "Official TWT leaderboard",
+      "url": "https://tekken-esports.bn-ent.net/ranking?lang=en"
+    },
+    { "name": "Bandai Namco news", "url": "https://tekken.com/news" },
+    { "name": "TWT Finals", "url": "https://tekkenworldtour.com/finals" },
+    { "name": "EventHubs", "url": "https://www.eventhubs.com/" }
+  ]
 }

@@ -4,9 +4,10 @@ A fast, mobile-first fan site for Tekken news, the finals points race, upcoming 
 recent matches, player interviews and tournament brackets. See [prd.md](prd.md) for the
 full product requirements.
 
-> Ships with **sample data** (fictional players and events). Replace the files in
-> `src/data/` with real, sourced content before launch and set `isSampleData` to `false`
-> in `src/data/meta.json`.
+> Content is **real and sourced** (TEKKEN World Tour 2026 season, as of 18 Nov 2026).
+> Every story, result, quote and standing links to its original source. Re-check the
+> [official leaderboard](https://tekken-esports.bn-ent.net/ranking?lang=en) before each
+> update — it changes twice a day.
 
 ## Stack
 
@@ -46,18 +47,26 @@ publish a story add an object to `news.json`:
 
 ```json
 {
-  "id": "n-109",
-  "title": "Headline",
-  "summary": "One or two sentences.",
+  "id": "n-unique-id",
+  "title": "Headline in your own words",
+  "summary": "One or two sentences summarising the source — don't copy it.",
   "category": "Esports",
-  "author": "Name",
+  "source": { "name": "Outlet", "url": "https://example.com/story" },
   "publishedAt": "2026-11-18T12:00:00Z",
-  "readMinutes": 3,
-  "url": "https://example.com/story"
+  "readMinutes": 3
 }
 ```
 
-Only `https:` URLs and same-site paths/anchors are rendered as links.
+Editorial rules:
+
+- Every item needs a `source` with an `https:` URL; only `https:` URLs and same-site
+  paths/anchors are rendered as links.
+- Interview `quotes` must be **verbatim** from the source, with a `context` line.
+- If a source only gives a month, use a `dateLabel` (e.g. `"Aug 2026"`), not a guessed date.
+- Date-only values (`"2026-11-15"`) are shown as calendar days; all-day events take an
+  IANA `timeZone` so they show the local date of the venue.
+- Fields such as `team`, `characters`, `previousRank`, `events`, `sections` and
+  `placements` are optional — leave them out rather than guessing.
 
 ## Security
 

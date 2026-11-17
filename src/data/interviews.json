@@ -1,60 +1,71 @@
 [
   {
-    "id": "i-01",
-    "player": "Ronin",
-    "role": "Lahore Clash champion",
-    "headline": "“I stopped playing the scoreboard and started playing the player.”",
-    "quote": "Down two games in the reset, I just slowed everything down.",
-    "publishedAt": "2026-11-16T12:00:00Z",
-    "qa": [
+    "id": "i-martinski",
+    "player": "Martinski",
+    "role": "Team ELITE · 13 years old",
+    "headline": "The 13-year-old who took a game off a Japanese pro",
+    "summary": "After beating Pinya on day one of Thaiger Uppercut 2026, the Filipino prodigy shared his reaction online.",
+    "publishedAt": "2026-11-15T22:30:00Z",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/"
+    },
+    "quotes": [
       {
-        "q": "You were 0-2 down in the reset. What changed?",
-        "a": "I stopped thinking about points. Mirage was reading my wall pressure, so I went back to neutral and made him come to me."
+        "text": "Glad I was able to get a win against a tough opponent, Pinya,",
+        "context": "On his day-one win"
       },
       {
-        "q": "You're now first in the points race. Does that add pressure?",
-        "a": "A bit, but first place doesn't win Finals. I want to arrive in Tokyo with my best Jin, not my most nervous one."
-      },
-      {
-        "q": "Any thoughts on the upcoming Dragunov changes?",
-        "a": "Every top player adapts. If Vexa switches, he'll still be dangerous."
+        "text": "Finished 25th out of 187 players! Proud of this run and grateful for the experience.",
+        "context": "On his final placing"
       }
     ]
   },
   {
-    "id": "i-02",
-    "player": "Kairo",
-    "role": "Atlantic Brawl champion",
-    "headline": "Kairo on the Americas' push for a Finals podium",
-    "quote": "The region is hungrier than ever. We train like it's the Finals every weekend.",
-    "publishedAt": "2026-11-11T16:30:00Z",
-    "qa": [
+    "id": "i-arslan",
+    "player": "Arslan Ash",
+    "role": "Evo Las Vegas 2026 champion",
+    "headline": "Arslan Ash on retirement: “I want to keep winning”",
+    "summary": "Speaking to EventHubs' Olivia Richman at Evo Las Vegas 2026, the eight-time Evo champion reflected on how long he has left at the top.",
+    "publishedAt": "2026-10-10T13:14:00Z",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/"
+    },
+    "quotes": [
+      { "text": "I have only a few years left", "context": "At Evo Las Vegas 2026" },
       {
-        "q": "A clean 3-0 in grand finals — did you expect that?",
-        "a": "No. Nyx beat me twice this year. I studied his Lars round starts for a week straight."
+        "text": "Maybe 10 years? You have to retire eventually. I'm almost 30.",
+        "context": "At Evo Las Vegas 2026"
+      },
+      { "text": "The young players are getting better.", "context": "At Evo Las Vegas 2026" },
+      {
+        "text": "I have this short period of time, so I want to keep winning.",
+        "context": "At Evo Las Vegas 2026"
       },
       {
-        "q": "What's the state of the Americas scene?",
-        "a": "Deeper than people think. Ember is a problem and there are more names coming."
+        "text": "Looks like I'll be skipping EVO France this time due to some personal commitments.",
+        "context": "Post on X, October 5, 2026"
       }
     ]
   },
   {
-    "id": "i-03",
-    "player": "Sable",
-    "role": "Bubble contender",
-    "headline": "Sable on surviving the qualification bubble",
-    "quote": "Twelfth is still in. That's all I need to remember.",
-    "publishedAt": "2026-11-07T09:00:00Z",
-    "qa": [
+    "id": "i-zubair",
+    "player": "M. Zubair",
+    "role": "EWC 2026 champion",
+    "headline": "M. Zubair: “I had full faith that I can win this”",
+    "summary": "After going from the Last Chance Qualifier to the Esports World Cup title in Paris, Zubair spoke about his preparation.",
+    "publishedAt": "2026-08-08T20:00:00Z",
+    "source": {
+      "name": "Esports World Cup",
+      "url": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
+    },
+    "quotes": [
       {
-        "q": "You're sitting right on the cutoff. How do you handle it?",
-        "a": "I treat it like a ladder. One event at a time, one set at a time."
+        "text": "I worked really hard, and I had full faith that I can win this.",
+        "context": "After the grand final"
       },
-      {
-        "q": "Why Alisa?",
-        "a": "She rewards patience. People get impatient against her and that's when I win."
-      }
+      { "text": "I have been practising a lot in Pakistan.", "context": "On his preparation" }
     ]
   }
 ]

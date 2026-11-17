@@ -1,52 +1,74 @@
 [
   {
-    "id": "s-01",
-    "name": "Neon Gauntlet",
-    "tier": "Master",
-    "city": "Seoul",
-    "country": "South Korea",
-    "startsAt": "2026-11-28T08:00:00Z",
-    "entrants": 1024,
-    "url": "#showdowns"
+    "id": "s-drowning-pools",
+    "name": "Drowning Pools 2026",
+    "tier": "Community",
+    "city": "Liverpool",
+    "country": "United Kingdom",
+    "startsAt": "2026-12-05T00:00:00Z",
+    "timeZone": "Europe/London",
+    "allDay": true,
+    "detail": "Open bracket",
+    "url": "https://liquipedia.net/fighters/Tekken_8/Tournaments"
   },
   {
-    "id": "s-02",
-    "name": "Desert Storm Invitational",
-    "tier": "Challenger",
-    "city": "Riyadh",
-    "country": "Saudi Arabia",
-    "startsAt": "2026-12-05T15:00:00Z",
-    "entrants": 512,
-    "url": "#showdowns"
-  },
-  {
-    "id": "s-03",
-    "name": "Ronin vs Vexa — First to 10",
-    "tier": "Exhibition",
+    "id": "s-lcq-deadline",
+    "name": "LCQ registration closes",
+    "tier": "Deadline",
     "city": "Online",
-    "country": "Global",
-    "startsAt": "2026-12-12T18:00:00Z",
-    "entrants": 2,
-    "url": "#showdowns"
+    "country": "start.gg",
+    "startsAt": "2026-12-15T00:00:00Z",
+    "timeZone": "UTC",
+    "allDay": true,
+    "detail": "Venue pass + start.gg entry",
+    "url": "https://tekkenworldtour.com/finals"
   },
   {
-    "id": "s-04",
-    "name": "Last Chance Qualifier",
-    "tier": "Challenger",
-    "city": "Paris",
-    "country": "France",
-    "startsAt": "2027-01-10T10:00:00Z",
-    "entrants": 768,
-    "url": "#showdowns"
-  },
-  {
-    "id": "s-05",
-    "name": "Season Finals 2026",
+    "id": "s-finals-regional",
+    "name": "Global Finals · Regional Group Stage",
     "tier": "Finals",
-    "city": "Tokyo",
-    "country": "Japan",
-    "startsAt": "2027-01-23T16:00:00Z",
-    "entrants": 16,
-    "url": "#rankings"
+    "city": "Singapore",
+    "country": "Marina Bay Sands",
+    "startsAt": "2027-01-14T00:00:00+08:00",
+    "timeZone": "Asia/Singapore",
+    "allDay": true,
+    "detail": "15 players · 3 advance",
+    "url": "https://tekkenworldtour.com/finals"
+  },
+  {
+    "id": "s-finals-global",
+    "name": "Global Finals · Global Group Stage",
+    "tier": "Finals",
+    "city": "Singapore",
+    "country": "Marina Bay Sands",
+    "startsAt": "2027-01-15T00:00:00+08:00",
+    "timeZone": "Asia/Singapore",
+    "allDay": true,
+    "detail": "16 players · 8 advance",
+    "url": "https://tekkenworldtour.com/finals"
+  },
+  {
+    "id": "s-finals-lcq",
+    "name": "Global Finals · Last Chance Qualifier",
+    "tier": "Finals",
+    "city": "Singapore",
+    "country": "Marina Bay Sands",
+    "startsAt": "2027-01-16T00:00:00+08:00",
+    "timeZone": "Asia/Singapore",
+    "allDay": true,
+    "detail": "Open · 1 advances",
+    "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
+  },
+  {
+    "id": "s-finals-bracket",
+    "name": "Global Finals · Final Bracket",
+    "tier": "Finals",
+    "city": "Singapore",
+    "country": "Marina Bay Sands",
+    "startsAt": "2027-01-17T00:00:00+08:00",
+    "timeZone": "Asia/Singapore",
+    "allDay": true,
+    "detail": "Champion crowned",
+    "url": "https://tekkenworldtour.com/finals"
   }
 ]

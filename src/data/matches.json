@@ -1,50 +1,65 @@
 [
   {
-    "id": "m-01",
-    "event": "Lahore Clash",
+    "id": "m-tgu-gf2",
+    "event": "Thaiger Uppercut 2026",
     "round": "Grand Final (Reset)",
-    "playedAt": "2026-11-15T20:30:00Z",
-    "p1": { "name": "Ronin", "character": "Jin", "score": 3 },
-    "p2": { "name": "Mirage", "character": "Feng", "score": 2 }
+    "playedOn": "2026-11-15",
+    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 0 },
+    "p2": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
+    "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
-    "id": "m-02",
-    "event": "Lahore Clash",
+    "id": "m-tgu-gf1",
+    "event": "Thaiger Uppercut 2026",
     "round": "Grand Final",
-    "playedAt": "2026-11-15T19:50:00Z",
-    "p1": { "name": "Mirage", "character": "Feng", "score": 1 },
-    "p2": { "name": "Ronin", "character": "Jin", "score": 3 }
+    "playedOn": "2026-11-15",
+    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 0 },
+    "p2": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
+    "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
-    "id": "m-03",
-    "event": "Lahore Clash",
+    "id": "m-tgu-lf",
+    "event": "Thaiger Uppercut 2026",
     "round": "Losers Final",
-    "playedAt": "2026-11-15T18:40:00Z",
-    "p1": { "name": "Ronin", "character": "Jin", "score": 3 },
-    "p2": { "name": "Blaze", "character": "King", "score": 1 }
+    "playedOn": "2026-11-15",
+    "p1": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
+    "p2": { "name": "Mulgold", "team": "GEN", "characters": ["Claudio"], "score": 2 },
+    "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
-    "id": "m-04",
-    "event": "Lahore Clash",
+    "id": "m-tgu-wf",
+    "event": "Thaiger Uppercut 2026",
     "round": "Winners Final",
-    "playedAt": "2026-11-15T17:30:00Z",
-    "p1": { "name": "Mirage", "character": "Feng", "score": 3 },
-    "p2": { "name": "Ronin", "character": "Jin", "score": 2 }
+    "playedOn": "2026-11-15",
+    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 3 },
+    "p2": { "name": "Mulgold", "team": "GEN", "characters": ["Feng", "Fahkumram"], "score": 1 },
+    "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
-    "id": "m-05",
-    "event": "Atlantic Brawl",
+    "id": "m-hs-gf2",
+    "event": "Headstomper 2026",
+    "round": "Grand Final (Reset)",
+    "playedOn": "2026-11-08",
+    "p1": { "name": "Usama Abbasi", "team": "Falcons", "characters": ["Eddy"], "score": 1 },
+    "p2": { "name": "M. Zubair", "team": "AG", "characters": ["Dragunov"], "score": 3 },
+    "source": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
+  },
+  {
+    "id": "m-hs-gf1",
+    "event": "Headstomper 2026",
     "round": "Grand Final",
-    "playedAt": "2026-11-09T22:10:00Z",
-    "p1": { "name": "Kairo", "character": "Bryan", "score": 3 },
-    "p2": { "name": "Nyx", "character": "Lars", "score": 0 }
+    "playedOn": "2026-11-08",
+    "p1": { "name": "Usama Abbasi", "team": "Falcons", "characters": ["Eddy"], "score": 2 },
+    "p2": { "name": "M. Zubair", "team": "AG", "characters": ["Dragunov"], "score": 3 },
+    "source": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
   },
   {
-    "id": "m-06",
-    "event": "Atlantic Brawl",
-    "round": "Losers Final",
-    "playedAt": "2026-11-09T21:00:00Z",
-    "p1": { "name": "Nyx", "character": "Lars", "score": 3 },
-    "p2": { "name": "Ember", "character": "Lee", "score": 2 }
+    "id": "m-ewc-sf",
+    "event": "Esports World Cup 2026",
+    "round": "Semi-final",
+    "playedOn": "2026-08-08",
+    "p1": { "name": "M. Zubair", "team": "AG.AL", "score": 5 },
+    "p2": { "name": "Arslan Ash", "team": "RB / TM", "score": 4 },
+    "source": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
   }
 ]

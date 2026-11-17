@@ -30,7 +30,7 @@ export const api = {
     sorted(await load(() => import('../data/showdowns.json')), byDateAsc('startsAt')),
 
   getMatches: async () =>
-    sorted(await load(() => import('../data/matches.json')), byDateDesc('playedAt')),
+    sorted(await load(() => import('../data/matches.json')), byDateDesc('playedOn')),
 
   getInterviews: async () =>
     sorted(await load(() => import('../data/interviews.json')), byDateDesc('publishedAt')),
