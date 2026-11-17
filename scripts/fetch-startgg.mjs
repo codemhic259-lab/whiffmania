@@ -20,8 +20,12 @@ const REQUEST_TIMEOUT_MS = 15_000;
 const DELAY_BETWEEN_REQUESTS_MS = 1_000; // stay well inside start.gg's rate limit
 const SLUG_PATTERN = /^tournament\/[a-z0-9-]+\/event\/[a-z0-9-]+$/;
 
-const QUERY = `
-query EventTopCut($slug: String!) {
+// start.gg caps each request at 1,000 returned objects, so an event is fetched in two
+// small requests: (1) metadata, top 8 and phases; (2) sets of the final phase only.
+const SETS_PER_PAGE = 40; // final phase only; well under the object cap (~12 objects/set)
+
+const EVENT_QUERY = `
+query EventInfo($slug: String!) {
   event(slug: $slug) {
     id
     name
@@ -31,12 +35,18 @@ query EventTopCut($slug: String!) {
     standings(query: { page: 1, perPage: 8 }) {
       nodes { placement entrant { name } }
     }
-    sets(page: 1, perPage: 60, sortType: RECENT) {
+    phases { id phaseOrder isExhibition }
+  }
+}`;
+
+const SETS_QUERY = `
+query FinalPhaseSets($slug: String!, $phaseId: ID!, $perPage: Int!) {
+  event(slug: $slug) {
+    sets(page: 1, perPage: $perPage, sortType: RECENT, filters: { phaseIds: [$phaseId] }) {
       nodes {
         id
         round
         fullRoundText
-        phaseGroup { phase { phaseOrder } }
         slots { entrant { name } standing { stats { score { value } } } }
       }
     }
@@ -45,19 +55,38 @@ query EventTopCut($slug: String!) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fetchEvent(token, slug) {
+async function gql(token, query, variables) {
   const response = await fetch(API, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ query: QUERY, variables: { slug } }),
+    body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${slug}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const body = await response.json();
   if (body.errors?.length) {
-    throw new Error(`start.gg error for ${slug}: ${body.errors.map((e) => e.message).join('; ')}`);
+    throw new Error(`start.gg error: ${body.errors.map((e) => e.message).join('; ')}`);
   }
   return body.data?.event;
+}
+
+/** The top cut is the last non-exhibition phase of the event. */
+function finalPhaseId(phases) {
+  const real = (phases ?? []).filter((p) => p && !p.isExhibition);
+  if (!real.length) return null;
+  return real.reduce((a, b) => ((b.phaseOrder ?? 0) > (a.phaseOrder ?? 0) ? b : a)).id;
+}
+
+async function fetchEvent(token, slug) {
+  const event = await gql(token, EVENT_QUERY, { slug });
+  if (!event) return event;
+
+  const phaseId = finalPhaseId(event.phases);
+  if (!phaseId || !event.standings?.nodes?.length) return { ...event, sets: { nodes: [] } };
+
+  await sleep(DELAY_BETWEEN_REQUESTS_MS);
+  const setsData = await gql(token, SETS_QUERY, { slug, phaseId, perPage: SETS_PER_PAGE });
+  return { ...event, sets: setsData?.sets ?? { nodes: [] } };
 }
 
 async function main() {
