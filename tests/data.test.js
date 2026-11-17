@@ -5,7 +5,10 @@ import rankings from '../src/data/rankings.json';
 import showdowns from '../src/data/showdowns.json';
 import matches from '../src/data/matches.json';
 import interviews from '../src/data/interviews.json';
-import brackets from '../src/data/brackets.json';
+import manualBrackets from '../src/data/brackets.json';
+import generatedBrackets from '../src/data/brackets.startgg.json';
+
+const brackets = [...generatedBrackets, ...manualBrackets];
 
 /** Content guard-rails: catch broken or unsourced data before it ships. */
 const unique = (list) => new Set(list.map((x) => x.id)).size === list.length;
@@ -13,7 +16,9 @@ const validDate = (v) => !Number.isNaN(new Date(v).getTime());
 
 describe('content data', () => {
   it('has unique ids', () => {
-    for (const list of [news, showdowns, matches, interviews, brackets]) {
+    // Generated (start.gg) brackets may intentionally override a manual id, so each
+    // bracket list is checked on its own.
+    for (const list of [news, showdowns, matches, interviews, manualBrackets, generatedBrackets]) {
       expect(unique(list)).toBe(true);
     }
   });

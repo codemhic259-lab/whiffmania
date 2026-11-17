@@ -43,6 +43,25 @@ caching headers in `public/_headers`.
 \* Netlify (`URL`) and Cloudflare Pages (`CF_PAGES_URL`) provide the site URL
 automatically; set `SITE_URL` only for a custom domain.
 
+## Live brackets from start.gg
+
+`npm run fetch:startgg` pulls the top cut (bracket + top 8 standings) for each event in
+`src/data/startgg-events.json` and writes `src/data/brackets.startgg.json`, which the
+site shows before the hand-written brackets.
+
+1. Create a token at <https://start.gg/admin/profile/developer>.
+2. Locally: copy `.env.example` to `.env` and set `STARTGG_TOKEN`.
+   On Netlify: add `STARTGG_TOKEN` under _Site configuration → Environment variables_.
+3. Add events using the slug from the event's start.gg URL:
+
+   ```json
+   [{ "id": "b-my-event", "slug": "tournament/my-event-2026/event/tekken-8", "tier": "Master" }]
+   ```
+
+Netlify runs the fetch before every build, so redeploying refreshes results. Without a
+token the step is skipped and the build still succeeds. The token is only ever read from
+the environment and sent to `api.start.gg`; it never reaches the browser.
+
 ## Installable & offline
 
 The site is a PWA: `public/manifest.webmanifest` plus a service worker (`public/sw.js`)

@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run format:check && npm test && npm run build"
+    "check": "npm run lint && npm run format:check && npm test && npm run build",
+    "fetch:startgg": "node --env-file-if-exists=.env scripts/fetch-startgg.mjs"
   },
   "engines": {
     "node": ">=22"
