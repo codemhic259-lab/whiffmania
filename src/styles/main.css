@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Iron Fist Wire — design tokens
-   Solid colours only (no gradients). 15px radius throughout.
+   Whiffmania — design tokens
+   White background, solid colours only (no gradients). 15px radius throughout.
+   The site uses this light theme for every visitor, regardless of system dark mode.
    ========================================================================== */
 :root {
   --radius: 15px;
@@ -9,68 +10,38 @@
   --font-display: 'Rajdhani', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --bg: #0c0e14;
-  --bg-alt: #11141c;
-  --surface: #161a24;
-  --surface-2: #1e2331;
-  --border: #2a3142;
-  --text: #f2f4f8;
-  --text-muted: #9ba4b6;
+  --bg: #ffffff;
+  --bg-alt: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --border: #dde1e9;
+  --text: #12141b;
+  --text-muted: #566072;
 
-  --accent: #e5333d;
-  --accent-hover: #ff4651;
+  --accent: #d1202b;
+  --accent-hover: #b0141f;
   --accent-ink: #ffffff;
-  --accent-soft: #2b1519;
-  --amber: #f2a93b;
-  --amber-soft: #2e2413;
-  --blue: #5aa9ff;
-  --blue-soft: #13223a;
-  --success: #33c483;
-  --success-soft: #11291f;
-  --focus: #6cb6ff;
+  --accent-soft: #fde8ea;
+  --amber: #995c00;
+  --amber-soft: #fbf0dc;
+  --blue: #1c5fb8;
+  --blue-soft: #e6effc;
+  --success: #127a4d;
+  --success-soft: #e1f4ea;
+  --focus: #0a66c2;
 
-  --gold: #f5c542;
-  --silver: #c3ccd8;
-  --bronze: #d9915a;
+  --gold: #8a6300;
+  --silver: #56606f;
+  --bronze: #9a4f12;
 
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow: 0 1px 2px rgb(18 20 27 / 0.06), 0 6px 20px rgb(18 20 27 / 0.06);
 
   --container: 1200px;
   --narrow: 820px;
   --gutter: 16px;
   --header-h: 64px;
 
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f6f9;
-    --bg-alt: #eceef3;
-    --surface: #ffffff;
-    --surface-2: #f0f2f6;
-    --border: #dce0e8;
-    --text: #12141b;
-    --text-muted: #566072;
-
-    --accent: #d1202b;
-    --accent-hover: #b0141f;
-    --accent-soft: #fde8ea;
-    --amber: #995c00;
-    --amber-soft: #fbf0dc;
-    --blue: #1c5fb8;
-    --blue-soft: #e6effc;
-    --success: #127a4d;
-    --success-soft: #e1f4ea;
-    --focus: #0a66c2;
-
-    --gold: #8a6300;
-    --silver: #56606f;
-    --bronze: #9a4f12;
-
-    --shadow: 0 1px 2px rgb(18 20 27 / 0.06), 0 6px 20px rgb(18 20 27 / 0.06);
-    color-scheme: light;
-  }
+  color-scheme: light;
 }
 
 @media (min-width: 768px) {
@@ -1537,7 +1508,7 @@ a.stat:hover {
 }
 
 .modal::backdrop {
-  background: rgb(5 6 10 / 0.75);
+  background: rgb(18 20 27 / 0.55);
 }
 
 .modal[open] {
