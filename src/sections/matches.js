@@ -1,9 +1,13 @@
-import { h, mount, avatar, emptyState } from '../lib/dom.js';
+import { h, mount, emptyState } from '../lib/dom.js';
 import { formatDate } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
 import { playerName } from './player-link.js';
 
-/** @param {{ limit?: number }} [options] */
+/**
+ * Match results as "versus screen" cards: two sides split by a diagonal, a VS badge,
+ * big scores, the winner marked in the game's colour (and labelled, never colour-alone).
+ * @param {{ limit?: number, games?: Array, players?: object }} [options]
+ */
 export function renderMatches(container, matches, { limit, games = [], players } = {}) {
   const shown = matches.slice(0, limit ?? Infinity);
   if (!shown.length) {
@@ -20,19 +24,15 @@ export function renderMatches(container, matches, { limit, games = [], players }
   );
 }
 
-function side(p, won, players) {
+function side(p, won, players, position) {
   const detail = [p.team, p.characters?.join(', ')].filter(Boolean).join(' · ');
   return h(
     'div',
-    { class: ['match-side', won && 'is-winner'] },
-    avatar(p.name, 'sm'),
-    h(
-      'span',
-      { class: 'player-info' },
-      h('strong', {}, playerName(p.name, players)),
-      detail && h('span', { class: 'muted small' }, detail),
-    ),
-    h('span', { class: 'match-score', 'aria-label': `${p.score} games` }, p.score),
+    { class: ['vs-side', `vs-${position}`, won && 'is-winner'] },
+    h('span', { class: 'vs-score', 'aria-label': `${p.score} games` }, p.score),
+    h('strong', { class: 'vs-name' }, playerName(p.name, players)),
+    detail && h('span', { class: 'vs-detail' }, detail),
+    won && h('span', { class: 'vs-win' }, 'Winner'),
   );
 }
 
@@ -53,8 +53,13 @@ function matchCard(m, games, players) {
       h('div', { class: 'card-tags' }, gameTag(m, games), h('span', { class: 'tag' }, m.event)),
       h('span', { class: 'muted small' }, m.round),
     ),
-    side(m.p1, p1Won, players),
-    side(m.p2, !p1Won, players),
+    h(
+      'div',
+      { class: 'vs' },
+      side(m.p1, p1Won, players, 'left'),
+      h('span', { class: 'vs-badge', 'aria-hidden': 'true' }, 'VS'),
+      side(m.p2, !p1Won, players, 'right'),
+    ),
     h(
       'footer',
       { class: 'match-foot muted small' },

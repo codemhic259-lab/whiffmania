@@ -2,6 +2,7 @@ import { h, mount, emptyState } from '../lib/dom.js';
 import { formatDate, formatRelative } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
 import { applyGameFilter } from './games.js';
+import { storyCover } from './covers.js';
 
 const ALL = 'All';
 const MAX_QUERY = 80;
@@ -103,6 +104,7 @@ function articleCard(article, games, featured = false) {
       id: article.id,
       dataset: gameData(article),
     },
+    storyCover(article, games, { featured }),
     h(
       'div',
       { class: 'news-meta' },

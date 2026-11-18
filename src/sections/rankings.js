@@ -1,6 +1,7 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDateTime, formatNumber } from '../lib/format.js';
 import { playerName } from './player-link.js';
+import { playerPortrait } from './players.js';
 
 const COLS = 5;
 
@@ -94,7 +95,11 @@ export function renderPodium(container, data, { players } = {}) {
       h(
         'div',
         { class: 'podium-player' },
-        avatar(s.player, 'lg'),
+        // A licensed photo when the player has one, otherwise the initials badge.
+        (() => {
+          const pl = players?.find?.(s.player);
+          return pl?.photo ? playerPortrait(pl, 'card') : avatar(s.player, 'lg');
+        })(),
         h('strong', { class: 'podium-name' }, playerName(s.player, players)),
         s.team && h('span', { class: 'podium-team' }, s.team),
         h('span', { class: 'podium-points' }, `${formatNumber(s.points)} pts`),

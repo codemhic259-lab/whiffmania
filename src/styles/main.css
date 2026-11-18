@@ -2547,9 +2547,8 @@ a.stat:hover {
   object-fit: cover;
 }
 
-.flag + .player-link,
-.flag + a,
-.player-info .flag {
+/* Space between a flag and the name that follows it. */
+.flag:not(:last-child) {
   margin-right: 6px;
 }
 
@@ -2568,4 +2567,253 @@ a.stat:hover {
   padding: 2px 10px 2px 4px;
   border-radius: var(--radius);
   background: var(--surface-2);
+}
+
+/* ==========================================================================
+   Game colours (validated: distinct for normal and colour-blind vision; the
+   game's short name always accompanies the colour, so it's never colour-alone)
+   --g: base · --g-ink: text-safe shade · --g-soft: tint background
+   ========================================================================== */
+[data-game~='tekken-8'],
+[data-game-tag='tekken-8'],
+[data-game-card='tekken-8'] {
+  --g: #d1202b;
+  --g-ink: #a3151f;
+  --g-soft: #fde8ea;
+}
+[data-game~='street-fighter-6'],
+[data-game-tag='street-fighter-6'],
+[data-game-card='street-fighter-6'] {
+  --g: #c27803;
+  --g-ink: #8a5300;
+  --g-soft: #fdf1d8;
+}
+[data-game~='fatal-fury-city-of-the-wolves'],
+[data-game-tag='fatal-fury-city-of-the-wolves'],
+[data-game-card='fatal-fury-city-of-the-wolves'] {
+  --g: #1c5fb8;
+  --g-ink: #154a90;
+  --g-soft: #e5eefb;
+}
+[data-game~='guilty-gear-strive'],
+[data-game-tag='guilty-gear-strive'],
+[data-game-card='guilty-gear-strive'] {
+  --g: #7c3aed;
+  --g-ink: #5b21b6;
+  --g-soft: #efe7fd;
+}
+
+/* A game hub takes its game's colour as the page accent. */
+body[data-game] {
+  --accent: var(--g);
+  --accent-hover: var(--g-ink);
+  --accent-soft: var(--g-soft);
+}
+
+.game-tag[data-game-tag] {
+  background: var(--g-soft);
+  border-color: var(--g-soft);
+  color: var(--g-ink);
+}
+
+.game-tag[data-game-tag]:hover {
+  border-color: var(--g);
+}
+
+.game-card[data-game-card] {
+  border-top-color: var(--g);
+}
+
+.game-card[data-game-card] .game-card-short {
+  background: var(--g);
+  color: #ffffff;
+}
+
+.game-card[data-game-card] .game-card-cta {
+  color: var(--g-ink);
+}
+
+.games-nav a[aria-current='page'] {
+  background: var(--accent);
+}
+
+.news-card[data-game] {
+  border-top: 4px solid var(--g);
+}
+
+/* ==========================================================================
+   Story covers (src/sections/covers.js)
+   ========================================================================== */
+.story-cover {
+  margin: -22px -22px 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.story-cover svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.story-cover-lg svg {
+  height: 170px;
+}
+
+.news-card-featured .story-cover {
+  margin: -28px -28px 6px;
+}
+
+.news-card[data-game] {
+  padding-top: 22px;
+}
+
+.cover-bg {
+  fill: var(--g, var(--accent));
+}
+
+.cover-dot {
+  fill: #ffffff;
+  fill-opacity: 0.22;
+}
+
+.cover-slab {
+  fill: var(--g-ink, #000000);
+}
+
+.cover-slash {
+  fill: #ffffff;
+  fill-opacity: 0.9;
+}
+
+.cover-game {
+  fill: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 54px;
+  letter-spacing: 2px;
+}
+
+.cover-game-long {
+  font-size: 42px;
+}
+
+.cover-icon {
+  fill: #ffffff;
+  fill-opacity: 0.95;
+}
+
+/* With a cover on top, the card's colour bar is redundant. */
+.news-card[data-game] {
+  border-top-width: 1px;
+  border-top-color: var(--border);
+}
+
+/* ==========================================================================
+   Versus-screen match cards
+   ========================================================================== */
+.vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0;
+  margin: 4px 0;
+}
+
+.vs-side {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.vs-left {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  padding-right: 24px;
+  text-align: left;
+}
+
+.vs-right {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+  padding-left: 24px;
+  text-align: right;
+  justify-items: end;
+}
+
+.vs-side.is-winner {
+  background: var(--g-soft, var(--success-soft));
+  color: var(--text);
+}
+
+.vs-score {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vs-side.is-winner .vs-score {
+  color: var(--g-ink, var(--success));
+}
+
+.vs-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.vs-detail {
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.vs-win {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius);
+  background: var(--g, var(--success));
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vs-right .vs-win {
+  justify-self: end;
+}
+
+.vs-badge {
+  align-self: center;
+  z-index: 1;
+  margin: 0 -10px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  transform: skewX(-10deg);
+}
+
+.podium-player .player-photo img {
+  width: 56px;
+  height: 56px;
 }
