@@ -56,7 +56,17 @@
   {
     "name": "Atif",
     "country": "PK",
-    "countrySource": "https://en.wikipedia.org/wiki/Atif_Butt_(gamer)"
+    "countrySource": "https://en.wikipedia.org/wiki/Atif_Butt_(gamer)",
+    "photo": {
+      "src": "/players/photos/atif.jpg",
+      "alt": "Atif in a white and green team jacket at a tournament",
+      "width": 320,
+      "height": 320,
+      "credit": "Atif (Instagram)",
+      "license": "Used with permission",
+      "sourceUrl": "https://www.instagram.com/p/DcHn5gixt8H/",
+      "permission": "Granted by Atif by email to Whiffmania on 18 Nov 2026"
+    }
   },
   {
     "name": "Rangchu",
