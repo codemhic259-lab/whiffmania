@@ -2893,3 +2893,34 @@ body[data-game] {
   font-weight: 700;
   white-space: nowrap;
 }
+
+.career-intro {
+  max-width: 70ch;
+  margin: 0 0 16px;
+}
+
+.stat-tiles + .table-card {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .results-table caption {
+    display: block;
+  }
+
+  /* Number tables: show each column's name next to its value. */
+  .results-table.is-labelled td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .results-table.is-labelled td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+}

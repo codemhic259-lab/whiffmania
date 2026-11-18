@@ -8,7 +8,19 @@
     "circuitUrl": "https://tekkenworldtour.com/",
     "finalsName": "TEKKEN World Tour 2026 Global Finals",
     "finalsNote": "alongside Evo Singapore 2027",
-    "description": "TEKKEN World Tour 2026 points race, results, brackets and the Global Finals at Evo Singapore."
+    "description": "TEKKEN World Tour 2026 points race, results, brackets and the Global Finals at Evo Singapore.",
+    "startggTitles": [
+      {
+        "short": "T8",
+        "name": "Tekken 8",
+        "match": ["Tekken 8"]
+      },
+      {
+        "short": "T7",
+        "name": "Tekken 7",
+        "match": ["Tekken 7"]
+      }
+    ]
   },
   {
     "id": "street-fighter-6",
@@ -19,7 +31,29 @@
     "circuitUrl": "https://sf.esports.capcom.com/",
     "finalsName": "Capcom Cup 13",
     "finalsNote": "alongside the Street Fighter League World Championship 2026",
-    "description": "Capcom Pro Tour 2026 qualifiers, Capcom Cup 13, Street Fighter League and Street Fighter 6 tournament results."
+    "description": "Capcom Pro Tour 2026 qualifiers, Capcom Cup 13, Street Fighter League and Street Fighter 6 tournament results.",
+    "startggTitles": [
+      {
+        "short": "SF6",
+        "name": "Street Fighter 6",
+        "match": ["Street Fighter 6"]
+      },
+      {
+        "short": "SFV",
+        "name": "Street Fighter V",
+        "match": [
+          "Street Fighter V",
+          "Street Fighter V: Champion Edition",
+          "Street Fighter V Champion Edition",
+          "Street Fighter V: Arcade Edition"
+        ]
+      },
+      {
+        "short": "USF4",
+        "name": "Ultra Street Fighter IV",
+        "match": ["Ultra Street Fighter IV", "Ultra Street Fighter 4"]
+      }
+    ]
   },
   {
     "id": "fatal-fury-city-of-the-wolves",
@@ -30,7 +64,19 @@
     "circuitUrl": "https://www.snk-corp.co.jp/us/",
     "finalsName": "SNK World Championship 2026 Finals",
     "finalsNote": "as a special stage at DreamHack Stockholm 2026",
-    "description": "SNK World Championship 2026 Finals, Fatal Fury: City of the Wolves tournament results and brackets."
+    "description": "SNK World Championship 2026 Finals, Fatal Fury: City of the Wolves tournament results and brackets.",
+    "startggTitles": [
+      {
+        "short": "CotW",
+        "name": "Fatal Fury: City of the Wolves",
+        "match": ["Fatal Fury: City of the Wolves"]
+      },
+      {
+        "short": "MotW",
+        "name": "Garou: Mark of the Wolves",
+        "match": ["Garou: Mark of the Wolves"]
+      }
+    ]
   },
   {
     "id": "guilty-gear-strive",
@@ -39,6 +85,24 @@
     "publisher": "Arc System Works",
     "circuit": "Arc World Tour 2026–2027",
     "circuitUrl": "https://www.arcsystemworks.jp/awt2026/",
-    "description": "Guilty Gear -Strive- news, Arc World Tour 2026–2027, tournament results and brackets."
+    "description": "Guilty Gear -Strive- news, Arc World Tour 2026–2027, tournament results and brackets.",
+    "startggTitles": [
+      {
+        "short": "GGST",
+        "name": "Guilty Gear -Strive-",
+        "match": ["Guilty Gear -Strive-", "Guilty Gear Strive"]
+      },
+      {
+        "short": "Xrd",
+        "name": "Guilty Gear Xrd",
+        "match": [
+          "Guilty Gear Xrd REV 2",
+          "Guilty Gear Xrd Rev2",
+          "Guilty Gear Xrd -REVELATOR-",
+          "Guilty Gear Xrd Revelator",
+          "Guilty Gear Xrd -SIGN-"
+        ]
+      }
+    ]
   }
 ]

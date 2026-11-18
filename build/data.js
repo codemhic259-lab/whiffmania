@@ -33,6 +33,7 @@ export function loadBuildData() {
     faq: prepare.faq(read('faq.json')),
     players: prepare.players(read('players.json')),
     playersStartgg: prepare.playersStartgg(read('players.startgg.json')),
+    playersCareers: prepare.playersCareers(read('players.careers.json')),
     brackets: prepare.brackets({
       generated: read('brackets.startgg.json'),
       manual: read('brackets.json'),

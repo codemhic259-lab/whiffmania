@@ -153,6 +153,11 @@ export function buildPlayerIndex(data) {
     const key = canonical(sg?.key || sg?.name);
     if (key && !startgg.has(key)) startgg.set(key, sg);
   }
+  const careers = new Map();
+  for (const c of data.playersCareers ?? []) {
+    const key = canonical(c?.key || c?.name);
+    if (key && !careers.has(key)) careers.set(key, c);
+  }
 
   // Finalise: display name, team, slug, characters, notability
   const list = [];
@@ -201,6 +206,8 @@ export function buildPlayerIndex(data) {
             characters: sg.characters ?? [],
           }
         : null,
+      // Whole start.gg career (present only when the career dataset was loaded).
+      career: careers.get(r.key) ?? null,
     };
     // Notable = enough real content for a useful page (curated details alone are not enough).
     player.notable =

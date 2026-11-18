@@ -11,14 +11,14 @@ import { playerName } from './player-link.js';
 
 const gameById = (games, id) => games.find((g) => g.id === id);
 
-const ordinal = (n) => {
+export const ordinal = (n) => {
   const v = Number(n);
   if (!Number.isFinite(v)) return String(n);
   const s = ['th', 'st', 'nd', 'rd'];
   return `${v}${s[(v % 100 > 10 && v % 100 < 14) || v % 10 > 3 ? 0 : v % 10] ?? 'th'}`;
 };
 
-const link = (url, text, cls = 'text-link') => {
+export const link = (url, text, cls = 'text-link') => {
   const href = safeUrl(url);
   return href ? h('a', { href, class: cls, rel: 'noopener' }, text) : text;
 };
@@ -90,7 +90,7 @@ export function renderPlayerForm(container, p, { players } = {}) {
           { class: 'card table-card' },
           h(
             'table',
-            { class: 'results-table h2h-table' },
+            { class: 'results-table h2h-table is-labelled' },
             h('caption', { class: 'table-caption' }, 'Head-to-head vs profiled players'),
             h(
               'thead',
@@ -106,7 +106,11 @@ export function renderPlayerForm(container, p, { players } = {}) {
                   h(
                     'tr',
                     { class: ['result-row', r.wins > r.losses && 'is-title'] },
-                    h('td', { 'data-label': 'Opponent' }, playerName(r.opponent, players)),
+                    h(
+                      'td',
+                      { 'data-label': 'Opponent' },
+                      h('span', {}, playerName(r.opponent, players)),
+                    ),
                     h('td', { 'data-label': 'Sets', class: 'h2h-score' }, `${r.wins}–${r.losses}`),
                   ),
                 ),

@@ -135,6 +135,28 @@ runs `npm run flags` after the fetch, so new countries get their flag. Transform
 `scripts/startgg/players.js` (pure, unit-tested); each player is fetched separately, so one
 failure never blocks the rest, and failures are listed under `errors` in the output.
 
+### Careers (whole start.gg history)
+
+Too slow for a Netlify build, so it runs from the **start.gg careers** GitHub Action
+(`.github/workflows/careers.yml`): weekly on Mondays, or on demand from the Actions tab
+(_Run workflow_). It opens a pull request with:
+
+- `data/startgg-cache/<playerId>.json`: compact per-player history (one row per set or
+  result). The first run backfills everything since 2015, about an hour for every
+  player. Later runs only fetch what changed.
+- `src/data/players.careers.json`: the summary the profile pages show (career record,
+  per-title table, win rate by year, career head-to-head, every top-8 finish). Only
+  profile pages load it.
+
+Older versions count towards each game through `startggTitles` in `games.json` (e.g.
+Tekken 7 → Tekken 8). The summary's `otherTitles` lists the most-played titles that
+didn't match, which helps spot a start.gg title name to add.
+
+Setup: add the start.gg token as the repository secret `STARTGG_TOKEN`, and enable
+_Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_.
+The job stops cleanly before its time limit and the next run resumes. start.gg only
+covers events it hosted (widely used by the FGC from about 2018), and the page says so.
+
 ## Installable & offline
 
 The site is a PWA: `public/manifest.webmanifest` plus a service worker (`public/sw.js`)

@@ -1,10 +1,12 @@
 /**
- * Pulls data from the start.gg GraphQL API at build time:
+ * Pulls data from the start.gg GraphQL API at build time (runs before every Netlify build):
  *   1. Top-cut brackets and standings for each event in src/data/startgg-events.json
  *      → src/data/brackets.startgg.json
  *   2. For every player who has a profile on the site: last 12 months of results, set
  *      record, head-to-head vs other profiled players, characters played, start.gg
  *      country and connected X/Twitch accounts → src/data/players.startgg.json
+ *
+ * Whole-career history is slower and runs separately (scripts/fetch-careers.mjs).
  *
  * Usage:  STARTGG_TOKEN=... npm run fetch:startgg   (or put the token in a local .env)
  *
@@ -15,65 +17,18 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { toBracket } from './startgg/transform.js';
-import { entrantPlayers, summarisePlayer } from './startgg/players.js';
+import { gqlPolite } from './startgg/client.js';
+import { fetchBrackets, profiledEntrants } from './startgg/events.js';
+import { summarisePlayer } from './startgg/players.js';
 
-const API = 'https://api.start.gg/gql/alpha';
 const CONFIG = fileURLToPath(new URL('../src/data/startgg-events.json', import.meta.url));
 const BRACKETS_OUT = fileURLToPath(new URL('../src/data/brackets.startgg.json', import.meta.url));
 const PLAYERS_OUT = fileURLToPath(new URL('../src/data/players.startgg.json', import.meta.url));
-const REQUEST_TIMEOUT_MS = 15_000;
-const DELAY_BETWEEN_REQUESTS_MS = 900; // ~66 requests/min, inside start.gg's 80/min limit
-const SLUG_PATTERN = /^tournament\/[a-z0-9-]+\/event\/[a-z0-9-]+$/;
 const YEAR_S = 365 * 24 * 60 * 60;
 
 // start.gg caps each request at 1,000 returned objects, so every query is kept small.
-const SETS_PER_PAGE = 40; // bracket: final phase only (~12 objects/set)
 const PLAYER_SETS_PER_PAGE = 35; // record/H2H (~17 objects/set)
 const CHAR_SETS_PER_PAGE = 12; // characters (~44 objects/set with games)
-
-const EVENT_QUERY = `
-query EventInfo($slug: String!) {
-  event(slug: $slug) {
-    id
-    name
-    startAt
-    numEntrants
-    videogame { id }
-    tournament { name city countryCode }
-    standings(query: { page: 1, perPage: 8 }) {
-      nodes {
-        placement
-        entrant {
-          name
-          participants {
-            player { id gamerTag prefix }
-            user {
-              slug
-              location { country }
-              authorizations(types: [TWITTER, TWITCH]) { type externalUsername }
-            }
-          }
-        }
-      }
-    }
-    phases { id phaseOrder isExhibition }
-  }
-}`;
-
-const SETS_QUERY = `
-query FinalPhaseSets($slug: String!, $phaseId: ID!, $perPage: Int!) {
-  event(slug: $slug) {
-    sets(page: 1, perPage: $perPage, sortType: RECENT, filters: { phaseIds: [$phaseId] }) {
-      nodes {
-        id
-        round
-        fullRoundText
-        slots { entrant { name } standing { stats { score { value } } } }
-      }
-    }
-  }
-}`;
 
 const PLAYER_QUERY = `
 query PlayerData($id: ID!, $from: Timestamp!, $to: Timestamp!, $perPage: Int!) {
@@ -119,107 +74,27 @@ query PlayerCharacters($id: ID!, $from: Timestamp!, $perPage: Int!) {
   }
 }`;
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function gql(token, query, variables) {
-  const response = await fetch(API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const body = await response.json();
-  if (body.errors?.length) {
-    throw new Error(`start.gg error: ${body.errors.map((e) => e.message).join('; ')}`);
-  }
-  return body.data ?? {};
-}
-
-/** The top cut is the last non-exhibition phase of the event. */
-function finalPhaseId(phases) {
-  const real = (phases ?? []).filter((p) => p && !p.isExhibition);
-  if (!real.length) return null;
-  return real.reduce((a, b) => ((b.phaseOrder ?? 0) > (a.phaseOrder ?? 0) ? b : a)).id;
-}
-
-async function fetchEvent(token, slug) {
-  const { event } = await gql(token, EVENT_QUERY, { slug });
-  if (!event) return event;
-
-  const phaseId = finalPhaseId(event.phases);
-  if (!phaseId || !event.standings?.nodes?.length) return { ...event, sets: { nodes: [] } };
-
-  await sleep(DELAY_BETWEEN_REQUESTS_MS);
-  const data = await gql(token, SETS_QUERY, { slug, phaseId, perPage: SETS_PER_PAGE });
-  return { ...event, sets: data.event?.sets ?? { nodes: [] } };
-}
-
-/** Stage 1: brackets, plus the start.gg identities of every top-8 player. */
-async function fetchBrackets(token, config) {
-  const brackets = [];
-  const entrants = [];
-  const gameByVideogame = new Map();
-  for (const [i, entry] of config.entries()) {
-    if (!entry?.id || !SLUG_PATTERN.test(entry?.slug ?? '')) {
-      console.warn(`[start.gg] Skipping invalid config entry: ${JSON.stringify(entry)}`);
-      continue;
-    }
-    if (i > 0) await sleep(DELAY_BETWEEN_REQUESTS_MS);
-    try {
-      const event = await fetchEvent(token, entry.slug);
-      if (event?.videogame?.id && entry.game) {
-        gameByVideogame.set(String(event.videogame.id), entry.game);
-      }
-      entrants.push(...entrantPlayers(event, entry));
-      const bracket = toBracket(event, entry);
-      if (!bracket.placements.length) {
-        // Not started yet (e.g. a future qualifier): don't show an empty card.
-        console.log(`[start.gg] – ${entry.slug}: no standings yet, skipped`);
-        continue;
-      }
-      brackets.push(bracket);
-      console.log(`[start.gg] ✓ ${entry.slug}`);
-    } catch (err) {
-      console.warn(`[start.gg] ✗ ${entry.slug}: ${err.message}`);
-    }
-  }
-  return { brackets, entrants, gameByVideogame };
-}
-
-/** Stage 2: per-player data for everyone who has a profile on the site. */
+/** Stage 2: last-12-months data for everyone who has a profile on the site. */
 async function fetchPlayers(token, entrants, gameByVideogame) {
-  // Which players have profiles is decided by the same rules the site uses.
-  const { loadBuildData } = await import('../build/data.js');
-  const { buildPlayerIndex, notablePlayers } = await import('../src/lib/players.js');
-  const notable = notablePlayers(buildPlayerIndex(loadBuildData()));
-  const notableKeys = new Set(notable.map((p) => p.key));
-
-  // One start.gg identity per profiled player (first seen wins).
-  const byKey = new Map();
-  for (const e of entrants) {
-    if (notableKeys.has(e.key) && !byKey.has(e.key)) byKey.set(e.key, e);
-  }
-
+  const { players: profiled, notableKeys } = await profiledEntrants(entrants);
   const now = Math.floor(Date.now() / 1000);
   const from = now - YEAR_S;
   const players = [];
   const errors = [];
-  for (const e of byKey.values()) {
+  for (const e of profiled) {
     try {
-      await sleep(DELAY_BETWEEN_REQUESTS_MS);
-      const main = await gql(token, PLAYER_QUERY, {
-        id: e.playerId,
-        from,
-        to: now,
-        perPage: PLAYER_SETS_PER_PAGE,
-      });
-      await sleep(DELAY_BETWEEN_REQUESTS_MS);
-      const chars = await gql(token, CHARS_QUERY, {
-        id: e.playerId,
-        from,
-        perPage: CHAR_SETS_PER_PAGE,
-      });
+      const main = await gqlPolite(
+        token,
+        PLAYER_QUERY,
+        { id: e.playerId, from, to: now, perPage: PLAYER_SETS_PER_PAGE },
+        { retries: 1 },
+      );
+      const chars = await gqlPolite(
+        token,
+        CHARS_QUERY,
+        { id: e.playerId, from, perPage: CHAR_SETS_PER_PAGE },
+        { retries: 1 },
+      );
       const summary = summarisePlayer({
         playerId: e.playerId,
         standings: main.player?.recentStandings ?? [],
