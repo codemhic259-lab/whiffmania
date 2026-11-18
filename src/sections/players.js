@@ -3,6 +3,7 @@ import { formatDateTime, formatNumber } from '../lib/format.js';
 import { notablePlayers } from '../lib/players.js';
 import { gameData } from './game-tag.js';
 import { flag } from './player-link.js';
+import { playerSocials } from './player-startgg.js';
 
 const gameById = (games, id) => games.find((g) => g.id === id);
 
@@ -103,7 +104,10 @@ export function renderPlayerProfile(container, p, { games = [] } = {}) {
           stat('Titles', p.titles.length || '0'),
           stat('Top-8 finishes', p.placements.length || '0'),
           stat('Sets on record', p.matches.length || undefined),
+          p.startgg?.record &&
+            stat('Sets (12 months)', `${p.startgg.record.wins}–${p.startgg.record.losses}`),
         ),
+        playerSocials(p),
       ),
     ),
   );

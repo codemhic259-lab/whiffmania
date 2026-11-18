@@ -26,6 +26,8 @@ export const prepare = {
   faq: (raw) => raw,
   /** Curated player details (aliases, licensed photos); the index itself is derived. */
   players: (raw) => raw ?? [],
+  /** Per-player start.gg data (results, record, head-to-head, characters, socials). */
+  playersStartgg: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
 
   /**
    * start.gg brackets override hand-written ones with the same id; the merged list is

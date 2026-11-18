@@ -147,6 +147,13 @@ export function buildPlayerIndex(data) {
     r.quotes.push(iv);
   }
 
+  // start.gg profile data (fetched at build time for profiled players)
+  const startgg = new Map();
+  for (const sg of data.playersStartgg ?? []) {
+    const key = canonical(sg?.key || sg?.name);
+    if (key && !startgg.has(key)) startgg.set(key, sg);
+  }
+
   // Finalise: display name, team, slug, characters, notability
   const list = [];
   const usedSlugs = new Set();
@@ -165,13 +172,15 @@ export function buildPlayerIndex(data) {
     r.matches.sort((a, b) => String(b.playedOn).localeCompare(String(a.playedOn)));
     const titles = r.placements.filter((p) => p.place === '1');
 
+    const sg = startgg.get(r.key);
     const player = {
       key: r.key,
       slug,
       name,
       aliases: [...r.spellings.keys()].filter((s) => s !== name),
       team,
-      country: c?.country ?? null,
+      // Curated (sourced) country first; start.gg profile country as a fallback.
+      country: c?.country ?? sg?.country ?? null,
       photo: c?.photo ?? null,
       games: [...r.games].filter(Boolean),
       characters: [...r.characters.entries()].sort((a, b) => b[1] - a[1]).map(([ch]) => ch),
@@ -181,6 +190,17 @@ export function buildPlayerIndex(data) {
       matches: r.matches,
       quotes: r.quotes,
       news: [],
+      startgg: sg
+        ? {
+            profileUrl: sg.profileUrl ?? null,
+            since: sg.since ?? null,
+            socials: sg.socials ?? [],
+            recentResults: sg.recentResults ?? [],
+            record: sg.record ?? null,
+            h2h: sg.h2h ?? [],
+            characters: sg.characters ?? [],
+          }
+        : null,
     };
     // Notable = enough real content for a useful page (curated details alone are not enough).
     player.notable =
@@ -235,6 +255,7 @@ export const PLAYER_NEEDS = [
   'interviews',
   'news',
   'players',
+  'playersStartgg',
 ];
 
 export const notablePlayers = (index) => index.list.filter((p) => p.notable);

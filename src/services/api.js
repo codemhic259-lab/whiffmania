@@ -32,6 +32,7 @@ const LOADERS = {
   interviews: () => json(() => import('../data/interviews.json')),
   faq: () => json(() => import('../data/faq.json')),
   players: () => json(() => import('../data/players.json')),
+  playersStartgg: () => json(() => import('../data/players.startgg.json')),
   brackets: async () => ({
     generated: await json(() => import('../data/brackets.startgg.json')),
     manual: await json(() => import('../data/brackets.json')),

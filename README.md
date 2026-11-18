@@ -118,6 +118,23 @@ Netlify runs the fetch before every build, so redeploying refreshes results. Wit
 token the step is skipped and the build still succeeds. The token is only ever read from
 the environment and sent to `api.start.gg`; it never reaches the browser.
 
+### Player data
+
+The same script then fetches start.gg data for every player who has a profile page
+(matched by the start.gg identity seen in the tracked events' top 8s) and writes
+`src/data/players.startgg.json`:
+
+- every singles result from the last 12 months in a game we cover, with start.gg links
+- set record and win rate (DQs and forfeits excluded)
+- head-to-head against other profiled players
+- characters played (from games with characters reported)
+- country and connected X / Twitch accounts from their start.gg profile
+
+A curated, sourced country in `players.json` always wins over the start.gg one. Netlify
+runs `npm run flags` after the fetch, so new countries get their flag. Transforms live in
+`scripts/startgg/players.js` (pure, unit-tested); each player is fetched separately, so one
+failure never blocks the rest, and failures are listed under `errors` in the output.
+
 ## Installable & offline
 
 The site is a PWA: `public/manifest.webmanifest` plus a service worker (`public/sw.js`)

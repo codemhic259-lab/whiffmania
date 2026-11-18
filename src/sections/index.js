@@ -22,6 +22,7 @@ import {
   renderPlayersDirectory,
 } from './players.js';
 import { PLAYER_NEEDS, buildPlayerIndex } from '../lib/players.js';
+import { renderPlayerForm, renderPlayerRecentResults } from './player-startgg.js';
 import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './chart-sections.js';
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
@@ -110,6 +111,14 @@ export const SECTIONS = {
   'player-results': {
     needs: () => PLAYER_NEEDS,
     render: (el, d, o) => renderPlayerResults(el, d.player, o),
+  },
+  'player-form': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayerForm(el, d.player, o),
+  },
+  'player-recent': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayerRecentResults(el, d.player, o),
   },
   'player-matches': {
     needs: () => PLAYER_NEEDS,

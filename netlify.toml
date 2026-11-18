@@ -1,7 +1,7 @@
 # Netlify build settings. Security/caching headers live in public/_headers.
 [build]
-  # fetch:startgg is a no-op unless STARTGG_TOKEN is set in Netlify's environment settings.
-  command = "npm run fetch:startgg && npm run build"
+  # fetch:startgg (then flags for any new player countries) is a no-op unless STARTGG_TOKEN is set in Netlify's environment settings.
+  command = "npm run fetch:startgg && npm run flags && npm run build"
   publish = "dist"
 
 [build.environment]
