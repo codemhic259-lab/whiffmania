@@ -5,6 +5,8 @@ events, results, brackets and player interviews for **Tekken 8**, **Street Fight
 **Fatal Fury: City of the Wolves** and **Guilty Gear -Strive-**. See [prd.md](prd.md) for
 the product requirements.
 
+**Live site:** <https://lighthearted-pixie-a3212e.netlify.app> · **Repo:**
+
 > Content is **real and sourced** (2026 season, as of November 2026). Every story,
 > result, quote and standing links to its original source.
 
