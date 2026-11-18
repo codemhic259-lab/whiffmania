@@ -182,13 +182,12 @@ export function buildPlayerIndex(data) {
       quotes: r.quotes,
       news: [],
     };
-    // Notable = enough real content for a useful page.
+    // Notable = enough real content for a useful page (curated details alone are not enough).
     player.notable =
       player.rankings.length > 0 ||
       titles.length > 0 ||
       player.quotes.length > 0 ||
-      player.placements.length >= 2 ||
-      Boolean(c);
+      player.placements.length >= 2;
     player.score =
       player.rankings.reduce((n, x) => n + 100 - x.rank, 0) +
       titles.length * 40 +

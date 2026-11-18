@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "name": "Arslan Ash",
+    "photo": {
+      "src": "/players/photos/arslan-ash.jpg",
+      "alt": "Arslan Ash, smiling, in a dark t-shirt",
+      "width": 320,
+      "height": 320,
+      "credit": "Consulate General of the United States, Lahore (cropped)",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arsalan_Ash_and_Stetson_Sanders_(2)_(cropped).jpg"
+    }
+  },
+  {
+    "name": "Punk",
+    "photo": {
+      "src": "/players/photos/punk.jpg",
+      "alt": "Punk at SoCal Regionals 2018",
+      "width": 320,
+      "height": 320,
+      "credit": "Echo Fox (cropped)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punk_at_SoCal_Regionals_2018.jpg"
+    }
+  },
+  {
+    "name": "Tokido",
+    "photo": {
+      "src": "/players/photos/tokido.jpg",
+      "alt": "Tokido at Combo Breaker 2018",
+      "width": 320,
+      "height": 320,
+      "credit": "Echo Fox (cropped)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokido_at_Combo_Breaker_2018_(2).jpg"
+    }
+  }
+]
