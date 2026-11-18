@@ -15,6 +15,14 @@ export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 /** True for start.gg's "query too complex / too many objects" errors. */
 export const isComplexityError = (err) => /complexity|1000 objects|too many/i.test(err?.message);
 
+/**
+ * Worth retrying: network failures, timeouts, rate limits and server errors. A GraphQL
+ * validation error (bad argument, unknown field) fails the same way every time.
+ */
+export const isRetryable = (err) =>
+  !String(err?.message).startsWith('start.gg error') ||
+  /rate limit|too many requests|timeout|internal/i.test(err.message);
+
 export async function gql(token, query, variables) {
   const response = await fetch(API, {
     method: 'POST',
@@ -40,7 +48,7 @@ export async function gqlPolite(token, query, variables, { retries = 4 } = {}) {
     try {
       return await gql(token, query, variables);
     } catch (err) {
-      if (isComplexityError(err) || attempt >= retries) throw err;
+      if (isComplexityError(err) || !isRetryable(err) || attempt >= retries) throw err;
       const wait = /429|rate limit/i.test(err.message) ? 60_000 : 5_000 * (attempt + 1);
       console.warn(`[start.gg] ${err.message}; retrying in ${wait / 1000}s`);
       await sleep(wait);
