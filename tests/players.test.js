@@ -126,3 +126,46 @@ describe('player pages', () => {
     expect(out).toContain('href="/players/farzeen/"');
   });
 });
+
+describe('countries and flags', () => {
+  it('every country is an ISO code with a source and a synced flag file', () => {
+    for (const c of curated.filter((x) => x.country)) {
+      expect(c.country, c.name).toMatch(/^[A-Z]{2}$/);
+      expect(safeUrl(c.countrySource), c.name).not.toBeNull();
+      expect(
+        () => readFileSync(`public/flags/${c.country.toLowerCase()}.svg`),
+        c.name,
+      ).not.toThrow();
+    }
+  });
+
+  it('shows flags next to player names and a named flag on profiles', async () => {
+    const page = PAGES.find((p) => p.kind === 'player' && p.player.slug === 'farzeen');
+    const template = PAGES.find((p) => p.kind === 'player-template');
+    const html = transformPage(
+      transformPage(readFileSync(template.file, 'utf8'), template, SITE),
+      page,
+      SITE,
+    );
+    const out = await prerenderPage(html, page, SITE, data);
+    expect(out).toContain('src="/flags/pk.svg"');
+    expect(out).toContain('class="flag-name">Pakistan<');
+  });
+});
+
+describe('charts', () => {
+  it('renders the points race chart with cutoffs on game hubs, without inline styles', async () => {
+    const page = PAGES.find((p) => p.id === 'game-tekken-8');
+    const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
+    const out = await prerenderPage(html, page, SITE, data);
+    // The page also has the top-8 chart; count only the points race chart.
+    const pointsChart = out.split('Most top-8 finishes')[0];
+    expect((pointsChart.match(/class="bar-row/g) ?? []).length).toBe(20);
+    expect(out).toContain('Most top-8 finishes');
+    expect(out).toContain('Top 4 · Final Bracket spots');
+    // Ranks 17–20 sit outside the top-16 cutoff and are greyed out.
+    expect((pointsChart.match(/class="bar-row is-muted"/g) ?? []).length).toBe(4);
+    expect(pointsChart).toContain('Top 16 · Global Leaderboard Finals spots');
+    expect(out).not.toMatch(/\sstyle="/);
+  });
+});

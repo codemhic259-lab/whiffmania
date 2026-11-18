@@ -2,6 +2,7 @@ import { h, mount, emptyState } from '../lib/dom.js';
 import { formatDate, formatNumber, toDate } from '../lib/format.js';
 import { isForGame, scopeToGame } from '../services/prepare.js';
 import { renderPodium, renderRankings } from './rankings.js';
+import { renderPointsChart } from './chart-sections.js';
 
 const ALL = 'all';
 const GAME_ITEM = '[data-game]:not([data-game-filter-ignore])';
@@ -98,8 +99,10 @@ export function renderCircuits(container, data, { limit, players } = {}) {
     ranked.map((g) => {
       const scoped = scopeToGame(data, g.id);
       const podium = h('div');
+      const chart = h('div', { class: 'circuit-chart' });
       const table = h('div');
       renderPodium(podium, scoped.rankings, { players });
+      renderPointsChart(chart, scoped.rankings, { players, limit: 20 });
       renderRankings(table, scoped.rankings, { limit, from: 3, players });
       return h(
         'section',
@@ -121,6 +124,7 @@ export function renderCircuits(container, data, { limit, players } = {}) {
           ),
         ),
         podium,
+        chart,
         table,
       );
     }),

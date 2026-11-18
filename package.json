@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run lint && npm run format:check && npm test && npm run build",
-    "fetch:startgg": "node --env-file-if-exists=.env scripts/fetch-startgg.mjs"
+    "fetch:startgg": "node --env-file-if-exists=.env scripts/fetch-startgg.mjs",
+    "flags": "node scripts/sync-flags.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",
+    "flag-icons": "^7.6.0",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",

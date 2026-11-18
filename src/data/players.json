@@ -9,7 +9,9 @@
       "credit": "Consulate General of the United States, Lahore (cropped)",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arsalan_Ash_and_Stetson_Sanders_(2)_(cropped).jpg"
-    }
+    },
+    "country": "PK",
+    "countrySource": "https://en.wikipedia.org/wiki/Arslan_Ash"
   },
   {
     "name": "Punk",
@@ -22,7 +24,9 @@
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punk_at_SoCal_Regionals_2018.jpg"
-    }
+    },
+    "country": "US",
+    "countrySource": "https://en.wikipedia.org/wiki/Punk_(gamer)"
   },
   {
     "name": "Tokido",
@@ -35,6 +39,133 @@
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokido_at_Combo_Breaker_2018_(2).jpg"
-    }
+    },
+    "country": "JP",
+    "countrySource": "https://en.wikipedia.org/wiki/Tokido"
+  },
+  {
+    "name": "Farzeen",
+    "country": "PK",
+    "countrySource": "https://liquipedia.net/fighters/Tekken_World_Tour/2026/Points"
+  },
+  {
+    "name": "Mulgold",
+    "country": "KR",
+    "countrySource": "https://liquipedia.net/fighters/Tekken_World_Tour/2026/Points"
+  },
+  {
+    "name": "Atif",
+    "country": "PK",
+    "countrySource": "https://en.wikipedia.org/wiki/Atif_Butt_(gamer)"
+  },
+  {
+    "name": "Rangchu",
+    "country": "KR",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "LowHigh",
+    "country": "KR",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "JeonDDing",
+    "country": "KR",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Meo-IL",
+    "country": "KR",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Qasim Meer",
+    "country": "PK",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "NOBI",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Ninjakilla_212",
+    "country": "US",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "MenaRD",
+    "country": "DO",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Kilzyou",
+    "country": "FR",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Craime",
+    "country": "CL",
+    "countrySource": "https://esportsworldcup.com/en/news/sf6-at-ewc26-champion"
+  },
+  {
+    "name": "Dogura",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Tantanmen",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Verix",
+    "country": "SN",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "NitroNY",
+    "country": "US",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Cheryo",
+    "country": "US",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Kshuewhatdamoo",
+    "country": "US",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Jiro",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "T Y",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "xiaohai",
+    "country": "CN",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "mi2ha4",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Fenritti",
+    "country": "JP",
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+  },
+  {
+    "name": "Martinski",
+    "country": "PH",
+    "countrySource": "https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/"
   }
 ]

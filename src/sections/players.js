@@ -2,6 +2,7 @@ import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDateTime, formatNumber } from '../lib/format.js';
 import { notablePlayers } from '../lib/players.js';
 import { gameData } from './game-tag.js';
+import { flag } from './player-link.js';
 
 const gameById = (games, id) => games.find((g) => g.id === id);
 
@@ -84,7 +85,7 @@ export function renderPlayerProfile(container, p, { games = [] } = {}) {
             );
           }),
           p.team && h('span', { class: 'tag tag-muted' }, p.team),
-          p.country && h('span', { class: 'tag tag-muted' }, p.country),
+          p.country && flag(p.country, { showName: true }),
         ),
         p.aliases.length > 0 &&
           h('p', { class: 'muted small' }, `Also listed as ${p.aliases.join(', ')}`),
@@ -226,6 +227,7 @@ export function renderPlayersDirectory(container, index, { games = [], limit } =
             h(
               'h3',
               { class: 'player-card-name' },
+              p.country && flag(p.country),
               h('a', { href: `/players/${p.slug}/`, class: 'stretched-link' }, p.name),
             ),
             h(

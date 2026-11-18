@@ -54,6 +54,12 @@ Optional details go in `src/data/players.json`:
 ]
 ```
 
+**Countries and flags:** add `"country": "PK"` (ISO 3166-1 alpha-2) and a
+`"countrySource"` link to the player's entry, then run `npm run flags` to copy that flag
+(from the MIT-licensed `flag-icons` package) into `public/flags/`. Flags appear next to the
+player's name everywhere. Only add a country a source states; skip players whose sources
+disagree.
+
 **Photos must be legally usable:** an open license (e.g. Creative Commons, credited as the
 license requires) or written permission from the photographer/player. Save the file in
 `public/players/photos/`. The tests reject photos without a credit, license and source,

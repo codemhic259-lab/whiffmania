@@ -22,6 +22,7 @@ import {
   renderPlayersDirectory,
 } from './players.js';
 import { PLAYER_NEEDS, buildPlayerIndex } from '../lib/players.js';
+import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './chart-sections.js';
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
 import { scopeToGame } from '../services/prepare.js';
@@ -77,6 +78,20 @@ export const SECTIONS = {
   brackets: {
     needs: () => ['games', 'brackets'],
     render: (el, d, o) => renderBrackets(el, d.brackets, o),
+  },
+
+  // Charts
+  'points-chart': {
+    needs: () => ['rankings'],
+    render: withRankings((el, d, o) => renderPointsChart(el, d.rankings, o)),
+  },
+  'top8-chart': {
+    needs: () => ['brackets'],
+    render: (el, d, o) => renderTop8Chart(el, d.brackets, o),
+  },
+  'player-timeline': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d) => renderPlayerTimeline(el, d.player),
   },
 
   // Players

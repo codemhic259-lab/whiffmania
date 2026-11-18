@@ -6,6 +6,7 @@
 import { SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
+import { countryName } from '../src/sections/player-link.js';
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -98,7 +99,7 @@ export function personNode(p, base, games = []) {
     url: `${base}/players/${p.slug}/`,
     image: p.photo?.src ? `${base}${p.photo.src}` : undefined,
     memberOf: p.team ? { '@type': 'SportsTeam', name: p.team } : undefined,
-    nationality: p.country ?? undefined,
+    nationality: p.country ? { '@type': 'Country', name: countryName(p.country) } : undefined,
     knowsAbout: p.games.map(gameName).filter(Boolean),
     award: p.titles.length ? p.titles.map((t) => `Champion, ${t.event}`) : undefined,
     description: p.rankings[0]
