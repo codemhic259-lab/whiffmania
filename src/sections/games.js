@@ -87,7 +87,7 @@ export function renderGameCards(container, data) {
 }
 
 /** Rankings page: each circuit's podium and table, one block per game. */
-export function renderCircuits(container, data, { limit } = {}) {
+export function renderCircuits(container, data, { limit, players } = {}) {
   const ranked = (data.games ?? []).filter((g) => data.rankings?.[g.id]?.standings?.length);
   if (!ranked.length) {
     mount(container, emptyState('No points races are published yet.'));
@@ -99,8 +99,8 @@ export function renderCircuits(container, data, { limit } = {}) {
       const scoped = scopeToGame(data, g.id);
       const podium = h('div');
       const table = h('div');
-      renderPodium(podium, scoped.rankings);
-      renderRankings(table, scoped.rankings, { limit, from: 3 });
+      renderPodium(podium, scoped.rankings, { players });
+      renderRankings(table, scoped.rankings, { limit, from: 3, players });
       return h(
         'section',
         { class: 'circuit', id: `circuit-${g.id}`, 'aria-labelledby': `circuit-title-${g.id}` },

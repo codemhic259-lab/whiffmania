@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="player">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">Player profile</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <p class="lede" data-section="summary"></p>
+          <div data-section="player-profile"></div>
+        </div>
+      </header>
+
+      <section class="section section-tight" aria-labelledby="standings-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="standings-title">Points races</h2>
+          </header>
+          <div data-section="player-standings" data-hide-empty></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="results-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="results-title">Tournament results</h2>
+            <a class="section-link" href="/brackets/"
+              >All brackets <span aria-hidden="true">→</span></a
+            >
+          </header>
+          <div data-section="player-results" data-hide-empty></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="matches-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="matches-title">Sets</h2>
+          </header>
+          <div data-section="player-matches" data-hide-empty></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="quotes-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="quotes-title">In their words</h2>
+          </header>
+          <div data-section="player-quotes" data-hide-empty></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="news-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="news-title">In the news</h2>
+          </header>
+          <div data-section="player-news" data-limit="6" data-hide-empty></div>
+        </div>
+      </section>
+
+      <div class="container">
+        <p class="source-line">
+          Every fact on this page links to its source. Spotted a mistake, or have a photo we can use
+          with permission?
+          <a class="text-link" href="/about/#corrections">Let us know</a>.
+        </p>
+      </div>
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

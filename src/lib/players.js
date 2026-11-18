@@ -1,0 +1,247 @@
+/**
+ * Player index derived from the site's data.
+ *
+ * Players are not a hand-maintained list: anyone appearing in a points race, bracket,
+ * match, interview or news story is collected here, with different spellings of the
+ * same name merged ("ATIF", "Atif" and start.gg's "Falcons | ATIF" are one player).
+ * Optional curated details (aliases, licensed photos) come from src/data/players.json.
+ *
+ * Pure functions (no DOM), shared by the browser and the build.
+ */
+
+/** Identity key: case-, accent-, space- and punctuation-insensitive. */
+export const playerKey = (name) =>
+  String(name ?? '')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
+/** URL slug for a display name ("M. Zubair" → "m-zubair"). */
+export const slugify = (name) =>
+  String(name ?? '')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const isForGame = (item, id) => [].concat(item?.game ?? []).includes(id);
+const firstGame = (item) => [].concat(item?.game ?? [])[0];
+
+/** Where a spelling came from; higher = more trusted for the display name. */
+const SPELLING_WEIGHT = { curated: 100, rankings: 50, interview: 40, match: 30, bracket: 20 };
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Build the player index.
+ * @param {{ games?: Array, rankings?: Record<string, any>, brackets?: Array, matches?: Array,
+ *   interviews?: Array, news?: Array, players?: Array }} data  site-wide (unscoped) datasets
+ * @returns {{ list: Array, byKey: Map<string, any>, bySlug: Map<string, any>, find: (name: string) => any }}
+ */
+export function buildPlayerIndex(data) {
+  const curated = data.players ?? [];
+  const aliasToKey = new Map();
+  for (const c of curated) {
+    const key = playerKey(c.name);
+    aliasToKey.set(key, key);
+    for (const a of c.aliases ?? []) aliasToKey.set(playerKey(a), key);
+  }
+  const canonical = (name) => {
+    const k = playerKey(name);
+    return k ? (aliasToKey.get(k) ?? k) : null;
+  };
+
+  const records = new Map();
+  const get = (name, source) => {
+    const key = canonical(name);
+    if (!key) return null;
+    if (!records.has(key)) {
+      records.set(key, {
+        key,
+        spellings: new Map(),
+        teams: [],
+        games: new Set(),
+        characters: new Map(),
+        rankings: [],
+        placements: [],
+        matches: [],
+        quotes: [],
+        news: [],
+      });
+    }
+    const r = records.get(key);
+    const clean = String(name).trim();
+    r.spellings.set(clean, (r.spellings.get(clean) ?? 0) + (SPELLING_WEIGHT[source] ?? 1));
+    return r;
+  };
+  const addChars = (r, chars) => {
+    for (const c of chars ?? []) r.characters.set(c, (r.characters.get(c) ?? 0) + 1);
+  };
+
+  for (const c of curated) get(c.name, 'curated');
+
+  // Points races
+  for (const [gameId, board] of Object.entries(data.rankings ?? {})) {
+    for (const s of board?.standings ?? []) {
+      const r = get(s.player, 'rankings');
+      if (!r) continue;
+      r.games.add(gameId);
+      if (s.team) r.teams.push({ team: s.team, at: board.asOf ?? '' });
+      r.rankings.push({
+        game: gameId,
+        title: board.title,
+        rank: s.rank,
+        points: s.points,
+        asOf: board.asOf,
+        source: board.source,
+      });
+    }
+  }
+
+  // Bracket placements and champions
+  for (const b of data.brackets ?? []) {
+    const gameId = firstGame(b);
+    for (const p of b.placements ?? []) {
+      const r = get(p.player, 'bracket');
+      if (!r) continue;
+      r.games.add(gameId);
+      if (p.team) r.teams.push({ team: p.team, at: b.sortDate ?? '' });
+      addChars(r, p.characters);
+      r.placements.push({
+        game: gameId,
+        bracketId: b.id,
+        event: b.event,
+        place: p.place,
+        characters: p.characters ?? [],
+        team: p.team ?? null,
+        dateLabel: b.dateLabel,
+        sortDate: b.sortDate ?? '',
+        source: b.source,
+      });
+    }
+  }
+
+  // Match results
+  for (const m of data.matches ?? []) {
+    const gameId = firstGame(m);
+    for (const [me, them] of [
+      [m.p1, m.p2],
+      [m.p2, m.p1],
+    ]) {
+      const r = get(me.name, 'match');
+      if (!r) continue;
+      r.games.add(gameId);
+      if (me.team) r.teams.push({ team: me.team, at: m.playedOn ?? '' });
+      addChars(r, me.characters);
+      r.matches.push({ ...m, won: me.score > them.score, opponent: them.name });
+    }
+  }
+
+  // Interviews
+  for (const iv of data.interviews ?? []) {
+    const r = get(iv.player, 'interview');
+    if (!r) continue;
+    r.games.add(firstGame(iv));
+    r.quotes.push(iv);
+  }
+
+  // Finalise: display name, team, slug, characters, notability
+  const list = [];
+  const usedSlugs = new Set();
+  for (const r of records.values()) {
+    const c = curated.find((x) => playerKey(x.name) === r.key);
+    const name = c?.name ?? [...r.spellings.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const team =
+      c?.team ??
+      [...r.teams].sort((a, b) => String(b.at).localeCompare(String(a.at)))[0]?.team ??
+      null;
+    let slug = c?.slug ?? (slugify(name) || `player-${r.key}`);
+    if (usedSlugs.has(slug)) slug = `${slug}-${[...r.games][0] ?? 'fgc'}`;
+    usedSlugs.add(slug);
+
+    r.placements.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+    r.matches.sort((a, b) => String(b.playedOn).localeCompare(String(a.playedOn)));
+    const titles = r.placements.filter((p) => p.place === '1');
+
+    const player = {
+      key: r.key,
+      slug,
+      name,
+      aliases: [...r.spellings.keys()].filter((s) => s !== name),
+      team,
+      country: c?.country ?? null,
+      photo: c?.photo ?? null,
+      games: [...r.games].filter(Boolean),
+      characters: [...r.characters.entries()].sort((a, b) => b[1] - a[1]).map(([ch]) => ch),
+      rankings: r.rankings.sort((a, b) => a.rank - b.rank),
+      placements: r.placements,
+      titles,
+      matches: r.matches,
+      quotes: r.quotes,
+      news: [],
+    };
+    // Notable = enough real content for a useful page.
+    player.notable =
+      player.rankings.length > 0 ||
+      titles.length > 0 ||
+      player.quotes.length > 0 ||
+      player.placements.length >= 2 ||
+      Boolean(c);
+    player.score =
+      player.rankings.reduce((n, x) => n + 100 - x.rank, 0) +
+      titles.length * 40 +
+      player.placements.length * 5 +
+      player.quotes.length * 10;
+    list.push(player);
+  }
+
+  // News that names the player (whole-word match on names of 4+ characters).
+  for (const p of list) {
+    const names = [p.name, ...p.aliases].filter((n) => n.length >= 4);
+    if (!names.length) continue;
+    const re = new RegExp(
+      `(^|[^\\p{L}\\p{N}])(${names.map(escapeRe).join('|')})(?=$|[^\\p{L}\\p{N}])`,
+      'u',
+    );
+    p.news = (data.news ?? []).filter((a) => re.test(`${a.title} ${a.summary}`));
+  }
+
+  list.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  const byKey = new Map(list.map((p) => [p.key, p]));
+  const bySlug = new Map(list.map((p) => [p.slug, p]));
+  return {
+    list,
+    byKey,
+    bySlug,
+    /** Look up a player by any spelling (including start.gg team-tagged names). */
+    find: (name) =>
+      byKey.get(
+        canonical(
+          String(name ?? '')
+            .split('|')
+            .pop(),
+        ),
+      ) ?? null,
+  };
+}
+
+/** Datasets the player index is built from. */
+export const PLAYER_NEEDS = [
+  'games',
+  'rankings',
+  'brackets',
+  'matches',
+  'interviews',
+  'news',
+  'players',
+];
+
+export const notablePlayers = (index) => index.list.filter((p) => p.notable);
+
+/** Players of one game (for game-scoped lists). */
+export const playersForGame = (index, gameId) =>
+  notablePlayers(index).filter((p) => p.games.includes(gameId));
+
+export { isForGame };

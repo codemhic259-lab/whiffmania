@@ -1,6 +1,7 @@
 import { loadBuildData } from './data.js';
 import { indexablePages, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { faqFor, summaryFor } from '../src/lib/content.js';
+import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 
 /**
  * Generates crawler and AI-discovery files from the content at build time:
@@ -152,6 +153,19 @@ ${leaderboards}
 ## Upcoming
 
 ${upcoming.map((s) => `- ${s.name} (${gameName(s)}): ${s.startsAt.slice(0, 10)}, ${s.city}${s.detail ? ` (${s.detail})` : ''}`).join('\n')}
+
+## Players
+
+${notablePlayers(buildPlayerIndex(data))
+  .slice(0, 30)
+  .map((p) => {
+    const r = p.rankings[0];
+    const fact = r
+      ? `#${r.rank} ${r.title} (${r.points} pts)`
+      : `${p.titles.length} titles, ${p.placements.length} top-8s`;
+    return `- [${p.name}](${siteUrl}/players/${p.slug}/)${p.team ? ` (${p.team})` : ''}: ${fact}`;
+  })
+  .join('\n')}
 
 ## Recent champions
 

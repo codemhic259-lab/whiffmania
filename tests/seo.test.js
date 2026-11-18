@@ -20,7 +20,10 @@ describe('page registry', () => {
     for (const key of ['id', 'path', 'file']) {
       expect(new Set(PAGES.map((p) => p[key])).size).toBe(PAGES.length);
     }
-    for (const p of PAGES) expect(() => readFileSync(p.file, 'utf8')).not.toThrow();
+    // Player profiles are generated from players/_profile/ at build time.
+    for (const p of PAGES.filter((x) => !x.virtual)) {
+      expect(() => readFileSync(p.file, 'utf8')).not.toThrow();
+    }
   });
 
   it('keeps titles and descriptions within search-friendly lengths', () => {

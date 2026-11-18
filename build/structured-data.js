@@ -3,8 +3,9 @@
  * for answer/generative engines). Built from the same data and FAQ text that is visible
  * on the page.
  */
-import { SITE_DESCRIPTION, SITE_NAME, pageById } from './pages.js';
-import { crumbName } from './html.js';
+import { SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { crumbTrail } from './html.js';
+import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -86,7 +87,40 @@ export const videoGame = (g) => ({
   publisher: { '@type': 'Organization', name: g.publisher },
 });
 
-function mainEntityFor(page, data) {
+/** schema.org Person for a player profile, from verified data only. */
+export function personNode(p, base, games = []) {
+  const gameName = (id) => games.find((g) => g.id === id)?.name;
+  return clean({
+    '@type': 'Person',
+    '@id': `${base}/players/${p.slug}/#person`,
+    name: p.name,
+    alternateName: p.aliases.length ? p.aliases : undefined,
+    url: `${base}/players/${p.slug}/`,
+    image: p.photo?.src ? `${base}${p.photo.src}` : undefined,
+    memberOf: p.team ? { '@type': 'SportsTeam', name: p.team } : undefined,
+    nationality: p.country ?? undefined,
+    knowsAbout: p.games.map(gameName).filter(Boolean),
+    award: p.titles.length ? p.titles.map((t) => `Champion, ${t.event}`) : undefined,
+    description: p.rankings[0]
+      ? `#${p.rankings[0].rank} in the ${p.rankings[0].title} (${p.rankings[0].points} points)`
+      : undefined,
+  });
+}
+
+function mainEntityFor(page, data, base = '') {
+  if (page.kind === 'player') return personNode(page.player, base, data.games);
+  if (page.id === 'players') {
+    return {
+      '@type': 'ItemList',
+      name: 'Fighting game player profiles',
+      itemListElement: notablePlayers(buildPlayerIndex(data)).map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${base}/players/${p.slug}/`,
+        name: p.name,
+      })),
+    };
+  }
   if (page.kind === 'game') {
     const r = data.rankings?.[page.game.id];
     return r?.standings?.length
@@ -221,7 +255,7 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og-image.png` },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
     about: page.kind === 'game' ? videoGame(page.game) : undefined,
-    mainEntity: page.id === 'about' ? { '@id': org['@id'] } : mainEntityFor(page, data),
+    mainEntity: page.id === 'about' ? { '@id': org['@id'] } : mainEntityFor(page, data, base),
   });
   graph.push(webPage);
 
@@ -230,8 +264,12 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: crumbName(pageById('home')), item: `${base}/` },
-        { '@type': 'ListItem', position: 2, name: crumbName(page), item: pageUrl },
+        ...crumbTrail(page).map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.name,
+          item: `${base}${c.path}`,
+        })),
       ],
     });
   }

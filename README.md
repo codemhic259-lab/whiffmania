@@ -24,6 +24,41 @@ the product requirements.
 
 The tests fail if a game has no page or any content references an unknown game.
 
+## Player pages
+
+Profiles at `/players/<slug>/` are **generated automatically** from the data
+(`src/lib/players.js`): everyone in a points race, every champion, everyone quoted, and
+anyone with 2+ top-8 finishes. Spellings are merged ("ATIF", "Atif", "Falcons | ATIF"),
+and player names across the site link to their profiles. All pages are rendered from
+`players/_profile/index.html` by `build/player-pages.js`.
+
+Optional details go in `src/data/players.json`:
+
+```json
+[
+  {
+    "name": "Atif",
+    "aliases": ["Atif Butt"],
+    "country": "Pakistan",
+    "photo": {
+      "src": "/players/photos/atif.jpg",
+      "alt": "Atif at Evo 2026",
+      "width": 640,
+      "height": 640,
+      "credit": "Photographer Name",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Example.jpg"
+    }
+  }
+]
+```
+
+**Photos must be legally usable:** an open license (e.g. Creative Commons, credited as the
+license requires) or written permission from the photographer/player. Save the file in
+`public/players/photos/`. The tests reject photos without a credit, license and source,
+and the page always shows the credit. Without a photo, profiles show an initials badge.
+
 ## Stack
 
 - Plain HTML + modern CSS + vanilla ES modules (no runtime framework)

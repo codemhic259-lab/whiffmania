@@ -1,6 +1,7 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDate } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
+import { playerName } from './player-link.js';
 
 /**
  * Interview cards. All quotes are rendered in the page (so they are readable by search
@@ -11,7 +12,7 @@ import { gameData, gameTag } from './game-tag.js';
 export function renderInterviews(
   container,
   interviews,
-  { limit, root = document, games = [] } = {},
+  { limit, root = document, games = [], players } = {},
 ) {
   const shown = interviews.slice(0, limit ?? Infinity);
   if (!shown.length) {
@@ -91,7 +92,7 @@ export function renderInterviews(
             h(
               'span',
               { class: 'player-info' },
-              h('strong', {}, iv.player),
+              h('strong', {}, playerName(iv.player, players)),
               h('span', { class: 'muted small' }, iv.role),
             ),
           ),

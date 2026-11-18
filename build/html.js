@@ -92,33 +92,77 @@ export function headTags(page, siteUrl) {
   return tags.map((t) => `    ${t}`).join('\n');
 }
 
+/** Breadcrumb trail: Home › [parent ›] page. */
+export const crumbTrail = (page) => [
+  { name: 'Home', path: '/' },
+  ...(page.parent ? [page.parent] : []),
+  { name: crumbName(page), path: page.path },
+];
+
 export function breadcrumbs(page) {
-  if (page.id === 'home' || page.id === '404') return '';
+  if (page.id === 'home' || page.id === '404' || page.kind === 'player-template') return '';
+  const items = crumbTrail(page);
+  const li = items.map((c, i) =>
+    i === items.length - 1
+      ? `<li aria-current="page">${text(c.name)}</li>`
+      : `<li><a href="${attr(c.path)}">${text(c.name)}</a></li>`,
+  );
   return `<nav class="breadcrumbs" aria-label="Breadcrumb">
             <ol>
-              <li><a href="/">Home</a></li>
-              <li aria-current="page">${text(crumbName(page))}</li>
+              ${li.join('\n              ')}
             </ol>
           </nav>`;
 }
 
+/** Nav item to mark as current: players' profiles highlight "Players". */
+const navId = (page) => (page.kind === 'player' ? 'players' : page.id);
+
 export function transformPage(html, page, siteUrl) {
-  return html
+  let out = html
     .replace(/<!-- include:([a-z-]+) -->/g, (_, name) => partial(name).trimEnd())
+    .replace('<!-- GAMES_NAV -->', gamesNav(page));
+  // The player template keeps its placeholders; each profile fills them at build time.
+  if (page.kind === 'player-template') return out;
+  out = out
     .replace(/^\s*<!-- HEAD -->/m, headTags(page, siteUrl))
     .replace('<!-- H1 -->', text(page.heading))
     .replace('<!-- BREADCRUMBS -->', breadcrumbs(page))
-    .replace('<!-- GAMES_NAV -->', gamesNav(page))
-    .replaceAll(`data-nav-link="${page.id}"`, `data-nav-link="${page.id}" aria-current="page"`);
+    .replaceAll(
+      `data-nav-link="${navId(page)}"`,
+      `data-nav-link="${navId(page)}" aria-current="page"`,
+    );
+  if (page.kind === 'player') {
+    out = out.replace(
+      'data-page="player"',
+      `data-page="player" data-player="${attr(page.player.slug)}"`,
+    );
+  }
+  return out;
 }
+
+const PLAYER_URL = /^\/players\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
 
 export function htmlPages({ siteUrl }) {
   return {
     name: 'html-pages',
+    // Dev only: serve /players/<slug>/ from the shared profile template.
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const m = req.url?.match(PLAYER_URL);
+        if (m && m[1] !== '_profile') req.url = '/players/_profile/index.html';
+        next();
+      });
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        return transformPage(html, pageForPath(ctx.path), siteUrl);
+        const page = pageForPath(ctx.path);
+        if (page.kind === 'player-template' && ctx.server) {
+          const slug = ctx.originalUrl?.match(PLAYER_URL)?.[1];
+          const player = PAGES.find((p) => p.kind === 'player' && p.player.slug === slug);
+          if (player) return transformPage(transformPage(html, page, siteUrl), player, siteUrl);
+        }
+        return transformPage(html, page, siteUrl);
       },
     },
   };

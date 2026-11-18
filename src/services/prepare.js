@@ -24,6 +24,8 @@ export const prepare = {
   matches: (raw) => sorted(raw, byDateDesc('playedOn')),
   interviews: (raw) => sorted(raw, byDateDesc('publishedAt')),
   faq: (raw) => raw,
+  /** Curated player details (aliases, licensed photos); the index itself is derived. */
+  players: (raw) => raw ?? [],
 
   /**
    * start.gg brackets override hand-written ones with the same id; the merged list is

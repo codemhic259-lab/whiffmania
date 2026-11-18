@@ -6,7 +6,11 @@
  * Game pages are generated from src/data/games.json: each game needs an HTML file at
  * games/<id>/index.html (copy an existing one and change data-game).
  */
-import { loadGames } from './data.js';
+import { loadBuildData, loadGames } from './data.js';
+import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
+
+/** All datasets needed to work out which players get a page. */
+const loadSiteData = () => loadBuildData();
 
 export const SITE_NAME = 'Whiffmania';
 export const SITE_TAGLINE = 'Every hit. Every upset. Every point.';
@@ -105,6 +109,29 @@ const STATIC_PAGES = [
     type: 'AboutPage',
   },
   {
+    id: 'players',
+    file: 'players/index.html',
+    path: '/players/',
+    nav: 'Players',
+    title: `Fighting Game Players — Tekken, SF6, Fatal Fury & GGST Pros | ${SITE_NAME}`,
+    description:
+      'Profiles of top fighting game players: points-race standings, titles, top-8 finishes, results and quotes across Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear.',
+    heading: 'Players',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /players/<slug>/ pages; build/player-pages.js renders one per player.
+    id: 'player-template',
+    kind: 'player-template',
+    file: 'players/_profile/index.html',
+    path: '/players/_profile/',
+    title: SITE_NAME,
+    description: 'Player profile template.',
+    heading: 'Player',
+    type: 'ProfilePage',
+    noindex: true,
+  },
+  {
     id: '404',
     file: '404.html',
     path: '/404.html',
@@ -134,8 +161,55 @@ export const gamePage = (g) => ({
   type: 'CollectionPage',
 });
 
+const ordinal = (n) => {
+  const v = Number(n);
+  const s = ['th', 'st', 'nd', 'rd'];
+  return `${v}${s[(v % 100 > 10 && v % 100 < 14) || v % 10 > 3 ? 0 : v % 10] ?? 'th'}`;
+};
+
+/** One profile page per notable player: /players/<slug>/ (rendered from the template). */
+export const playerPage = (p, games) => {
+  const gameNames = p.games.map((id) => games.find((g) => g.id === id)?.name).filter(Boolean);
+  const shortNames = p.games.map((id) => games.find((g) => g.id === id)?.short).filter(Boolean);
+  const best = p.rankings[0];
+  const fact = best
+    ? `#${best.rank} in the ${best.title} with ${best.points} points.`
+    : p.titles.length
+      ? `Champion of ${p.titles.map((t) => t.event).join(', ')}.`
+      : p.placements[0]
+        ? `${ordinal(p.placements[0].place)} at ${p.placements[0].event}.`
+        : '';
+  return {
+    id: `player-${p.slug}`,
+    kind: 'player',
+    virtual: true,
+    player: p,
+    file: `players/${p.slug}/index.html`,
+    path: `/players/${p.slug}/`,
+    parent: { name: 'Players', path: '/players/' },
+    // Full game names read better in search results; short codes if the title gets long.
+    title: clip(
+      [gameNames, shortNames]
+        .map((names) => `${p.name} — ${names.join(' & ')} Player Profile & Results | ${SITE_NAME}`)
+        .reduce((best, t) => (best.length <= 80 ? best : t)),
+      80,
+    ),
+    description: clip(
+      `${p.name}${p.team ? ` (${p.team})` : ''}, ${gameNames.join(' and ')} player. ${fact} Results, rankings and quotes, every fact sourced.`,
+      170,
+    ),
+    heading: p.name,
+    type: 'ProfilePage',
+  };
+};
+
 export const GAMES = loadGames();
-export const PAGES = [...STATIC_PAGES, ...GAMES.map(gamePage)];
+export const PLAYERS = notablePlayers(buildPlayerIndex(loadSiteData()));
+export const PAGES = [
+  ...STATIC_PAGES,
+  ...GAMES.map(gamePage),
+  ...PLAYERS.map((p) => playerPage(p, GAMES)),
+];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);
 

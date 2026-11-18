@@ -1,6 +1,7 @@
 import { h, mount, emptyState } from '../lib/dom.js';
 import { formatNumber } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
+import { playerName } from './player-link.js';
 
 /**
  * Tournament results viewer. Each entry may have:
@@ -13,7 +14,11 @@ import { gameData, gameTag } from './game-tag.js';
  * ([data-bracket-select] in `root`) jumps to a bracket; each card has a linkable #id.
  * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderBrackets(container, brackets, { limit, root = document, games = [] } = {}) {
+export function renderBrackets(
+  container,
+  brackets,
+  { limit, root = document, games = [], players } = {},
+) {
   const select = root.querySelector('[data-bracket-select]');
   if (!brackets.length) {
     mount(container, emptyState('No brackets available yet.'));
@@ -23,7 +28,7 @@ export function renderBrackets(container, brackets, { limit, root = document, ga
 
   mount(
     container,
-    brackets.slice(0, limit ?? Infinity).map((b) => bracketCard(b, games)),
+    brackets.slice(0, limit ?? Infinity).map((b) => bracketCard(b, games, players)),
   );
   if (!select) return;
 
@@ -43,7 +48,7 @@ export function renderBrackets(container, brackets, { limit, root = document, ga
   }
 }
 
-function bracketCard(b, games) {
+function bracketCard(b, games, players) {
   const facts = [
     b.tier,
     b.location,
@@ -78,11 +83,11 @@ function bracketCard(b, games) {
           'p',
           { class: 'champion' },
           h('span', { class: 'champion-label' }, 'Champion'),
-          h('strong', {}, b.champion),
+          h('strong', {}, playerName(b.champion, players)),
         ),
     ),
     b.sections?.map(sectionView),
-    b.placements?.length > 0 && placementsView(b.placements),
+    b.placements?.length > 0 && placementsView(b.placements, players),
   );
 }
 
@@ -118,7 +123,7 @@ function setCard(set) {
   return h('div', { class: 'set' }, line(set.p1, set.s1, p1Won), line(set.p2, set.s2, !p1Won));
 }
 
-function placementsView(placements) {
+function placementsView(placements, players) {
   return h(
     'section',
     { class: 'bracket-section', 'aria-label': 'Final standings' },
@@ -137,7 +142,7 @@ function placementsView(placements) {
             h(
               'strong',
               {},
-              p.player,
+              playerName(p.player, players),
               p.team && h('span', { class: 'placement-team' }, ` ${p.team}`),
             ),
             p.characters?.length > 0 &&

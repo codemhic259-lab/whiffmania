@@ -15,6 +15,13 @@ import { renderBrackets } from './brackets.js';
 import { renderFaq } from './faq.js';
 import { renderHeroStats, renderUpdated } from './chrome.js';
 import { renderCircuits, renderGameCards, renderGameFilter } from './games.js';
+import {
+  renderPlayerProfile,
+  renderPlayerResults,
+  renderPlayerStandings,
+  renderPlayersDirectory,
+} from './players.js';
+import { PLAYER_NEEDS, buildPlayerIndex } from '../lib/players.js';
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
 import { scopeToGame } from '../services/prepare.js';
@@ -49,7 +56,7 @@ export const SECTIONS = {
   news: { needs: () => ['games', 'news'], render: (el, d, o) => renderNews(el, d.news, o) },
   podium: {
     needs: () => ['rankings'],
-    render: withRankings((el, d) => renderPodium(el, d.rankings)),
+    render: withRankings((el, d, o) => renderPodium(el, d.rankings, o)),
   },
   rankings: {
     needs: () => ['rankings'],
@@ -71,12 +78,42 @@ export const SECTIONS = {
     needs: () => ['games', 'brackets'],
     render: (el, d, o) => renderBrackets(el, d.brackets, o),
   },
+
+  // Players
+  'players-directory': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayersDirectory(el, o.players, o),
+  },
+  'player-profile': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayerProfile(el, d.player, o),
+  },
+  'player-standings': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayerStandings(el, d.player, o),
+  },
+  'player-results': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderPlayerResults(el, d.player, o),
+  },
+  'player-matches': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderMatches(el, d.player?.matches ?? [], o),
+  },
+  'player-quotes': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderInterviews(el, d.player?.quotes ?? [], o),
+  },
+  'player-news': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d, o) => renderNews(el, d.player?.news ?? [], o),
+  },
 };
 
 /** Options for a section container, from its data-* attributes. */
-function optionsFor(el, page, root, games) {
+function optionsFor(el, page, root, games, players) {
   const num = (v) => (v === undefined || v === '' ? undefined : Number(v));
-  return { page, root, games, limit: num(el.dataset.limit), from: num(el.dataset.from) };
+  return { page, root, games, players, limit: num(el.dataset.limit), from: num(el.dataset.from) };
 }
 
 /**
@@ -86,12 +123,16 @@ function optionsFor(el, page, root, games) {
  * @param {{ page: string, game?: string, onError?: (name: string, err: unknown) => void }} ctx
  * @returns {Promise<Array<() => void>>} cleanup functions (timers)
  */
-export async function renderSections(root, loadAll, { page, game, onError }) {
+export async function renderSections(root, loadAll, { page, game, player, onError }) {
   const containers = [...root.querySelectorAll('[data-section]')].filter(
     (el) => SECTIONS[el.dataset.section],
   );
   const needs = [
-    ...new Set(['games', ...containers.flatMap((el) => SECTIONS[el.dataset.section].needs(page))]),
+    // Player data is always loaded so names can link to profiles on every page.
+    ...new Set([
+      ...PLAYER_NEEDS,
+      ...containers.flatMap((el) => SECTIONS[el.dataset.section].needs(page)),
+    ]),
   ];
 
   // Load each dataset independently so one failure only affects the sections using it.
@@ -107,7 +148,10 @@ export async function renderSections(root, loadAll, { page, game, onError }) {
         }),
     ),
   );
+  const players = buildPlayerIndex(loaded);
   const data = scopeToGame(loaded, game);
+  data.player = player ? (players.bySlug.get(player) ?? null) : null;
+  data.playerIndex = players;
 
   const cleanups = [];
   for (const el of containers) {
@@ -115,7 +159,11 @@ export async function renderSections(root, loadAll, { page, game, onError }) {
     const section = SECTIONS[name];
     try {
       if (section.needs(page).some((n) => failed.has(n))) throw new Error('data unavailable');
-      const cleanup = section.render(el, data, optionsFor(el, page, root, data.games ?? []));
+      const cleanup = section.render(
+        el,
+        data,
+        optionsFor(el, page, root, data.games ?? [], players),
+      );
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       if ('hideEmpty' in el.dataset) {
         const wrapper = el.closest('section') ?? el;

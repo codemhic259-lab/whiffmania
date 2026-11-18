@@ -4,7 +4,8 @@ import { faqFor } from '../src/lib/content.js';
 import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
-export const pageKey = (page) => (page.kind === 'game' ? 'game' : page.id);
+export const pageKey = (page) =>
+  page.kind === 'game' ? 'game' : page.kind === 'player' ? 'player' : page.id;
 import { loadBuildData } from './data.js';
 import { pageForPath } from './html.js';
 import { jsonLdScript, structuredData } from './structured-data.js';
@@ -65,6 +66,7 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
       const cleanups = await renderSections(document, async (names) => pick(data, names), {
         page: pageKey(page),
         game: page.game?.id,
+        player: page.player?.slug,
         onError: (name, err) => errors.push(`${name}: ${err?.message ?? err}`),
       });
       cleanups.forEach((fn) => fn());
@@ -107,7 +109,10 @@ export function prerender({ siteUrl }) {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        return prerenderPage(html, pageForPath(ctx.path), siteUrl, data);
+        const page = pageForPath(ctx.path);
+        // The player template is filled and prerendered per player by playerPages().
+        if (page.kind === 'player-template') return html;
+        return prerenderPage(html, page, siteUrl, data);
       },
     },
   };

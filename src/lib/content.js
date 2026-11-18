@@ -95,6 +95,15 @@ export const CONTENT_NEEDS = {
   results: ['games', 'matches', 'brackets'],
   brackets: ['games', 'brackets'],
   interviews: ['games', 'interviews'],
+  players: ['games'],
+  player: ['games'],
+};
+
+const ordinal = (n) => {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return String(n);
+  const s = ['th', 'st', 'nd', 'rd'];
+  return `${v}${s[(v % 100 > 10 && v % 100 < 14) || v % 10 > 3 ? 0 : v % 10] ?? 'th'}`;
 };
 
 /** One to three factual sentences that answer the page's main question up front. */
@@ -172,6 +181,29 @@ export function summaryFor(page, data, now = Date.now()) {
       return names.length
         ? `Verbatim, sourced quotes from ${list(names)}, from interviews and their own posts.`
         : '';
+    }
+    case 'players': {
+      const profiles = (data.playerIndex?.list ?? []).filter((p) => p.notable);
+      const top = profiles.slice(0, 3).map((p) => p.name);
+      return profiles.length
+        ? `Profiles of ${profiles.length} fighting game players across ${games.length} games, built from points races, top-8 brackets, results and interviews. Most prominent right now: ${list(top)}.`
+        : '';
+    }
+    case 'player': {
+      const p = data.player;
+      if (!p) return '';
+      const names = p.games.map((id) => gameOf(data, id)?.name).filter(Boolean);
+      const best = p.rankings[0];
+      const recent = p.placements.find((x) => x.place !== '1');
+      return [
+        `${withTeam({ player: p.name, team: p.team })} competes in ${list(names)}.`,
+        best &&
+          `${p.name} is ranked #${best.rank} in the ${best.title} with ${pts(best)} as of ${longDate(best.asOf)}.`,
+        p.titles.length > 0 && `Titles: ${list(p.titles.map((t) => t.event))}.`,
+        recent && `Also finished ${ordinal(recent.place)} at ${recent.event}.`,
+      ]
+        .filter(Boolean)
+        .join(' ');
     }
     default:
       return '';

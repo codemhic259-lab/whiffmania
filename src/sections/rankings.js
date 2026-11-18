@@ -1,5 +1,6 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDateTime, formatNumber } from '../lib/format.js';
+import { playerName } from './player-link.js';
 
 const COLS = 5;
 
@@ -11,7 +12,7 @@ const COLS = 5;
  * @param {{ cutoffs?: Array, standings: Array, source?: object, asOf?: string, note?: string }} data
  * @param {{ limit?: number, from?: number }} [options] `from` skips the first N rows
  */
-export function renderRankings(container, data, { limit, from = 0 } = {}) {
+export function renderRankings(container, data, { limit, from = 0, players } = {}) {
   const standings = data.standings.slice(from, limit ?? undefined);
   const cutoffs = [...(data.cutoffs ?? [])].sort((a, b) => a.rank - b.rank);
   const leaderPoints = data.standings[0]?.points || 1;
@@ -25,7 +26,7 @@ export function renderRankings(container, data, { limit, from = 0 } = {}) {
 
   const body = [];
   standings.forEach((s, i) => {
-    body.push(row(s, statusFor(s.rank), leaderPoints));
+    body.push(row(s, statusFor(s.rank), leaderPoints, players));
     const next = standings[i + 1];
     for (const c of cutoffs) {
       if (s.rank <= c.rank && next && next.rank > c.rank) {
@@ -79,7 +80,7 @@ export function renderRankings(container, data, { limit, from = 0 } = {}) {
 }
 
 /** Top-3 podium: 2nd, 1st, 3rd so the leader sits in the middle. */
-export function renderPodium(container, data) {
+export function renderPodium(container, data, { players } = {}) {
   const [first, second, third] = data.standings;
   if (!first) {
     mount(container);
@@ -94,7 +95,7 @@ export function renderPodium(container, data) {
         'div',
         { class: 'podium-player' },
         avatar(s.player, 'lg'),
-        h('strong', { class: 'podium-name' }, s.player),
+        h('strong', { class: 'podium-name' }, playerName(s.player, players)),
         s.team && h('span', { class: 'podium-team' }, s.team),
         h('span', { class: 'podium-points' }, `${formatNumber(s.points)} pts`),
       ),
@@ -125,7 +126,7 @@ function movement(s) {
   return h('span', { class: 'move same', title: 'No change' }, '–');
 }
 
-function row(s, status, leaderPoints) {
+function row(s, status, leaderPoints, players) {
   return h(
     'tr',
     { class: ['rank-row', status && 'is-qualified', s.rank <= 3 && `top-${s.rank}`] },
@@ -137,7 +138,7 @@ function row(s, status, leaderPoints) {
       h(
         'span',
         { class: 'player-info' },
-        h('strong', {}, s.player),
+        h('strong', {}, playerName(s.player, players)),
         typeof s.events === 'number' && h('span', { class: 'muted small' }, `${s.events} events`),
       ),
     ),
