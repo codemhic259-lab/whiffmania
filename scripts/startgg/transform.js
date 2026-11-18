@@ -114,6 +114,7 @@ export function toBracket(event, config) {
 
   return {
     id: config.id,
+    game: config.game,
     event: name,
     tier: config.tier,
     location: location || undefined,

@@ -1,0 +1,67 @@
+{
+  "game": "street-fighter-6",
+  "title": "Capcom Pro Tour 2026 Premier points",
+  "asOf": "2026-10-15T00:00:00Z",
+  "source": {
+    "name": "Saiga NAK",
+    "url": "https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/"
+  },
+  "note": "All eight Premier events are complete; the top 8 in the points standings advance to Capcom Cup 13. Premier event winners qualify separately.",
+  "cutoffs": [
+    {
+      "rank": 8,
+      "label": "Top 8 · Capcom Cup 13 spots",
+      "status": "Capcom Cup"
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "player": "Punk",
+      "team": null,
+      "points": 850
+    },
+    {
+      "rank": 2,
+      "player": "Higuchi",
+      "team": "ZETA DIVISION",
+      "points": 730
+    },
+    {
+      "rank": 3,
+      "player": "Kobayan",
+      "team": "Saishunkan Sol Kumamoto",
+      "points": 710
+    },
+    {
+      "rank": 4,
+      "player": "Micky",
+      "team": null,
+      "points": 650
+    },
+    {
+      "rank": 5,
+      "player": "Kilzyou",
+      "team": null,
+      "points": 550
+    },
+    {
+      "rank": 6,
+      "player": "cosa",
+      "team": null,
+      "points": 460
+    },
+    {
+      "rank": 7,
+      "player": "Tantanmen",
+      "team": null,
+      "points": 360
+    },
+    {
+      "rank": 8,
+      "player": "Tachikawa",
+      "team": null,
+      "points": 320
+    }
+  ]
+}

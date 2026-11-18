@@ -1,30 +1,30 @@
-# Product Requirements Document — Iron Fist Wire (Tekken News Website)
+# Product Requirements Document — Whiffmania (Fighting Game Esports News)
 
-| Field        | Value                        |
-| ------------ | ---------------------------- |
-| Status       | Draft v1.0                   |
-| Last updated | 2026-11-18                   |
-| Owner        | Harris                       |
-| Platform     | Static website (HTML/CSS/JS) |
+| Field        | Value                                                |
+| ------------ | ---------------------------------------------------- |
+| Status       | v2.0: multi-game (was "Iron Fist Wire", Tekken only) |
+| Last updated | 2026-11-18                                           |
+| Owner        | Harris                                               |
+| Platform     | Static website (HTML/CSS/JS), prerendered            |
 
 ---
 
 ## 1. Overview
 
-**Iron Fist Wire** is a fan-run news hub for the Tekken competitive scene. It collects, in one fast and mobile-friendly site:
+**Whiffmania** is a fan-run news hub for the fighting game competitive scene (FGC). At launch it covers **Tekken 8**, **Street Fighter 6**, **Fatal Fury: City of the Wolves** and **Guilty Gear -Strive-**, and is built so more games can be added from data alone. It collects, in one fast and mobile-friendly site:
 
-- the latest Tekken news (esports, patches, community, content),
-- the season **points race** toward the year-end finals,
-- upcoming **showdowns** (tournaments and exhibitions),
-- **recent match** results,
+- the latest news per game (esports, patches, DLC, community),
+- each circuit's **points race** toward its world finals (TEKKEN World Tour, Capcom Pro Tour, …),
+- upcoming **events** and world finals,
+- **recent match** results and top-8 **brackets** (including live data from start.gg),
 - player **interviews**,
-- tournament **brackets**.
+- a **hub page per game** (`/games/<id>/`).
 
-The site is unofficial and not affiliated with Bandai Namco Entertainment.
+The site is unofficial and not affiliated with Bandai Namco Entertainment, Capcom, SNK or Arc System Works.
 
 ## 2. Problem
 
-Tekken esports information is spread across social media, stream VODs, start.gg pages and community spreadsheets. Fans have to check many places to answer simple questions such as "who is qualified for finals?", "who won last weekend?" or "when is the next major?".
+Fighting game esports information is spread across publisher sites, social media, stream VODs, start.gg pages and community spreadsheets, separately for every game. Fans have to check many places to answer simple questions such as "who is qualified for finals?", "who won last weekend?" or "when is the next major?".
 
 ## 3. Goals
 

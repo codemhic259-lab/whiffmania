@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tekken-8",
+    "name": "Tekken 8",
+    "short": "T8",
+    "publisher": "Bandai Namco",
+    "circuit": "TEKKEN World Tour 2026",
+    "circuitUrl": "https://tekkenworldtour.com/",
+    "finalsName": "TEKKEN World Tour 2026 Global Finals",
+    "finalsNote": "alongside Evo Singapore 2027",
+    "description": "TEKKEN World Tour 2026 points race, results, brackets and the Global Finals at Evo Singapore."
+  },
+  {
+    "id": "street-fighter-6",
+    "name": "Street Fighter 6",
+    "short": "SF6",
+    "publisher": "Capcom",
+    "circuit": "Capcom Pro Tour 2026",
+    "circuitUrl": "https://sf.esports.capcom.com/",
+    "finalsName": "Capcom Cup 13",
+    "finalsNote": "alongside the Street Fighter League World Championship 2026",
+    "description": "Capcom Pro Tour 2026 qualifiers, Capcom Cup 13, Street Fighter League and Street Fighter 6 tournament results."
+  },
+  {
+    "id": "fatal-fury-city-of-the-wolves",
+    "name": "Fatal Fury: City of the Wolves",
+    "short": "FF CotW",
+    "publisher": "SNK",
+    "circuit": "SNK World Championship 2026",
+    "circuitUrl": "https://www.snk-corp.co.jp/us/",
+    "finalsName": "SNK World Championship 2026 Finals",
+    "finalsNote": "as a special stage at DreamHack Stockholm 2026",
+    "description": "SNK World Championship 2026 Finals, Fatal Fury: City of the Wolves tournament results and brackets."
+  },
+  {
+    "id": "guilty-gear-strive",
+    "name": "Guilty Gear -Strive-",
+    "short": "GGST",
+    "publisher": "Arc System Works",
+    "circuit": "Arc World Tour 2026–2027",
+    "circuitUrl": "https://www.arcsystemworks.jp/awt2026/",
+    "description": "Guilty Gear -Strive- news, Arc World Tour 2026–2027, tournament results and brackets."
+  }
+]

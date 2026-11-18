@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { safeUrl } from '../src/lib/safe-url.js';
+import { existsSync } from 'node:fs';
 import news from '../src/data/news.json';
-import rankings from '../src/data/rankings.json';
+import games from '../src/data/games.json';
+import faq from '../src/data/faq.json';
+import startggEvents from '../src/data/startgg-events.json';
 import showdowns from '../src/data/showdowns.json';
 import matches from '../src/data/matches.json';
 import interviews from '../src/data/interviews.json';
@@ -9,6 +12,39 @@ import manualBrackets from '../src/data/brackets.json';
 import generatedBrackets from '../src/data/brackets.startgg.json';
 
 const brackets = [...generatedBrackets, ...manualBrackets];
+const rankingFiles = import.meta.glob('../src/data/rankings/*.json', {
+  eager: true,
+  import: 'default',
+});
+const gameIds = new Set(games.map((g) => g.id));
+
+describe('games', () => {
+  it('each game has a unique id and a hub page', () => {
+    expect(gameIds.size).toBe(games.length);
+    for (const g of games) {
+      expect(g.id, g.id).toMatch(/^[a-z0-9-]+$/);
+      expect(existsSync(`games/${g.id}/index.html`), g.id).toBe(true);
+    }
+  });
+
+  it('every content item belongs to a known game', () => {
+    const lists = { news, showdowns, matches, interviews, manualBrackets, faq, startggEvents };
+    for (const [name, list] of Object.entries(lists)) {
+      for (const item of list) {
+        const ids = [].concat(item.game ?? []);
+        expect(ids.length, `${name}:${item.id}`).toBeGreaterThan(0);
+        for (const id of ids) expect(gameIds.has(id), `${name}:${item.id}`).toBe(true);
+      }
+    }
+  });
+
+  it('each leaderboard file is named after its game', () => {
+    for (const [path, r] of Object.entries(rankingFiles)) {
+      expect(path.endsWith(`/${r.game}.json`), path).toBe(true);
+      expect(gameIds.has(r.game), path).toBe(true);
+    }
+  });
+});
 
 /** Content guard-rails: catch broken or unsourced data before it ships. */
 const unique = (list) => new Set(list.map((x) => x.id)).size === list.length;
@@ -38,11 +74,13 @@ describe('content data', () => {
   });
 
   it('standings are ranked, sorted and sourced', () => {
-    expect(safeUrl(rankings.source.url)).not.toBeNull();
-    rankings.standings.forEach((s, i) => {
-      expect(s.rank).toBe(i + 1);
-      if (i > 0) expect(s.points).toBeLessThanOrEqual(rankings.standings[i - 1].points);
-    });
+    for (const rankings of Object.values(rankingFiles)) {
+      expect(safeUrl(rankings.source.url), rankings.game).not.toBeNull();
+      rankings.standings.forEach((s, i) => {
+        expect(s.rank).toBe(i + 1);
+        if (i > 0) expect(s.points).toBeLessThanOrEqual(rankings.standings[i - 1].points);
+      });
+    }
   });
 
   it('matches and bracket sets have a winner and a source', () => {

@@ -1,8 +1,8 @@
 {
-  "name": "iron-fist-wire",
+  "name": "whiffmania",
   "version": "1.0.0",
   "private": true,
-  "description": "Fan-run Tekken news, esports standings, matches, interviews and brackets.",
+  "description": "Fighting game esports news, rankings, results and brackets: Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-.",
   "type": "module",
   "scripts": {
     "dev": "vite",

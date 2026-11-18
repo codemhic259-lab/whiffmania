@@ -110,8 +110,23 @@ export function buildRobots(siteUrl) {
 export function buildLlmsTxt(siteUrl, data) {
   const link = (p) => `${siteUrl}${p.path}`;
   const pages = indexablePages().filter((p) => p.id !== 'home');
-  const top = data.rankings.standings.slice(0, 10);
-  const upcoming = data.showdowns.filter((s) => new Date(s.startsAt) > new Date());
+  const gameName = (item) =>
+    data.games.find((g) => g.id === [].concat(item.game ?? [])[0])?.name ?? 'Multiple games';
+  const leaderboards = data.games
+    .filter((g) => data.rankings[g.id]?.standings?.length)
+    .map((g) => {
+      const r = data.rankings[g.id];
+      return `### ${r.title ?? g.circuit} (${g.name})
+
+Source: ${r.source?.url ?? 'n/a'} · as of ${r.asOf}
+
+${r.standings
+  .slice(0, 10)
+  .map((s) => `${s.rank}. ${s.player}${s.team ? ` (${s.team})` : ''}: ${s.points} points`)
+  .join('\n')}`;
+    })
+    .join('\n\n');
+  const upcoming = data.showdowns.filter((s) => new Date(s.endsAt ?? s.startsAt) > new Date());
   const faq = faqFor('home', data);
 
   return `# ${SITE_NAME}
@@ -126,15 +141,17 @@ ${summaryFor('home', data)}
 
 ${pages.map((p) => `- [${p.nav ?? p.heading}](${link(p)}): ${p.description}`).join('\n')}
 
-## TEKKEN World Tour 2026 Global Leaderboard (top 10)
+## Games covered
 
-Source: ${data.rankings.source.url}
+${data.games.map((g) => `- [${g.name}](${siteUrl}/games/${g.id}/) (${g.publisher}): ${g.circuit}`).join('\n')}
 
-${top.map((s) => `${s.rank}. ${s.player}${s.team ? ` (${s.team})` : ''}: ${s.points} points`).join('\n')}
+## Points races (top 10)
+
+${leaderboards}
 
 ## Upcoming
 
-${upcoming.map((s) => `- ${s.name}: ${s.startsAt.slice(0, 10)}, ${s.city}${s.detail ? ` (${s.detail})` : ''}`).join('\n')}
+${upcoming.map((s) => `- ${s.name} (${gameName(s)}): ${s.startsAt.slice(0, 10)}, ${s.city}${s.detail ? ` (${s.detail})` : ''}`).join('\n')}
 
 ## Recent champions
 
@@ -142,7 +159,7 @@ ${data.brackets
   .filter((b) => b.champion)
   .map(
     (b) =>
-      `- ${b.event}${b.dateLabel ? ` (${b.dateLabel})` : ''}: ${b.champion}. Source: ${b.source?.url ?? 'n/a'}`,
+      `- ${b.event} (${gameName(b)})${b.dateLabel ? `, ${b.dateLabel}` : ''}: ${b.champion}. Source: ${b.source?.url ?? 'n/a'}`,
   )
   .join('\n')}
 

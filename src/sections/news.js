@@ -1,5 +1,7 @@
 import { h, mount, emptyState } from '../lib/dom.js';
 import { formatDate, formatRelative } from '../lib/format.js';
+import { gameData, gameTag } from './game-tag.js';
+import { applyGameFilter } from './games.js';
 
 const ALL = 'All';
 const MAX_QUERY = 80;
@@ -13,7 +15,7 @@ const SEARCH_DEBOUNCE_MS = 150;
  * @param {Array} articles
  * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderNews(container, articles, { limit, root = document } = {}) {
+export function renderNews(container, articles, { limit, root = document, games = [] } = {}) {
   const filters = root.querySelector('[data-news-filters]');
   const search = root.querySelector('[data-news-search]');
   const state = { category: ALL, query: '' };
@@ -78,24 +80,29 @@ export function renderNews(container, articles, { limit, root = document } = {})
       h(
         'div',
         { class: 'news-layout' },
-        lead && articleCard(lead, true),
+        lead && articleCard(lead, games, true),
         rest.length > 0 &&
           h(
             'div',
             { class: 'news-grid' },
-            rest.map((a) => articleCard(a)),
+            rest.map((a) => articleCard(a, games)),
           ),
       ),
     );
+    applyGameFilter(root);
   }
 
   update();
 }
 
-function articleCard(article, featured = false) {
+function articleCard(article, games, featured = false) {
   return h(
     'article',
-    { class: ['card', 'news-card', featured && 'news-card-featured'], id: article.id },
+    {
+      class: ['card', 'news-card', featured && 'news-card-featured'],
+      id: article.id,
+      dataset: gameData(article),
+    },
     h(
       'div',
       { class: 'news-meta' },
@@ -104,6 +111,7 @@ function articleCard(article, featured = false) {
         { class: 'tag', dataset: { tone: article.category.toLowerCase() } },
         article.category,
       ),
+      gameTag(article, games),
       h(
         'time',
         { datetime: article.publishedAt, title: formatDate(article.publishedAt) },

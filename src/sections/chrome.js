@@ -1,6 +1,5 @@
 import { h, mount } from '../lib/dom.js';
 import { formatDateTime, formatNumber, countdownParts, toDate } from '../lib/format.js';
-import { finalsWindow } from '../lib/content.js';
 
 const DESKTOP_NAV_QUERY = '(min-width: 900px)';
 
@@ -34,12 +33,20 @@ export function initNavigation() {
 }
 
 /** Hero quick stats derived from the loaded data. */
-export function renderHeroStats(container, { meta, rankings, showdowns, brackets }) {
-  const leader = rankings.standings[0];
-  const finals = toDate(meta.finalsDate);
-  const days = finals ? countdownParts(finals.getTime() - Date.now()).days : null;
-  const window_ = finalsWindow(showdowns);
+export function renderHeroStats(container, { games = [], rankings, showdowns = [], brackets }) {
+  const short = (item) => games.find((g) => g.id === [].concat(item?.game ?? [])[0])?.short;
+  const now = Date.now();
+  // Next world final across all games, then the very next event of any kind.
+  const future = showdowns.filter(
+    (s) => s.tier !== 'Deadline' && (toDate(s.startsAt)?.getTime() ?? 0) > now,
+  );
+  const nextFinal = future.find((s) => s.tier === 'Finals');
+  const nextAny = future[0];
   const champion = brackets?.[0];
+  const daysTo = (s) => countdownParts(toDate(s.startsAt).getTime() - now).days;
+  const leaders = games
+    .map((g) => [g, rankings?.[g.id]?.standings?.[0]])
+    .filter(([, lead]) => lead);
 
   const stat = (label, value, hint, href) =>
     h(
@@ -52,22 +59,35 @@ export function renderHeroStats(container, { meta, rankings, showdowns, brackets
 
   mount(
     container,
-    leader &&
+    nextFinal &&
       stat(
-        'Points leader',
-        leader.player,
-        [leader.team, `${formatNumber(leader.points)} pts`].filter(Boolean).join(' · '),
-        '/rankings/',
+        `${short(nextFinal) ?? 'World'} finals in`,
+        `${daysTo(nextFinal)} days`,
+        `${nextFinal.name} · ${nextFinal.city}`,
+        '/events/',
       ),
-    days !== null &&
+    nextAny &&
+      nextAny !== nextFinal &&
       stat(
-        'Global Finals in',
-        `${days} days`,
-        window_ ? `${window_.label} · ${window_.city}` : meta.finalsCity,
+        `Next up · ${short(nextAny) ?? ''}`,
+        nextAny.name,
+        `In ${daysTo(nextAny)} days · ${nextAny.city}`,
         '/events/',
       ),
     champion?.champion &&
-      stat('Latest champion', champion.champion, champion.event, `/brackets/#${champion.id}`),
+      stat(
+        `Latest champion · ${short(champion) ?? ''}`,
+        champion.champion,
+        champion.event,
+        `/brackets/#${champion.id}`,
+      ),
+    leaders.length > 0 &&
+      stat(
+        'Points leaders',
+        leaders.map(([, lead]) => lead.player).join(' · '),
+        leaders.map(([g, lead]) => `${g.short} ${formatNumber(lead.points)}`).join(' · '),
+        '/rankings/',
+      ),
   );
 }
 

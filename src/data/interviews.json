@@ -1,6 +1,7 @@
 [
   {
     "id": "i-martinski",
+    "game": "tekken-8",
     "player": "Martinski",
     "role": "Team ELITE · 13 years old",
     "headline": "The 13-year-old who took a game off a Japanese pro",
@@ -23,6 +24,7 @@
   },
   {
     "id": "i-arslan",
+    "game": "tekken-8",
     "player": "Arslan Ash",
     "role": "Evo Las Vegas 2026 champion",
     "headline": "Arslan Ash on retirement: “I want to keep winning”",
@@ -33,12 +35,18 @@
       "url": "https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/"
     },
     "quotes": [
-      { "text": "I have only a few years left", "context": "At Evo Las Vegas 2026" },
+      {
+        "text": "I have only a few years left",
+        "context": "At Evo Las Vegas 2026"
+      },
       {
         "text": "Maybe 10 years? You have to retire eventually. I'm almost 30.",
         "context": "At Evo Las Vegas 2026"
       },
-      { "text": "The young players are getting better.", "context": "At Evo Las Vegas 2026" },
+      {
+        "text": "The young players are getting better.",
+        "context": "At Evo Las Vegas 2026"
+      },
       {
         "text": "I have this short period of time, so I want to keep winning.",
         "context": "At Evo Las Vegas 2026"
@@ -51,6 +59,7 @@
   },
   {
     "id": "i-zubair",
+    "game": "tekken-8",
     "player": "M. Zubair",
     "role": "EWC 2026 champion",
     "headline": "M. Zubair: “I had full faith that I can win this”",
@@ -65,7 +74,10 @@
         "text": "I worked really hard, and I had full faith that I can win this.",
         "context": "After the grand final"
       },
-      { "text": "I have been practising a lot in Pakistan.", "context": "On his preparation" }
+      {
+        "text": "I have been practising a lot in Pakistan.",
+        "context": "On his preparation"
+      }
     ]
   }
 ]

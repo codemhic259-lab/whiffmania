@@ -3,9 +3,15 @@
  *
  * Pure functions (no DOM), so the same text is used for the visible page, for the
  * build-time HTML that crawlers and AI engines read, and for structured data. Because it
- * is computed from the datasets, it can never drift out of date with the rest of the page.
+ * is computed from the datasets, it never drifts out of date with the rest of the page.
+ *
+ * `data` is either site-wide (rankings keyed by game) or scoped to one game via
+ * scopeToGame() (rankings is that game's leaderboard and `data.game` is set).
  */
 import { formatNumber, toDate } from './format.js';
+import { isForGame } from '../services/prepare.js';
+
+export const SITE_NAME = 'Whiffmania';
 
 const longDate = (value, timeZone = 'UTC') => {
   const d = toDate(value);
@@ -29,83 +35,116 @@ const list = (items) =>
     ? (items[0] ?? '')
     : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
-/** "14–17 January 2027" for the Global Finals, from the Finals entries in showdowns. */
-export function finalsWindow(showdowns = []) {
-  const finals = showdowns.filter((s) => s.tier === 'Finals');
+const pts = (s) => `${formatNumber(s.points)} points`;
+const withTeam = (s) => (s.team ? `${s.player} (${s.team})` : s.player);
+
+/**
+ * Finals date window for one game, from its "Finals" entries in showdowns
+ * (e.g. "14–17 January 2027"). Entries may span days via `endsAt`.
+ */
+export function finalsWindow(showdowns = [], gameId) {
+  // Without a game, use the earliest finals' game so dates from different games never mix.
+  const allFinals = showdowns.filter((s) => s.tier === 'Finals');
+  const target = gameId ?? [].concat(allFinals[0]?.game ?? [])[0];
+  const finals = allFinals.filter((s) => !target || isForGame(s, target));
   if (!finals.length) return null;
   const first = finals[0];
-  const last = finals[finals.length - 1];
   const tz = first.timeZone ?? 'UTC';
-  const end = longDate(last.startsAt, tz);
-  const startDay = dayOf(first.startsAt, tz);
+  const lastIso = finals
+    .map((s) => s.endsAt ?? s.startsAt)
+    .sort((a, b) => (toDate(a)?.getTime() ?? 0) - (toDate(b)?.getTime() ?? 0))
+    .at(-1);
+  const end = longDate(lastIso, tz);
+  const sameDay = longDate(first.startsAt, tz) === end;
   return {
-    label: finals.length > 1 ? `${startDay}–${end}` : end,
+    label: sameDay ? end : `${dayOf(first.startsAt, tz)}–${end}`,
     city: first.city,
-    venue: first.country,
+    venue: first.venue ?? first.country,
     startsAt: first.startsAt,
   };
 }
 
-export const leaderOf = (rankings) => rankings?.standings?.[0] ?? null;
+const nextEvent = (showdowns = [], now = Date.now()) =>
+  showdowns.find((s) => s.tier !== 'Deadline' && (toDate(s.startsAt)?.getTime() ?? 0) > now) ??
+  null;
 
-const pts = (s) => `${formatNumber(s.points)} points`;
-const withTeam = (s) => (s.team ? `${s.player} (${s.team})` : s.player);
+const gameOf = (data, id) => data.games?.find((g) => g.id === id);
+const gamesWithRankings = (data) =>
+  (data.games ?? []).filter((g) => data.rankings?.[g.id]?.standings?.length);
 
-function nextEvent(showdowns = [], now = Date.now()) {
-  return showdowns.find((s) => (toDate(s.startsAt)?.getTime() ?? 0) > now) ?? null;
+function leaderSentence(game, rankings) {
+  const lead = rankings?.standings?.[0];
+  if (!lead) return '';
+  return `As of ${longDate(rankings.asOf)}, ${withTeam(lead)} leads the ${game.circuit} with ${pts(lead)}.`;
 }
 
-/** Datasets each page summary / FAQ needs (used by the loader before rendering). */
+function finalsSentence(game, showdowns) {
+  const w = finalsWindow(showdowns, game.id);
+  return w && game.finalsName
+    ? `${game.finalsName} takes place ${w.label} at ${w.venue}, ${w.city}.`
+    : '';
+}
+
+/** Datasets each page summary / FAQ needs (loaded before rendering). */
 export const CONTENT_NEEDS = {
-  home: ['meta', 'rankings', 'showdowns', 'brackets', 'faq'],
-  news: ['news'],
-  rankings: ['meta', 'rankings', 'showdowns', 'faq'],
-  events: ['showdowns', 'faq'],
-  results: ['matches'],
-  brackets: ['brackets'],
-  interviews: ['interviews'],
+  home: ['games', 'rankings', 'showdowns', 'brackets', 'faq'],
+  game: ['games', 'rankings', 'showdowns', 'brackets', 'faq'],
+  news: ['games', 'news'],
+  rankings: ['games', 'rankings', 'showdowns', 'faq'],
+  events: ['games', 'showdowns', 'faq'],
+  results: ['games', 'matches', 'brackets'],
+  brackets: ['games', 'brackets'],
+  interviews: ['games', 'interviews'],
 };
 
-/** One or two factual sentences that answer the page's main question up front. */
+/** One to three factual sentences that answer the page's main question up front. */
 export function summaryFor(page, data, now = Date.now()) {
-  const { rankings, showdowns, brackets, news, matches, interviews } = data;
-  const finals = finalsWindow(showdowns);
-  const finalsText = finals
-    ? `The TWT 2026 Global Finals take place ${finals.label} at ${finals.venue}, ${finals.city}.`
-    : '';
+  const { showdowns = [], brackets = [], news, matches, interviews } = data;
+  const games = data.games ?? [];
 
   switch (page) {
     case 'home': {
-      const lead = leaderOf(rankings);
-      const latest = brackets?.[0];
+      const next = nextEvent(showdowns, now);
       return [
-        lead &&
-          `As of ${longDate(rankings.asOf)}, ${withTeam(lead)} leads the TEKKEN World Tour 2026 Global Leaderboard with ${pts(lead)}.`,
+        `${SITE_NAME} covers ${list(games.map((g) => g.name))}: news, rankings, results and brackets, with every fact sourced.`,
+        ...gamesWithRankings(data).map((g) => leaderSentence(g, data.rankings[g.id])),
+        next &&
+          `Next up: ${next.name} (${gameOf(data, [].concat(next.game)[0])?.short ?? ''}) on ${longDate(next.startsAt, next.timeZone)}.`,
+      ]
+        .filter(Boolean)
+        .join(' ');
+    }
+    case 'game': {
+      const game = data.game;
+      if (!game) return '';
+      const latest = brackets[0];
+      const next = nextEvent(showdowns, now);
+      return [
+        leaderSentence(game, data.rankings),
         latest?.champion && `${latest.champion} won ${latest.event} most recently.`,
-        finalsText,
+        finalsSentence(game, showdowns),
+        !finalsSentence(game, showdowns) &&
+          next &&
+          `Next up: ${next.name} on ${longDate(next.startsAt, next.timeZone)}.`,
       ]
         .filter(Boolean)
         .join(' ');
     }
     case 'rankings': {
-      const [a, b, c] = rankings?.standings ?? [];
-      if (!a) return '';
-      const chasers = [b, c].filter(Boolean).map((s) => `${s.player} (${formatNumber(s.points)})`);
-      const cutoffs = (rankings.cutoffs ?? []).map((x) => `top ${x.rank}`).join(' and ');
-      return [
-        `As of ${longDate(rankings.asOf)}, ${withTeam(a)} leads the TEKKEN World Tour 2026 Global Leaderboard with ${pts(a)}${chasers.length ? `, ahead of ${list(chasers)}` : ''}.`,
-        cutoffs && `Cutoff lines mark the ${cutoffs} Global Finals spots.`,
-        finalsText,
-      ]
-        .filter(Boolean)
-        .join(' ');
+      const ranked = gamesWithRankings(data);
+      return ranked.length
+        ? `Points races for ${list(ranked.map((g) => g.circuit))}. ${ranked
+            .map((g) => leaderSentence(g, data.rankings[g.id]))
+            .join(' ')}`
+        : '';
     }
     case 'events': {
       const next = nextEvent(showdowns, now);
+      const finals = games.map((g) => finalsSentence(g, showdowns)).filter(Boolean);
       return [
         next &&
           `The next date on the calendar is ${next.name} (${next.city}) on ${longDate(next.startsAt, next.timeZone)}.`,
-        finalsText,
+        ...finals,
       ]
         .filter(Boolean)
         .join(' ');
@@ -113,23 +152,23 @@ export function summaryFor(page, data, now = Date.now()) {
     case 'news': {
       const top = news?.[0];
       return top
-        ? `${news.length} recent Tekken stories, each linked to its source. Latest: “${top.title}” (${top.source.name}, ${longDate(top.publishedAt)}).`
+        ? `${news.length} recent fighting game stories across ${games.length} games, each linked to its source. Latest: “${top.title}” (${top.source.name}, ${longDate(top.publishedAt)}).`
         : '';
     }
     case 'results': {
       const m = matches?.[0];
       if (!m) return '';
       const [w, l] = m.p1.score > m.p2.score ? [m.p1, m.p2] : [m.p2, m.p1];
-      return `Latest result: ${w.name} beat ${l.name} ${w.score}–${l.score} in the ${m.round} of ${m.event} on ${longDate(m.playedOn)}.`;
+      return `Latest result: ${w.name} beat ${l.name} ${w.score}–${l.score} in the ${m.round} of ${m.event} on ${longDate(m.playedOn)}. Full brackets are on the Brackets page.`;
     }
     case 'brackets': {
-      const b = brackets?.[0];
+      const b = brackets[0];
       return b
-        ? `Top 8 brackets and final standings for ${brackets.length} TEKKEN World Tour 2026 events. Most recent: ${b.event}, won by ${b.champion}.`
+        ? `Top 8 brackets and final standings for ${brackets.length} events across ${games.length} games. Most recent: ${b.event}, won by ${b.champion}.`
         : '';
     }
     case 'interviews': {
-      const names = (interviews ?? []).map((i) => i.player);
+      const names = [...new Set((interviews ?? []).map((i) => i.player))];
       return names.length
         ? `Verbatim, sourced quotes from ${list(names)}, from interviews and their own posts.`
         : '';
@@ -139,51 +178,88 @@ export function summaryFor(page, data, now = Date.now()) {
   }
 }
 
+function leaderFaq(game, rankings) {
+  const lead = rankings?.standings?.[0];
+  if (!lead) return null;
+  const second = rankings.standings[1];
+  return {
+    id: `faq-leader-${game.id}`,
+    question: `Who is leading the ${game.circuit} points race?`,
+    answer: `${withTeam(lead)} leads the ${game.circuit} with ${pts(lead)} as of ${longDate(rankings.asOf)}${second ? `, ${formatNumber(lead.points - second.points)} ahead of ${second.player}` : ''}.`,
+    source: rankings.source,
+  };
+}
+
+function finalsFaq(game, showdowns) {
+  const w = finalsWindow(showdowns, game.id);
+  if (!w || !game.finalsName) return null;
+  const event = showdowns.find((s) => s.tier === 'Finals' && isForGame(s, game.id));
+  return {
+    id: `faq-finals-${game.id}`,
+    question: `When and where is ${game.finalsName}?`,
+    answer: `${game.finalsName} takes place ${w.label} at ${w.venue}, ${w.city}${game.finalsNote ? `, ${game.finalsNote}` : ''}.`,
+    source: event?.url ? { name: event.name, url: event.url } : undefined,
+  };
+}
+
 /** Data-driven FAQ for a page: computed answers first, then curated ones from faq.json. */
 export function faqFor(page, data, now = Date.now()) {
-  const { rankings, showdowns, brackets, faq = [] } = data;
+  const { showdowns = [], brackets = [], faq = [] } = data;
+  const games = data.games ?? [];
   const items = [];
-  const lead = leaderOf(rankings);
-  const finals = finalsWindow(showdowns);
 
-  if (lead && (page === 'home' || page === 'rankings')) {
-    const [, second] = rankings.standings;
-    items.push({
-      id: 'faq-leader',
-      question: 'Who is leading the TEKKEN World Tour 2026 points race?',
-      answer: `${withTeam(lead)} leads the TWT 2026 Global Leaderboard with ${pts(lead)} as of ${longDate(rankings.asOf)}${second ? `, ${formatNumber(lead.points - second.points)} ahead of ${second.player}` : ''}.`,
-      source: rankings.source,
-    });
+  if (page === 'game' && data.game) {
+    const game = data.game;
+    items.push(leaderFaq(game, data.rankings), finalsFaq(game, showdowns));
+    const latest = brackets[0];
+    if (latest?.champion) {
+      items.push({
+        id: `faq-latest-winner-${game.id}`,
+        question: `Who won the most recent major ${game.name} tournament?`,
+        answer: `${latest.champion} won ${latest.event}${latest.dateLabel ? ` (${latest.dateLabel})` : ''}.`,
+        source: latest.source,
+      });
+    }
+    const next = nextEvent(showdowns, now);
+    if (next) {
+      items.push({
+        id: `faq-next-${game.id}`,
+        question: `What is the next big ${game.name} event?`,
+        answer: `${next.name} in ${next.city}, on ${longDate(next.startsAt, next.timeZone)}.`,
+        source: next.url ? { name: next.name, url: next.url } : undefined,
+      });
+    }
+    return [
+      ...items.filter(Boolean),
+      ...faq.filter((f) => f.pages?.includes('game') && isForGame(f, game.id)),
+    ];
   }
 
-  if (finals && (page === 'home' || page === 'events' || page === 'rankings')) {
+  if (page === 'home') {
     items.push({
-      id: 'faq-finals',
-      question: 'When and where are the TEKKEN World Tour 2026 Global Finals?',
-      answer: `The TWT 2026 Global Finals take place ${finals.label} at ${finals.venue}, ${finals.city}, alongside Evo Singapore 2027, with group stages first, a Last Chance Qualifier, then the Final Bracket.`,
-      source: { name: 'TEKKEN World Tour', url: 'https://tekkenworldtour.com/finals' },
+      id: 'faq-coverage',
+      question: `Which fighting games does ${SITE_NAME} cover?`,
+      answer: `${list(games.map((g) => `${g.name} (${g.circuit})`))}. Each game has its own page with news, rankings, events and brackets.`,
     });
+    for (const g of gamesWithRankings(data)) items.push(leaderFaq(g, data.rankings[g.id]));
+    const next = nextEvent(showdowns, now);
+    if (next) {
+      items.push({
+        id: 'faq-next',
+        question: 'What is the next big fighting game event?',
+        answer: `${next.name} (${gameOf(data, [].concat(next.game)[0])?.name ?? 'multiple games'}) in ${next.city}, on ${longDate(next.startsAt, next.timeZone)}.`,
+        source: next.url ? { name: next.name, url: next.url } : undefined,
+      });
+    }
   }
 
-  const latest = brackets?.[0];
-  if (latest?.champion && page === 'home') {
-    items.push({
-      id: 'faq-latest-winner',
-      question: 'Who won the most recent TEKKEN World Tour event?',
-      answer: `${latest.champion} won ${latest.event}${latest.dateLabel ? ` (${latest.dateLabel})` : ''}.`,
-      source: latest.source,
-    });
+  if (page === 'rankings') {
+    for (const g of gamesWithRankings(data)) items.push(leaderFaq(g, data.rankings[g.id]));
   }
 
-  const next = nextEvent(showdowns, now);
-  if (next && page === 'events') {
-    items.push({
-      id: 'faq-next',
-      question: 'What is the next Tekken event?',
-      answer: `${next.name} in ${next.city}, on ${longDate(next.startsAt, next.timeZone)}.`,
-      source: next.url ? { name: next.name, url: next.url } : undefined,
-    });
+  if (page === 'events') {
+    for (const g of games) items.push(finalsFaq(g, showdowns));
   }
 
-  return [...items, ...faq.filter((f) => f.pages?.includes(page))];
+  return [...items.filter(Boolean), ...faq.filter((f) => f.pages?.includes(page))];
 }

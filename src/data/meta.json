@@ -7,11 +7,24 @@
   "updatedAt": "2026-11-17T21:24:00Z",
   "sources": [
     {
-      "name": "Official TWT leaderboard",
+      "name": "TEKKEN World Tour",
       "url": "https://tekken-esports.bn-ent.net/ranking?lang=en"
     },
-    { "name": "Bandai Namco news", "url": "https://tekken.com/news" },
-    { "name": "TWT Finals", "url": "https://tekkenworldtour.com/finals" },
-    { "name": "EventHubs", "url": "https://www.eventhubs.com/" }
+    {
+      "name": "Capcom Pro Tour",
+      "url": "https://sf.esports.capcom.com/"
+    },
+    {
+      "name": "SNK",
+      "url": "https://www.snk-corp.co.jp/us/"
+    },
+    {
+      "name": "Arc System Works",
+      "url": "https://www.guiltygear.com/ggst/en/news/"
+    },
+    {
+      "name": "start.gg",
+      "url": "https://www.start.gg/"
+    }
   ]
 }

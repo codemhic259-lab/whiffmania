@@ -1,6 +1,7 @@
 [
   {
     "id": "b-tgu-2026",
+    "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
     "tier": "Master",
     "location": "Pak Kret, Thailand",
@@ -154,6 +155,7 @@
   },
   {
     "id": "b-headstomper-2026",
+    "game": "tekken-8",
     "event": "Headstomper 2026",
     "tier": "Challenger",
     "location": "Malmö, Sweden",
@@ -246,6 +248,7 @@
   },
   {
     "id": "b-evo-france-2026",
+    "game": "tekken-8",
     "event": "Evo France 2026",
     "tier": "Master+",
     "location": "Nice, France",
@@ -276,6 +279,7 @@
   },
   {
     "id": "b-ewc-2026",
+    "game": "tekken-8",
     "event": "Esports World Cup 2026",
     "tier": "EWC",
     "location": "Paris, France",
@@ -311,6 +315,7 @@
   },
   {
     "id": "b-evo-2026",
+    "game": "tekken-8",
     "event": "Evo 2026 (Las Vegas)",
     "tier": "Master+",
     "location": "Las Vegas, USA",
@@ -366,6 +371,7 @@
   },
   {
     "id": "b-ceo-2026",
+    "game": "tekken-8",
     "event": "CEO 2026",
     "tier": "Master",
     "location": "Orlando, USA",

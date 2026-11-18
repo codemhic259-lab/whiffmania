@@ -1,14 +1,98 @@
 [
   {
     "id": "b-evo-sg-lcq",
+    "game": "tekken-8",
     "slug": "tournament/evo-singapore-2027/event/tekken-world-tour-2026-last-chance-qualifier-ps5",
     "tier": "LCQ"
   },
   {
     "id": "b-evo-france-2026",
+    "game": "tekken-8",
     "slug": "tournament/evo-france-2026/event/tekken-8-ps5",
     "tier": "Master+"
   },
-  { "id": "b-evo-2026", "slug": "tournament/evo-2026/event/tekken-8", "tier": "Master+" },
-  { "id": "b-ceo-2026", "slug": "tournament/ceo-2026/event/tekken-8", "tier": "Master" }
+  {
+    "id": "b-evo-2026",
+    "game": "tekken-8",
+    "slug": "tournament/evo-2026/event/tekken-8",
+    "tier": "Master+"
+  },
+  {
+    "id": "b-ceo-2026",
+    "game": "tekken-8",
+    "slug": "tournament/ceo-2026/event/tekken-8",
+    "tier": "Master"
+  },
+  {
+    "id": "b-evo-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/evo-2026/event/street-fighter-6",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-evo-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/evo-2026/event/guilty-gear-strive",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-evo-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/evo-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-evo-france-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/evo-france-2026/event/street-fighter-6-ps5",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-evo-france-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/evo-france-2026/event/guilty-gear-strive-ps5",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-evo-france-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-ceo-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/ceo-2026/event/street-fighter-6",
+    "tier": "Major"
+  },
+  {
+    "id": "b-ceo-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/ceo-2026/event/guilty-gear-strive",
+    "tier": "Major"
+  },
+  {
+    "id": "b-ceo-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/ceo-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Major"
+  },
+  {
+    "id": "b-tgu-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/tgu-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Major"
+  },
+  {
+    "id": "b-tgu-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/tgu-2026/event/street-fighter-6",
+    "tier": "Major"
+  },
+  {
+    "id": "b-tgu-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/tgu-2026/event/guilty-gear-strive-awt-gold-event",
+    "tier": "AWT Gold"
+  }
 ]

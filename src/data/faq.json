@@ -1,13 +1,18 @@
 [
   {
     "id": "faq-qualify",
+    "game": "tekken-8",
     "pages": ["home", "rankings", "events"],
     "question": "How do players qualify for the TEKKEN World Tour 2026 Global Finals?",
     "answer": "There are five routes: winning one of the three Master+ events, winning the Esports World Cup 2026, placing in the top 16 of the Global Leaderboard, earning one of 15 Regional Leaderboard spots, or winning the Last Chance Qualifier on 16 January 2027.",
-    "source": { "name": "TEKKEN World Tour", "url": "https://tekkenworldtour.com/finals" }
+    "source": {
+      "name": "TEKKEN World Tour",
+      "url": "https://tekkenworldtour.com/finals"
+    }
   },
   {
     "id": "faq-points",
+    "game": "tekken-8",
     "pages": ["rankings"],
     "question": "How are TEKKEN World Tour 2026 Global Leaderboard points counted?",
     "answer": "A player's best 4 Master or Master+ results, best 2 Challenger results and best 2 Dojo results count towards their Global Leaderboard total.",
@@ -18,6 +23,7 @@
   },
   {
     "id": "faq-lcq",
+    "game": "tekken-8",
     "pages": ["home", "events"],
     "question": "How do I enter the TWT 2026 Last Chance Qualifier?",
     "answer": "Buy an Evo Singapore 2027 venue pass, then register separately for the Last Chance Qualifier on start.gg. LCQ registration closes on 15 December 2026, and the winner goes straight to the Final Bracket.",
@@ -28,12 +34,46 @@
   },
   {
     "id": "faq-tickets",
+    "game": "tekken-8",
     "pages": ["events"],
     "question": "Where can I get tickets for the TWT 2026 Global Finals?",
     "answer": "The Global Finals run inside Evo Singapore 2027, so you need an Evo Singapore venue pass, sold at evosingapore.gg/tickets.",
     "source": {
       "name": "Bandai Namco",
       "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
+    }
+  },
+  {
+    "id": "faq-capcom-cup-qualify",
+    "game": "street-fighter-6",
+    "pages": ["game", "rankings"],
+    "question": "How do players qualify for Capcom Cup 13?",
+    "answer": "Winners of the Capcom Pro Tour 2026 Premier events qualify directly, and the top 8 of the Premier points standings advance. 48 players compete at Capcom Cup 13 in Tokyo from 10 to 14 March 2027.",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/"
+    }
+  },
+  {
+    "id": "faq-swc-format",
+    "game": "fatal-fury-city-of-the-wolves",
+    "pages": ["game", "events"],
+    "question": "How many players are in the SNK World Championship 2026 Finals?",
+    "answer": "32 players: 30 invited on qualifying points, plus two Last Chance Qualifier winners. The Fatal Fury: City of the Wolves champion receives $1.5 million.",
+    "source": {
+      "name": "SNK / TriplePoint",
+      "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/"
+    }
+  },
+  {
+    "id": "faq-ggst-next-update",
+    "game": "guilty-gear-strive",
+    "pages": ["game"],
+    "question": "When is the next Guilty Gear -Strive- update?",
+    "answer": "Arc System Works plans balance adjustments for select characters in the next update and expects to share details before the end of 2026. The Season 5 guest character is slated for Winter 2026.",
+    "source": {
+      "name": "Arc System Works",
+      "url": "https://www.guiltygear.com/ggst/en/news/post-5340/"
     }
   }
 ]

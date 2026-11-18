@@ -16,6 +16,7 @@ async function bootstrap() {
   initNavigation();
   await renderSections(document, loadAll, {
     page: document.body.dataset.page ?? 'home',
+    game: document.body.dataset.game,
     onError: (name, err) => console.error(`[${name}]`, err),
   });
 }

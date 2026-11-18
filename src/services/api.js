@@ -9,10 +9,24 @@ import { prepare } from './prepare.js';
 
 const json = async (loader) => (await loader()).default;
 
+// One leaderboard file per game: src/data/rankings/<game-id>.json
+const RANKING_FILES = import.meta.glob('../data/rankings/*.json');
+
+async function loadRankings() {
+  const entries = await Promise.all(
+    Object.entries(RANKING_FILES).map(async ([path, loader]) => [
+      path.split('/').pop().replace('.json', ''),
+      await json(loader),
+    ]),
+  );
+  return Object.fromEntries(entries);
+}
+
 const LOADERS = {
   meta: () => json(() => import('../data/meta.json')),
+  games: () => json(() => import('../data/games.json')),
   news: () => json(() => import('../data/news.json')),
-  rankings: () => json(() => import('../data/rankings.json')),
+  rankings: loadRankings,
   showdowns: () => json(() => import('../data/showdowns.json')),
   matches: () => json(() => import('../data/matches.json')),
   interviews: () => json(() => import('../data/interviews.json')),

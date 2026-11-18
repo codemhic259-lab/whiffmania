@@ -1,13 +1,25 @@
-# Iron Fist Wire — Tekken News Website
+# Whiffmania — Fighting Game Esports News
 
-A fast, mobile-first fan site for Tekken news, the finals points race, upcoming showdowns,
-recent matches, player interviews and tournament brackets. See [prd.md](prd.md) for the
-full product requirements.
+A fast, mobile-first fan site for fighting game esports: news, points races, upcoming
+events, results, brackets and player interviews for **Tekken 8**, **Street Fighter 6**,
+**Fatal Fury: City of the Wolves** and **Guilty Gear -Strive-**. See [prd.md](prd.md) for
+the product requirements.
 
-> Content is **real and sourced** (TEKKEN World Tour 2026 season, as of 18 Nov 2026).
-> Every story, result, quote and standing links to its original source. Re-check the
-> [official leaderboard](https://tekken-esports.bn-ent.net/ranking?lang=en) before each
-> update — it changes twice a day.
+> Content is **real and sourced** (2026 season, as of November 2026). Every story,
+> result, quote and standing links to its original source.
+
+## Adding a game
+
+1. Add an entry to `src/data/games.json` (`id`, `name`, `short`, `publisher`, `circuit`,
+   optional `finalsName` / `finalsNote`).
+2. Create `games/<id>/index.html` by copying another game's page and changing
+   `data-game` on `<body>`.
+3. Optionally add a points race at `src/data/rankings/<id>.json`, and tag content
+   (`news`, `showdowns`, `matches`, `interviews`, `brackets`, `faq`,
+   `startgg-events`) with `"game": "<id>"`.
+4. Add the game to the footer in `partials/footer.html`.
+
+The tests fail if a game has no page or any content references an unknown game.
 
 ## Stack
 
@@ -71,17 +83,18 @@ drop old caches.
 
 ## Pages
 
-| URL            | File                    | Content                                       |
-| -------------- | ----------------------- | --------------------------------------------- |
-| `/`            | `index.html`            | Summary, latest news, podium, events, results |
-| `/news/`       | `news/index.html`       | All news with category filters and search     |
-| `/rankings/`   | `rankings/index.html`   | TWT 2026 podium, full standings, FAQ          |
-| `/events/`     | `events/index.html`     | Upcoming events with countdowns, Finals FAQ   |
-| `/results/`    | `results/index.html`    | Recent matches                                |
-| `/brackets/`   | `brackets/index.html`   | Every top-8 bracket and final standings       |
-| `/interviews/` | `interviews/index.html` | Verbatim player quotes                        |
-| `/about/`      | `about/index.html`      | Editorial policy, sources, corrections form   |
-| —              | `404.html`              | Not-found page (served by Netlify)            |
+| URL            | File                    | Content                                            |
+| -------------- | ----------------------- | -------------------------------------------------- |
+| `/`            | `index.html`            | Hub: summary, game cards, news, events, bracket    |
+| `/games/<id>/` | `games/<id>/index.html` | Game hub: points race, news, events, brackets, FAQ |
+| `/news/`       | `news/index.html`       | All news with game/category filters and search     |
+| `/rankings/`   | `rankings/index.html`   | Every circuit's podium and standings, FAQ          |
+| `/events/`     | `events/index.html`     | Upcoming events with countdowns, finals FAQ        |
+| `/results/`    | `results/index.html`    | Recent matches, filterable by game                 |
+| `/brackets/`   | `brackets/index.html`   | Every top-8 bracket and final standings            |
+| `/interviews/` | `interviews/index.html` | Verbatim player quotes                             |
+| `/about/`      | `about/index.html`      | Editorial policy, sources, corrections form        |
+| —              | `404.html`              | Not-found page (served by Netlify)                 |
 
 Page titles, descriptions and headings live in `build/pages.js`. To add a page: copy an
 existing `*/index.html`, add an entry to `PAGES`, and place sections with

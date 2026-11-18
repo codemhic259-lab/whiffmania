@@ -1,5 +1,6 @@
 import { h, mount, emptyState } from '../lib/dom.js';
 import { formatNumber } from '../lib/format.js';
+import { gameData, gameTag } from './game-tag.js';
 
 /**
  * Tournament results viewer. Each entry may have:
@@ -12,7 +13,7 @@ import { formatNumber } from '../lib/format.js';
  * ([data-bracket-select] in `root`) jumps to a bracket; each card has a linkable #id.
  * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderBrackets(container, brackets, { limit, root = document } = {}) {
+export function renderBrackets(container, brackets, { limit, root = document, games = [] } = {}) {
   const select = root.querySelector('[data-bracket-select]');
   if (!brackets.length) {
     mount(container, emptyState('No brackets available yet.'));
@@ -20,7 +21,10 @@ export function renderBrackets(container, brackets, { limit, root = document } =
     return;
   }
 
-  mount(container, brackets.slice(0, limit ?? Infinity).map(bracketCard));
+  mount(
+    container,
+    brackets.slice(0, limit ?? Infinity).map((b) => bracketCard(b, games)),
+  );
   if (!select) return;
 
   mount(
@@ -39,7 +43,7 @@ export function renderBrackets(container, brackets, { limit, root = document } =
   }
 }
 
-function bracketCard(b) {
+function bracketCard(b, games) {
   const facts = [
     b.tier,
     b.location,
@@ -51,13 +55,14 @@ function bracketCard(b) {
 
   return h(
     'article',
-    { class: 'card bracket-card', id: b.id },
+    { class: 'card bracket-card', id: b.id, dataset: gameData(b) },
     h(
       'header',
       { class: 'bracket-head' },
       h(
         'div',
         {},
+        gameTag(b, games),
         h('h2', { class: 'bracket-title' }, b.event),
         h('p', { class: 'muted small' }, facts),
         b.source &&

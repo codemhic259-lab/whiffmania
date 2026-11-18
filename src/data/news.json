@@ -1,6 +1,7 @@
 [
   {
     "id": "n-tgu-2026",
+    "game": "tekken-8",
     "title": "Atif sweeps Meo-IL twice to win Thaiger Uppercut 2026",
     "summary": "Falcons' Atif came through the losers bracket on Bob, eliminating Mangja and Mulgold before beating NIP's Meo-IL 3-0, 3-0 in a reset grand final at the Master-tier event in Thailand.",
     "category": "Esports",
@@ -14,6 +15,7 @@
   },
   {
     "id": "n-roger-jr",
+    "game": "tekken-8",
     "title": "Roger Jr. now available to all TEKKEN 8 players",
     "summary": "The kicking 'Pocket Commander' opened early access to Season 3 Pass holders on November 11 and went on sale for everyone on November 16, alongside new Nike x TEKKEN in-game items.",
     "category": "Game",
@@ -26,6 +28,7 @@
   },
   {
     "id": "n-patch-30301",
+    "game": "tekken-8",
     "title": "Patch v3.03.01 fixes whiffing attacks and positioning bugs",
     "summary": "The latest update targets attacks that unintentionally whiffed in specific situations and cases where the positional relationship between fighters differed from what was intended.",
     "category": "Patch",
@@ -38,6 +41,7 @@
   },
   {
     "id": "n-martinski",
+    "game": "tekken-8",
     "title": "13-year-old Martinski beats Pinya on the way to 25th at TGU",
     "summary": "Team ELITE's young Filipino player took a win off Japanese pro Pinya on day one and finished 25th of 187 entrants at Thaiger Uppercut 2026.",
     "category": "Community",
@@ -50,6 +54,7 @@
   },
   {
     "id": "n-headstomper-2026",
+    "game": "tekken-8",
     "title": "M. Zubair wins Headstomper 2026 in Malmö",
     "summary": "The reigning EWC champion beat Falcons' Usama Abbasi 3-2 and 3-1 across a reset grand final, with Mulgold third and Qasim Meer fourth.",
     "category": "Esports",
@@ -62,6 +67,7 @@
   },
   {
     "id": "n-evo-france",
+    "game": "tekken-8",
     "title": "JeonDDing claims his first Evo title at Evo France 2026",
     "summary": "Team Vitality's JeonDDing won TEKKEN 8 in Nice, earning €15,300 and a place at the Global Finals. LowHigh finished second and ULSAN third.",
     "category": "Esports",
@@ -74,6 +80,7 @@
   },
   {
     "id": "n-arslan-ff",
+    "game": "tekken-8",
     "title": "Arslan Ash skipped Evo France, citing personal commitments",
     "summary": "The Evo Las Vegas 2026 champion announced on X that he would miss Evo France. He has also been competing in Fatal Fury: City of the Wolves.",
     "category": "Esports",
@@ -86,6 +93,7 @@
   },
   {
     "id": "n-finals-reg",
+    "game": "tekken-8",
     "title": "Global Finals at Evo Singapore: passes and LCQ registration open",
     "summary": "The TWT 2026 Global Finals run January 14–17, 2027 at Marina Bay Sands. Last Chance Qualifier entry needs a venue pass plus a separate start.gg registration, which closes December 15.",
     "category": "Esports",
@@ -98,6 +106,7 @@
   },
   {
     "id": "n-ewc-2026",
+    "game": "tekken-8",
     "title": "M. Zubair goes from Last Chance Qualifier to EWC 2026 champion",
     "summary": "AG.AL's M. Zubair came through a 444-player LCQ, beat Arslan Ash twice, and defeated LowHigh in the grand final in Paris to win $250,000.",
     "category": "Esports",
@@ -110,6 +119,7 @@
   },
   {
     "id": "n-ceo-2026",
+    "game": "tekken-8",
     "title": "Atif wins CEO 2026 in Orlando",
     "summary": "Falcons' Atif topped the Master-tier event ahead of JoeCrush, REST and Shadow 20z, according to the official August TWT results recap.",
     "category": "Esports",
@@ -119,5 +129,122 @@
     },
     "publishedAt": "2026-09-03T16:00:00Z",
     "readMinutes": 2
+  },
+  {
+    "id": "n-swc-2026-schedule",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "SNK World Championship 2026 Finals schedule set for Stockholm",
+    "summary": "The Fatal Fury: City of the Wolves finals run 27–29 November at DreamHack Stockholm, where 32 players (30 invitees plus two Last Chance Qualifier winners) chase a $1.5 million first prize.",
+    "category": "Esports",
+    "source": {
+      "name": "SNK / TriplePoint",
+      "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/"
+    },
+    "publishedAt": "2026-11-17T00:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-arslan-ff-tgu-2026",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Arslan Ash wins his first Fatal Fury tournament at Thaiger Uppercut",
+    "summary": "The eight-time Evo champion, who skipped Evo France to focus on City of the Wolves, picked up his first Fatal Fury title in Thailand.",
+    "category": "Esports",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/"
+    },
+    "publishedAt": "2026-11-15T22:30:00Z",
+    "readMinutes": 4
+  },
+  {
+    "id": "n-ggst-backyard-21",
+    "game": "guilty-gear-strive",
+    "title": "Guilty Gear -Strive- guest fighter due this winter, balance patch on the way",
+    "summary": "Developer's Backyard Vol. 21 says the Season 5 guest character is in final polish for Winter 2026, the next update brings balance changes, and a beginner-friendly control type is in development.",
+    "category": "Game",
+    "source": {
+      "name": "Arc System Works",
+      "url": "https://www.guiltygear.com/ggst/en/news/post-5340/"
+    },
+    "publishedAt": "2026-11-06T00:00:00Z",
+    "readMinutes": 5
+  },
+  {
+    "id": "n-sfl-americas-2026",
+    "game": "street-fighter-6",
+    "title": "2GAME win Street Fighter League Americas 2026",
+    "summary": "The team earned a place at the Street Fighter League World Championship 2026, held alongside Capcom Cup 13 in Tokyo in March 2027.",
+    "category": "Esports",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/"
+    },
+    "publishedAt": "2026-11-09T00:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-cpt-2026-premier-points",
+    "game": "street-fighter-6",
+    "title": "Capcom Pro Tour Premier wraps up with Punk on top of the points race",
+    "summary": "With all eight Premier events finished, the top 8 in the points standings advance to Capcom Cup 13. Punk leads with 850 points ahead of Higuchi (730) and Kobayan (710).",
+    "category": "Esports",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/"
+    },
+    "publishedAt": "2026-10-15T00:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-capcom-cup-13-dates",
+    "game": "street-fighter-6",
+    "title": "Capcom Cup 13 set for 10–14 March 2027 at Ryogoku Kokugikan",
+    "summary": "Capcom will run Capcom Cup 13 and the Street Fighter League World Championship 2026 together in Tokyo, with 48 qualified players competing for the Street Fighter 6 world title.",
+    "category": "Esports",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/"
+    },
+    "publishedAt": "2026-08-12T00:00:00Z",
+    "readMinutes": 2
+  },
+  {
+    "id": "n-evo-2026-sf6",
+    "game": "street-fighter-6",
+    "title": "MenaRD wins Street Fighter 6 at Evo 2026",
+    "summary": "The Dominican star took the Evo Las Vegas title. Kilzyou finished third and Esports World Cup champion Craime fourth.",
+    "category": "Esports",
+    "source": {
+      "name": "Shacknews",
+      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+    },
+    "publishedAt": "2026-06-29T07:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-evo-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Xiaohai wins Fatal Fury at Evo 2026 for his seventh Evo title",
+    "summary": "The Chinese veteran won City of the Wolves in Las Vegas, with mi2ha4 second and Fenritti third.",
+    "category": "Esports",
+    "source": {
+      "name": "Shacknews",
+      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+    },
+    "publishedAt": "2026-06-29T07:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-evo-2026-ggst",
+    "game": "guilty-gear-strive",
+    "title": "RedDitto wins Guilty Gear -Strive- at Evo 2026",
+    "summary": "RedDitto beat Verix in the Las Vegas grand final, with NitroNY finishing third.",
+    "category": "Esports",
+    "source": {
+      "name": "Shacknews",
+      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+    },
+    "publishedAt": "2026-06-29T07:00:00Z",
+    "readMinutes": 3
   }
 ]

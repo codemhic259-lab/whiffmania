@@ -1,5 +1,6 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDate } from '../lib/format.js';
+import { gameData, gameTag } from './game-tag.js';
 
 /**
  * Interview cards. All quotes are rendered in the page (so they are readable by search
@@ -7,7 +8,11 @@ import { formatDate } from '../lib/format.js';
  * reading view. Quotes are verbatim and every interview links to its source.
  * @param {{ limit?: number, root?: ParentNode }} [options]
  */
-export function renderInterviews(container, interviews, { limit, root = document } = {}) {
+export function renderInterviews(
+  container,
+  interviews,
+  { limit, root = document, games = [] } = {},
+) {
   const shown = interviews.slice(0, limit ?? Infinity);
   if (!shown.length) {
     mount(container, emptyState('No interviews published yet.'));
@@ -77,7 +82,8 @@ export function renderInterviews(container, interviews, { limit, root = document
           );
         return h(
           'article',
-          { class: ['card', 'interview-card'], id: iv.id },
+          { class: ['card', 'interview-card'], id: iv.id, dataset: gameData(iv) },
+          gameTag(iv, games),
           h(
             'div',
             { class: 'interview-who' },

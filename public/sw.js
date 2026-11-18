@@ -10,9 +10,10 @@
  *
  * Bump CACHE_VERSION to force old caches to be dropped.
  */
-const CACHE_VERSION = 'v2';
-const CACHE = `ifw-${CACHE_VERSION}`;
+const CACHE_VERSION = 'v3';
+const CACHE = `wm-${CACHE_VERSION}`;
 const PAGES = ['/', '/news/', '/rankings/', '/events/', '/results/', '/brackets/', '/interviews/'];
+// Game hubs (/games/<id>/) are cached the first time they are visited.
 const PRECACHE = [...PAGES, '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -30,7 +31,10 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k.startsWith('ifw-') && k !== CACHE).map((k) => caches.delete(k)),
+          // Also clears caches from the site's previous name (ifw-*).
+          keys
+            .filter((k) => (k.startsWith('wm-') || k.startsWith('ifw-')) && k !== CACHE)
+            .map((k) => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),

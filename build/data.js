@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepare } from '../src/services/prepare.js';
@@ -8,6 +8,14 @@ import { prepare } from '../src/services/prepare.js';
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const read = (file) => JSON.parse(readFileSync(join(DATA_DIR, file), 'utf8'));
 
+function readRankings() {
+  return Object.fromEntries(
+    readdirSync(join(DATA_DIR, 'rankings'))
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => [f.replace('.json', ''), read(`rankings/${f}`)]),
+  );
+}
+
 /**
  * Loads every dataset from src/data with the same preparation the browser uses, so the
  * build-time HTML matches what the client renders. Read fresh on each call so dev
@@ -16,8 +24,9 @@ const read = (file) => JSON.parse(readFileSync(join(DATA_DIR, file), 'utf8'));
 export function loadBuildData() {
   return {
     meta: prepare.meta(read('meta.json')),
+    games: prepare.games(read('games.json')),
     news: prepare.news(read('news.json')),
-    rankings: prepare.rankings(read('rankings.json')),
+    rankings: prepare.rankings(readRankings()),
     showdowns: prepare.showdowns(read('showdowns.json')),
     matches: prepare.matches(read('matches.json')),
     interviews: prepare.interviews(read('interviews.json')),
@@ -28,3 +37,6 @@ export function loadBuildData() {
     }),
   };
 }
+
+/** Game list for build-time code that runs before data loading (page registry). */
+export const loadGames = () => read('games.json');

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, SITE_NAME } from './pages.js';
+import { GAMES, PAGES, SITE_NAME } from './pages.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -36,7 +36,17 @@ export function pageForPath(path) {
   return page;
 }
 
-export const crumbName = (page) => page.nav ?? (page.id === 'about' ? 'About' : page.heading);
+export const crumbName = (page) =>
+  page.nav ?? page.game?.name ?? (page.id === 'about' ? 'About' : page.heading);
+
+/** Secondary navigation listing every game hub. */
+export function gamesNav(page) {
+  const links = GAMES.map(
+    (g) =>
+      `<li><a href="/games/${g.id}/" title="${attr(g.name)}"${page.game?.id === g.id ? ' aria-current="page"' : ''}>${text(g.short)}<span class="games-nav-name"> ${text(g.name)}</span></a></li>`,
+  ).join('');
+  return `<nav class="games-nav" aria-label="Games"><div class="container"><ul>${links}</ul></div></nav>`;
+}
 
 export function headTags(page, siteUrl) {
   const url = siteUrl ? `${siteUrl}${page.path}` : '';
@@ -67,7 +77,7 @@ export function headTags(page, siteUrl) {
       `<meta property="og:image" content="${attr(image)}" />`,
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
-      `<meta property="og:image:alt" content="${attr(`${SITE_NAME} — Tekken esports news, rankings and results`)}" />`,
+      `<meta property="og:image:alt" content="${attr(`${SITE_NAME} — fighting game esports news, rankings and results`)}" />`,
       `<meta name="twitter:image" content="${attr(image)}" />`,
       `<link rel="alternate" type="application/rss+xml" title="${attr(SITE_NAME)}" href="${attr(siteUrl)}/feed.xml" />`,
     );
@@ -98,6 +108,7 @@ export function transformPage(html, page, siteUrl) {
     .replace(/^\s*<!-- HEAD -->/m, headTags(page, siteUrl))
     .replace('<!-- H1 -->', text(page.heading))
     .replace('<!-- BREADCRUMBS -->', breadcrumbs(page))
+    .replace('<!-- GAMES_NAV -->', gamesNav(page))
     .replaceAll(`data-nav-link="${page.id}"`, `data-nav-link="${page.id}" aria-current="page"`);
 }
 

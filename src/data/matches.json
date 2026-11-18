@@ -1,65 +1,140 @@
 [
   {
     "id": "m-tgu-gf2",
+    "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
     "round": "Grand Final (Reset)",
     "playedOn": "2026-11-15",
-    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 0 },
-    "p2": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
+    "p1": {
+      "name": "Meo-IL",
+      "team": "NIP",
+      "characters": ["JACK-8"],
+      "score": 0
+    },
+    "p2": {
+      "name": "Atif",
+      "team": "Falcons",
+      "characters": ["Bob"],
+      "score": 3
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
     "id": "m-tgu-gf1",
+    "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
     "round": "Grand Final",
     "playedOn": "2026-11-15",
-    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 0 },
-    "p2": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
+    "p1": {
+      "name": "Meo-IL",
+      "team": "NIP",
+      "characters": ["JACK-8"],
+      "score": 0
+    },
+    "p2": {
+      "name": "Atif",
+      "team": "Falcons",
+      "characters": ["Bob"],
+      "score": 3
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
     "id": "m-tgu-lf",
+    "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
     "round": "Losers Final",
     "playedOn": "2026-11-15",
-    "p1": { "name": "Atif", "team": "Falcons", "characters": ["Bob"], "score": 3 },
-    "p2": { "name": "Mulgold", "team": "GEN", "characters": ["Claudio"], "score": 2 },
+    "p1": {
+      "name": "Atif",
+      "team": "Falcons",
+      "characters": ["Bob"],
+      "score": 3
+    },
+    "p2": {
+      "name": "Mulgold",
+      "team": "GEN",
+      "characters": ["Claudio"],
+      "score": 2
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
     "id": "m-tgu-wf",
+    "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
     "round": "Winners Final",
     "playedOn": "2026-11-15",
-    "p1": { "name": "Meo-IL", "team": "NIP", "characters": ["JACK-8"], "score": 3 },
-    "p2": { "name": "Mulgold", "team": "GEN", "characters": ["Feng", "Fahkumram"], "score": 1 },
+    "p1": {
+      "name": "Meo-IL",
+      "team": "NIP",
+      "characters": ["JACK-8"],
+      "score": 3
+    },
+    "p2": {
+      "name": "Mulgold",
+      "team": "GEN",
+      "characters": ["Feng", "Fahkumram"],
+      "score": 1
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
   },
   {
     "id": "m-hs-gf2",
+    "game": "tekken-8",
     "event": "Headstomper 2026",
     "round": "Grand Final (Reset)",
     "playedOn": "2026-11-08",
-    "p1": { "name": "Usama Abbasi", "team": "Falcons", "characters": ["Eddy"], "score": 1 },
-    "p2": { "name": "M. Zubair", "team": "AG", "characters": ["Dragunov"], "score": 3 },
+    "p1": {
+      "name": "Usama Abbasi",
+      "team": "Falcons",
+      "characters": ["Eddy"],
+      "score": 1
+    },
+    "p2": {
+      "name": "M. Zubair",
+      "team": "AG",
+      "characters": ["Dragunov"],
+      "score": 3
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
   },
   {
     "id": "m-hs-gf1",
+    "game": "tekken-8",
     "event": "Headstomper 2026",
     "round": "Grand Final",
     "playedOn": "2026-11-08",
-    "p1": { "name": "Usama Abbasi", "team": "Falcons", "characters": ["Eddy"], "score": 2 },
-    "p2": { "name": "M. Zubair", "team": "AG", "characters": ["Dragunov"], "score": 3 },
+    "p1": {
+      "name": "Usama Abbasi",
+      "team": "Falcons",
+      "characters": ["Eddy"],
+      "score": 2
+    },
+    "p2": {
+      "name": "M. Zubair",
+      "team": "AG",
+      "characters": ["Dragunov"],
+      "score": 3
+    },
     "source": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
   },
   {
     "id": "m-ewc-sf",
+    "game": "tekken-8",
     "event": "Esports World Cup 2026",
     "round": "Semi-final",
     "playedOn": "2026-08-08",
-    "p1": { "name": "M. Zubair", "team": "AG.AL", "score": 5 },
-    "p2": { "name": "Arslan Ash", "team": "RB / TM", "score": 4 },
+    "p1": {
+      "name": "M. Zubair",
+      "team": "AG.AL",
+      "score": 5
+    },
+    "p2": {
+      "name": "Arslan Ash",
+      "team": "RB / TM",
+      "score": 4
+    },
     "source": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
   }
 ]

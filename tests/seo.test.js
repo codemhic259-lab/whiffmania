@@ -7,9 +7,13 @@ import { buildLlmsTxt, buildRobots, AI_CRAWLERS } from '../build/site-files.js';
 import { loadBuildData } from '../build/data.js';
 import { prerenderPage } from '../build/prerender.js';
 import { faqFor, finalsWindow, summaryFor } from '../src/lib/content.js';
+import { scopeToGame } from '../src/services/prepare.js';
 
 const SITE = 'https://site.example';
 const data = loadBuildData();
+const T8 = 'tekken-8';
+const t8Rankings = data.rankings[T8];
+const allRankedRows = Object.values(data.rankings).reduce((n, r) => n + r.standings.length, 0);
 
 describe('page registry', () => {
   it('has unique ids, paths and files, and an HTML file for each page', () => {
@@ -30,6 +34,7 @@ describe('page registry', () => {
   it('maps Vite request paths to pages', () => {
     expect(pageForPath('/index.html').id).toBe('home');
     expect(pageForPath('/news/index.html').id).toBe('news');
+    expect(pageForPath('/games/tekken-8/index.html')).toMatchObject({ kind: 'game' });
     expect(() => pageForPath('/nope.html')).toThrow();
   });
 });
@@ -72,25 +77,46 @@ describe('page transform', () => {
 });
 
 describe('answer-first content', () => {
-  it('derives the Finals window from the schedule', () => {
-    expect(finalsWindow(data.showdowns)).toMatchObject({
+  it("derives each game's finals window without mixing games", () => {
+    expect(finalsWindow(data.showdowns, T8)).toMatchObject({
       label: '14–17 January 2027',
       city: 'Singapore',
+      venue: 'Marina Bay Sands',
     });
+    expect(finalsWindow(data.showdowns, 'street-fighter-6')).toMatchObject({
+      label: '10–14 March 2027',
+      city: 'Tokyo',
+    });
+    expect(finalsWindow(data.showdowns, 'guilty-gear-strive')).toBeNull();
   });
 
-  it('states the leader and points in the rankings summary', () => {
-    const lead = data.rankings.standings[0];
+  it('states every circuit leader in the rankings summary', () => {
     const text = summaryFor('rankings', data);
-    expect(text).toContain(lead.player);
-    expect(text).toContain(lead.points.toLocaleString('en-US'));
+    for (const r of Object.values(data.rankings)) {
+      expect(text).toContain(r.standings[0].player);
+      expect(text).toContain(r.standings[0].points.toLocaleString('en-US'));
+    }
+  });
+
+  it("builds a game hub summary from that game's data only", () => {
+    const text = summaryFor('game', scopeToGame(data, T8));
+    expect(text).toContain(t8Rankings.standings[0].player);
+    expect(text).toContain('TEKKEN World Tour 2026 Global Finals');
+    expect(text).not.toContain('Capcom');
   });
 
   it('builds page FAQs with computed and curated answers', () => {
     const home = faqFor('home', data);
     expect(home.map((f) => f.id)).toEqual(
-      expect.arrayContaining(['faq-leader', 'faq-finals', 'faq-latest-winner', 'faq-qualify']),
+      expect.arrayContaining(['faq-coverage', `faq-leader-${T8}`, 'faq-leader-street-fighter-6']),
     );
+    const t8 = faqFor('game', scopeToGame(data, T8));
+    expect(t8.map((f) => f.id)).toEqual(
+      expect.arrayContaining([`faq-leader-${T8}`, `faq-finals-${T8}`]),
+    );
+    const sf6 = faqFor('game', scopeToGame(data, 'street-fighter-6'));
+    expect(sf6.map((f) => f.id)).toContain('faq-capcom-cup-qualify');
+    expect(sf6.map((f) => f.id)).not.toContain('faq-qualify');
     expect(faqFor('news', data)).toEqual([]);
   });
 });
@@ -111,7 +137,15 @@ describe('structured data', () => {
     );
     const web = ld['@graph'].find((n) => n['@type'] === 'CollectionPage');
     expect(web.url).toBe(`${SITE}/rankings/`);
-    expect(web.mainEntity.itemListElement).toHaveLength(data.rankings.standings.length);
+    expect(web.mainEntity.itemListElement).toHaveLength(Object.keys(data.rankings).length);
+  });
+
+  it('describes a game hub as a VideoGame with its standings', () => {
+    const page = pageById(`game-${T8}`);
+    const ld = structuredData(page, data, SITE);
+    const web = ld['@graph'].find((n) => n['@type'] === 'CollectionPage');
+    expect(web.about).toMatchObject({ '@type': 'VideoGame', name: 'Tekken 8' });
+    expect(web.mainEntity.itemListElement).toHaveLength(t8Rankings.standings.length);
   });
 
   it('describes upcoming events as SportsEvent with location and date', () => {
@@ -140,9 +174,10 @@ describe('crawler files', () => {
 
   it('llms.txt lists pages and key facts', () => {
     const txt = buildLlmsTxt(SITE, data);
-    expect(txt).toMatch(/^# Iron Fist Wire/);
+    expect(txt).toMatch(/^# Whiffmania/);
     expect(txt).toContain(`${SITE}/rankings/`);
-    expect(txt).toContain(data.rankings.standings[0].player);
+    for (const g of data.games) expect(txt).toContain(`${SITE}/games/${g.id}/`);
+    for (const r of Object.values(data.rankings)) expect(txt).toContain(r.standings[0].player);
   });
 });
 
@@ -152,8 +187,14 @@ describe('prerendering', () => {
     const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
     const out = await prerenderPage(html, page, SITE, data);
 
-    expect((out.match(/class="rank-row/g) ?? []).length).toBe(data.rankings.standings.length);
-    expect(out).toContain(data.rankings.standings[0].player);
+    // Circuits show the top 3 on the podium and the rest in the table.
+    const tableRows = Object.values(data.rankings).reduce(
+      (n, r) => n + Math.max(0, Math.min(r.standings.length, 16) - 3),
+      0,
+    );
+    expect((out.match(/class="rank-row/g) ?? []).length).toBe(tableRows);
+    expect(out).toContain(t8Rankings.standings[0].player);
+    expect(allRankedRows).toBeGreaterThan(0);
     expect(out).toContain('application/ld+json');
     expect(out).toContain('class="faq-item"');
     // No inline style attributes (strict CSP).
@@ -165,5 +206,22 @@ describe('prerendering', () => {
     const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
     const out = await prerenderPage(html, page, SITE, data);
     expect((out.match(/class="card bracket-card"/g) ?? []).length).toBe(data.brackets.length);
+  });
+});
+
+describe('game hubs', () => {
+  it("prerender only that game's content and hide empty sections", async () => {
+    const page = pageById('game-guilty-gear-strive');
+    const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
+    const out = await prerenderPage(html, page, SITE, data);
+    expect(out).toContain('Guilty Gear -Strive- esports</h1>');
+    // GGST has no points race, so that section is hidden.
+    expect(out).toMatch(
+      /<section[^>]*hidden[^>]*aria-labelledby="standings-title"|<section[^>]*aria-labelledby="standings-title"[^>]*hidden/,
+    );
+    // No other game's cards leak in.
+    expect(out).not.toMatch(/data-game="tekken-8"/);
+    expect(out).toContain('games-nav');
+    expect(out).toMatch(/href="\/games\/guilty-gear-strive\/"[^>]*aria-current="page"/);
   });
 });

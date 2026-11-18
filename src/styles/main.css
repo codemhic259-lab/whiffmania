@@ -1966,7 +1966,7 @@ a.stat:hover {
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr;
   }
 }
 
@@ -1981,4 +1981,172 @@ a.stat:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   Multi-game: games bar, game tags, game cards, circuits
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+.games-nav {
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.games-nav ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.games-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.games-nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.games-nav a[aria-current='page'] {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.games-nav-name {
+  display: none;
+  font-weight: 500;
+}
+
+@media (min-width: 900px) {
+  .games-nav-name {
+    display: inline;
+    margin-left: 4px;
+  }
+}
+
+.game-tag {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: border-color 0.15s;
+}
+
+.game-tag:hover {
+  border-color: var(--accent);
+}
+
+.interview-card > .game-tag,
+.bracket-head .game-tag {
+  align-self: flex-start;
+  margin-bottom: 6px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.news-meta .game-tag {
+  margin-right: auto;
+}
+
+.game-filter {
+  flex-basis: 100%;
+}
+
+.game-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-top: 5px solid var(--accent);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.game-card-short {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.game-facts {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 0;
+  flex: 1;
+}
+
+.game-fact dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.game-fact dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.game-card-cta {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.circuit + .circuit {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
 }

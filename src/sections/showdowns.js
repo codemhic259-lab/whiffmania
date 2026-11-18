@@ -7,6 +7,7 @@ import {
   pad2,
   toDate,
 } from '../lib/format.js';
+import { gameData, gameTag } from './game-tag.js';
 
 // All-day events stay "on" for 24h after their start before they drop off the list.
 const ALL_DAY_MS = 24 * 60 * 60 * 1000;
@@ -17,8 +18,13 @@ const ALL_DAY_MS = 24 * 60 * 60 * 1000;
  * @param {{ limit?: number, now?: () => number }} [options]
  * @returns {() => void} cleanup function that stops the timer
  */
-export function renderShowdowns(container, showdowns, { limit, now = () => Date.now() } = {}) {
-  const endOf = (s) => (toDate(s.startsAt)?.getTime() ?? 0) + (s.allDay ? ALL_DAY_MS : 0);
+export function renderShowdowns(
+  container,
+  showdowns,
+  { limit, games = [], now = () => Date.now() } = {},
+) {
+  const endOf = (s) =>
+    (toDate(s.endsAt ?? s.startsAt)?.getTime() ?? 0) + (s.allDay ? ALL_DAY_MS : 0);
   const upcoming = showdowns.filter((s) => endOf(s) > now()).slice(0, limit ?? Infinity);
 
   if (!upcoming.length) {
@@ -33,10 +39,19 @@ export function renderShowdowns(container, showdowns, { limit, now = () => Date.
 
     return h(
       'article',
-      { class: ['card', 'showdown-card'], dataset: { tier: s.tier.toLowerCase() }, id: s.id },
-      h('span', { class: 'tag tier-tag' }, s.tier),
+      {
+        class: ['card', 'showdown-card'],
+        dataset: { tier: s.tier.toLowerCase(), ...gameData(s) },
+        id: s.id,
+      },
+      h(
+        'div',
+        { class: 'card-tags' },
+        h('span', { class: 'tag tier-tag' }, s.tier),
+        gameTag(s, games),
+      ),
       h('h3', {}, h('a', { href: s.url, class: 'stretched-link' }, s.name)),
-      h('p', { class: 'muted' }, `${s.city} · ${s.country}`),
+      h('p', { class: 'muted' }, [s.city, s.venue ?? s.country].filter(Boolean).join(' · ')),
       h(
         'dl',
         { class: 'showdown-facts' },
@@ -50,7 +65,11 @@ export function renderShowdowns(container, showdowns, { limit, now = () => Date.
             h(
               'time',
               { datetime: s.startsAt },
-              s.allDay ? formatDate(s.startsAt, s.timeZone) : formatDateTime(s.startsAt),
+              s.allDay
+                ? [formatDate(s.startsAt, s.timeZone), s.endsAt && formatDate(s.endsAt, s.timeZone)]
+                    .filter(Boolean)
+                    .join(' – ')
+                : formatDateTime(s.startsAt),
             ),
           ),
         ),

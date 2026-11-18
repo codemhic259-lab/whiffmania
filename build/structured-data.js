@@ -15,12 +15,15 @@ const toDay = (iso, timeZone = 'UTC') => {
 
 const clean = (obj) => JSON.parse(JSON.stringify(obj)); // drops undefined fields
 
+// Generic sport label; the specific game is on each page's VideoGame node.
+const SPORT = 'Fighting game esports';
+
 function eventNode(s) {
   const online = /online/i.test(s.city);
   return clean({
     '@type': 'SportsEvent',
     name: s.name,
-    sport: 'Tekken 8',
+    sport: SPORT,
     url: s.url,
     startDate: s.allDay ? toDay(s.startsAt, s.timeZone) : s.startsAt,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -31,11 +34,11 @@ function eventNode(s) {
       ? { '@type': 'VirtualLocation', url: s.url }
       : {
           '@type': 'Place',
-          name: s.country === 'Marina Bay Sands' ? 'Marina Bay Sands' : s.city,
+          name: s.venue ?? s.city,
           address: {
             '@type': 'PostalAddress',
             addressLocality: s.city,
-            addressCountry: s.country === 'Marina Bay Sands' ? 'Singapore' : s.country,
+            addressCountry: s.country,
           },
         },
     description: s.detail,
@@ -52,12 +55,52 @@ function eventNode(s) {
 
 const person = (name) => ({ '@type': 'Person', name });
 
+const standingsList = (r) => ({
+  '@type': 'ItemList',
+  name: r.title,
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  itemListElement: r.standings.map((s) => ({
+    '@type': 'ListItem',
+    position: s.rank,
+    name: `${s.player}: ${s.points} points`,
+    item: clean({
+      ...person(s.player),
+      memberOf: s.team ? { '@type': 'SportsTeam', name: s.team } : undefined,
+    }),
+  })),
+});
+
+const upcomingEvents = (showdowns, name) => ({
+  '@type': 'ItemList',
+  name,
+  itemListElement: showdowns
+    .filter((s) => s.tier !== 'Deadline' && new Date(s.endsAt ?? s.startsAt) > new Date())
+    .map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: eventNode(s) })),
+});
+
+/** schema.org VideoGame for a game hub. */
+export const videoGame = (g) => ({
+  '@type': 'VideoGame',
+  name: g.name,
+  genre: 'Fighting',
+  publisher: { '@type': 'Organization', name: g.publisher },
+});
+
 function mainEntityFor(page, data) {
+  if (page.kind === 'game') {
+    const r = data.rankings?.[page.game.id];
+    return r?.standings?.length
+      ? standingsList(r)
+      : upcomingEvents(
+          data.showdowns.filter((s) => [].concat(s.game).includes(page.game.id)),
+          `Upcoming ${page.game.name} events`,
+        );
+  }
   switch (page.id) {
     case 'news':
       return {
         '@type': 'ItemList',
-        name: 'Latest Tekken news',
+        name: 'Latest fighting game news',
         itemListElement: data.news.map((a, i) => ({
           '@type': 'ListItem',
           position: i + 1,
@@ -68,30 +111,17 @@ function mainEntityFor(page, data) {
     case 'rankings':
       return {
         '@type': 'ItemList',
-        name: data.rankings.title,
-        itemListOrder: 'https://schema.org/ItemListOrderDescending',
-        itemListElement: data.rankings.standings.map((s) => ({
-          '@type': 'ListItem',
-          position: s.rank,
-          name: `${s.player}: ${s.points} points`,
-          item: clean({
-            ...person(s.player),
-            memberOf: s.team ? { '@type': 'SportsTeam', name: s.team } : undefined,
-          }),
-        })),
+        name: 'Fighting game points races',
+        itemListElement: Object.values(data.rankings ?? {})
+          .filter((r) => r.standings?.length)
+          .map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: standingsList(r) })),
       };
     case 'events':
-      return {
-        '@type': 'ItemList',
-        name: 'Upcoming Tekken events',
-        itemListElement: data.showdowns
-          .filter((s) => s.tier !== 'Deadline' && new Date(s.startsAt) > new Date())
-          .map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: eventNode(s) })),
-      };
+      return upcomingEvents(data.showdowns, 'Upcoming fighting game events');
     case 'results':
       return {
         '@type': 'ItemList',
-        name: 'Recent Tekken 8 results',
+        name: 'Recent fighting game results',
         itemListElement: data.matches.map((m, i) => {
           const [w, l] = m.p1.score > m.p2.score ? [m.p1, m.p2] : [m.p2, m.p1];
           return {
@@ -100,7 +130,7 @@ function mainEntityFor(page, data) {
             item: clean({
               '@type': 'SportsEvent',
               name: `${m.event} ${m.round}: ${m.p1.name} vs ${m.p2.name}`,
-              sport: 'Tekken 8',
+              sport: SPORT,
               startDate: m.playedOn,
               superEvent: { '@type': 'SportsEvent', name: m.event },
               competitor: [person(m.p1.name), person(m.p2.name)],
@@ -113,14 +143,14 @@ function mainEntityFor(page, data) {
     case 'brackets':
       return {
         '@type': 'ItemList',
-        name: 'Tekken 8 top 8 brackets',
+        name: 'Fighting game top 8 brackets',
         itemListElement: data.brackets.map((b, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           item: clean({
             '@type': 'SportsEvent',
             name: b.event,
-            sport: 'Tekken 8',
+            sport: SPORT,
             startDate: b.sortDate,
             location: b.location ? { '@type': 'Place', name: b.location } : undefined,
             description: b.champion ? `Champion: ${b.champion}` : undefined,
@@ -131,7 +161,7 @@ function mainEntityFor(page, data) {
     case 'interviews':
       return {
         '@type': 'ItemList',
-        name: 'Tekken player quotes',
+        name: 'Fighting game player quotes',
         itemListElement: data.interviews
           .flatMap((iv) =>
             iv.quotes.map((q) => ({
@@ -190,6 +220,7 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     dateModified: data.meta.updatedAt,
     primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og-image.png` },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
+    about: page.kind === 'game' ? videoGame(page.game) : undefined,
     mainEntity: page.id === 'about' ? { '@id': org['@id'] } : mainEntityFor(page, data),
   });
   graph.push(webPage);

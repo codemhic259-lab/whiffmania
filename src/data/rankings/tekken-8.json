@@ -1,0 +1,144 @@
+{
+  "game": "tekken-8",
+  "title": "TWT 2026 Global Leaderboard",
+  "asOf": "2026-11-17T21:24:00Z",
+  "source": {
+    "name": "Official TWT leaderboard",
+    "url": "https://tekken-esports.bn-ent.net/ranking?lang=en"
+  },
+  "note": "Players are ranked on their best 4 Master/Master+, best 2 Challenger and best 2 Dojo results. Qualification shown here is provisional; check the official board, which updates twice a day.",
+  "cutoffs": [
+    {
+      "rank": 4,
+      "label": "Top 4 · Final Bracket spots",
+      "status": "Top 4"
+    },
+    {
+      "rank": 16,
+      "label": "Top 16 · Global Leaderboard Finals spots",
+      "status": "Top 16"
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "player": "Farzeen",
+      "team": "Falcons",
+      "points": 2065
+    },
+    {
+      "rank": 2,
+      "player": "Mulgold",
+      "team": "GEN",
+      "points": 2060
+    },
+    {
+      "rank": 3,
+      "player": "Atif",
+      "team": "Falcons",
+      "points": 2050
+    },
+    {
+      "rank": 4,
+      "player": "Rangchu",
+      "team": "VARREL",
+      "points": 1940
+    },
+    {
+      "rank": 5,
+      "player": "LowHigh",
+      "team": "KRX",
+      "points": 1940
+    },
+    {
+      "rank": 6,
+      "player": "JeonDDing",
+      "team": "Vitality",
+      "points": 1910
+    },
+    {
+      "rank": 7,
+      "player": "Arslan Ash",
+      "team": "RB / TM",
+      "points": 1790
+    },
+    {
+      "rank": 8,
+      "player": "ULSAN",
+      "team": "DNS",
+      "points": 1560
+    },
+    {
+      "rank": 9,
+      "player": "NOBI",
+      "team": "Team YAMASA",
+      "points": 1550
+    },
+    {
+      "rank": 10,
+      "player": "KNEE",
+      "team": "DRX",
+      "points": 1500
+    },
+    {
+      "rank": 11,
+      "player": "CBM",
+      "team": "DNS",
+      "points": 1460
+    },
+    {
+      "rank": 12,
+      "player": "Mangja",
+      "team": "Virtus.pro",
+      "points": 1455
+    },
+    {
+      "rank": 13,
+      "player": "Meo-IL",
+      "team": "NIP",
+      "points": 1440
+    },
+    {
+      "rank": 14,
+      "player": "kkokkoma",
+      "team": null,
+      "points": 1400
+    },
+    {
+      "rank": 15,
+      "player": "Yagami",
+      "team": null,
+      "points": 1350
+    },
+    {
+      "rank": 16,
+      "player": "Tetsu",
+      "team": null,
+      "points": 1340
+    },
+    {
+      "rank": 17,
+      "player": "EDGE",
+      "team": "T1",
+      "points": 1320
+    },
+    {
+      "rank": 18,
+      "player": "JoeCrush",
+      "team": "PAR",
+      "points": 1300
+    },
+    {
+      "rank": 19,
+      "player": "AK",
+      "team": null,
+      "points": 1230
+    },
+    {
+      "rank": 20,
+      "player": "KingReyJr",
+      "team": "VIT",
+      "points": 1170
+    }
+  ]
+}
