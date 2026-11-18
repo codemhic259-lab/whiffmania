@@ -6,6 +6,7 @@ events, results, brackets and player interviews for **Tekken 8**, **Street Fight
 the product requirements.
 
 **Live site:** <https://lighthearted-pixie-a3212e.netlify.app> · **Repo:**
+[codemhic259-lab/whiffmania](https://github.com/codemhic259-lab/whiffmania)
 
 > Content is **real and sourced** (2026 season, as of November 2026). Every story,
 > result, quote and standing links to its original source.
