@@ -30,7 +30,7 @@ Profiles at `/players/<slug>/` are **generated automatically** from the data
 (`src/lib/players.js`): everyone in a points race, every champion, everyone quoted, and
 anyone with 2+ top-8 finishes. Spellings are merged ("ATIF", "Atif", "Falcons | ATIF"),
 and player names across the site link to their profiles. All pages are rendered from
-`players/_profile/index.html` by `build/player-pages.js`.
+`players/_profile/index.html` by `build/virtual-pages.js`.
 
 Optional details go in `src/data/players.json`:
 
@@ -268,3 +268,30 @@ Editorial rules:
 - A strict Content Security Policy is injected into the production build, and
   `public/_headers` adds CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, etc.
 - No third-party scripts, fonts or trackers.
+
+## Blog
+
+Posts are Markdown files in `content/blog/<slug>.md` (the file name becomes the URL,
+`/blog/<slug>/`). Each starts with front matter:
+
+```md
+---
+title: Capcom Cup 13: dates, venue and who's already qualified
+description: One or two sentences for search results and cards.
+publishedAt: 2026-11-18T10:00:00Z
+game: street-fighter-6
+author: Whiffmania Staff
+sources:
+  - Saiga NAK: Capcom Cup 13 date and venue | https://example.com/article
+---
+```
+
+`updatedAt` is optional. The body supports `##`/`###` headings, paragraphs, `-` and `1.`
+lists, `>` quotes, bold, italic and links (https or site paths only). Raw HTML is
+escaped. Posts are rendered to static HTML at build time (`build/blog.js`), with a
+generated cover in the game's colour, a table of contents for longer posts, a sources
+list, BlogPosting structured data, and entries in the sitemap, RSS feed and `llms.txt`.
+
+A post with missing fields, an unknown game or no https source fails the build, and the
+tests check that every internal link in a post points at a real page. Like everything
+else on the site, every fact in a post must come from a listed source.

@@ -3,7 +3,7 @@
  * for answer/generative engines). Built from the same data and FAQ text that is visible
  * on the page.
  */
-import { SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { GAMES, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { countryName } from '../src/sections/player-link.js';
@@ -108,7 +108,44 @@ export function personNode(p, base, games = []) {
   });
 }
 
+/** schema.org BlogPosting for a post (sources become citations). */
+export function blogPostingNode(post, base = '', games = GAMES) {
+  const url = `${base}/blog/${post.slug}/`;
+  const game = games.find((g) => g.id === post.game);
+  return clean({
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    url,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: post.author, url: `${base}/about/` },
+    publisher: { '@id': `${base}/#organization` },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    image: `${base}/og-image.png`,
+    about: game ? videoGame(game) : undefined,
+    citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
+  });
+}
+
 function mainEntityFor(page, data, base = '') {
+  if (page.kind === 'post') return blogPostingNode(page.post, base, data.games);
+  if (page.id === 'blog') {
+    return {
+      '@type': 'Blog',
+      '@id': `${base}/blog/#blog`,
+      name: `${SITE_NAME} blog`,
+      publisher: { '@id': `${base}/#organization` },
+      blogPost: POSTS.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.title,
+        url: `${base}/blog/${p.slug}/`,
+        datePublished: p.publishedAt,
+      })),
+    };
+  }
   if (page.kind === 'player') return personNode(page.player, base, data.games);
   if (page.id === 'players') {
     return {
@@ -252,7 +289,7 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     inLanguage: 'en',
     isPartOf: { '@id': website['@id'] },
     publisher: { '@id': org['@id'] },
-    dateModified: data.meta.updatedAt,
+    dateModified: page.post?.updatedAt ?? data.meta.updatedAt,
     primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og-image.png` },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
     about: page.kind === 'game' ? videoGame(page.game) : undefined,

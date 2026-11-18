@@ -4,12 +4,12 @@ import { PAGES } from './build/pages.js';
 import { htmlPages } from './build/html.js';
 import { cspPlugin } from './build/csp.js';
 import { prerender } from './build/prerender.js';
-import { playerPages } from './build/player-pages.js';
+import { virtualPages } from './build/virtual-pages.js';
 import { resolveSiteUrl, siteFiles } from './build/site-files.js';
 
 const siteUrl = resolveSiteUrl();
 
-// Real HTML files only; player profiles are generated from the template by playerPages().
+// Real HTML files only; profiles and posts are generated from templates by virtualPages().
 const input = Object.fromEntries(
   PAGES.filter((p) => !p.virtual).map((p) => [
     p.id,
@@ -23,7 +23,7 @@ export default defineConfig({
     htmlPages({ siteUrl }),
     cspPlugin(),
     prerender({ siteUrl }),
-    playerPages({ siteUrl }),
+    virtualPages({ siteUrl }),
     siteFiles({ siteUrl }),
   ],
   build: {

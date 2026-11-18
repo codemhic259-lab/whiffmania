@@ -2924,3 +2924,158 @@ body[data-game] {
     color: var(--text-muted);
   }
 }
+
+/* ==========================================================================
+   Blog
+   ========================================================================== */
+.post-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.post-card-link {
+  display: block;
+}
+
+.post-cover .story-cover {
+  margin: 0;
+}
+
+.post-card-body {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.post-card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.post-card-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-card-title a:hover,
+.post-card-title a:focus-visible {
+  color: var(--accent);
+}
+
+.post-card-excerpt {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.post-meta p {
+  margin: 0;
+}
+
+.post-body + * {
+  margin-top: 0;
+}
+
+.post-cover[data-featured] {
+  margin-bottom: 24px;
+}
+
+.post-cover[data-featured] .story-cover {
+  border-radius: var(--radius);
+}
+
+.post-toc {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+}
+
+.post-toc-title {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.post-toc ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.post-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol {
+  margin: 0;
+}
+
+.post-body ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.4em;
+}
+
+.post-body h2 {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.post-body blockquote {
+  margin: 0;
+  padding: 4px 0 4px 18px;
+  border-left: 4px solid var(--accent);
+  color: var(--text-muted);
+}
+
+.post-sources-block {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.post-sources-block h2 {
+  font-size: 1.1rem;
+}
+
+.post-sources {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 16px;
+  padding-left: 1.2em;
+}
+
+/* Show the whole cover artwork at any width (no cropping of the game name). */
+.post-cover[data-featured] svg {
+  height: auto;
+  aspect-ratio: 400 / 170;
+}

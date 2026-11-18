@@ -5,9 +5,9 @@ import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
 export const pageKey = (page) =>
-  page.kind === 'game' ? 'game' : page.kind === 'player' ? 'player' : page.id;
+  ['game', 'player', 'post'].includes(page.kind) ? page.kind : page.id;
 import { loadBuildData } from './data.js';
-import { pageForPath } from './html.js';
+import { isTemplate, pageForPath } from './html.js';
 import { jsonLdScript, structuredData } from './structured-data.js';
 
 /**
@@ -110,8 +110,8 @@ export function prerender({ siteUrl }) {
       order: 'post',
       handler(html, ctx) {
         const page = pageForPath(ctx.path);
-        // The player template is filled and prerendered per player by playerPages().
-        if (page.kind === 'player-template') return html;
+        // Templates are filled and prerendered per page by virtualPages().
+        if (isTemplate(page)) return html;
         return prerenderPage(html, page, siteUrl, data);
       },
     },

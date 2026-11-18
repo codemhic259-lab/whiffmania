@@ -8,6 +8,7 @@
  */
 import { loadBuildData, loadGames } from './data.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
+import { loadPosts } from './blog.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -120,7 +121,7 @@ const STATIC_PAGES = [
     type: 'CollectionPage',
   },
   {
-    // Template for /players/<slug>/ pages; build/player-pages.js renders one per player.
+    // Template for /players/<slug>/ pages; build/virtual-pages.js renders one per player.
     id: 'player-template',
     kind: 'player-template',
     file: 'players/_profile/index.html',
@@ -129,6 +130,29 @@ const STATIC_PAGES = [
     description: 'Player profile template.',
     heading: 'Player',
     type: 'ProfilePage',
+    noindex: true,
+  },
+  {
+    id: 'blog',
+    file: 'blog/index.html',
+    path: '/blog/',
+    nav: 'Blog',
+    title: `Fighting Game Esports Blog — Previews, Analysis & Explainers | ${SITE_NAME}`,
+    description:
+      'Tournament previews, road-to-finals explainers and analysis for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-, written from sourced facts.',
+    heading: 'Blog',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /blog/<slug>/ pages; build/virtual-pages.js renders one per post.
+    id: 'post-template',
+    kind: 'post-template',
+    file: 'blog/_post/index.html',
+    path: '/blog/_post/',
+    title: SITE_NAME,
+    description: 'Blog post template.',
+    heading: 'Post',
+    type: 'WebPage',
     noindex: true,
   },
   {
@@ -203,12 +227,30 @@ export const playerPage = (p, games) => {
   };
 };
 
+/** One page per blog post: /blog/<slug>/ (rendered from the template). */
+export const postPage = (post) => ({
+  id: `post-${post.slug}`,
+  kind: 'post',
+  virtual: true,
+  post,
+  file: `blog/${post.slug}/index.html`,
+  path: `/blog/${post.slug}/`,
+  parent: { name: 'Blog', path: '/blog/' },
+  title: clip(`${post.title} | ${SITE_NAME}`, 80),
+  description: clip(post.description, 170),
+  heading: post.title,
+  type: 'WebPage',
+  lastmod: post.updatedAt,
+});
+
 export const GAMES = loadGames();
+export const POSTS = loadPosts(GAMES.map((g) => g.id));
 export const PLAYERS = notablePlayers(buildPlayerIndex(loadSiteData()));
 export const PAGES = [
   ...STATIC_PAGES,
   ...GAMES.map(gamePage),
   ...PLAYERS.map((p) => playerPage(p, GAMES)),
+  ...POSTS.map(postPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

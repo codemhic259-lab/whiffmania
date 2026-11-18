@@ -1,0 +1,203 @@
+/**
+ * Blog posts: Markdown files in content/blog/<slug>.md, rendered to static HTML at build
+ * time (posts never reach the browser as Markdown, and raw HTML in a post is escaped).
+ *
+ * Front matter (every field required unless noted):
+ *   ---
+ *   title: SNK World Championship 2026 Finals preview
+ *   description: One or two sentences for search results and cards.
+ *   publishedAt: 2026-11-18T12:00:00Z
+ *   updatedAt: 2026-11-19T09:00:00Z         (optional)
+ *   game: fatal-fury-city-of-the-wolves      (a games.json id)
+ *   author: Whiffmania Staff
+ *   sources:
+ *     - SNK / TriplePoint | https://example.com/press-release
+ *   ---
+ *
+ * Supported Markdown: ## and ### headings, paragraphs, - and 1. lists, > quotes,
+ * **bold**, *italic* and [links](https://… or /path/). Anything else is plain text.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const WORDS_PER_MINUTE = 230;
+
+export const escapeHtml = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+/** Only https and root-relative links are allowed in posts. */
+export const safeHref = (url) => {
+  const u = String(url ?? '').trim();
+  if (/^\/(?!\/)[\w\-./#?=&%]*$/.test(u)) return u;
+  try {
+    return new URL(u).protocol === 'https:' ? u : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Split "---\nkey: value\n---\nbody" into { meta, body }. */
+export function parseFrontMatter(text) {
+  const m = String(text)
+    .replace(/^\uFEFF/, '') // byte-order mark from some editors
+    .match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) throw new Error('Missing front matter (--- … ---) at the top of the post');
+  const meta = {};
+  let listKey = null;
+  for (const line of m[1].split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const item = line.match(/^\s+-\s+(.*)$/);
+    if (item && listKey) {
+      meta[listKey].push(item[1].trim());
+      continue;
+    }
+    const kv = line.match(/^([A-Za-z][\w]*):\s*(.*)$/);
+    if (!kv) throw new Error(`Can't read front matter line: "${line}"`);
+    const [, key, value] = kv;
+    if (value === '') {
+      meta[key] = [];
+      listKey = key;
+    } else {
+      meta[key] = value.trim();
+      listKey = null;
+    }
+  }
+  return { meta, body: m[2] };
+}
+
+/**
+ * Inline Markdown → HTML. Links are swapped for placeholders first, so bold/italic can
+ * wrap a link (**[Name](/players/name/)**) and URLs are never touched by emphasis rules;
+ * all text is escaped before any markup is added.
+ */
+export function renderInline(text) {
+  const links = [];
+  const withTokens = String(text)
+    .replaceAll('\uE000', '')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+      const href = safeHref(url);
+      const inner = emphasis(escapeHtml(label));
+      const external = href?.startsWith('https://');
+      links.push(
+        href
+          ? `<a class="text-link" href="${escapeHtml(href)}"${external ? ' rel="noopener"' : ''}>${inner}</a>`
+          : inner,
+      );
+      return `\uE000${links.length - 1}\uE000`;
+    });
+  return emphasis(escapeHtml(withTokens)).replace(/\uE000(\d+)\uE000/g, (_, i) => links[i]);
+}
+
+const emphasis = (html) =>
+  html
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    // _italic_ too (Prettier's preferred style), but not inside words like snake_case.
+    .replace(/(^|[^\w])_([^_\s][^_]*)_(?![\w])/g, '$1<em>$2</em>');
+
+export const headingId = (text) =>
+  String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+/** Block Markdown → HTML. Returns { html, headings } (h2s, for a table of contents). */
+export function renderMarkdown(md) {
+  const blocks = String(md)
+    .replace(/\r\n/g, '\n')
+    .trim()
+    .split(/\n\s*\n/);
+  const headings = [];
+  const html = blocks
+    .map((block) => {
+      const lines = block.split('\n').map((l) => l.trim());
+      const h = lines[0].match(/^(#{2,3})\s+(.+)$/);
+      if (h && lines.length === 1) {
+        const level = h[1].length;
+        const id = headingId(h[2]);
+        if (level === 2) headings.push({ id, text: h[2] });
+        return `<h${level} id="${id}">${renderInline(h[2])}</h${level}>`;
+      }
+      if (lines.every((l) => /^-\s+/.test(l))) {
+        return `<ul>${lines.map((l) => `<li>${renderInline(l.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
+      }
+      if (lines.every((l) => /^\d+\.\s+/.test(l))) {
+        return `<ol>${lines.map((l) => `<li>${renderInline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`;
+      }
+      if (lines.every((l) => l.startsWith('>'))) {
+        const text = lines.map((l) => l.replace(/^>\s?/, '')).join(' ');
+        return `<blockquote><p>${renderInline(text)}</p></blockquote>`;
+      }
+      return `<p>${renderInline(lines.join(' '))}</p>`;
+    })
+    .join('\n');
+  return { html, headings };
+}
+
+const validDate = (v) => typeof v === 'string' && !Number.isNaN(new Date(v).getTime());
+
+/**
+ * Parse and validate one post. Throws with the file name on any problem, so a broken
+ * post fails the build instead of publishing.
+ */
+export function parsePost(slug, text, gameIds = []) {
+  const where = `content/blog/${slug}.md`;
+  try {
+    if (!SLUG.test(slug)) throw new Error('file name must be lowercase-words-with-dashes');
+    const { meta, body } = parseFrontMatter(text);
+    for (const key of ['title', 'description', 'publishedAt', 'game', 'author']) {
+      if (!meta[key] || typeof meta[key] !== 'string') throw new Error(`missing "${key}"`);
+    }
+    if (!validDate(meta.publishedAt)) throw new Error('publishedAt is not a valid date');
+    if (meta.updatedAt && !validDate(meta.updatedAt)) throw new Error('updatedAt is not a date');
+    if (gameIds.length && !gameIds.includes(meta.game)) {
+      throw new Error(`unknown game "${meta.game}"`);
+    }
+    const sources = (Array.isArray(meta.sources) ? meta.sources : []).map((s) => {
+      const [name, url] = s.split('|').map((x) => x.trim());
+      if (!name || !url?.startsWith('https://') || !safeHref(url)) {
+        throw new Error(`source must be "Name | https://url", got "${s}"`);
+      }
+      return { name, url };
+    });
+    if (!sources.length) throw new Error('at least one source is required');
+    const { html, headings } = renderMarkdown(body);
+    const words = body.split(/\s+/).filter(Boolean).length;
+    return {
+      slug,
+      title: meta.title,
+      description: meta.description,
+      publishedAt: meta.publishedAt,
+      updatedAt: meta.updatedAt ?? meta.publishedAt,
+      game: meta.game,
+      author: meta.author,
+      sources,
+      html,
+      headings,
+      readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+    };
+  } catch (err) {
+    throw new Error(`${where}: ${err.message}`, { cause: err });
+  }
+}
+
+/** Every post, newest first. */
+export function loadPosts(gameIds = [], dir = BLOG_DIR) {
+  let files;
+  try {
+    files = readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
+  } catch {
+    return [];
+  }
+  return files
+    .map((f) => parsePost(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds))
+    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+}

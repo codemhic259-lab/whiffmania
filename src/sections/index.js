@@ -27,6 +27,7 @@ import { renderPlayerCareer, renderPlayerCareerResults } from './player-career.j
 import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './chart-sections.js';
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
+import { storyCover } from './covers.js';
 import { scopeToGame } from '../services/prepare.js';
 
 const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
@@ -80,6 +81,21 @@ export const SECTIONS = {
   brackets: {
     needs: () => ['games', 'brackets'],
     render: (el, d, o) => renderBrackets(el, d.brackets, o),
+  },
+
+  // Generated cover for static content such as blog posts:
+  // <div data-section="story-cover" data-cover-id="…" data-cover-game="tekken-8"></div>
+  'story-cover': {
+    needs: () => ['games'],
+    render: (el, d) =>
+      mount(
+        el,
+        storyCover(
+          { id: el.dataset.coverId ?? 'cover', category: 'blog', game: el.dataset.coverGame },
+          d.games ?? [],
+          { featured: 'featured' in el.dataset },
+        ),
+      ),
   },
 
   // Charts

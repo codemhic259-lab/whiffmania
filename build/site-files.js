@@ -1,11 +1,11 @@
 import { loadBuildData } from './data.js';
-import { indexablePages, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { indexablePages, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { faqFor, summaryFor } from '../src/lib/content.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 
 /**
  * Generates crawler and AI-discovery files from the content at build time:
- *   - feed.xml     RSS 2.0 feed of news stories
+ *   - feed.xml     RSS 2.0 feed of news stories and blog posts
  *   - sitemap.xml  every indexable page with lastmod
  *   - robots.txt   open to search and AI crawlers, points at the sitemap
  *   - llms.txt     concise, factual Markdown overview for LLM/answer engines
@@ -52,11 +52,10 @@ export function resolveSiteUrl(env = process.env) {
   }
 }
 
-export function buildFeed(siteUrl, articles) {
-  const items = [...articles]
-    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
-    .map(
-      (a) => `    <item>
+export function buildFeed(siteUrl, articles, posts = []) {
+  const news = articles.map((a) => ({
+    at: a.publishedAt,
+    xml: `    <item>
       <title>${xmlEscape(a.title)}</title>
       <link>${xmlEscape(a.source.url)}</link>
       <guid isPermaLink="false">${xmlEscape(`${siteUrl}/news/#${a.id}`)}</guid>
@@ -64,7 +63,21 @@ export function buildFeed(siteUrl, articles) {
       <category>${xmlEscape(a.category)}</category>
       <description>${xmlEscape(`${a.summary} (Source: ${a.source.name})`)}</description>
     </item>`,
-    )
+  }));
+  const blog = posts.map((p) => ({
+    at: p.publishedAt,
+    xml: `    <item>
+      <title>${xmlEscape(p.title)}</title>
+      <link>${xmlEscape(`${siteUrl}/blog/${p.slug}/`)}</link>
+      <guid isPermaLink="true">${xmlEscape(`${siteUrl}/blog/${p.slug}/`)}</guid>
+      <pubDate>${new Date(p.publishedAt).toUTCString()}</pubDate>
+      <category>Blog</category>
+      <description>${xmlEscape(p.description)}</description>
+    </item>`,
+  }));
+  const items = [...news, ...blog]
+    .sort((a, b) => new Date(b.at) - new Date(a.at))
+    .map((i) => i.xml)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -86,7 +99,7 @@ export function buildSitemap(siteUrl, lastmod, pages = indexablePages()) {
     .map(
       (p) => `  <url>
     <loc>${xmlEscape(`${siteUrl}${p.path}`)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${p.lastmod ? p.lastmod.slice(0, 10) : lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>${p.id === 'home' ? '1.0' : '0.8'}</priority>
   </url>`,
@@ -167,6 +180,10 @@ ${notablePlayers(buildPlayerIndex(data))
   })
   .join('\n')}
 
+## Blog
+
+${POSTS.map((p) => `- [${p.title}](${siteUrl}/blog/${p.slug}/) (${p.publishedAt.slice(0, 10)}): ${p.description}`).join('\n') || 'No posts yet.'}
+
 ## Recent champions
 
 ${data.brackets
@@ -197,7 +214,11 @@ export function siteFiles({ siteUrl }) {
         this.warn('No SITE_URL/URL/CF_PAGES_URL set: skipping feed.xml, sitemap.xml, llms.txt.');
         return;
       }
-      this.emitFile({ type: 'asset', fileName: 'feed.xml', source: buildFeed(siteUrl, data.news) });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'feed.xml',
+        source: buildFeed(siteUrl, data.news, POSTS),
+      });
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

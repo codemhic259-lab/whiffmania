@@ -1,0 +1,35 @@
+---
+title: SNK World Championship 2026 Finals preview: $1.5 million in Stockholm
+description: Fatal Fury: City of the Wolves crowns its world champion at DreamHack Stockholm on 27–29 November, with 32 players chasing a $1.5 million first prize. Here's what's confirmed and the form going in.
+publishedAt: 2026-11-18T12:00:00Z
+game: fatal-fury-city-of-the-wolves
+author: Whiffmania Staff
+sources:
+  - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/
+  - Shacknews: Evo 2026 results | https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8
+  - EventHubs: Thaiger Uppercut 2026 highlights | https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/
+  - EventHubs: Arslan Ash skips Evo France | https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/
+  - esports.gg: Laocorn Gaudeamus | https://esports.gg/news/fgc/laocorn-gaudeamus-enters-fatal-fury-city-of-the-wolves/
+---
+
+The **SNK World Championship 2026 Finals** for _Fatal Fury: City of the Wolves_ run **27–29 November** as a special stage at **DreamHack Stockholm**, and the winner takes home **$1.5 million**.
+
+## The format
+
+SNK's schedule confirms a **32-player** field: **30 invited players** plus **two winners from the Last Chance Qualifiers**. Three days in Stockholm decide who leaves as world champion.
+
+Check our [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) and the [events calendar](/events/) for the dates in your time zone.
+
+## The form guide
+
+At **Evo 2026** in Las Vegas, **Xiaohai** won _City of the Wolves_ for his **seventh Evo title**. **mi2ha4** finished second and **Fenritti** third.
+
+One storyline to watch is a crossover. **[Arslan Ash](/players/arslan-ash/)**, the eight-time Evo champion best known for Tekken, skipped Evo France in October to focus on _City of the Wolves_. A month later, he won his **first Fatal Fury tournament** at Thaiger Uppercut in Thailand.
+
+## A new fighter, eight days out
+
+**Laocorn Gaudeamus**, the antagonist of the 1994 _Fatal Fury_ animated film, joins the game on **19 November** as the sixth DLC fighter of Season Pass 3. He arrives eight days before the finals begin.
+
+## What we'll cover
+
+This preview sticks to what's confirmed, so we haven't listed the invited players here. As results come in from Stockholm, we'll add the bracket and top 8 to the [brackets page](/brackets/) and the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/), each linked to its source.

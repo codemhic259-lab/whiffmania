@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GAMES, PAGES, SITE_NAME } from './pages.js';
+import { GAMES, PAGES, POSTS, SITE_NAME } from './pages.js';
+import {
+  morePostsHtml,
+  postBodyHtml,
+  postListHtml,
+  postMetaHtml,
+  postSourcesHtml,
+} from './blog-html.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -9,6 +16,7 @@ import { GAMES, PAGES, SITE_NAME } from './pages.js';
  *   <!-- HEAD -->          → title, description, robots, canonical, Open Graph, icons…
  *   <!-- H1 -->            → the page's heading from build/pages.js
  *   <!-- BREADCRUMBS -->   → visible breadcrumb trail
+ *   <!-- BLOG_LIST -->, <!-- BLOG_LATEST -->, <!-- POST_* --> → blog content (build/blog.js)
  * and marks the current page in the navigation.
  */
 
@@ -35,6 +43,9 @@ export function pageForPath(path) {
   if (!page) throw new Error(`No entry in build/pages.js for ${path}`);
   return page;
 }
+
+/** Templates for generated pages (player profiles, blog posts) keep their placeholders. */
+export const isTemplate = (page) => String(page.kind ?? '').endsWith('-template');
 
 export const crumbName = (page) =>
   page.nav ?? page.game?.name ?? (page.id === 'about' ? 'About' : page.heading);
@@ -100,7 +111,7 @@ export const crumbTrail = (page) => [
 ];
 
 export function breadcrumbs(page) {
-  if (page.id === 'home' || page.id === '404' || page.kind === 'player-template') return '';
+  if (page.id === 'home' || page.id === '404' || isTemplate(page)) return '';
   const items = crumbTrail(page);
   const li = items.map((c, i) =>
     i === items.length - 1
@@ -114,15 +125,16 @@ export function breadcrumbs(page) {
           </nav>`;
 }
 
-/** Nav item to mark as current: players' profiles highlight "Players". */
-const navId = (page) => (page.kind === 'player' ? 'players' : page.id);
+/** Nav item to mark as current: profiles highlight "Players", posts highlight "Blog". */
+const navId = (page) =>
+  page.kind === 'player' ? 'players' : page.kind === 'post' ? 'blog' : page.id;
 
 export function transformPage(html, page, siteUrl) {
   let out = html
     .replace(/<!-- include:([a-z-]+) -->/g, (_, name) => partial(name).trimEnd())
     .replace('<!-- GAMES_NAV -->', gamesNav(page));
-  // The player template keeps its placeholders; each profile fills them at build time.
-  if (page.kind === 'player-template') return out;
+  // Templates keep their placeholders; each generated page fills them at build time.
+  if (isTemplate(page)) return out;
   out = out
     .replace(/^\s*<!-- HEAD -->/m, headTags(page, siteUrl))
     .replace('<!-- H1 -->', text(page.heading))
@@ -131,6 +143,17 @@ export function transformPage(html, page, siteUrl) {
       `data-nav-link="${navId(page)}"`,
       `data-nav-link="${navId(page)}" aria-current="page"`,
     );
+  out = out
+    .replace('<!-- BLOG_LIST -->', postListHtml(POSTS, GAMES))
+    .replace('<!-- BLOG_LATEST -->', postListHtml(POSTS.slice(0, 3), GAMES));
+  if (page.kind === 'post') {
+    const { post } = page;
+    out = out
+      .replace('<!-- POST_META -->', postMetaHtml(post, GAMES))
+      .replace('<!-- POST_BODY -->', postBodyHtml(post))
+      .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))
+      .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
+  }
   if (page.kind === 'player') {
     out = out.replace(
       'data-page="player"',
@@ -141,15 +164,31 @@ export function transformPage(html, page, siteUrl) {
 }
 
 const PLAYER_URL = /^\/players\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
+const POST_URL = /^\/blog\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
+
+/** Dev only: which generated page a template request is for. */
+function devPage(page, originalUrl) {
+  if (page.kind === 'player-template') {
+    const slug = originalUrl?.match(PLAYER_URL)?.[1];
+    return PAGES.find((p) => p.kind === 'player' && p.player.slug === slug);
+  }
+  if (page.kind === 'post-template') {
+    const slug = originalUrl?.match(POST_URL)?.[1];
+    return PAGES.find((p) => p.kind === 'post' && p.post.slug === slug);
+  }
+  return null;
+}
 
 export function htmlPages({ siteUrl }) {
   return {
     name: 'html-pages',
-    // Dev only: serve /players/<slug>/ from the shared profile template.
+    // Dev only: serve /players/<slug>/ and /blog/<slug>/ from their shared templates.
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        const m = req.url?.match(PLAYER_URL);
-        if (m && m[1] !== '_profile') req.url = '/players/_profile/index.html';
+        const player = req.url?.match(PLAYER_URL);
+        if (player && player[1] !== '_profile') req.url = '/players/_profile/index.html';
+        const post = req.url?.match(POST_URL);
+        if (post && post[1] !== '_post') req.url = '/blog/_post/index.html';
         next();
       });
     },
@@ -157,11 +196,8 @@ export function htmlPages({ siteUrl }) {
       order: 'pre',
       handler(html, ctx) {
         const page = pageForPath(ctx.path);
-        if (page.kind === 'player-template' && ctx.server) {
-          const slug = ctx.originalUrl?.match(PLAYER_URL)?.[1];
-          const player = PAGES.find((p) => p.kind === 'player' && p.player.slug === slug);
-          if (player) return transformPage(transformPage(html, page, siteUrl), player, siteUrl);
-        }
+        const generated = ctx.server && isTemplate(page) ? devPage(page, ctx.originalUrl) : null;
+        if (generated) return transformPage(transformPage(html, page, siteUrl), generated, siteUrl);
         return transformPage(html, page, siteUrl);
       },
     },
