@@ -82,6 +82,7 @@ export function entrantPlayers(event, config) {
         country: countryCode(p.user?.location?.country),
         socials: socialsOf(p.user),
         game: config.game,
+        placement: Number.isInteger(node.placement) ? node.placement : null,
         videogameId: event.videogame?.id ? String(event.videogame.id) : null,
       },
     ];

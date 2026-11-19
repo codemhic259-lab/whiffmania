@@ -1,6 +1,8 @@
 /**
  * Stage 1 of the start.gg fetch: top-cut brackets for the tracked events, plus the
- * start.gg identities of every top-8 player (used to find each player's data).
+ * start.gg identities of the top IDENTITY_PLACES players of each event (used to find each
+ * profiled player's own data). Looking past the top 8 matters: leaderboard regulars who
+ * didn't make a tracked top 8 would otherwise never be matched.
  */
 import { DELAY_BETWEEN_REQUESTS_MS, gql, sleep } from './client.js';
 import { entrantPlayers } from './players.js';
@@ -9,6 +11,8 @@ import { toBracket } from './transform.js';
 const SLUG_PATTERN = /^tournament\/[a-z0-9-]+\/event\/[a-z0-9-]+$/;
 // start.gg caps each request at 1,000 returned objects: final phase only (~12 objects/set).
 const SETS_PER_PAGE = 40;
+// Identities from this many places per event (~8 objects each, so 64 stays under 1,000).
+const IDENTITY_PLACES = 64;
 
 const EVENT_QUERY = `
 query EventInfo($slug: String!) {
@@ -36,6 +40,28 @@ query EventInfo($slug: String!) {
       }
     }
     phases { id phaseOrder isExhibition }
+  }
+}`;
+
+const IDENTITY_QUERY = `
+query EventEntrants($slug: String!, $perPage: Int!) {
+  event(slug: $slug) {
+    standings(query: { page: 1, perPage: $perPage }) {
+      nodes {
+        placement
+        entrant {
+          name
+          participants {
+            player { id gamerTag prefix }
+            user {
+              slug
+              location { country }
+              authorizations(types: [TWITTER, TWITCH]) { type externalUsername }
+            }
+          }
+        }
+      }
+    }
   }
 }`;
 
@@ -72,6 +98,20 @@ async function fetchEvent(token, slug) {
   return { ...event, sets: data.event?.sets ?? { nodes: [] } };
 }
 
+/** Identities from an event's top IDENTITY_PLACES (falls back to its top 8). */
+async function eventIdentities(token, event, entry) {
+  if (!event?.standings?.nodes?.length) return [];
+  try {
+    await sleep(DELAY_BETWEEN_REQUESTS_MS);
+    const data = await gql(token, IDENTITY_QUERY, { slug: entry.slug, perPage: IDENTITY_PLACES });
+    const nodes = data.event?.standings?.nodes;
+    if (nodes?.length) return entrantPlayers({ ...event, standings: { nodes } }, entry);
+  } catch (err) {
+    console.warn(`[start.gg] identities for ${entry.slug}: ${err.message} (using top 8)`);
+  }
+  return entrantPlayers(event, entry);
+}
+
 /**
  * Fetch every configured event (each isolated: one failure never blocks the rest).
  * @returns {Promise<{ brackets: Array, entrants: Array, gameByVideogame: Map<string, string> }>}
@@ -91,7 +131,7 @@ export async function fetchBrackets(token, config) {
       if (event?.videogame?.id && entry.game) {
         gameByVideogame.set(String(event.videogame.id), entry.game);
       }
-      entrants.push(...entrantPlayers(event, entry));
+      entrants.push(...(await eventIdentities(token, event, entry)));
       const bracket = toBracket(event, entry);
       if (!bracket.placements.length) {
         // Not started yet (e.g. a future qualifier): don't show an empty card.
@@ -114,10 +154,25 @@ export async function fetchBrackets(token, config) {
 export async function profiledEntrants(entrants) {
   const { loadBuildData } = await import('../../build/data.js');
   const { buildPlayerIndex, notablePlayers } = await import('../../src/lib/players.js');
-  const notableKeys = new Set(notablePlayers(buildPlayerIndex(loadBuildData())).map((p) => p.key));
+  const index = buildPlayerIndex(loadBuildData());
+  const notableKeys = new Set(notablePlayers(index).map((p) => p.key));
+  return { players: matchProfiled(entrants, index), notableKeys };
+}
+
+/**
+ * Match start.gg entrants to profiled players (pure, unit-tested). An entrant only counts
+ * if the event's game is one the site has for that player, so a different player with
+ * the same tag in another game is never linked. Better placings win when a player shows
+ * up in several events.
+ */
+export function matchProfiled(entrants, index) {
   const byKey = new Map();
-  for (const e of entrants) {
-    if (notableKeys.has(e.key) && !byKey.has(e.key)) byKey.set(e.key, e);
+  const ranked = [...entrants].sort((a, b) => (a.placement ?? 999) - (b.placement ?? 999));
+  for (const e of ranked) {
+    const p = index.find(e.name);
+    if (!p?.notable || byKey.has(p.key)) continue;
+    if (e.game && p.games.length && !p.games.includes(e.game)) continue;
+    byKey.set(p.key, { ...e, key: p.key });
   }
-  return { players: [...byKey.values()], notableKeys };
+  return [...byKey.values()];
 }

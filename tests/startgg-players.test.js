@@ -6,6 +6,7 @@ import {
   summarisePlayer,
 } from '../scripts/startgg/players.js';
 import { buildPlayerIndex } from '../src/lib/players.js';
+import { matchProfiled } from '../scripts/startgg/events.js';
 
 describe('countryCode', () => {
   it('maps start.gg country names to ISO codes', () => {
@@ -250,5 +251,51 @@ describe('player index with start.gg data', () => {
 
   it('has no start.gg block when there is no data', () => {
     expect(buildPlayerIndex(base).find('Arslan Ash').startgg).toBeNull();
+  });
+});
+
+describe('matchProfiled', () => {
+  const index = buildPlayerIndex({
+    rankings: {
+      'tekken-8': {
+        title: 'TWT',
+        standings: [
+          { rank: 1, player: 'KNEE', points: 100 },
+          { rank: 2, player: 'M. Zubair', points: 90 },
+        ],
+      },
+    },
+  });
+  const e = (name, game, placement, playerId = name) => ({
+    key: name.toLowerCase(),
+    name,
+    game,
+    placement,
+    playerId,
+  });
+
+  it('matches profiled players by any spelling, outside the top 8 too', () => {
+    const out = matchProfiled([e('Knee', 'tekken-8', 33), e('MZubair', 'tekken-8', 17)], index);
+    expect(out.map((p) => [p.key, p.placement])).toEqual([
+      ['mzubair', 17],
+      ['knee', 33],
+    ]);
+  });
+
+  it("ignores same-tag players in games the site doesn't have for them", () => {
+    expect(matchProfiled([e('Knee', 'street-fighter-6', 1, 'other')], index)).toEqual([]);
+  });
+
+  it('prefers the best placing when a player appears in several events', () => {
+    const out = matchProfiled(
+      [e('KNEE', 'tekken-8', 49, 'a'), e('KNEE', 'tekken-8', 2, 'a')],
+      index,
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0].placement).toBe(2);
+  });
+
+  it('skips players without a profile', () => {
+    expect(matchProfiled([e('Somebody', 'tekken-8', 1)], index)).toEqual([]);
   });
 });
