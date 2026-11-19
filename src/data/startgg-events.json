@@ -106,5 +106,11 @@
     "game": "guilty-gear-strive",
     "slug": "tournament/tgu-2026/event/guilty-gear-strive-awt-gold-event",
     "tier": "AWT Gold"
+  },
+  {
+    "id": "b-swc-2026-lcq",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves",
+    "tier": "LCQ"
   }
 ]

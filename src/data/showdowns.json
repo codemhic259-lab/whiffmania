@@ -110,5 +110,32 @@
     "allDay": true,
     "detail": "48 players · with SFL World Championship",
     "url": "https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/"
+  },
+  {
+    "id": "s-swc-2026-lcq-deadline",
+    "game": "fatal-fury-city-of-the-wolves",
+    "name": "SWC 2026 Last Chance Qualifier registration closes",
+    "tier": "Deadline",
+    "city": "Online",
+    "country": "start.gg",
+    "startsAt": "2026-11-20T00:00:00Z",
+    "timeZone": "UTC",
+    "allDay": true,
+    "detail": "start.gg entry + DreamHack 3-day pass",
+    "url": "https://dreamhack.com/stockholm/snk/"
+  },
+  {
+    "id": "s-swc-2026-lcq",
+    "game": "fatal-fury-city-of-the-wolves",
+    "name": "SWC 2026 Finals · Last Chance Qualifier",
+    "tier": "Finals",
+    "city": "Stockholm",
+    "venue": "DreamHack Stockholm",
+    "country": "Sweden",
+    "startsAt": "2026-11-27T00:00:00+01:00",
+    "timeZone": "Europe/Stockholm",
+    "allDay": true,
+    "detail": "Open · 2 advance to the finals",
+    "url": "https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves"
   }
 ]
