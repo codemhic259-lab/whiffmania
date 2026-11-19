@@ -46,7 +46,13 @@ export function resolveSiteUrl(env = process.env) {
   const raw = env.SITE_URL || env.URL || env.CF_PAGES_URL || '';
   try {
     const url = new URL(raw);
-    return url.protocol === 'https:' ? url.origin : '';
+    if (url.protocol !== 'https:') return '';
+    // Cloudflare gives each deployment its own address (https://<hash>.<project>.pages.dev);
+    // canonical links must use the project's main address instead.
+    if (!env.SITE_URL && !env.URL && /^[^.]+\.[^.]+\.pages\.dev$/.test(url.hostname)) {
+      return `https://${url.hostname.split('.').slice(1).join('.')}`;
+    }
+    return url.origin;
   } catch {
     return '';
   }

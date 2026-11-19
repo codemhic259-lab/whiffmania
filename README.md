@@ -87,9 +87,22 @@ npm run format
 
 ## Deploying
 
-The repo is ready for **Netlify** (`netlify.toml`) or **Cloudflare Pages**
-(build command `npm run build`, output `dist`, Node 24). Both apply the security and
-caching headers in `public/_headers`.
+The repo is ready for **Cloudflare Pages** (free: 500 builds a month) or **Netlify**
+(`netlify.toml`; its free plan allows only about 20 production deploys a month). Both
+apply the security and caching headers in `public/_headers`, and the Node version comes
+from `.node-version`.
+
+**Cloudflare Pages setup** (_Workers & Pages → Create → Pages → Connect to Git_):
+
+| Setting                | Value                                                     |
+| ---------------------- | --------------------------------------------------------- |
+| Production branch      | `main`                                                    |
+| Build command          | `npm run fetch:startgg && npm run flags && npm run build` |
+| Build output directory | `dist`                                                    |
+| Environment variable   | `STARTGG_TOKEN` (type _Secret_)                           |
+
+Pull requests get free preview deployments. The site URL is worked out from
+`CF_PAGES_URL` (the project's main `*.pages.dev` address, not the per-deployment one).
 
 | Variable        | Required | Purpose                                                                      |
 | --------------- | -------- | ---------------------------------------------------------------------------- |
@@ -177,7 +190,7 @@ drop old caches.
 | `/brackets/`   | `brackets/index.html`   | Every top-8 bracket and final standings            |
 | `/interviews/` | `interviews/index.html` | Verbatim player quotes                             |
 | `/about/`      | `about/index.html`      | Editorial policy, sources, corrections form        |
-| —              | `404.html`              | Not-found page (served by Netlify)                 |
+| —              | `404.html`              | Not-found page (served by the host)                |
 
 Page titles, descriptions and headings live in `build/pages.js`. To add a page: copy an
 existing `*/index.html`, add an entry to `PAGES`, and place sections with
@@ -204,8 +217,9 @@ Built for search engines, answer engines and AI assistants:
 - **Trust signals (E-E-A-T):** source links on every item, update timestamps, an
   editorial policy and a corrections form on `/about/`.
 
-The corrections form uses **Netlify Forms**: enable _Forms → Form detection_ in the
-Netlify dashboard once; submissions then appear under _Forms_.
+Corrections are reported through a GitHub issue form
+(`.github/ISSUE_TEMPLATE/correction.yml`, label `correction`), which works on any host and
+keeps a public log of every fix. The form asks reporters not to include personal details.
 
 ## Project structure
 

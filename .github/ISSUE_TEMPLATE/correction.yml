@@ -1,0 +1,30 @@
+name: Report a correction
+description: Something on Whiffmania is wrong (a score, name, date, placing or team).
+title: 'Correction: '
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep Whiffmania accurate. Corrections are public, so please
+        don't include personal details such as your email address or phone number.
+  - type: input
+    id: item
+    attributes:
+      label: Page or item
+      description: The page link, or what the item is.
+      placeholder: e.g. https://whiffmania.netlify.app/rankings/ (#12 Mangja)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong, and what's correct?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Where the correct information can be checked (optional but very helpful).
+      placeholder: https://

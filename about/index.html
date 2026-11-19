@@ -83,39 +83,22 @@
           <h2 id="corrections">Report a correction</h2>
           <p>
             Spotted a wrong score, name or date? Tell us what's wrong and, if you can, link a
-            source. Corrections are reviewed and applied quickly.
+            source. Corrections are reviewed and applied quickly, and every fix is visible.
           </p>
-          <form
-            class="form card"
-            name="corrections"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="company"
-          >
-            <input type="hidden" name="form-name" value="corrections" />
-            <p hidden>
-              <label
-                >Leave this empty: <input name="company" tabindex="-1" autocomplete="off"
-              /></label>
+          <div class="card correction-card">
+            <p>
+              Corrections are logged publicly on GitHub, so you can see when each one is fixed.
+              You'll need a free GitHub account. Please don't include personal details.
             </p>
-            <label class="field">
-              <span>Page or item</span>
-              <input name="item" required maxlength="200" placeholder="e.g. Rankings, #12 Mangja" />
-            </label>
-            <label class="field">
-              <span>What's wrong, and what's correct?</span>
-              <textarea name="details" required maxlength="2000" rows="5"></textarea>
-            </label>
-            <label class="field">
-              <span>Source link <em>(optional)</em></span>
-              <input type="url" name="source" maxlength="500" placeholder="https://" />
-            </label>
-            <label class="field">
-              <span>Your email <em>(optional, only used to follow up)</em></span>
-              <input type="email" name="email" maxlength="200" autocomplete="email" />
-            </label>
-            <button class="btn" type="submit">Send correction</button>
-          </form>
+            <p>
+              <a
+                class="btn"
+                href="https://github.com/codemhic259-lab/whiffmania/issues/new?template=correction.yml"
+                rel="noopener"
+                >Report a correction</a
+              >
+            </p>
+          </div>
         </div>
       </section>
     </main>

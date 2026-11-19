@@ -18,6 +18,15 @@ describe('resolveSiteUrl', () => {
     expect(resolveSiteUrl({ CF_PAGES_URL: 'https://c.pages.dev' })).toBe('https://c.pages.dev');
   });
 
+  it("uses a Cloudflare project's main address, not the per-deployment one", () => {
+    expect(resolveSiteUrl({ CF_PAGES_URL: 'https://3f2a1b9c.whiffmania.pages.dev' })).toBe(
+      'https://whiffmania.pages.dev',
+    );
+    expect(
+      resolveSiteUrl({ SITE_URL: 'https://whiffmania.com', CF_PAGES_URL: 'https://x.y.pages.dev' }),
+    ).toBe('https://whiffmania.com');
+  });
+
   it('rejects missing, malformed and non-https values', () => {
     expect(resolveSiteUrl({})).toBe('');
     expect(resolveSiteUrl({ SITE_URL: 'not a url' })).toBe('');
