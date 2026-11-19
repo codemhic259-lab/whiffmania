@@ -232,5 +232,18 @@
     "name": "RedDitto",
     "country": "US",
     "countrySource": "https://dashfight.com/news/red-ditto-wins-awt-2024-and-details-revealed-for-awt-2025-7205"
+  },
+  {
+    "name": "NYChrisG",
+    "photo": {
+      "src": "/players/photos/nychrisg.jpg",
+      "alt": "NYChrisG with headphones around his neck at Evo 2012",
+      "width": 320,
+      "height": 320,
+      "credit": "Xander Hieken (cropped)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NYChrisG_at_EVO_2012_(cropped).jpg"
+    }
   }
 ]
