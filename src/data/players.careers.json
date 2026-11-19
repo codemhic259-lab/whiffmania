@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-19T10:35:58.070Z",
+  "generatedAt": "2026-11-19T12:09:29.788Z",
   "players": [
     {
       "key": "abuomar",
       "name": "AbuOmar",
       "startggPlayerId": "2897105",
-      "updatedAt": "2026-11-19T10:35:24.000Z",
+      "updatedAt": "2026-11-19T12:08:56.000Z",
       "since": "2022-07-15",
       "record": {
         "wins": 337,
@@ -101,7 +101,7 @@
       "key": "ak",
       "name": "AK",
       "startggPlayerId": "405337",
-      "updatedAt": "2026-11-19T10:28:04.000Z",
+      "updatedAt": "2026-11-19T12:07:43.000Z",
       "since": "2017-08-20",
       "record": {
         "wins": 700,
@@ -267,7 +267,7 @@
       "key": "arslanash",
       "name": "Arslan Ash",
       "startggPlayerId": "768254",
-      "updatedAt": "2026-11-19T10:34:30.000Z",
+      "updatedAt": "2026-11-19T12:08:03.000Z",
       "since": "2018-07-06",
       "record": {
         "wins": 700,
@@ -448,7 +448,7 @@
       "key": "atif",
       "name": "ATIF",
       "startggPlayerId": "1342232",
-      "updatedAt": "2026-11-19T10:34:41.000Z",
+      "updatedAt": "2026-11-19T12:08:14.000Z",
       "since": "2019-08-31",
       "record": {
         "wins": 487,
@@ -614,7 +614,7 @@
       "key": "cbm",
       "name": "CBM",
       "startggPlayerId": "714198",
-      "updatedAt": "2026-11-19T10:24:03.000Z",
+      "updatedAt": "2026-11-19T12:07:32.000Z",
       "since": "2018-08-03",
       "record": {
         "wins": 536,
@@ -775,7 +775,7 @@
       "key": "cheryo",
       "name": "Cheryo",
       "startggPlayerId": "1911494",
-      "updatedAt": "2026-11-19T10:35:08.000Z",
+      "updatedAt": "2026-11-19T12:08:41.000Z",
       "since": "2020-06-28",
       "record": {
         "wins": 1968,
@@ -946,7 +946,7 @@
       "key": "cosa",
       "name": "cosa",
       "startggPlayerId": "2237431",
-      "updatedAt": "2026-11-19T10:26:06.000Z",
+      "updatedAt": "2026-11-19T12:07:36.000Z",
       "since": "2021-04-17",
       "record": {
         "wins": 289,
@@ -1087,7 +1087,7 @@
       "key": "craime",
       "name": "Craime",
       "startggPlayerId": "3524304",
-      "updatedAt": "2026-11-19T10:34:55.000Z",
+      "updatedAt": "2026-11-19T12:08:27.000Z",
       "since": "2023-06-24",
       "record": {
         "wins": 1195,
@@ -1198,7 +1198,7 @@
       "key": "dogura",
       "name": "Dogura",
       "startggPlayerId": "266493",
-      "updatedAt": "2026-11-19T10:34:57.000Z",
+      "updatedAt": "2026-11-19T12:08:30.000Z",
       "since": "2017-01-27",
       "record": {
         "wins": 606,
@@ -1414,7 +1414,7 @@
       "key": "dualkevin",
       "name": "Dual Kevin",
       "startggPlayerId": "141329",
-      "updatedAt": "2026-11-19T10:35:26.000Z",
+      "updatedAt": "2026-11-19T12:08:58.000Z",
       "since": "2016-08-29",
       "record": {
         "wins": 2229,
@@ -1580,7 +1580,7 @@
       "key": "edge",
       "name": "EDGE",
       "startggPlayerId": "535015",
-      "updatedAt": "2026-11-19T10:26:48.000Z",
+      "updatedAt": "2026-11-19T12:07:39.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 238,
@@ -1721,7 +1721,7 @@
       "key": "farzeen",
       "name": "Farzeen",
       "startggPlayerId": "1341970",
-      "updatedAt": "2026-11-19T10:34:26.000Z",
+      "updatedAt": "2026-11-19T12:07:59.000Z",
       "since": "2019-08-31",
       "record": {
         "wins": 459,
@@ -1877,7 +1877,7 @@
       "key": "fenritti",
       "name": "Fenritti",
       "startggPlayerId": "565962",
-      "updatedAt": "2026-11-19T10:35:21.000Z",
+      "updatedAt": "2026-11-19T12:08:54.000Z",
       "since": "2021-08-13",
       "record": {
         "wins": 298,
@@ -2023,7 +2023,7 @@
       "key": "go1",
       "name": "GO1",
       "startggPlayerId": "266549",
-      "updatedAt": "2026-11-19T10:35:35.000Z",
+      "updatedAt": "2026-11-19T12:09:07.000Z",
       "since": "2017-01-27",
       "record": {
         "wins": 530,
@@ -2199,7 +2199,7 @@
       "key": "higuchi",
       "name": "Higuchi",
       "startggPlayerId": "632437",
-      "updatedAt": "2026-11-19T10:33:27.000Z",
+      "updatedAt": "2026-11-19T12:07:50.000Z",
       "since": "2018-03-24",
       "record": {
         "wins": 443,
@@ -2350,7 +2350,7 @@
       "key": "jeondding",
       "name": "JeonDDing",
       "startggPlayerId": "1126451",
-      "updatedAt": "2026-11-19T10:34:19.000Z",
+      "updatedAt": "2026-11-19T12:07:52.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 807,
@@ -2536,7 +2536,7 @@
       "key": "jiro",
       "name": "Jiro",
       "startggPlayerId": "527580",
-      "updatedAt": "2026-11-19T10:35:12.000Z",
+      "updatedAt": "2026-11-19T12:08:45.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 205,
@@ -2672,7 +2672,7 @@
       "key": "joecrush",
       "name": "JoeCrush",
       "startggPlayerId": "1170570",
-      "updatedAt": "2026-11-19T10:34:43.000Z",
+      "updatedAt": "2026-11-19T12:08:16.000Z",
       "since": "2019-04-06",
       "record": {
         "wins": 4032,
@@ -2828,7 +2828,7 @@
       "key": "kilzyou",
       "name": "Kilzyou",
       "startggPlayerId": "699782",
-      "updatedAt": "2026-11-19T10:34:53.000Z",
+      "updatedAt": "2026-11-19T12:08:25.000Z",
       "since": "2018-05-05",
       "record": {
         "wins": 612,
@@ -2994,7 +2994,7 @@
       "key": "kindevu",
       "name": "Kindevu",
       "startggPlayerId": "876408",
-      "updatedAt": "2026-11-19T10:35:37.000Z",
+      "updatedAt": "2026-11-19T12:09:09.000Z",
       "since": "2018-09-15",
       "record": {
         "wins": 188,
@@ -3130,7 +3130,7 @@
       "key": "kingreyjr",
       "name": "KingReyJr",
       "startggPlayerId": "151821",
-      "updatedAt": "2026-11-19T10:34:48.000Z",
+      "updatedAt": "2026-11-19T12:08:21.000Z",
       "since": "2017-03-11",
       "record": {
         "wins": 3147,
@@ -3316,7 +3316,7 @@
       "key": "kkokkoma",
       "name": "kkokkoma",
       "startggPlayerId": "304592",
-      "updatedAt": "2026-11-19T10:29:32.000Z",
+      "updatedAt": "2026-11-19T12:07:46.000Z",
       "since": "2017-03-11",
       "record": {
         "wins": 620,
@@ -3482,7 +3482,7 @@
       "key": "knee",
       "name": "KNEE",
       "startggPlayerId": "415882",
-      "updatedAt": "2026-11-19T10:25:08.000Z",
+      "updatedAt": "2026-11-19T12:07:34.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 532,
@@ -3648,7 +3648,7 @@
       "key": "kobayan",
       "name": "kobayan",
       "startggPlayerId": "1231457",
-      "updatedAt": "2026-11-19T10:35:33.000Z",
+      "updatedAt": "2026-11-19T12:09:05.000Z",
       "since": "2019-09-14",
       "record": {
         "wins": 277,
@@ -3794,7 +3794,7 @@
       "key": "kshuewhatdamoo",
       "name": "Kshuewhatdamoo",
       "startggPlayerId": "2678705",
-      "updatedAt": "2026-11-19T10:35:10.000Z",
+      "updatedAt": "2026-11-19T12:08:43.000Z",
       "since": "2022-03-01",
       "record": {
         "wins": 560,
@@ -3870,7 +3870,7 @@
       "key": "lowhigh",
       "name": "LowHigh",
       "startggPlayerId": "529161",
-      "updatedAt": "2026-11-19T10:34:22.000Z",
+      "updatedAt": "2026-11-19T12:07:54.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 586,
@@ -4023,10 +4023,101 @@
       ]
     },
     {
+      "key": "mzubair",
+      "name": "M. Zubair",
+      "startggPlayerId": "3646013",
+      "updatedAt": "2026-11-19T12:05:03.000Z",
+      "since": "2023-10-07",
+      "record": {
+        "wins": 186,
+        "losses": 57
+      },
+      "events": 39,
+      "titles": 6,
+      "top8": 16,
+      "byTitle": [
+        {
+          "short": "T8",
+          "name": "Tekken 8",
+          "game": "tekken-8",
+          "wins": 175,
+          "losses": 53,
+          "events": 37,
+          "titles": 6,
+          "top8": 16
+        },
+        {
+          "short": "T7",
+          "name": "Tekken 7",
+          "game": "tekken-8",
+          "wins": 11,
+          "losses": 4,
+          "events": 2,
+          "titles": 0,
+          "top8": 0
+        }
+      ],
+      "byYear": [
+        {
+          "year": 2023,
+          "wins": 5,
+          "losses": 2
+        },
+        {
+          "year": 2024,
+          "wins": 51,
+          "losses": 24
+        },
+        {
+          "year": 2025,
+          "wins": 62,
+          "losses": 16
+        },
+        {
+          "year": 2026,
+          "wins": 68,
+          "losses": 15
+        }
+      ],
+      "highlights": [],
+      "h2h": [
+        {
+          "opponent": "Qasim Meer",
+          "wins": 2,
+          "losses": 5
+        },
+        {
+          "opponent": "Arslan Ash",
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "opponent": "Farzeen",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "opponent": "ATIF",
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "opponent": "AK",
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "opponent": "Mulgold",
+          "wins": 1,
+          "losses": 0
+        }
+      ]
+    },
+    {
       "key": "mangja",
       "name": "Mangja",
       "startggPlayerId": "1294185",
-      "updatedAt": "2026-11-19T10:27:23.000Z",
+      "updatedAt": "2026-11-19T12:07:41.000Z",
       "since": "2019-07-13",
       "record": {
         "wins": 282,
@@ -4179,10 +4270,50 @@
       ]
     },
     {
+      "key": "martinski",
+      "name": "Martinski",
+      "startggPlayerId": "4552691",
+      "updatedAt": "2026-11-19T12:07:10.000Z",
+      "since": "2025-02-16",
+      "record": {
+        "wins": 42,
+        "losses": 36
+      },
+      "events": 18,
+      "titles": 0,
+      "top8": 3,
+      "byTitle": [
+        {
+          "short": "T8",
+          "name": "Tekken 8",
+          "game": "tekken-8",
+          "wins": 42,
+          "losses": 36,
+          "events": 18,
+          "titles": 0,
+          "top8": 3
+        }
+      ],
+      "byYear": [
+        {
+          "year": 2025,
+          "wins": 25,
+          "losses": 24
+        },
+        {
+          "year": 2026,
+          "wins": 17,
+          "losses": 12
+        }
+      ],
+      "highlights": [],
+      "h2h": []
+    },
+    {
       "key": "menard",
       "name": "MenaRD",
       "startggPlayerId": "224650",
-      "updatedAt": "2026-11-19T10:34:50.000Z",
+      "updatedAt": "2026-11-19T12:08:23.000Z",
       "since": "2017-02-26",
       "record": {
         "wins": 1323,
@@ -4363,7 +4494,7 @@
       "key": "meoil",
       "name": "Meo-IL",
       "startggPlayerId": "1199355",
-      "updatedAt": "2026-11-19T10:34:32.000Z",
+      "updatedAt": "2026-11-19T12:08:05.000Z",
       "since": "2019-05-11",
       "record": {
         "wins": 290,
@@ -4519,7 +4650,7 @@
       "key": "mi2ha4",
       "name": "mi2ha4",
       "startggPlayerId": "4675929",
-      "updatedAt": "2026-11-19T10:35:19.000Z",
+      "updatedAt": "2026-11-19T12:08:51.000Z",
       "since": "2025-05-09",
       "record": {
         "wins": 124,
@@ -4585,7 +4716,7 @@
       "key": "micky",
       "name": "Micky",
       "startggPlayerId": "2891290",
-      "updatedAt": "2026-11-19T10:35:41.000Z",
+      "updatedAt": "2026-11-19T12:09:14.000Z",
       "since": "2022-07-23",
       "record": {
         "wins": 296,
@@ -4691,7 +4822,7 @@
       "key": "mulgold",
       "name": "Mulgold",
       "startggPlayerId": "566237",
-      "updatedAt": "2026-11-19T10:23:19.000Z",
+      "updatedAt": "2026-11-19T12:07:30.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 344,
@@ -4847,7 +4978,7 @@
       "key": "ninjakilla212",
       "name": "Ninjakilla_212",
       "startggPlayerId": "659147",
-      "updatedAt": "2026-11-19T10:34:39.000Z",
+      "updatedAt": "2026-11-19T12:08:12.000Z",
       "since": "2019-11-16",
       "record": {
         "wins": 75,
@@ -4948,7 +5079,7 @@
       "key": "nitrony",
       "name": "NitroNY",
       "startggPlayerId": "1274962",
-      "updatedAt": "2026-11-19T10:35:06.000Z",
+      "updatedAt": "2026-11-19T12:08:38.000Z",
       "since": "2021-06-12",
       "record": {
         "wins": 715,
@@ -5064,7 +5195,7 @@
       "key": "nobi",
       "name": "NOBI",
       "startggPlayerId": "328111",
-      "updatedAt": "2026-11-19T10:34:37.000Z",
+      "updatedAt": "2026-11-19T12:08:09.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 484,
@@ -5230,7 +5361,7 @@
       "key": "nychrisg",
       "name": "NYChrisG",
       "startggPlayerId": "148649",
-      "updatedAt": "2026-11-19T10:35:46.000Z",
+      "updatedAt": "2026-11-19T12:09:18.000Z",
       "since": "2016-08-20",
       "record": {
         "wins": 1459,
@@ -5451,7 +5582,7 @@
       "key": "peluna",
       "name": "Peluna",
       "startggPlayerId": "419570",
-      "updatedAt": "2026-11-19T10:35:44.000Z",
+      "updatedAt": "2026-11-19T12:09:16.000Z",
       "since": "2021-11-17",
       "record": {
         "wins": 487,
@@ -5532,7 +5663,7 @@
       "key": "punk",
       "name": "Punk",
       "startggPlayerId": "240230",
-      "updatedAt": "2026-11-19T10:35:30.000Z",
+      "updatedAt": "2026-11-19T12:09:02.000Z",
       "since": "2016-10-24",
       "record": {
         "wins": 4648,
@@ -5723,7 +5854,7 @@
       "key": "qasimmeer",
       "name": "Qasim Meer",
       "startggPlayerId": "1341030",
-      "updatedAt": "2026-11-19T10:34:35.000Z",
+      "updatedAt": "2026-11-19T12:08:07.000Z",
       "since": "2019-08-23",
       "record": {
         "wins": 435,
@@ -5879,7 +6010,7 @@
       "key": "rangchu",
       "name": "Rangchu",
       "startggPlayerId": "543721",
-      "updatedAt": "2026-11-19T10:34:28.000Z",
+      "updatedAt": "2026-11-19T12:08:01.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 783,
@@ -6060,7 +6191,7 @@
       "key": "redditto",
       "name": "RedDitto",
       "startggPlayerId": "2345477",
-      "updatedAt": "2026-11-19T10:35:01.000Z",
+      "updatedAt": "2026-11-19T12:08:34.000Z",
       "since": "2021-07-17",
       "record": {
         "wins": 1240,
@@ -6171,7 +6302,7 @@
       "key": "ty",
       "name": "T Y",
       "startggPlayerId": "544917",
-      "updatedAt": "2026-11-19T10:35:15.000Z",
+      "updatedAt": "2026-11-19T12:08:47.000Z",
       "since": "2018-01-26",
       "record": {
         "wins": 205,
@@ -6287,7 +6418,7 @@
       "key": "tachikawa",
       "name": "Tachikawa",
       "startggPlayerId": "404179",
-      "updatedAt": "2026-11-19T10:35:28.000Z",
+      "updatedAt": "2026-11-19T12:09:00.000Z",
       "since": "2017-06-24",
       "record": {
         "wins": 415,
@@ -6468,7 +6599,7 @@
       "key": "tetsu",
       "name": "Tetsu",
       "startggPlayerId": "718880",
-      "updatedAt": "2026-11-19T10:30:49.000Z",
+      "updatedAt": "2026-11-19T12:07:48.000Z",
       "since": "2018-06-02",
       "record": {
         "wins": 1155,
@@ -6639,7 +6770,7 @@
       "key": "tokido",
       "name": "Tokido",
       "startggPlayerId": "148527",
-      "updatedAt": "2026-11-19T10:35:39.000Z",
+      "updatedAt": "2026-11-19T12:09:12.000Z",
       "since": "2016-06-25",
       "record": {
         "wins": 716,
@@ -6830,7 +6961,7 @@
       "key": "ulsan",
       "name": "ULSAN",
       "startggPlayerId": "2976369",
-      "updatedAt": "2026-11-19T10:34:24.000Z",
+      "updatedAt": "2026-11-19T12:07:57.000Z",
       "since": "2022-09-03",
       "record": {
         "wins": 460,
@@ -6971,7 +7102,7 @@
       "key": "verix",
       "name": "Verix",
       "startggPlayerId": "2303771",
-      "updatedAt": "2026-11-19T10:35:04.000Z",
+      "updatedAt": "2026-11-19T12:08:36.000Z",
       "since": "2021-06-12",
       "record": {
         "wins": 214,
@@ -7057,7 +7188,7 @@
       "key": "xiaohu",
       "name": "Xiao Hu",
       "startggPlayerId": "3628585",
-      "updatedAt": "2026-11-19T10:35:53.000Z",
+      "updatedAt": "2026-11-19T12:09:25.000Z",
       "since": "2023-09-23",
       "record": {
         "wins": 102,
@@ -7148,7 +7279,7 @@
       "key": "xiaohai",
       "name": "xiaohai",
       "startggPlayerId": "4004146",
-      "updatedAt": "2026-11-19T10:35:17.000Z",
+      "updatedAt": "2026-11-19T12:08:49.000Z",
       "since": "2024-05-31",
       "record": {
         "wins": 283,
@@ -7276,10 +7407,161 @@
       ]
     },
     {
+      "key": "yagami",
+      "name": "Yagami",
+      "startggPlayerId": "1666147",
+      "updatedAt": "2026-11-19T12:05:33.000Z",
+      "since": "2020-10-17",
+      "record": {
+        "wins": 803,
+        "losses": 182
+      },
+      "events": 146,
+      "titles": 62,
+      "top8": 117,
+      "byTitle": [
+        {
+          "short": "T8",
+          "name": "Tekken 8",
+          "game": "tekken-8",
+          "wins": 537,
+          "losses": 110,
+          "events": 91,
+          "titles": 39,
+          "top8": 69
+        },
+        {
+          "short": "T7",
+          "name": "Tekken 7",
+          "game": "tekken-8",
+          "wins": 266,
+          "losses": 72,
+          "events": 55,
+          "titles": 23,
+          "top8": 48
+        }
+      ],
+      "byYear": [
+        {
+          "year": 2020,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "year": 2021,
+          "wins": 60,
+          "losses": 17
+        },
+        {
+          "year": 2022,
+          "wins": 142,
+          "losses": 36
+        },
+        {
+          "year": 2023,
+          "wins": 62,
+          "losses": 17
+        },
+        {
+          "year": 2024,
+          "wins": 200,
+          "losses": 40
+        },
+        {
+          "year": 2025,
+          "wins": 183,
+          "losses": 37
+        },
+        {
+          "year": 2026,
+          "wins": 154,
+          "losses": 33
+        }
+      ],
+      "highlights": [],
+      "h2h": [
+        {
+          "opponent": "Rangchu",
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "opponent": "EDGE",
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "opponent": "ULSAN",
+          "wins": 5,
+          "losses": 3
+        },
+        {
+          "opponent": "CBM",
+          "wins": 0,
+          "losses": 6
+        },
+        {
+          "opponent": "LowHigh",
+          "wins": 1,
+          "losses": 4
+        },
+        {
+          "opponent": "AK",
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "opponent": "kkokkoma",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "opponent": "Mangja",
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "opponent": "JeonDDing",
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "Mulgold",
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "Farzeen",
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "opponent": "KNEE",
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "opponent": "Arslan Ash",
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "opponent": "KingReyJr",
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "opponent": "Tetsu",
+          "wins": 1,
+          "losses": 0
+        }
+      ]
+    },
+    {
       "key": "tantanmen",
       "name": "タンタンメン/Tantanmen",
       "startggPlayerId": "4157356",
-      "updatedAt": "2026-11-19T10:34:59.000Z",
+      "updatedAt": "2026-11-19T12:08:32.000Z",
       "since": "2024-06-27",
       "record": {
         "wins": 334,
@@ -7360,7 +7642,7 @@
       "key": "gobou",
       "name": "御傍 GOBOU",
       "startggPlayerId": "2354940",
-      "updatedAt": "2026-11-19T10:35:55.000Z",
+      "updatedAt": "2026-11-19T12:09:27.000Z",
       "since": "2021-08-13",
       "record": {
         "wins": 133,
@@ -7440,11 +7722,11 @@
     },
     {
       "name": "Ultimate Marvel vs Capcom 3",
-      "count": 1110
+      "count": 1111
     },
     {
       "name": "The King of Fighters XV",
-      "count": 759
+      "count": 762
     },
     {
       "name": "Ultimate",
@@ -7452,7 +7734,7 @@
     },
     {
       "name": "Granblue Fantasy Versus: Rising",
-      "count": 460
+      "count": 462
     },
     {
       "name": "Marvel vs. Capcom: Infinite",
@@ -7468,11 +7750,11 @@
     },
     {
       "name": "Under Night In-Birth II Sys:Celes",
-      "count": 335
+      "count": 337
     },
     {
       "name": "Marvel Tokon: Fighting Souls",
-      "count": 270
+      "count": 283
     },
     {
       "name": "BlazBlue: Central Fiction",
@@ -7480,7 +7762,7 @@
     },
     {
       "name": "Street Fighter III: 3rd Strike",
-      "count": 241
+      "count": 243
     },
     {
       "name": "Virtua Fighter 5 R.E.V.O.",
@@ -7500,7 +7782,7 @@
     },
     {
       "name": "Melty Blood Actress Again Current Code",
-      "count": 164
+      "count": 166
     },
     {
       "name": "Mortal Kombat 1",
@@ -7528,7 +7810,7 @@
     },
     {
       "name": "Capcom vs. SNK 2",
-      "count": 96
+      "count": 97
     },
     {
       "name": "Under Night In-Birth Exe: Late[st]",
