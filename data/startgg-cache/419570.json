@@ -4,8 +4,8 @@
   "key": "peluna",
   "name": "Peluna",
   "complete": true,
-  "cursor": 1795041278,
-  "updatedAt": "2026-11-18T22:34:38.000Z",
+  "cursor": 1795084544,
+  "updatedAt": "2026-11-19T10:35:44.000Z",
   "unmatched": {
     "Avatar Legends: The Fighting Game": 6,
     "Under Night In-Birth II Sys:Celes": 14,
@@ -658,7 +658,16 @@
     ["47600081","GGST",1,"Toe-Stabber",2022],
     ["42560598","GGST",0,"momoney",2021],
     ["42560594","GGST",1,"Starks",2021],
-    ["42560535","GGST",0,"Iryut",2021]
+    ["42560535","GGST",0,"Iryut",2021],
+    ["110313165","GGST",0,"RedIAmNot",2026],
+    ["110313196","GGST",1,"MFCR",2026],
+    ["110313164","GGST",0,"RedIAmNot",2026],
+    ["110313162","GGST",1,"Kreator",2026],
+    ["110310312","Xrd",0,"juibly",2026],
+    ["110313158","GGST",1,"Larp Larp Larp Sahur",2026],
+    ["110310280","Xrd",0,"Rayan",2026],
+    ["110310279","Xrd",1,"Beesto",2026],
+    ["110310276","Xrd",1,"dev",2026]
   ],
   "events": [
     ["647895","GGST",9,21,"2021-11-21",1,"Heaven Or Hell #18","tournament/heaven-or-hell-18/event/guilty-gear-strive-singles-pc"],
@@ -762,6 +771,8 @@
     ["1724846","GGST",2,17,"2026-10-08",0,"Juicy Game Night #183","tournament/juicy-game-night-183/event/guilty-gear-strive-ps4-ver-on-ps5"],
     ["1702489","GGST",2,14,"2026-09-10",0,"Juicy Game Night #179","tournament/juicy-game-night-179/event/guilty-gear-strive-ps4-ver-on-ps5"],
     ["1722025","GGST",4,110,"2026-10-06",1,"TNS Guilty Gear Strive #226","tournament/tns-guilty-gear-strive-226/event/guilty-gear-strive-crossplay"],
-    ["1696047","GGST",13,16,"2026-08-30",1,"Shut Up and Fight! Series: Monthly Melee 4","tournament/shut-up-and-fight-series-monthly-melee-4/event/shut-up-and-fight-series-monthly-melee-4"]
+    ["1696047","GGST",13,16,"2026-08-30",1,"Shut Up and Fight! Series: Monthly Melee 4","tournament/shut-up-and-fight-series-monthly-melee-4/event/shut-up-and-fight-series-monthly-melee-4"],
+    ["1755752","GGST",2,15,"2026-11-19",0,"Juicy Game Night #188","tournament/juicy-game-night-188/event/guilty-gear-strive-ps4-ver-on-ps5"],
+    ["1755759","Xrd",3,10,"2026-11-19",0,"Juicy Game Night #188","tournament/juicy-game-night-188/event/guilty-gear-xrd-rev2-ps4-pro"]
   ]
 }

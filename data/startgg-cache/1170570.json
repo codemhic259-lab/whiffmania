@@ -4,11 +4,11 @@
   "key": "joecrush",
   "name": "JoeCrush",
   "complete": true,
-  "cursor": 1795037543,
-  "updatedAt": "2026-11-18T21:32:23.000Z",
+  "cursor": 1795084483,
+  "updatedAt": "2026-11-19T10:34:43.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 4,
-    "Tekken 6": 1
+    "Tekken 6": 2
   },
   "sets": [
     ["110289785","T8",1,"jasonleoss",2026],
@@ -4965,7 +4965,11 @@
     ["19627199","T7",1,"Elsa",2019],
     ["19627195","T7",1,"Draven",2019],
     ["19627187","T7",1,"Doune2",2019],
-    ["19627172","T7",1,"LeoMan",2019]
+    ["19627172","T7",1,"LeoMan",2019],
+    ["110304214","T8",0,"N3RO",2026],
+    ["110304211","T8",1,"King S3rvbot",2026],
+    ["110304171","T8",1,"Zatch",2026],
+    ["110304152","T8",1,"MrRaphTV",2026]
   ],
   "events": [
     ["361989","T7",1,35,"2019-06-29",0,"River City Rushdown: June 2019","tournament/river-city-rushdown-june-2019/event/tekken-7"],
@@ -5640,6 +5644,7 @@
     ["1746953","T8",17,21,"2026-11-01",1,"Masku Mania","tournament/masku-mania/event/masku-mania-bracket-register-here"],
     ["1720730","T8",17,20,"2026-10-31",0,"River City Rushdown October 2026","tournament/river-city-rushdown-october-2026/event/tekken-8"],
     ["1591654","T8",25,187,"2026-11-14",0,"TGU 2026","tournament/tgu-2026/event/tekken-8-twt-master"],
-    ["1741877","T8",33,48,"2026-10-29",1,"BREAKOUT Rivals Fall 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-fall-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"]
+    ["1741877","T8",33,48,"2026-10-29",1,"BREAKOUT Rivals Fall 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-fall-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"],
+    ["1751079","T8",4,12,"2026-11-19",1,"BREAKOUT Rivals Fall 2026 | Fall Final","tournament/breakout-rivals-fall-2026-fall-final/event/rivals-tekken-8-fall-final"]
   ]
 }

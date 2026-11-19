@@ -4,8 +4,8 @@
   "key": "craime",
   "name": "Craime",
   "complete": true,
-  "cursor": 1795038585,
-  "updatedAt": "2026-11-18T21:49:45.000Z",
+  "cursor": 1795084495,
+  "updatedAt": "2026-11-19T10:34:55.000Z",
   "unmatched": {},
   "sets": [
     ["110144681","SF6",1,"Bekitos",2026],
@@ -1654,6 +1654,11 @@
     ["1674772","SF6",1,8,"2026-07-25",1,"2Game Presenta Sushi de Delfin Tournament Grandes Finales Julio 2026","tournament/2game-presenta-sushi-de-delfin-tournament-grandes-finales-julio-2026/event/2game-presenta-sushi-de-delfin-tournament-premium-grandes-finales-junio-2026"],
     ["1718754","SF6",2,185,"2026-10-01",1,"TNS Street Fighter 6 #166","tournament/tns-street-fighter-6-166/event/street-fighter-6"],
     ["1592496","SF6",2,172,"2026-06-21",1,"De La Calle - World Warrior 2026 - Chile 2","tournament/de-la-calle-world-warrior-2026-chile-2/event/street-fighter-6"],
-    ["1644373","SF6",2,59,"2026-06-12",1,"2Game Presenta Sushi de Delfín Tournament Junio 2026 Qualy 2","tournament/2game-presenta-sushi-de-delf-n-tournament-junio-2026-qualy-2/event/2game-presenta-sushi-de-delfin-tournament-junio-2026-qualy-2"]
+    ["1644373","SF6",2,59,"2026-06-12",1,"2Game Presenta Sushi de Delfín Tournament Junio 2026 Qualy 2","tournament/2game-presenta-sushi-de-delf-n-tournament-junio-2026-qualy-2/event/2game-presenta-sushi-de-delfin-tournament-junio-2026-qualy-2"],
+    ["1717079","SF6",2,52,"2026-09-24",1,"2Game Presenta Sushi de Delfín Tournament #26","tournament/2game-presenta-sushi-de-delf-n-tournament-26/event/sushi-de-delfin-tournament-by-2game-26"],
+    ["1712840","SF6",3,85,"2026-10-19",1,"Titanomaquia: Torneo semanal octubre 2026","tournament/titanomaquia-torneo-semanal-octubre-2026/event/titanomaquia-semana-iii"],
+    ["1700745","SF6",9,62,"2026-09-27",1,"Snow League Vol. 11","tournament/snow-league-vol-11/event/snow-league"],
+    ["1602225","SF6",17,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
+    ["1714306","SF6",65,77,"2026-09-30",1,"Mexican Mash Series - #40 - Street Fighter 6","tournament/mexican-mash-series-40-street-fighter-6/event/street-fighter-6-mexican-warrior-1"]
   ]
 }
