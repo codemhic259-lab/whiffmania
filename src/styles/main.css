@@ -3089,3 +3089,22 @@ body[data-game] {
 .correction-card p {
   margin: 0;
 }
+
+/* Career top-8 finishes: older rows behind a no-JS toggle. */
+.older-finishes {
+  margin-top: 16px;
+}
+
+.older-finishes > summary {
+  display: inline-flex;
+  list-style: none;
+  cursor: pointer;
+}
+
+.older-finishes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.older-finishes[open] > summary {
+  margin-bottom: 16px;
+}

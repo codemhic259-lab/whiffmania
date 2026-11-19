@@ -8,6 +8,7 @@ import {
   titleIndex,
 } from '../scripts/startgg/career.js';
 import games from '../src/data/games.json';
+import { careerFinishes, careerFinishesSection, VISIBLE_FINISHES } from '../build/career-html.js';
 import { buildPlayerIndex } from '../src/lib/players.js';
 
 const titles = titleIndex(games);
@@ -213,5 +214,50 @@ describe('serialiseCache', () => {
     const text = serialiseCache(cache);
     expect(JSON.parse(text)).toEqual(cache);
     expect(text).toContain(`\n    ${JSON.stringify(cache.sets[0])}\n`);
+  });
+});
+
+describe('career top-8 finishes (build-time HTML)', () => {
+  const player = { name: 'Me', career: { startggPlayerId: '42' } };
+  const events = Array.from({ length: VISIBLE_FINISHES + 5 }, (_, i) => [
+    `e${i}`,
+    'T8',
+    (i % 8) + 1,
+    100,
+    `2026-01-${String((i % 28) + 1).padStart(2, '0')}`,
+    0,
+    i === 0 ? '<script>x</script>' : `Event ${i}`,
+    `tournament/t${i}/event/t8`,
+  ]);
+  const cache = { sets: [], events: [...events, ['far', 'T8', 33, 9, '2026-01-01', 0, 'Out', '']] };
+  const read = (id) => (id === '42' ? cache : null);
+
+  it('lists every top-8, newest first, and leaves out worse placings', () => {
+    const list = careerFinishes(player, games, read);
+    expect(list).toHaveLength(events.length);
+    expect(list.every((f) => f.placement <= 8)).toBe(true);
+    expect(list[0].date >= list.at(-1).date).toBe(true);
+    expect(list[0].titleName).toBe('Tekken 8');
+  });
+
+  it('shows the newest finishes and puts the rest behind a toggle', () => {
+    const html = careerFinishesSection(player, games, read);
+    expect(html).toContain('<details class="older-finishes">');
+    expect(html).toContain('Show 5 older finishes');
+    expect(html).toContain('href="https://www.start.gg/tournament/t1/event/t8"');
+  });
+
+  it('escapes event names', () => {
+    const html = careerFinishesSection(player, games, read);
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('renders nothing without a start.gg history', () => {
+    expect(careerFinishesSection({ name: 'X' }, games, read)).toBe('');
+    expect(
+      careerFinishesSection({ name: 'X', career: { startggPlayerId: '7' } }, games, read),
+    ).toBe('');
+    expect(careerFinishesSection({ career: { startggPlayerId: '../x' } }, games, read)).toBe('');
   });
 });

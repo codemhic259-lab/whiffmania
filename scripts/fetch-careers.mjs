@@ -241,7 +241,8 @@ async function writeSummary(titles, notableKeys) {
       name: c.name,
       startggPlayerId: c.playerId,
       updatedAt: c.updatedAt,
-      ...summariseCareer(c, titles, notableKeys),
+      // Top-8 lists are rendered from the cache at build time (build/career-html.js).
+      ...summariseCareer(c, titles, notableKeys, { highlights: 0 }),
     });
   }
   players.sort((a, b) => a.name.localeCompare(b.name));

@@ -9,6 +9,7 @@ import {
   postMetaHtml,
   postSourcesHtml,
 } from './blog-html.js';
+import { careerFinishesSection } from './career-html.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -155,6 +156,7 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
   }
   if (page.kind === 'player') {
+    out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(
       'data-page="player"',
       `data-page="player" data-player="${attr(page.player.slug)}"`,

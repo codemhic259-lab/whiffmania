@@ -1,14 +1,15 @@
 /**
  * Whole-career sections from start.gg (src/data/players.careers.json): totals, record per
  * game title (older versions such as Tekken 7 included), win rate by year, career
- * head-to-head and every top-8 finish. start.gg only covers events it hosted (widely
- * used by the FGC from about 2018), which the section says plainly.
+ * head-to-head. Every top-8 finish is rendered at build time (build/career-html.js).
+ * start.gg only covers events it hosted (widely used by the FGC from about 2018), which
+ * the section says plainly.
  */
 import { h, mount } from '../lib/dom.js';
 import { formatDate, formatNumber } from '../lib/format.js';
 import { barChart } from './charts.js';
 import { playerName } from './player-link.js';
-import { link, ordinal } from './player-startgg.js';
+import { link } from './player-startgg.js';
 
 const MIN_SETS_PER_YEAR = 10;
 
@@ -29,14 +30,14 @@ const tile = (label, value, note) =>
     note && h('dd', { class: 'stat-note muted small' }, note),
   );
 
-function table(caption, head, rows, { visuallyHiddenCaption = false, labelled = true } = {}) {
+function table(caption, head, rows) {
   return h(
     'div',
     { class: 'card table-card' },
     h(
       'table',
-      { class: ['results-table', labelled && 'is-labelled'] },
-      h('caption', { class: visuallyHiddenCaption ? 'visually-hidden' : 'table-caption' }, caption),
+      { class: 'results-table is-labelled' },
+      h('caption', { class: 'table-caption' }, caption),
       h(
         'thead',
         {},
@@ -143,54 +144,6 @@ export function renderPlayerCareer(container, p, { players } = {}) {
       'Source: ',
       link('https://www.start.gg/', 'start.gg'),
       c.updatedAt && ` · updated ${formatDate(c.updatedAt.slice(0, 10))}.`,
-    ),
-  );
-}
-
-/** Every career top-8 finish (newest first). */
-export function renderPlayerCareerResults(container, p) {
-  const rows = p?.career?.highlights ?? [];
-  if (!rows.length) {
-    mount(container);
-    return;
-  }
-  const names = new Map((p.career.byTitle ?? []).map((t) => [t.short, t.name]));
-  mount(
-    container,
-    table(
-      `${p.name} career top-8 finishes on start.gg`,
-      ['Place', 'Tournament', 'Game', 'Entrants'],
-      rows.map((r) =>
-        h(
-          'tr',
-          { class: ['result-row', r.placement === 1 && 'is-title'] },
-          h('td', { class: 'result-place', 'data-label': 'Place' }, ordinal(r.placement)),
-          h(
-            'td',
-            { 'data-label': 'Tournament' },
-            link(r.url, r.tournament || 'Event'),
-            r.date &&
-              h(
-                'span',
-                { class: 'muted small' },
-                ' · ',
-                h('time', { datetime: r.date }, formatDate(r.date)),
-              ),
-            r.online && h('span', { class: 'muted small' }, ' · Online'),
-          ),
-          h(
-            'td',
-            { 'data-label': 'Game' },
-            titleTag({ short: r.short, name: names.get(r.short) ?? r.short, game: r.game }),
-          ),
-          h(
-            'td',
-            { 'data-label': 'Entrants', class: 'muted' },
-            r.entrants ? `${formatNumber(r.entrants)} entrants` : '—',
-          ),
-        ),
-      ),
-      { visuallyHiddenCaption: true, labelled: false },
     ),
   );
 }
