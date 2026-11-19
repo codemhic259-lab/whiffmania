@@ -4,10 +4,10 @@
   "key": "punk",
   "name": "Punk",
   "complete": true,
-  "cursor": 1795040459,
-  "updatedAt": "2026-11-18T22:20:59.000Z",
+  "cursor": 1795084530,
+  "updatedAt": "2026-11-19T10:35:30.000Z",
   "unmatched": {
-    "Marvel Tokon: Fighting Souls": 91,
+    "Marvel Tokon: Fighting Souls": 92,
     "2XKO": 8,
     "Ultimate Marvel vs Capcom 3": 236,
     "Under Night In-Birth II Sys:Celes": 11,
@@ -5646,7 +5646,12 @@
     ["15167758","SFV",1,"sako",2018],
     ["15167756","SFV",1,"YUS_TTM",2018],
     ["15167725","SFV",0,"Apollo Steed",2018],
-    ["15167721","SFV",1,"Yamsha",2018]
+    ["15167721","SFV",1,"Yamsha",2018],
+    ["110314611","SF6",0,"Bjr",2026],
+    ["110314487","SF6",0,"iPeru",2026],
+    ["110309417","SF6",1,"Jgo",2026],
+    ["110309409","SF6",1,"DA MASKED KUSKO",2026],
+    ["110309393","SF6",1,"K-MENACE",2026]
   ],
   "events": [
     ["18788","SFV",7,255,"2016-10-24",1,"Proving Grounds Online October","tournament/proving-grounds-online-october/event/street-fighter-v-singles"],
@@ -6238,6 +6243,7 @@
     ["1701354","SF6",5,208,"2026-09-10",1,"TNS Street Fighter 6 #163","tournament/tns-street-fighter-6-163/event/street-fighter-6"],
     ["1713146","SF6",7,178,"2026-09-24",1,"TNS Street Fighter 6 #165","tournament/tns-street-fighter-6-165/event/street-fighter-6"],
     ["1750077","SF6",129,184,"2026-11-12",1,"TNS Street Fighter 6 #172","tournament/tns-street-fighter-6-172/event/street-fighter-6"],
-    ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"]
+    ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
+    ["1755768","SF6",17,174,"2026-11-19",1,"TNS Street Fighter 6 #173","tournament/tns-street-fighter-6-173/event/street-fighter-6"]
   ]
 }
