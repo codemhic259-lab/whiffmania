@@ -24,6 +24,18 @@
     "tier": "Master"
   },
   {
+    "id": "b-tgu-2026",
+    "game": "tekken-8",
+    "slug": "tournament/tgu-2026/event/tekken-8-twt-master",
+    "tier": "Master"
+  },
+  {
+    "id": "b-headstomper-2026",
+    "game": "tekken-8",
+    "slug": "tournament/headstomper-2026/event/main-event-tekken-8-twt-2026-challenger-event",
+    "tier": "Challenger"
+  },
+  {
     "id": "b-evo-2026-sf6",
     "game": "street-fighter-6",
     "slug": "tournament/evo-2026/event/street-fighter-6",
