@@ -13,7 +13,7 @@ body:
     attributes:
       label: Page or item
       description: The page link, or what the item is.
-      placeholder: e.g. https://whiffmania.netlify.app/rankings/ (#12 Mangja)
+      placeholder: e.g. https://whiffmania.codemhic259.workers.dev/rankings/ (#12 Mangja)
     validations:
       required: true
   - type: textarea

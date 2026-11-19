@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadBuildData } from './data.js';
 import { indexablePages, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { faqFor, summaryFor } from '../src/lib/content.js';
@@ -10,10 +13,14 @@ import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
  *   - robots.txt   open to search and AI crawlers, points at the sitemap
  *   - llms.txt     concise, factual Markdown overview for LLM/answer engines
  *
- * The public site URL comes from SITE_URL, or the URL env vars that Netlify (URL) and
- * Cloudflare Pages (CF_PAGES_URL) set automatically. Without one, URL-dependent output
- * is skipped so local builds never ship wrong absolute links.
+ * The public site URL comes from SITE_URL, the URL env vars that Netlify (URL) and
+ * Cloudflare Pages (CF_PAGES_URL) set automatically, or package.json "homepage" on CI and
+ * Cloudflare Workers builds. Local builds without one skip URL-dependent output so they
+ * never ship wrong absolute links.
  */
+
+// node:path, not new URL(…, import.meta.url): Vite rewrites that pattern in tests.
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Search and AI crawlers explicitly welcomed (all are also covered by "*").
 export const AI_CRAWLERS = [
@@ -41,9 +48,24 @@ export function xmlEscape(value) {
     .replaceAll("'", '&apos;');
 }
 
-/** Normalise a configured site URL; returns '' when missing or not https. */
-export function resolveSiteUrl(env = process.env) {
-  const raw = env.SITE_URL || env.URL || env.CF_PAGES_URL || '';
+/** package.json "homepage": the production address (used by CI and Cloudflare Workers builds). */
+function readHomepage() {
+  try {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    return typeof pkg.homepage === 'string' ? pkg.homepage : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Normalise the public site URL; returns '' when missing or not https.
+ * Order: SITE_URL → Netlify's URL → Cloudflare Pages' CF_PAGES_URL → package.json
+ * "homepage" on CI / Cloudflare Workers Builds (which set no site URL themselves).
+ */
+export function resolveSiteUrl(env = process.env, homepage = readHomepage()) {
+  const onCi = Boolean(env.WORKERS_CI || env.CI);
+  const raw = env.SITE_URL || env.URL || env.CF_PAGES_URL || (onCi ? homepage : '') || '';
   try {
     const url = new URL(raw);
     if (url.protocol !== 'https:') return '';

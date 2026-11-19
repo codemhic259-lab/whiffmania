@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets) settings for whiffmania.codemhic259.workers.dev.
+// Build: `npm run build` (prebuild fetches start.gg data when STARTGG_TOKEN is set).
+// Deploy: `npx wrangler deploy` (Cloudflare's Workers Builds runs this after the build).
+{
+  "name": "whiffmania",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get /404.html with a real 404 status, not the home page.
+    "not_found_handling": "404-page",
+    // /blog/ and /blog/index.html both work; trailing slashes are normalised.
+    "html_handling": "auto-trailing-slash",
+  },
+}

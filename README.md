@@ -5,7 +5,7 @@ events, results, brackets and player interviews for **Tekken 8**, **Street Fight
 **Fatal Fury: City of the Wolves** and **Guilty Gear -Strive-**. See [prd.md](prd.md) for
 the product requirements.
 
-**Live site:** <https://whiffmania.netlify.app> · **Repo:**
+**Live site:** <https://whiffmania.codemhic259.workers.dev> · **Repo:**
 [codemhic259-lab/whiffmania](https://github.com/codemhic259-lab/whiffmania)
 
 > Content is **real and sourced** (2026 season, as of November 2026). Every story,
@@ -87,30 +87,33 @@ npm run format
 
 ## Deploying
 
-The repo is ready for **Cloudflare Pages** (free: 500 builds a month) or **Netlify**
-(`netlify.toml`; its free plan allows only about 20 production deploys a month). Both
-apply the security and caching headers in `public/_headers`, and the Node version comes
-from `.node-version`.
+The live site runs on **Cloudflare Workers** (static assets, free plan) at
+<https://whiffmania.codemhic259.workers.dev>, built and deployed by Workers Builds on every
+push to `main`. `wrangler.jsonc` serves `dist/`, returns `404.html` with a real 404 for
+unknown URLs, and normalises trailing slashes. `npm run build` runs `prebuild` first,
+which fetches start.gg data (when `STARTGG_TOKEN` is set) and syncs flags.
 
-**Cloudflare Pages setup** (_Workers & Pages → Create → Pages → Connect to Git_):
+| Workers Builds setting | Value                                                                |
+| ---------------------- | -------------------------------------------------------------------- |
+| Build command          | `npm run build`                                                      |
+| Deploy command         | `npx wrangler deploy`                                                |
+| Build variable         | `STARTGG_TOKEN` (_Settings → Build → Variables and secrets_, Secret) |
 
-| Setting                | Value                                                     |
-| ---------------------- | --------------------------------------------------------- |
-| Production branch      | `main`                                                    |
-| Build command          | `npm run fetch:startgg && npm run flags && npm run build` |
-| Build output directory | `dist`                                                    |
-| Environment variable   | `STARTGG_TOKEN` (type _Secret_)                           |
+The site URL for canonical links, the sitemap and the feed comes from `homepage` in
+`package.json`; change it there when moving to a custom domain (or set `SITE_URL`).
 
-Pull requests get free preview deployments. The site URL is worked out from
-`CF_PAGES_URL` (the project's main `*.pages.dev` address, not the per-deployment one).
+The repo also still works on **Cloudflare Pages** (the address comes from `CF_PAGES_URL`)
+and **Netlify** (`netlify.toml`; its free plan allows only about 20 production deploys a
+month, which is why the site moved). All of them apply `public/_headers`, and the Node
+version comes from `.node-version`.
 
 | Variable        | Required | Purpose                                                                      |
 | --------------- | -------- | ---------------------------------------------------------------------------- |
 | `SITE_URL`      | No\*     | Public https URL. Enables `feed.xml`, `sitemap.xml`, canonical and og: tags. |
 | `STARTGG_TOKEN` | No       | start.gg API token for `npm run fetch:startgg` (see below). Never committed. |
 
-\* Netlify (`URL`) and Cloudflare Pages (`CF_PAGES_URL`) provide the site URL
-automatically; set `SITE_URL` only for a custom domain.
+\* Otherwise taken from Netlify's `URL`, Cloudflare Pages' `CF_PAGES_URL`, or (on CI and
+Cloudflare Workers builds) `homepage` in `package.json`.
 
 ## Live brackets from start.gg
 

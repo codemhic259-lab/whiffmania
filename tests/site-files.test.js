@@ -27,8 +27,18 @@ describe('resolveSiteUrl', () => {
     ).toBe('https://whiffmania.com');
   });
 
+  it('uses package.json homepage only on CI / Cloudflare Workers builds', () => {
+    const home = 'https://whiffmania.codemhic259.workers.dev';
+    expect(resolveSiteUrl({ WORKERS_CI: '1' }, home)).toBe(home);
+    expect(resolveSiteUrl({ CI: 'true' }, home)).toBe(home);
+    expect(resolveSiteUrl({}, home)).toBe(''); // local builds: no absolute links
+    expect(resolveSiteUrl({ WORKERS_CI: '1', SITE_URL: 'https://a.example' }, home)).toBe(
+      'https://a.example',
+    );
+  });
+
   it('rejects missing, malformed and non-https values', () => {
-    expect(resolveSiteUrl({})).toBe('');
+    expect(resolveSiteUrl({}, '')).toBe('');
     expect(resolveSiteUrl({ SITE_URL: 'not a url' })).toBe('');
     expect(resolveSiteUrl({ SITE_URL: 'http://insecure.example' })).toBe('');
     expect(resolveSiteUrl({ SITE_URL: 'javascript:alert(1)' })).toBe('');

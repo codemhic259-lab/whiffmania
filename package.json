@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "Fighting game esports news, rankings, results and brackets: Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-.",
+  "homepage": "https://whiffmania.codemhic259.workers.dev",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run fetch:startgg && npm run flags",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
