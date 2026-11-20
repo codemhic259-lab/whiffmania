@@ -18,6 +18,7 @@
  *   imageLicense: CC BY-SA 4.0
  *   imageSource: https://commons.wikimedia.org/wiki/File:…
  *   imageSize: 1200x675
+ *   imageCaption: What and when, if it isn't this event   (optional)
  *   ---
  *
  * Supported Markdown: ## and ### headings, paragraphs, - and 1. lists, > quotes,
@@ -172,6 +173,7 @@ function parseImage(meta) {
     credit: meta.imageCredit,
     license: meta.imageLicense,
     sourceUrl: meta.imageSource,
+    caption: typeof meta.imageCaption === 'string' ? meta.imageCaption : null,
     width: Number(size[1]),
     height: Number(size[2]),
   };

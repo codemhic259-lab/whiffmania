@@ -21,7 +21,7 @@ const photoImg = (img, { alt, lazy }) =>
  * width, height }). Used for blog covers and game hub banners; every value is escaped.
  */
 export const photoFigureHtml = (img, className = 'post-photo') =>
-  `<figure class="${esc(className)}">${photoImg(img, { alt: img.alt })}<figcaption>Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
+  `<figure class="${esc(className)}">${photoImg(img, { alt: img.alt })}<figcaption>${img.caption ? `${esc(img.caption)} ` : ''}Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
 
 /**
  * The post's cover: its credited photo when it has one, otherwise a generated cover
