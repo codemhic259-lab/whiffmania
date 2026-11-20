@@ -7,7 +7,7 @@ import {
   renderMarkdown,
   safeHref,
 } from '../build/blog.js';
-import { postCardHtml } from '../build/blog-html.js';
+import { postBodyHtml, postCardHtml } from '../build/blog-html.js';
 import { buildFeed } from '../build/site-files.js';
 import { blogPostingNode } from '../build/structured-data.js';
 import games from '../src/data/games.json';
@@ -110,8 +110,56 @@ describe('parsePost validation', () => {
   });
 });
 
+describe('photo covers', () => {
+  const IMAGE = `
+image: /blog/images/venue.jpg
+imageAlt: The arena from outside
+imageCredit: Jane <Doe>
+imageLicense: CC BY-SA 4.0
+imageSource: https://commons.wikimedia.org/wiki/File:Venue.jpg
+imageSize: 1200x675`;
+
+  it('parses a credited photo and renders it with its caption', () => {
+    const p = parsePost('p', post(FRONT + IMAGE), GAME_IDS);
+    expect(p.image).toMatchObject({ src: '/blog/images/venue.jpg', width: 1200, height: 675 });
+    const body = postBodyHtml(p);
+    expect(body).toContain('<figure class="post-photo">');
+    expect(body).toContain('alt="The arena from outside"');
+    expect(body).toContain('Jane &lt;Doe&gt;</a>, CC BY-SA 4.0');
+    expect(postCardHtml(p, games)).toContain('alt=""');
+    expect(blogPostingNode(p, 'https://s.test', games).image).toMatchObject({
+      url: 'https://s.test/blog/images/venue.jpg',
+      creditText: 'Jane <Doe>',
+    });
+  });
+
+  it('keeps the generated cover without a photo', () => {
+    const p = parsePost('p', post(FRONT), GAME_IDS);
+    expect(p.image).toBeNull();
+    expect(postBodyHtml(p)).toContain('data-section="story-cover"');
+  });
+
+  it('rejects photos without full credit or from outside /blog/images/', () => {
+    const without = (key) => FRONT + IMAGE.replace(new RegExp(`\\n${key}:.*`), '');
+    for (const key of ['imageAlt', 'imageCredit', 'imageLicense', 'imageSource', 'imageSize']) {
+      expect(() => parsePost('p', post(without(key)), GAME_IDS)).toThrow(/image needs/);
+    }
+    const remote = FRONT + IMAGE.replace('/blog/images/venue.jpg', 'https://x.com/a.jpg');
+    expect(() => parsePost('p', post(remote), GAME_IDS)).toThrow(/image must be/);
+    const http = FRONT + IMAGE.replace('https://commons', 'http://commons');
+    expect(() => parsePost('p', post(http), GAME_IDS)).toThrow(/imageSource/);
+  });
+});
+
 describe('published posts', () => {
   const posts = loadPosts(GAME_IDS);
+
+  it('only use photos that exist in public/', async () => {
+    const { existsSync } = await import('node:fs');
+    for (const p of posts.filter((x) => x.image)) {
+      expect(existsSync(`public${p.image.src}`), `${p.slug}: ${p.image.src}`).toBe(true);
+    }
+  });
 
   it('are valid, newest first, with unique slugs', () => {
     expect(posts.length).toBeGreaterThanOrEqual(3);

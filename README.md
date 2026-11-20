@@ -309,6 +309,22 @@ escaped. Posts are rendered to static HTML at build time (`build/blog.js`), with
 generated cover in the game's colour, a table of contents for longer posts, a sources
 list, BlogPosting structured data, and entries in the sitemap, RSS feed and `llms.txt`.
 
+A post can use a photo instead of the generated cover. Save it in `public/blog/images/`
+and add all six fields (the build fails if any is missing). Use openly licensed photos
+only (e.g. Wikimedia Commons), credited exactly as the licence asks:
+
+```md
+image: /blog/images/ryogoku-kokugikan.jpg
+imageAlt: Ryogoku Kokugikan seen from the street
+imageCredit: J. Miers
+imageLicense: CC BY-SA 3.0
+imageSource: https://commons.wikimedia.org/wiki/File:Ryogoku_Kokugikan.jpg
+imageSize: 1200x675
+```
+
+The photo is shown with a credit line on the post, on blog cards, and as the post's
+social preview image.
+
 A post with missing fields, an unknown game or no https source fails the build, and the
 tests check that every internal link in a post points at a real page. Like everything
 else on the site, every fact in a post must come from a listed source.

@@ -62,7 +62,11 @@ export function gamesNav(page) {
 
 export function headTags(page, siteUrl) {
   const url = siteUrl ? `${siteUrl}${page.path}` : '';
-  const image = siteUrl ? `${siteUrl}/og-image.png` : '';
+  const photo = page.kind === 'post' ? page.post?.image : null;
+  const image = siteUrl ? `${siteUrl}${photo ? photo.src : '/og-image.png'}` : '';
+  const imageAlt = photo
+    ? photo.alt
+    : `${SITE_NAME} — fighting game esports news, rankings and results`;
   const tags = [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
@@ -87,9 +91,9 @@ export function headTags(page, siteUrl) {
       `<link rel="canonical" href="${attr(url)}" />`,
       `<meta property="og:url" content="${attr(url)}" />`,
       `<meta property="og:image" content="${attr(image)}" />`,
-      '<meta property="og:image:width" content="1200" />',
-      '<meta property="og:image:height" content="630" />',
-      `<meta property="og:image:alt" content="${attr(`${SITE_NAME} — fighting game esports news, rankings and results`)}" />`,
+      `<meta property="og:image:width" content="${photo ? photo.width : 1200}" />`,
+      `<meta property="og:image:height" content="${photo ? photo.height : 630}" />`,
+      `<meta property="og:image:alt" content="${attr(imageAlt)}" />`,
       `<meta name="twitter:image" content="${attr(image)}" />`,
       `<link rel="alternate" type="application/rss+xml" title="${attr(SITE_NAME)}" href="${attr(siteUrl)}/feed.xml" />`,
     );

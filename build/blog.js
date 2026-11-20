@@ -12,6 +12,12 @@
  *   author: Whiffmania Staff
  *   sources:
  *     - SNK / TriplePoint | https://example.com/press-release
+ *   image: /blog/images/venue.jpg             (optional photo cover; the five fields
+ *   imageAlt: What the photo shows             below are then required. Only openly
+ *   imageCredit: Photographer name             licensed photos, saved in public/.)
+ *   imageLicense: CC BY-SA 4.0
+ *   imageSource: https://commons.wikimedia.org/wiki/File:…
+ *   imageSize: 1200x675
  *   ---
  *
  * Supported Markdown: ## and ### headings, paragraphs, - and 1. lists, > quotes,
@@ -144,6 +150,33 @@ export function renderMarkdown(md) {
 
 const validDate = (v) => typeof v === 'string' && !Number.isNaN(new Date(v).getTime());
 
+const IMAGE_SRC = /^\/blog\/images\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|webp|png)$/;
+
+/** Optional photo cover. Every credit field is required once `image` is set. */
+function parseImage(meta) {
+  if (!meta.image) return null;
+  if (!IMAGE_SRC.test(meta.image)) {
+    throw new Error('image must be /blog/images/<lowercase-name>.jpg|webp|png');
+  }
+  for (const key of ['imageAlt', 'imageCredit', 'imageLicense', 'imageSource', 'imageSize']) {
+    if (!meta[key] || typeof meta[key] !== 'string') throw new Error(`image needs "${key}"`);
+  }
+  if (!meta.imageSource.startsWith('https://') || !safeHref(meta.imageSource)) {
+    throw new Error('imageSource must be an https URL');
+  }
+  const size = meta.imageSize.match(/^(\d{2,4})x(\d{2,4})$/);
+  if (!size) throw new Error('imageSize must be WIDTHxHEIGHT, e.g. 1200x675');
+  return {
+    src: meta.image,
+    alt: meta.imageAlt,
+    credit: meta.imageCredit,
+    license: meta.imageLicense,
+    sourceUrl: meta.imageSource,
+    width: Number(size[1]),
+    height: Number(size[2]),
+  };
+}
+
 /**
  * Parse and validate one post. Throws with the file name on any problem, so a broken
  * post fails the build instead of publishing.
@@ -169,6 +202,7 @@ export function parsePost(slug, text, gameIds = []) {
       return { name, url };
     });
     if (!sources.length) throw new Error('at least one source is required');
+    const image = parseImage(meta);
     const { html, headings } = renderMarkdown(body);
     const words = body.split(/\s+/).filter(Boolean).length;
     return {
@@ -180,6 +214,7 @@ export function parsePost(slug, text, gameIds = []) {
       game: meta.game,
       author: meta.author,
       sources,
+      image,
       html,
       headings,
       readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),

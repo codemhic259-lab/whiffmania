@@ -99,7 +99,7 @@ Fighting game esports information is spread across publisher sites, social media
 ### 5.8 Blog
 
 - Markdown posts in `content/blog/` by "Whiffmania Staff", rendered to static HTML at build time.
-- Each post: game, date, reading time, generated cover, table of contents for longer posts, a required **sources** list, and "more from the blog".
+- Each post: game, date, reading time, a generated cover or an openly licensed photo (credited under it, also used as the share image), table of contents for longer posts, a required **sources** list, and "more from the blog".
 - A post with missing fields, an unknown game or no https source fails the build.
 
 ### 5.9 Corrections

@@ -124,7 +124,16 @@ export function blogPostingNode(post, base = '', games = GAMES) {
     author: { '@type': 'Organization', name: post.author, url: `${base}/about/` },
     publisher: { '@id': `${base}/#organization` },
     mainEntityOfPage: { '@id': `${url}#webpage` },
-    image: `${base}/og-image.png`,
+    image: post.image
+      ? {
+          '@type': 'ImageObject',
+          url: `${base}${post.image.src}`,
+          width: post.image.width,
+          height: post.image.height,
+          creditText: post.image.credit,
+          copyrightNotice: post.image.license,
+        }
+      : `${base}/og-image.png`,
     about: game ? videoGame(game) : undefined,
     citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
   });
