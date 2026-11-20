@@ -25,6 +25,21 @@
       "youtubeId": "fehoyeYVOtE",
       "title": "TEKKEN 8 - Roger Jr. Gameplay Reveal Trailer",
       "channel": "Bandai Namco Entertainment America"
+    },
+    "photo": {
+      "src": "/games/images/tekken-8-booth.webp",
+      "small": {
+        "src": "/games/images/tekken-8-booth-800w.webp",
+        "width": 800
+      },
+      "share": "/games/images/tekken-8-booth.jpg",
+      "width": 1600,
+      "height": 700,
+      "alt": "A Tekken 8 booth in the atrium of SM Megamall, with the TEKKEN 8 sign, a stage screen and fans queuing to play",
+      "caption": "Tekken 8 booth at SM Megamall, Philippines, July 2025.",
+      "credit": "Ominae, cropped",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tekken_8_SM_Megamall_booth.jpg"
     }
   },
   {

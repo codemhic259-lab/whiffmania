@@ -131,8 +131,9 @@ describe('image formats', () => {
     const allowed = (f) =>
       /^icons\/[a-z0-9-]+\.png$/.test(f) || // home-screen icons must be PNG
       f === 'og-image.png' || // default share preview
-      // a blog photo's .jpg is its share preview, next to the .webp the page uses
-      (/^blog\/images\/[a-z0-9-]+\.jpg$/.test(f) && files.includes(f.replace(/\.jpg$/, '.webp')));
+      // a blog or hub photo's .jpg is its share preview, next to the .webp the page uses
+      (/^(blog|games)\/images\/[a-z0-9-]+\.jpg$/.test(f) &&
+        files.includes(f.replace(/\.jpg$/, '.webp')));
     const raster = files.filter((f) => /\.(jpe?g|png|gif|bmp|tiff?)$/i.test(f));
     expect(raster.filter((f) => !allowed(f))).toEqual([]);
   });
