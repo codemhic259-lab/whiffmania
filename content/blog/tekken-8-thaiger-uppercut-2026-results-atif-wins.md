@@ -24,12 +24,12 @@ sources:
 
 EventHubs lists the final standings as follows:
 
-1. Falcons|Atif (Bob, Dragunov)
-2. NIP|Meo-IL (JACK-8)
-3. GEN|Mulgold (Claudio, Feng, Fahkumram, Dragunov)
-4. VP|Mangja (Law)
-5. KRX|Crescent (Clive) and WBG|XCC (Law, Kunimitsu), tied
-6. AK (Shaheen) and KRX|Knee (Bryan, Paul, Heihachi), tied
+- **1st:** Falcons|Atif (Bob, Dragunov)
+- **2nd:** NIP|Meo-IL (JACK-8)
+- **3rd:** GEN|Mulgold (Claudio, Feng, Fahkumram, Dragunov)
+- **4th:** VP|Mangja (Law)
+- **5th (tied):** KRX|Crescent (Clive) and WBG|XCC (Law, Kunimitsu)
+- **7th (tied):** AK (Shaheen) and KRX|Knee (Bryan, Paul, Heihachi)
 
 Profiles for several of these players are on this site: [Atif](/players/atif/), [Meo-IL](/players/meo-il/), [Mulgold](/players/mulgold/), [Mangja](/players/mangja/), [Knee](/players/knee/) and [AK](/players/ak/).
 

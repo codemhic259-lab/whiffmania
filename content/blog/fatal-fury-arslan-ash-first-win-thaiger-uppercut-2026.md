@@ -10,7 +10,7 @@ sources:
   - EventHubs: Arslan Ash skips Evo France | https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/
 ---
 
-**RB|Arslan Ash** won **Fatal Fury: City of the Wolves** at **Thaiger Uppercut 2026 (TGU)** in Thailand, playing **Mr. Karate**. EventHubs reports it as his **first Fatal Fury tournament win**. **ONIC|NYChrisG** finished second with Hokutomaru and Mikey.
+**RB|Arslan Ash** won **Fatal Fury: City of the Wolves** at **Thaiger Uppercut 2026 (TGU)** in Thailand, playing **Mr. Karate**. Arslan Ash called it his **first Fatal Fury tournament win** in a post on X quoted by EventHubs. **ONIC|NYChrisG** finished second with Hokutomaru and Mikey.
 
 ## Key facts
 
@@ -23,12 +23,12 @@ sources:
 
 ## What was the final top 8?
 
-1. RB|Arslan Ash (Mr. Karate)
-2. ONIC|NYChrisG (Hokutomaru, Mikey)
-3. Xian (Gato)
-4. Basilisk|Justin Wong (Hotaru)
-5. Zeidge (Kenshiro, Vox) and GTW|XiaoHu (Hotaru), tied
-6. RenZ (Chun-Li) and Momovan (Mr. Big), tied
+- **1st:** RB|Arslan Ash (Mr. Karate)
+- **2nd:** ONIC|NYChrisG (Hokutomaru, Mikey)
+- **3rd:** Xian (Gato)
+- **4th:** Basilisk|Justin Wong (Hotaru)
+- **5th (tied):** Zeidge (Kenshiro, Vox) and GTW|XiaoHu (Hotaru)
+- **7th (tied):** RenZ (Chun-Li) and Momovan (Mr. Big)
 
 EventHubs's results page gives placings only, with no bracket detail for the Fatal Fury final, so we can't report set scores. Arslan Ash's profile is on his [player page](/players/arslan-ash/).
 
