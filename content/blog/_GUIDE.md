@@ -29,7 +29,14 @@ information, and it must say what changed.
   teams or countries. If sources disagree, say so or leave it out.
 - Quotes are verbatim and attributed, and only from a source you can link.
 - Prefer facts already on the site (rankings, brackets, player pages) and link to them.
-- Dates are absolute ("14 January 2027"), never "next week".
+- Dates are absolute ("14 January 2027"), never "next week". When a source gives a time
+  zone, keep it and say what that means elsewhere ("3:00 p.m. PST, 12 November in Asia").
+  Don't add a time the source doesn't give.
+- Standings and top 8s: use a bullet list with explicit places (`- **5th (tied):** …`),
+  never a numbered list. Numbered lists renumber, so tied places would show wrongly.
+- Say only what the source says: no extra details, counts ("second collaboration") or
+  versions that aren't in it. Attribute claims a source quotes from someone else
+  ("he called it his first win, in a post quoted by EventHubs").
 
 ## 3. Structure (SEO, AEO and GEO)
 
