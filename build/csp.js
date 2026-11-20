@@ -10,6 +10,8 @@ export const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
+  // Official trailers only, and only after the visitor presses play (src/sections/trailer.js).
+  'frame-src https://www.youtube-nocookie.com',
   "manifest-src 'self'",
   "worker-src 'self'",
   "object-src 'none'",

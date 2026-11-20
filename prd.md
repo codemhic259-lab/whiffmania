@@ -22,7 +22,7 @@
 - player **interviews** (verbatim, sourced quotes),
 - **player profiles** with results, form, head-to-head and whole-career history,
 - a **blog** of previews and explainers,
-- a **hub page per game** (`/games/<id>/`).
+- a **hub page per game** (`/games/<id>/`), with the latest official trailer from the publisher's YouTube channel.
 
 The site is unofficial and not affiliated with Bandai Namco Entertainment, Capcom, SNK or Arc System Works.
 
@@ -132,7 +132,7 @@ Editorial rules: every item has an https source; facts are never invented or gue
 
 - **No `innerHTML` with data.** Browser rendering uses a DOM builder with `textContent`; build-time HTML (blog, career lists) escapes every value.
 - **URL allow-listing.** Links must be `https:` or same-site; external links get `rel="noopener"`.
-- **Content Security Policy** injected at build and sent as a header: `default-src 'self'`, no inline scripts or styles, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`. Plus HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- **Content Security Policy** injected at build and sent as a header: `default-src 'self'`, no inline scripts or styles, `object-src 'none'`, `frame-src` limited to `youtube-nocookie.com` (trailers load only after the visitor presses play), `frame-ancestors 'none'`, `base-uri 'self'`. Plus HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
 - **Secrets:** the start.gg token lives only in Cloudflare's build secrets and GitHub Actions secrets; never in the repo or the client bundle.
 - Dependencies on latest versions; `npm audit` in CI.
 

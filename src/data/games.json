@@ -20,7 +20,12 @@
         "name": "Tekken 7",
         "match": ["Tekken 7"]
       }
-    ]
+    ],
+    "trailer": {
+      "youtubeId": "fehoyeYVOtE",
+      "title": "TEKKEN 8 - Roger Jr. Gameplay Reveal Trailer",
+      "channel": "Bandai Namco Entertainment America"
+    }
   },
   {
     "id": "street-fighter-6",
@@ -53,7 +58,12 @@
         "name": "Ultra Street Fighter IV",
         "match": ["Ultra Street Fighter IV", "Ultra Street Fighter 4"]
       }
-    ]
+    ],
+    "trailer": {
+      "youtubeId": "M5vxJpSsM_M",
+      "title": "Street Fighter 6 - Yasmine Gameplay Trailer",
+      "channel": "Street Fighter"
+    }
   },
   {
     "id": "fatal-fury-city-of-the-wolves",
@@ -76,7 +86,12 @@
         "name": "Garou: Mark of the Wolves",
         "match": ["Garou: Mark of the Wolves"]
       }
-    ]
+    ],
+    "trailer": {
+      "youtubeId": "ZZguKUrTEYE",
+      "title": "FATAL FURY: CotW × Tokyo Revengers | Mikey and Draken | Teaser Trailer",
+      "channel": "SNK OFFICIAL"
+    }
   },
   {
     "id": "guilty-gear-strive",
@@ -103,6 +118,11 @@
           "Guilty Gear Xrd -SIGN-"
         ]
       }
-    ]
+    ],
+    "trailer": {
+      "youtubeId": "DtgIsJJ6YuY",
+      "title": "GUILTY GEAR -STRIVE- Season Pass 5 Playable Character #2 [Robo-Ky] Trailer",
+      "channel": "Arc System Works"
+    }
   }
 ]

@@ -28,6 +28,7 @@ import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './char
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
 import { storyCover } from './covers.js';
+import { renderTrailer } from './trailer.js';
 import { scopeToGame } from '../services/prepare.js';
 
 const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
@@ -85,6 +86,7 @@ export const SECTIONS = {
 
   // Generated cover for static content such as blog posts:
   // <div data-section="story-cover" data-cover-id="…" data-cover-game="tekken-8"></div>
+  trailer: { needs: () => ['games'], render: (el, d) => renderTrailer(el, d.game) },
   'story-cover': {
     needs: () => ['games'],
     render: (el, d) =>
