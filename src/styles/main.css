@@ -3140,3 +3140,23 @@ body[data-game] {
 .older-finishes[open] > summary {
   margin-bottom: 16px;
 }
+
+.game-photo {
+  margin: 20px 0 0;
+}
+
+.game-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.game-photo figcaption {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

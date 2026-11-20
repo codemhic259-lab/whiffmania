@@ -108,3 +108,16 @@ describe('content data', () => {
     }
   });
 });
+
+describe('game photos', () => {
+  it('are self-hosted, openly licensed, credited and present', () => {
+    for (const g of games.filter((x) => x.photo)) {
+      const p = g.photo;
+      expect(p.src, g.id).toMatch(/^\/games\/images\/[a-z0-9-]+\.(jpe?g|png|webp)$/);
+      for (const key of ['alt', 'credit', 'license']) expect(p[key], `${g.id} ${key}`).toBeTruthy();
+      expect(safeUrl(p.sourceUrl), g.id).not.toBeNull();
+      expect(Number.isInteger(p.width) && Number.isInteger(p.height), g.id).toBe(true);
+      expect(existsSync(`public${p.src}`), g.id).toBe(true);
+    }
+  });
+});

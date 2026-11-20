@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { GAMES, PAGES, POSTS, SITE_NAME } from './pages.js';
 import {
   morePostsHtml,
+  photoFigureHtml,
   postBodyHtml,
   postListHtml,
   postMetaHtml,
@@ -62,7 +63,8 @@ export function gamesNav(page) {
 
 export function headTags(page, siteUrl) {
   const url = siteUrl ? `${siteUrl}${page.path}` : '';
-  const photo = page.kind === 'post' ? page.post?.image : null;
+  const photo =
+    page.kind === 'post' ? page.post?.image : page.kind === 'game' ? page.game?.photo : null;
   const image = siteUrl ? `${siteUrl}${photo ? photo.src : '/og-image.png'}` : '';
   const imageAlt = photo
     ? photo.alt
@@ -158,6 +160,10 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- POST_BODY -->', postBodyHtml(post))
       .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
+  }
+  if (page.kind === 'game') {
+    const photo = page.game.photo;
+    out = out.replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '');
   }
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));

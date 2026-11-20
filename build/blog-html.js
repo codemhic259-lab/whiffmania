@@ -17,15 +17,20 @@ const photoImg = (img, { alt, lazy }) =>
   `<img src="${esc(img.src)}" width="${img.width}" height="${img.height}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} />`;
 
 /**
+ * An openly licensed photo with its credit line ({ src, alt, credit, license, sourceUrl,
+ * width, height }). Used for blog covers and game hub banners; every value is escaped.
+ */
+export const photoFigureHtml = (img, className = 'post-photo') =>
+  `<figure class="${esc(className)}">${photoImg(img, { alt: img.alt })}<figcaption>Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
+
+/**
  * The post's cover: its credited photo when it has one, otherwise a generated cover
  * (rendered by the story-cover section, in the post's game colour). On cards the photo is
  * decorative (the link carries the title), so its alt text is empty there.
  */
 const cover = (post, featured = false) => {
   const img = post.image;
-  if (img && featured) {
-    return `<figure class="post-photo">${photoImg(img, { alt: img.alt })}<figcaption>Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
-  }
+  if (img && featured) return photoFigureHtml(img);
   if (img)
     return `<div class="post-cover post-cover-photo">${photoImg(img, { alt: '', lazy: true })}</div>`;
   return `<div class="post-cover" data-section="story-cover" data-cover-id="post-${esc(post.slug)}" data-cover-game="${esc(post.game)}"${featured ? ' data-featured' : ''}></div>`;
