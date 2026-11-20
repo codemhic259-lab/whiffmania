@@ -127,7 +127,7 @@ export function blogPostingNode(post, base = '', games = GAMES) {
     image: post.image
       ? {
           '@type': 'ImageObject',
-          url: `${base}${post.image.src}`,
+          url: `${base}${post.image.share ?? post.image.src}`,
           width: post.image.width,
           height: post.image.height,
           creditText: post.image.credit,

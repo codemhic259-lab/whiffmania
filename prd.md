@@ -125,7 +125,7 @@ Editorial rules: every item has an https source; facts are never invented or gue
 | Accessibility   | WCAG 2.2 AA contrast; semantic landmarks; keyboard navigable; every chart has a text/table version.                                                                                                                  |
 | Performance     | No framework runtime; prerendered HTML; data split per page (career data only on profiles).                                                                                                                          |
 | SEO / AEO / GEO | Canonical URLs, sitemap, RSS, `llms.txt`, robots.txt welcoming AI crawlers, JSON-LD (Organization, WebSite, ProfilePage/Person, SportsEvent, BlogPosting, FAQPage, BreadcrumbList), answer-first summaries and FAQs. |
-| Images          | Only openly licensed or permission-granted images, self-hosted, with credit, licence and source.                                                                                                                     |
+| Images          | Only openly licensed or permission-granted images, self-hosted as WebP (800px copies for wide photos), with credit, licence and source. PNG only for app icons and share previews.                                   |
 | Browser support | Last 2 versions of evergreen browsers.                                                                                                                                                                               |
 
 ## 8. Security

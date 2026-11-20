@@ -82,7 +82,7 @@ describe('curated players.json', () => {
   it('only allows self-hosted photos with credit, license and source', () => {
     for (const c of curated) {
       if (!c.photo) continue;
-      expect(c.photo.src, c.name).toMatch(/^\/players\/photos\/[a-z0-9-]+\.(jpe?g|png|webp|avif)$/);
+      expect(c.photo.src, c.name).toMatch(/^\/players\/photos\/[a-z0-9-]+\.webp$/);
       expect(c.photo.credit, c.name).toBeTruthy();
       expect(c.photo.license, c.name).toBeTruthy();
       expect(safeUrl(c.photo.sourceUrl), c.name).not.toBeNull();

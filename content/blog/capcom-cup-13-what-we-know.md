@@ -9,7 +9,7 @@ sources:
   - Saiga NAK: Capcom Pro Tour Premier points | https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/
   - Saiga NAK: SFL Americas 2026 final | https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/
   - Shacknews: Evo 2026 results | https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8
-image: /blog/images/ryogoku-kokugikan.jpg
+image: /blog/images/ryogoku-kokugikan.webp
 imageAlt: Ryogoku Kokugikan in Tokyo seen from across the street, with its green pyramid roof
 imageCredit: 江戸村のとくぞう (Edomura no Tokuzo), cropped
 imageLicense: CC BY-SA 4.0

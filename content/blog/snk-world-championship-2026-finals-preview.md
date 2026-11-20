@@ -16,7 +16,7 @@ sources:
   - start.gg: SWC 2026 Last Chance Qualifier | https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves
   - Final Weapon: finals schedule | https://finalweapon.net/2026/11/17/snk-world-championship-2026-finals-reveals-schedule/
   - Gematsu: Reina from Tekken announced | https://www.gematsu.com/2026/10/fatal-fury-city-of-the-wolves-dlc-character-reina-from-tekken-announced
-image: /blog/images/dreamhack-stockholm.jpg
+image: /blog/images/dreamhack-stockholm.webp
 imageAlt: A packed esports arena at DreamHack Stockholm during the 2019 DreamLeague Major, lit in blue and red
 imageCredit: Edvard Hansson, cropped
 imageLicense: CC BY-SA 4.0

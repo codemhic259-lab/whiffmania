@@ -41,7 +41,7 @@ Optional details go in `src/data/players.json`:
     "aliases": ["Atif Butt"],
     "country": "Pakistan",
     "photo": {
-      "src": "/players/photos/atif.jpg",
+      "src": "/players/photos/atif.webp",
       "alt": "Atif at Evo 2026",
       "width": 640,
       "height": 640,
@@ -62,7 +62,8 @@ disagree.
 
 **Photos must be legally usable:** an open license (e.g. Creative Commons, credited as the
 license requires) or written permission from the photographer/player. Save the file in
-`public/players/photos/`. The tests reject photos without a credit, license and source,
+`public/players/photos/` and convert it with `npm run images -- <file>` (pages use WebP
+only; delete the original afterwards). The tests reject photos without a credit, license and source,
 and the page always shows the credit. Without a photo, profiles show an initials badge.
 
 ## Stack
@@ -309,12 +310,14 @@ escaped. Posts are rendered to static HTML at build time (`build/blog.js`), with
 generated cover in the game's colour, a table of contents for longer posts, a sources
 list, BlogPosting structured data, and entries in the sitemap, RSS feed and `llms.txt`.
 
-A post can use a photo instead of the generated cover. Save it in `public/blog/images/`
-and add all six fields (the build fails if any is missing). Use openly licensed photos
+A post can use a photo instead of the generated cover. Save it in `public/blog/images/`,
+convert it with `npm run images -- public/blog/images/<name>.jpg` (writes `<name>.webp`
+and an 800px `<name>-800w.webp`; the `.jpg` stays as the share preview), and add all six
+fields (the build fails if any is missing). Use openly licensed photos
 only (e.g. Wikimedia Commons), credited exactly as the licence asks:
 
 ```md
-image: /blog/images/ryogoku-kokugikan.jpg
+image: /blog/images/ryogoku-kokugikan.webp
 imageAlt: Ryogoku Kokugikan seen from the street
 imageCredit: J. Miers
 imageLicense: CC BY-SA 3.0

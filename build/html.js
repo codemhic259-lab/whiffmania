@@ -65,7 +65,7 @@ export function headTags(page, siteUrl) {
   const url = siteUrl ? `${siteUrl}${page.path}` : '';
   const photo =
     page.kind === 'post' ? page.post?.image : page.kind === 'game' ? page.game?.photo : null;
-  const image = siteUrl ? `${siteUrl}${photo ? photo.src : '/og-image.png'}` : '';
+  const image = siteUrl ? `${siteUrl}${photo ? (photo.share ?? photo.src) : '/og-image.png'}` : '';
   const imageAlt = photo
     ? photo.alt
     : `${SITE_NAME} — fighting game esports news, rankings and results`;

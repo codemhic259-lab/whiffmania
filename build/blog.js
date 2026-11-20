@@ -12,7 +12,7 @@
  *   author: Whiffmania Staff
  *   sources:
  *     - SNK / TriplePoint | https://example.com/press-release
- *   image: /blog/images/venue.jpg             (optional photo cover; the five fields
+ *   image: /blog/images/venue.webp            (optional photo cover; the five fields
  *   imageAlt: What the photo shows             below are then required. Only openly
  *   imageCredit: Photographer name             licensed photos, saved in public/.)
  *   imageLicense: CC BY-SA 4.0
@@ -151,13 +151,18 @@ export function renderMarkdown(md) {
 
 const validDate = (v) => typeof v === 'string' && !Number.isNaN(new Date(v).getTime());
 
-const IMAGE_SRC = /^\/blog\/images\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|webp|png)$/;
+const IMAGE_SRC = /^\/blog\/images\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+const SMALL_WIDTH = 800;
 
-/** Optional photo cover. Every credit field is required once `image` is set. */
+/**
+ * Optional photo cover. Every credit field is required once `image` is set. Photos are
+ * WebP (made with `npm run images`), with an 800px copy for phones and cards and the
+ * original .jpg kept only as the social share image.
+ */
 function parseImage(meta) {
   if (!meta.image) return null;
   if (!IMAGE_SRC.test(meta.image)) {
-    throw new Error('image must be /blog/images/<lowercase-name>.jpg|webp|png');
+    throw new Error('image must be /blog/images/<lowercase-name>.webp (run npm run images)');
   }
   for (const key of ['imageAlt', 'imageCredit', 'imageLicense', 'imageSource', 'imageSize']) {
     if (!meta[key] || typeof meta[key] !== 'string') throw new Error(`image needs "${key}"`);
@@ -167,14 +172,20 @@ function parseImage(meta) {
   }
   const size = meta.imageSize.match(/^(\d{2,4})x(\d{2,4})$/);
   if (!size) throw new Error('imageSize must be WIDTHxHEIGHT, e.g. 1200x675');
+  const width = Number(size[1]);
   return {
     src: meta.image,
+    small:
+      width > SMALL_WIDTH
+        ? { src: meta.image.replace(/\.webp$/, `-${SMALL_WIDTH}w.webp`), width: SMALL_WIDTH }
+        : null,
+    share: meta.image.replace(/\.webp$/, '.jpg'),
     alt: meta.imageAlt,
     credit: meta.imageCredit,
     license: meta.imageLicense,
     sourceUrl: meta.imageSource,
     caption: typeof meta.imageCaption === 'string' ? meta.imageCaption : null,
-    width: Number(size[1]),
+    width,
     height: Number(size[2]),
   };
 }

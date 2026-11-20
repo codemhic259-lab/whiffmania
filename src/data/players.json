@@ -2,7 +2,7 @@
   {
     "name": "Arslan Ash",
     "photo": {
-      "src": "/players/photos/arslan-ash.jpg",
+      "src": "/players/photos/arslan-ash.webp",
       "alt": "Arslan Ash, smiling, in a dark t-shirt",
       "width": 320,
       "height": 320,
@@ -16,7 +16,7 @@
   {
     "name": "Punk",
     "photo": {
-      "src": "/players/photos/punk.jpg",
+      "src": "/players/photos/punk.webp",
       "alt": "Punk at SoCal Regionals 2018",
       "width": 320,
       "height": 320,
@@ -31,7 +31,7 @@
   {
     "name": "Tokido",
     "photo": {
-      "src": "/players/photos/tokido.jpg",
+      "src": "/players/photos/tokido.webp",
       "alt": "Tokido at Combo Breaker 2018",
       "width": 320,
       "height": 320,
@@ -58,7 +58,7 @@
     "country": "PK",
     "countrySource": "https://en.wikipedia.org/wiki/Atif_Butt_(gamer)",
     "photo": {
-      "src": "/players/photos/atif.jpg",
+      "src": "/players/photos/atif.webp",
       "alt": "Atif in a white and green team jacket at a tournament",
       "width": 320,
       "height": 320,
@@ -236,7 +236,7 @@
   {
     "name": "NYChrisG",
     "photo": {
-      "src": "/players/photos/nychrisg.jpg",
+      "src": "/players/photos/nychrisg.webp",
       "alt": "NYChrisG with headphones around his neck at Evo 2012",
       "width": 320,
       "height": 320,

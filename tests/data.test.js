@@ -113,11 +113,27 @@ describe('game photos', () => {
   it('are self-hosted, openly licensed, credited and present', () => {
     for (const g of games.filter((x) => x.photo)) {
       const p = g.photo;
-      expect(p.src, g.id).toMatch(/^\/games\/images\/[a-z0-9-]+\.(jpe?g|png|webp)$/);
+      expect(p.src, g.id).toMatch(/^\/games\/images\/[a-z0-9-]+\.webp$/);
       for (const key of ['alt', 'credit', 'license']) expect(p[key], `${g.id} ${key}`).toBeTruthy();
       expect(safeUrl(p.sourceUrl), g.id).not.toBeNull();
       expect(Number.isInteger(p.width) && Number.isInteger(p.height), g.id).toBe(true);
       expect(existsSync(`public${p.src}`), g.id).toBe(true);
     }
+  });
+});
+
+describe('image formats', () => {
+  it('serves every page image as WebP (PNG/JPEG only for icons and share previews)', async () => {
+    const { readdirSync } = await import('node:fs');
+    const files = readdirSync('public', { recursive: true }).map((f) =>
+      String(f).replaceAll('\\', '/'),
+    );
+    const allowed = (f) =>
+      /^icons\/[a-z0-9-]+\.png$/.test(f) || // home-screen icons must be PNG
+      f === 'og-image.png' || // default share preview
+      // a blog photo's .jpg is its share preview, next to the .webp the page uses
+      (/^blog\/images\/[a-z0-9-]+\.jpg$/.test(f) && files.includes(f.replace(/\.jpg$/, '.webp')));
+    const raster = files.filter((f) => /\.(jpe?g|png|gif|bmp|tiff?)$/i.test(f));
+    expect(raster.filter((f) => !allowed(f))).toEqual([]);
   });
 });

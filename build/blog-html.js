@@ -13,8 +13,16 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', {
 const dateLabel = (iso) => dateFmt.format(new Date(iso));
 const gameOf = (games, id) => games.find((g) => g.id === id);
 
-const photoImg = (img, { alt, lazy }) =>
-  `<img src="${esc(img.src)}" width="${img.width}" height="${img.height}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} />`;
+/**
+ * A photo <img>. When an 800px copy exists, browsers pick it on phones (and for cards,
+ * which are never wider than ~400px) and the full size only on wide screens.
+ */
+const photoImg = (img, { alt, lazy, sizes = '(max-width: 860px) 100vw, 820px' }) => {
+  const srcset = img.small
+    ? ` srcset="${esc(img.small.src)} ${img.small.width}w, ${esc(img.src)} ${img.width}w" sizes="${esc(sizes)}"`
+    : '';
+  return `<img src="${esc(img.src)}"${srcset} width="${img.width}" height="${img.height}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} />`;
+};
 
 /**
  * An openly licensed photo with its credit line ({ src, alt, credit, license, sourceUrl,
@@ -32,7 +40,7 @@ const cover = (post, featured = false) => {
   const img = post.image;
   if (img && featured) return photoFigureHtml(img);
   if (img)
-    return `<div class="post-cover post-cover-photo">${photoImg(img, { alt: '', lazy: true })}</div>`;
+    return `<div class="post-cover post-cover-photo">${photoImg(img, { alt: '', lazy: true, sizes: '(max-width: 640px) 100vw, 400px' })}</div>`;
   return `<div class="post-cover" data-section="story-cover" data-cover-id="post-${esc(post.slug)}" data-cover-game="${esc(post.game)}"${featured ? ' data-featured' : ''}></div>`;
 };
 
