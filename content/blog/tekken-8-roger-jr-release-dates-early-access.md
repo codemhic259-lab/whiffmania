@@ -9,12 +9,12 @@ sources:
   - Bandai Namco: TEKKEN 8 Patch Notes Ver. 3.03.01 | https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01
 ---
 
-Roger Jr., the "Pocket Commander", joined Tekken 8 on **11 November 2026** for Season 3 Pass holders, with a general release for all players on **16 November 2026**, according to Bandai Namco. He is the third character of Season 3, after Kunimitsu and Bob. Both launch moments are listed at about 3:00 p.m. PST.
+Roger Jr., the "Pocket Commander", joined Tekken 8 on **11 November 2026** for Season 3 Pass holders, with a general release for all players on **16 November 2026**, according to Bandai Namco. He is the third character of Season 3, after Kunimitsu and Bob. Early access opened at 3:00 p.m. PST (US Pacific time, so 12 November in Europe and Asia).
 
 ## Key facts
 
 - **Early access:** 11 November 2026, around 3:00 p.m. PST, for Season 3 Pass holders (120 hours, per the patch notes).
-- **General release:** 16 November 2026, around 3:00 p.m. PST, as a DLC purchase.
+- **General release:** 16 November 2026 (US date), as a DLC purchase.
 - **Fighting style:** Commando Wrestling, with pro-wrestling throws.
 - **Patch:** Ver. 3.03.01, applied from 6:00 p.m. PST on 11 November 2026 (3:00 a.m. CET on 12 November).
 - **Platforms:** PlayStation 5, Xbox Series X|S and PC via Steam.
@@ -26,7 +26,7 @@ Roger Jr. first appeared in Tekken 5. Bandai Namco's story summary says he is wr
 
 ## When could you play him?
 
-Season 3 Pass holders could play from 11 November 2026. The patch notes describe that early access as lasting 120 hours from around 3:00 p.m. PST, which lines up with the 16 November general release at the same hour. Anyone without the pass can buy Roger Jr. on its own from 16 November.
+Season 3 Pass holders could play from 11 November 2026. The patch notes describe that early access as lasting 120 hours, which runs up to the 16 November general release. Anyone without the pass can buy Roger Jr. on its own from 16 November.
 
 ## What did patch 3.03.01 change?
 
@@ -36,7 +36,7 @@ The patch also added an Aurora outfit for Roger Jr., available to Season 3 Pass 
 
 ## What else came with the release?
 
-Bandai Namco announced a second Nike x TEKKEN collaboration. It brings King-inspired items drawn from Tekken 3 and Tekken 8, planned for TEKKEN Fight Pass – Round 12, plus a limited-time NIKE theme for the ARENA battle stage. More details were promised later.
+Bandai Namco also announced new Nike x TEKKEN in-game items inspired by King's appearances in Tekken 3, planned for TEKKEN Fight Pass – Round 12, plus a limited-time Nike theme for the ARENA battle stage.
 
 Yujiro Hanma is also confirmed for the Season 3 Pass, but the release gave no date for him.
 
@@ -48,7 +48,7 @@ Fresh characters often show up in tournament brackets, but we have no results ye
 
 ### When was Roger Jr. released in Tekken 8?
 
-Early access for Season 3 Pass holders began on 11 November 2026. Everyone else could buy him from 16 November 2026, both at around 3:00 p.m. PST.
+Early access for Season 3 Pass holders began on 11 November 2026 at 3:00 p.m. PST (12 November in Europe and Asia). Everyone else could buy him from 16 November 2026.
 
 ### Is Roger Jr. part of the Season 3 Pass?
 
