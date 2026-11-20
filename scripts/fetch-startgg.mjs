@@ -133,6 +133,11 @@ async function main() {
   if (!Array.isArray(config)) throw new Error('startgg-events.json must be an array');
 
   const { brackets, entrants, gameByVideogame } = await fetchBrackets(token, config);
+  // Every event failing means start.gg (or the token) is down, not that there's no data:
+  // never overwrite good data with an empty file.
+  if (config.length > 0 && brackets.length === 0) {
+    throw new Error(`all ${config.length} events failed (start.gg down or token invalid)`);
+  }
   await writeFile(BRACKETS_OUT, `${JSON.stringify(brackets, null, 2)}\n`);
   console.log(`[start.gg] Wrote ${brackets.length} bracket(s)`);
 
@@ -142,7 +147,26 @@ async function main() {
   console.log(`[start.gg] Wrote ${players.length} player profile(s), ${errors.length} error(s)`);
 }
 
-main().catch((err) => {
-  console.error(`[start.gg] ${err.message}`);
+/** True when the data files already hold brackets from an earlier successful fetch. */
+async function hasSavedData() {
+  try {
+    const brackets = JSON.parse(await readFile(BRACKETS_OUT, 'utf8'));
+    return Array.isArray(brackets) && brackets.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+// A start.gg outage, rate limit or timeout shouldn't block a deploy when we have earlier
+// data to build with. With no saved data, fail instead: a failed build leaves the current
+// live version up, which is better than deploying a site with empty brackets and profiles.
+main().catch(async (err) => {
+  if (process.env.STARTGG_STRICT !== '1' && (await hasSavedData())) {
+    console.warn(`[start.gg] Fetch failed, building with the saved data: ${err.message}`);
+    return;
+  }
+  console.error(
+    `[start.gg] Fetch failed and there is no saved data to fall back on: ${err.message}`,
+  );
   process.exitCode = 1;
 });
