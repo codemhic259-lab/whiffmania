@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractFaq,
   loadPosts,
   parseFrontMatter,
   parsePost,
@@ -181,6 +182,17 @@ describe('published posts', () => {
     expect([...dates].sort((a, b) => b - a)).toEqual(dates);
   });
 
+  it('have search-friendly titles and descriptions (content/blog/_GUIDE.md)', () => {
+    for (const p of posts) {
+      expect(p.title.length, `${p.slug} title`).toBeLessThanOrEqual(70);
+      expect(p.description.length, `${p.slug} description`).toBeGreaterThanOrEqual(100);
+      expect(p.description.length, `${p.slug} description`).toBeLessThanOrEqual(200);
+      expect(new Date(p.publishedAt).getTime(), p.slug).toBeLessThanOrEqual(Date.now() + 864e5);
+    }
+    const titles = posts.map((p) => p.title.toLowerCase());
+    expect(new Set(titles).size, 'duplicate titles').toBe(titles.length);
+  });
+
   it('only link to pages that exist', async () => {
     const { PAGES } = await import('../build/pages.js');
     const paths = new Set(PAGES.map((p) => p.path));
@@ -199,5 +211,33 @@ describe('published posts', () => {
     const node = blogPostingNode(p, 'https://site.test', games);
     expect(node).toMatchObject({ '@type': 'BlogPosting', headline: p.title });
     expect(node.citation.length).toBe(p.sources.length);
+  });
+});
+
+describe('post FAQ (FAQPage structured data)', () => {
+  const body = `Intro.
+
+## Frequently asked questions
+
+### When is the final?
+On **14 January** in [Singapore](https://example.com/sg).
+
+### Who qualified?
+- Arslan Ash and Knee.
+
+## Sources note
+
+Not part of the FAQ.`;
+
+  it('extracts questions and plain-text answers from the FAQ section only', () => {
+    expect(extractFaq(body)).toEqual([
+      { question: 'When is the final?', answer: 'On 14 January in Singapore.' },
+      { question: 'Who qualified?', answer: 'Arslan Ash and Knee.' },
+    ]);
+    expect(extractFaq('## Other\n\n### Q?\nA.')).toEqual([]);
+  });
+
+  it('puts the FAQ on the parsed post', () => {
+    expect(parsePost('p', post(FRONT, body), GAME_IDS).faq).toHaveLength(2);
   });
 });

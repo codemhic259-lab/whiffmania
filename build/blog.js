@@ -149,6 +149,44 @@ export function renderMarkdown(md) {
   return { html, headings };
 }
 
+/** Markdown inline text → plain text (links keep their label, emphasis markers go). */
+const plainText = (md) =>
+  String(md)
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1$2')
+    .replace(/(^|[^\w])_([^_\s][^_]*)_(?![\w])/g, '$1$2')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const FAQ_HEADING = /^##\s+(?:frequently asked questions|faqs?)\s*$/i;
+
+/**
+ * Questions and answers from a post's "## Frequently asked questions" section: each
+ * "### Question?" followed by its answer paragraph(s). Emitted as FAQPage structured data
+ * so search and answer engines can quote them.
+ */
+export function extractFaq(md) {
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const start = lines.findIndex((l) => FAQ_HEADING.test(l.trim()));
+  if (start === -1) return [];
+  const faq = [];
+  let current = null;
+  for (const raw of lines.slice(start + 1)) {
+    const line = raw.trim();
+    if (/^##\s/.test(line)) break; // next section ends the FAQ
+    const q = line.match(/^###\s+(.+)$/);
+    if (q) {
+      current = { question: plainText(q[1]), answer: '' };
+      faq.push(current);
+    } else if (current && line) {
+      current.answer =
+        `${current.answer} ${plainText(line.replace(/^[-*>]\s+|^\d+\.\s+/, ''))}`.trim();
+    }
+  }
+  return faq.filter((f) => f.question && f.answer);
+}
+
 const validDate = (v) => typeof v === 'string' && !Number.isNaN(new Date(v).getTime());
 
 const IMAGE_SRC = /^\/blog\/images\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
@@ -228,6 +266,7 @@ export function parsePost(slug, text, gameIds = []) {
       author: meta.author,
       sources,
       image,
+      faq: extractFaq(body),
       html,
       headings,
       readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),

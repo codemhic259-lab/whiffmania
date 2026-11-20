@@ -78,7 +78,12 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
     });
 
     const hasFaq = /data-section="faq"/.test(match[2]);
-    const faqItems = hasFaq ? faqFor(pageKey(page), scopeToGame(data, page.game?.id)) : [];
+    const faqItems =
+      page.kind === 'post'
+        ? (page.post.faq ?? [])
+        : hasFaq
+          ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
+          : [];
     const jsonLd = jsonLdScript(structuredData(page, data, siteUrl, faqItems));
 
     return html

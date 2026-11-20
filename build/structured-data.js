@@ -299,7 +299,10 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     isPartOf: { '@id': website['@id'] },
     publisher: { '@id': org['@id'] },
     dateModified: page.post?.updatedAt ?? data.meta.updatedAt,
-    primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og-image.png` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${base}${page.post?.image ? (page.post.image.share ?? page.post.image.src) : '/og-image.png'}`,
+    },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
     about: page.kind === 'game' ? videoGame(page.game) : undefined,
     mainEntity: page.id === 'about' ? { '@id': org['@id'] } : mainEntityFor(page, data, base),
