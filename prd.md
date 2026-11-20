@@ -108,11 +108,12 @@ Fighting game esports information is spread across publisher sites, social media
 
 ## 6. Content operations
 
-| Job                     | When                         | What it does                                                                                      | Review           |
-| ----------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------- | ---------------- |
-| Daily content routine   | Every day, 10:00 PKT         | Checks official sources and FGC outlets; updates news, rankings, events, results; opens a PR.     | Editor merges PR |
-| Site build (Cloudflare) | Every push to `main`         | Fetches start.gg brackets and 12-month player data, syncs flags, builds and deploys.              | Automatic        |
-| start.gg careers        | Mondays 08:00 PKT, on demand | Fetches each profiled player's whole start.gg history (incremental) and opens a PR with the data. | Editor merges PR |
+| Job                     | When                         | What it does                                                                                                                                        | Review           |
+| ----------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Daily content routine   | Every day, 10:00 PKT         | Checks official sources and FGC outlets; updates news, rankings, events, results; opens a PR.                                                       | Editor merges PR |
+| Daily blog routine      | Every day, 11:30 PKT         | Writes up to one sourced post per game following content/blog/_GUIDE.md (answer-first, key facts, FAQ); skips games with no real topic; opens a PR. | Editor merges PR |
+| Site build (Cloudflare) | Every push to `main`         | Fetches start.gg brackets and 12-month player data, syncs flags, builds and deploys.                                                                | Automatic        |
+| start.gg careers        | Mondays 08:00 PKT, on demand | Fetches each profiled player's whole start.gg history (incremental) and opens a PR with the data.                                                   | Editor merges PR |
 
 Editorial rules: every item has an https source; facts are never invented or guessed; summaries are in our own words; quotes are verbatim; unverifiable items are left out and listed in the PR.
 
