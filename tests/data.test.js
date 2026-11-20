@@ -138,3 +138,19 @@ describe('image formats', () => {
     expect(raster.filter((f) => !allowed(f))).toEqual([]);
   });
 });
+
+describe('page banner photos', () => {
+  it('are WebP, credited, licensed and present', async () => {
+    const { PAGES } = await import('../build/pages.js');
+    for (const page of PAGES.filter((p) => p.photo)) {
+      const p = page.photo;
+      expect(p.src, page.id).toMatch(/\.webp$/);
+      for (const key of ['alt', 'credit', 'license'])
+        expect(p[key], `${page.id} ${key}`).toBeTruthy();
+      expect(safeUrl(p.sourceUrl), page.id).not.toBeNull();
+      for (const f of [p.src, p.small?.src].filter(Boolean)) {
+        expect(existsSync(`public${f}`), `${page.id}: ${f}`).toBe(true);
+      }
+    }
+  });
+});

@@ -32,6 +32,19 @@ const STATIC_PAGES = [
       'Fighting game esports news, rankings, results and brackets for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-, updated daily and fully sourced.',
     heading: 'Fighting game esports news, rankings & results',
     type: 'WebPage',
+    // Banner under the hero. Openly licensed and credited; swap for press-kit art later.
+    photo: {
+      src: '/blog/images/dreamhack-stockholm.webp',
+      small: { src: '/blog/images/dreamhack-stockholm-800w.webp', width: 800 },
+      width: 1600,
+      height: 681,
+      alt: 'A packed esports arena at DreamHack Stockholm, lit in blue and red, with the crowd facing the stage screens',
+      caption: 'DreamHack Stockholm in 2019, during the DreamLeague Major (Dota 2).',
+      credit: 'Edvard Hansson, cropped',
+      license: 'CC BY-SA 4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Dreamleauge_Major_2019_Stockholm_Dreamhack.jpg',
+    },
   },
   {
     id: 'news',
