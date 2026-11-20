@@ -3241,30 +3241,3 @@ body[data-game] {
 .trailer-note {
   flex-basis: 100%;
 }
-
-/* Home page banner (openly licensed, credited). */
-.hero-photo {
-  margin: 28px 0 0;
-}
-
-.hero-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 6;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--surface-2);
-}
-
-.hero-photo figcaption {
-  margin-top: 8px;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-
-@media (max-width: 640px) {
-  .hero-photo img {
-    aspect-ratio: 16 / 9;
-  }
-}

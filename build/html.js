@@ -161,10 +161,6 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
   }
-  out = out.replace(
-    '<!-- PAGE_PHOTO -->',
-    page.photo ? photoFigureHtml(page.photo, 'hero-photo') : '',
-  );
   if (page.kind === 'game') {
     const photo = page.game.photo;
     out = out.replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '');
