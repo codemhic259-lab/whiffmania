@@ -3449,3 +3449,12 @@ body[data-game] {
 .event-meta .muted {
   margin: 0;
 }
+
+/* Long pages: the browser skips layout and paint for sections below the screen until they
+   are near the viewport (the content stays in the page for search, find and screen
+   readers). The intrinsic size keeps the scrollbar stable. */
+main > section ~ section,
+main > article ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
