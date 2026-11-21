@@ -1,7 +1,8 @@
 ---
 title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
-description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season 3's sixth DLC fighter. Reina, the last Season 3 character, is due in December.
+description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth DLC fighter. Reina, the last Season 3 character, is due in December.
 publishedAt: 2026-11-21T07:00:00Z
+updatedAt: 2026-11-21T10:00:00Z
 game: fatal-fury-city-of-the-wolves
 author: Whiffmania Staff
 sources:
@@ -11,11 +12,11 @@ sources:
   - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
 ---
 
-**Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **sixth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, is expected in **December**, and she is playable at DreamHack Stockholm on **27–29 November 2026**.
+**Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **fifth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, is expected in **December**, and she is playable at DreamHack Stockholm on **27–29 November 2026**.
 
 ## Key facts
 
-- **Character:** Laocorn Gaudeamus, Season Pass 3 DLC fighter number six
+- **Character:** Laocorn Gaudeamus, Season Pass 3 DLC fighter number five
 - **Release date:** 19 November 2026
 - **Origin:** an opponent of Terry Bogard in _Fatal Fury: The Motion Picture_ (1994)
 - **Next up:** Reina, due in December 2026 according to EventHubs
@@ -30,11 +31,11 @@ Saiga NAK describes him as the head of the Godamas family and the twin brother o
 
 EventHubs reports that one of his supers puts him into the Armor of Mars as a special install, which greatly boosts his power while it lasts. Using a second super while wearing the armor starts an animation that removes roughly 40% of the opponent's health bar, according to EventHubs.
 
-The same article says the animation changes against Terry Bogard in his classic costume: Terry drops to his knees, gets up and adjusts his hat. EventHubs says the damage is the same but the animation runs noticeably longer, and that it appears to reference a scene from the anime. The article's author relied on a social media post for part of this, so treat the details as community-reported until SNK documents them.
+The same article says the animation changes against Terry Bogard in his classic costume: Terry drops to his knees, gets up and adjusts his hat. EventHubs says the damage is the same but the animation runs noticeably longer, and that it appears to reference a scene from the anime. The article also embeds a fan's social media post about the classic-costume detail, so treat that part as community-reported until SNK documents it.
 
 ## Can I play against him without buying him?
 
-Yes. EventHubs says players who don't buy Laocorn can still fight him through a compatibility patch. Saiga NAK says SNK released an animated trailer for the launch, directed by animator Masami Oharu (the article spells his name inconsistently), who also directed the theatrical film.
+Yes. EventHubs says players who don't buy Laocorn can still fight him through a compatibility patch. Saiga NAK says SNK released an animated trailer for the launch, directed by animator Masami Obari, who also directed the 1994 film.
 
 ## What is coming next for Season 3?
 
@@ -46,7 +47,7 @@ The event itself is covered in our [SNK World Championship 2026 Finals preview](
 
 ### When was Laocorn Gaudeamus released in Fatal Fury: City of the Wolves?
 
-He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the sixth DLC character in Season Pass 3.
+He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, with Reina to follow as the sixth.
 
 ### Who is the last Season 3 character?
 
