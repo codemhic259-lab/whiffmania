@@ -4,7 +4,7 @@ import '@fontsource/rajdhani/700.css';
 import './styles/main.css';
 
 import { loadAll } from './services/api.js';
-import { renderSections } from './sections/index.js';
+import { isLiveSection, renderSections } from './sections/index.js';
 import { initNavigation } from './sections/chrome.js';
 import { applyGameFilter } from './sections/games.js';
 
@@ -13,8 +13,9 @@ import { applyGameFilter } from './sections/games.js';
  * a fast first paint). This script re-renders the sections with the same code to add
  * interactivity and refresh time-sensitive bits (relative dates, countdowns).
  *
- * To keep phones responsive, a section that already has its prerendered content is only
- * re-rendered when it comes near the viewport; empty sections render straight away.
+ * To keep phones responsive, prerendered static sections are left as they are, and a live
+ * section (countdown, filter, buttons) is re-rendered when it comes near the viewport;
+ * empty sections render straight away.
  * The result is identical either way, so nothing shifts on screen.
  */
 async function bootstrap() {
@@ -27,8 +28,12 @@ async function bootstrap() {
     onError: (name, err) => console.error(`[${name}]`, err),
   };
   const all = [...document.querySelectorAll('[data-section]')];
-  const prerendered = all.filter((el) => el.childElementCount > 0);
   const empty = all.filter((el) => el.childElementCount === 0);
+  // Prerendered static sections (rankings, charts, FAQs, profiles…) are already final;
+  // only live ones (countdowns, filters, buttons, relative dates) are re-rendered.
+  const prerendered = all.filter(
+    (el) => el.childElementCount > 0 && isLiveSection(el.dataset.section, document),
+  );
 
   const render = async (containers) => {
     await renderSections(document, loadAll, { ...ctx, containers });

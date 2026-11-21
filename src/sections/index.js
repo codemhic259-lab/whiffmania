@@ -32,6 +32,12 @@ import { renderTrailer } from './trailer.js';
 import { scopeToGame } from '../services/prepare.js';
 
 /** Keep only the listed ids, in list order (no ids = everything). */
+/** Whether a section must be re-rendered in the browser even when prerendered. */
+export const isLiveSection = (name, root = document) => {
+  const live = SECTIONS[name]?.live;
+  return typeof live === 'function' ? live(root) : Boolean(live);
+};
+
 const onlyIds = (list = [], ids) => (ids ? list.filter((x) => ids.includes(x.id)) : list);
 
 const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
@@ -39,6 +45,11 @@ const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
 /** Render a leaderboard section only when the (scoped) data has one. */
 const withRankings = (fn) => (el, d, o) => (d.rankings?.standings ? fn(el, d, o) : mount(el));
 
+/**
+ * Sections marked `live` need the browser: buttons, timers, relative dates or a jump
+ * menu. Everything else is final in the prerendered HTML, so the browser skips it when
+ * it already has content (see src/main.js).
+ */
 export const SECTIONS = {
   summary: {
     needs: contentNeeds,
@@ -48,11 +59,16 @@ export const SECTIONS = {
   },
   faq: { needs: contentNeeds, render: (el, data, o) => renderFaq(el, faqFor(o.page, data)) },
   'hero-stats': {
+    live: true,
     needs: () => ['meta', 'games', 'rankings', 'showdowns', 'brackets'],
     render: (el, data) => renderHeroStats(el, data),
   },
   updated: { needs: () => ['meta'], render: (el, data) => renderUpdated(el, data) },
-  'game-filter': { needs: () => ['games'], render: (el, d) => renderGameFilter(el, d.games) },
+  'game-filter': {
+    live: true,
+    needs: () => ['games'],
+    render: (el, d) => renderGameFilter(el, d.games),
+  },
   'game-cards': {
     needs: () => ['games', 'rankings', 'showdowns', 'brackets'],
     render: (el, d) => renderGameCards(el, d),
@@ -61,7 +77,11 @@ export const SECTIONS = {
     needs: () => ['games', 'rankings'],
     render: (el, d, o) => renderCircuits(el, d, o),
   },
-  news: { needs: () => ['games', 'news'], render: (el, d, o) => renderNews(el, d.news, o) },
+  news: {
+    live: true,
+    needs: () => ['games', 'news'],
+    render: (el, d, o) => renderNews(el, d.news, o),
+  },
   podium: {
     needs: () => ['rankings'],
     render: withRankings((el, d, o) => renderPodium(el, d.rankings, o)),
@@ -71,6 +91,7 @@ export const SECTIONS = {
     render: withRankings((el, d, o) => renderRankings(el, d.rankings, o)),
   },
   showdowns: {
+    live: true,
     needs: () => ['games', 'showdowns'],
     render: (el, d, o) => renderShowdowns(el, onlyIds(d.showdowns, o.ids), o),
   },
@@ -79,17 +100,23 @@ export const SECTIONS = {
     render: (el, d, o) => renderMatches(el, d.matches, o),
   },
   interviews: {
+    live: true,
     needs: () => ['games', 'interviews'],
     render: (el, d, o) => renderInterviews(el, d.interviews, o),
   },
   brackets: {
+    live: (root) => Boolean(root.querySelector('[data-bracket-select]')),
     needs: () => ['games', 'brackets'],
     render: (el, d, o) => renderBrackets(el, onlyIds(d.brackets, o.ids), o),
   },
 
   // Generated cover for static content such as blog posts:
   // <div data-section="story-cover" data-cover-id="…" data-cover-game="tekken-8"></div>
-  trailer: { needs: () => ['games'], render: (el, d) => renderTrailer(el, d.game) },
+  trailer: {
+    live: true,
+    needs: () => ['games'],
+    render: (el, d) => renderTrailer(el, d.game),
+  },
   'story-cover': {
     needs: () => ['games'],
     render: (el, d) =>
@@ -151,6 +178,7 @@ export const SECTIONS = {
     render: (el, d, o) => renderMatches(el, d.player?.matches ?? [], o),
   },
   'player-quotes': {
+    live: true,
     needs: () => PLAYER_NEEDS,
     render: (el, d, o) => renderInterviews(el, d.player?.quotes ?? [], o),
   },
