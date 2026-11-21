@@ -88,7 +88,7 @@ export function postSourcesHtml(post) {
 /** A post as a card (blog index, home page, "more posts"). */
 export function postCardHtml(post, games) {
   return `<article class="card post-card" data-game="${esc(post.game)}">
-  <a class="post-card-link" href="/blog/${esc(post.slug)}/" aria-label="${esc(post.title)}">${cover(post)}</a>
+  <a class="post-card-link" href="/blog/${esc(post.slug)}/" tabindex="-1" aria-hidden="true">${cover(post)}</a>
   <div class="post-card-body">
     <div class="card-tags">${gameTag(games, post.game)}</div>
     <h3 class="post-card-title"><a href="/blog/${esc(post.slug)}/">${esc(post.title)}</a></h3>

@@ -2625,7 +2625,8 @@ body[data-game] {
 }
 
 .game-card[data-game-card] .game-card-short {
-  background: var(--g);
+  /* The darker ink shade keeps white text above 4.5:1 for every game colour. */
+  background: var(--g-ink);
   color: #ffffff;
 }
 

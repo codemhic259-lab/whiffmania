@@ -185,11 +185,21 @@ function optionsFor(el, page, root, games, players) {
  * Render every [data-section] inside `root`.
  * @param {ParentNode} root
  * @param {(names: string[]) => Promise<Record<string, any>>} loadAll
- * @param {{ page: string, game?: string, onError?: (name: string, err: unknown) => void }} ctx
+ * @param {{ page: string, game?: string, player?: string, containers?: Element[],
+ *   onError?: (name: string, err: unknown) => void }} ctx  `containers` limits the render
+ *   to those section elements (the browser renders below-the-fold sections later).
  * @returns {Promise<Array<() => void>>} cleanup functions (timers)
  */
-export async function renderSections(root, loadAll, { page, game, player, onError }) {
-  const containers = [...root.querySelectorAll('[data-section]')].filter(
+/** Let the browser handle input between sections (avoids one long blocking task). */
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0));
+
+export async function renderSections(
+  root,
+  loadAll,
+  { page, game, player, containers: only, yieldBetween = false, onError },
+) {
+  const containers = (only ?? [...root.querySelectorAll('[data-section]')]).filter(
     (el) => SECTIONS[el.dataset.section],
   );
   const needs = [
@@ -219,7 +229,8 @@ export async function renderSections(root, loadAll, { page, game, player, onErro
   data.playerIndex = players;
 
   const cleanups = [];
-  for (const el of containers) {
+  for (const [i, el] of containers.entries()) {
+    if (yieldBetween && i > 0) await yieldToMain();
     const name = el.dataset.section;
     const section = SECTIONS[name];
     try {
