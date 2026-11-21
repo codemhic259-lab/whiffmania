@@ -190,6 +190,20 @@ function optionsFor(el, page, root, games, players) {
  *   to those section elements (the browser renders below-the-fold sections later).
  * @returns {Promise<Array<() => void>>} cleanup functions (timers)
  */
+/**
+ * The player index is rebuilt only when its input datasets change. Datasets are loaded
+ * once and memoised, so sections rendered in later batches reuse the same index.
+ */
+const INDEX_INPUTS = [...PROFILE_NEEDS, 'playersCareers'];
+let lastIndex = null;
+function cachedPlayerIndex(loaded) {
+  const inputs = INDEX_INPUTS.map((name) => loaded[name]);
+  if (lastIndex && inputs.every((v, i) => v === lastIndex.inputs[i])) return lastIndex.index;
+  const index = buildPlayerIndex(loaded);
+  lastIndex = { inputs, index };
+  return index;
+}
+
 /** Let the browser handle input between sections (avoids one long blocking task). */
 const yieldToMain = () =>
   globalThis.scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0));
@@ -223,7 +237,7 @@ export async function renderSections(
         }),
     ),
   );
-  const players = buildPlayerIndex(loaded);
+  const players = cachedPlayerIndex(loaded);
   const data = scopeToGame(loaded, game);
   data.player = player ? (players.bySlug.get(player) ?? null) : null;
   data.playerIndex = players;
