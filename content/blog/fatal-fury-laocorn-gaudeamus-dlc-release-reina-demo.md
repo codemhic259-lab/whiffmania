@@ -1,0 +1,61 @@
+---
+title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
+description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season 3's sixth DLC fighter. Reina, the last Season 3 character, is due in December.
+publishedAt: 2026-11-21T07:00:00Z
+game: fatal-fury-city-of-the-wolves
+author: Whiffmania Staff
+sources:
+  - Saiga NAK: Laocorn Gaudeamus release announcement | https://saiganak.com/news/fatalfury-cotw-laocorn-release-date-announcement/
+  - Saiga NAK: Laocorn Gaudeamus now available | https://saiganak.com/news/fatalfury-cotw-laocorn-dlc-available/
+  - EventHubs: Laocorn secret super animation | https://www.eventhubs.com/news/2026/nov/20/laocorn-gear-secret-animation-ffcotw/
+  - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
+---
+
+**Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **sixth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, is expected in **December**, and she is playable at DreamHack Stockholm on **27–29 November 2026**.
+
+## Key facts
+
+- **Character:** Laocorn Gaudeamus, Season Pass 3 DLC fighter number six
+- **Release date:** 19 November 2026
+- **Origin:** an opponent of Terry Bogard in _Fatal Fury: The Motion Picture_ (1994)
+- **Next up:** Reina, due in December 2026 according to EventHubs
+- **Hands-on demo:** SNK Demo Area at DreamHack Stockholm, 27–29 November 2026
+- **Note on spelling:** sources spell his name differently ("Laocoon Godamas" appears in one Saiga NAK article); we use "Laocorn Gaudeamus", as EventHubs does
+
+## Who is Laocorn Gaudeamus?
+
+Saiga NAK describes him as the head of the Godamas family and the twin brother of Suria Godamas. In the film's story he is collecting "Mars Battle Garments" and wants to become a god. Saiga NAK says this is his first appearance in the main Fatal Fury series, 32 years after the film. EventHubs likewise calls it his video game debut.
+
+## What does he do in the game?
+
+EventHubs reports that one of his supers puts him into the Armor of Mars as a special install, which greatly boosts his power while it lasts. Using a second super while wearing the armor starts an animation that removes roughly 40% of the opponent's health bar, according to EventHubs.
+
+The same article says the animation changes against Terry Bogard in his classic costume: Terry drops to his knees, gets up and adjusts his hat. EventHubs says the damage is the same but the animation runs noticeably longer, and that it appears to reference a scene from the anime. The article's author relied on a social media post for part of this, so treat the details as community-reported until SNK documents them.
+
+## Can I play against him without buying him?
+
+Yes. EventHubs says players who don't buy Laocorn can still fight him through a compatibility patch. Saiga NAK says SNK released an animated trailer for the launch, directed by animator Masami Oharu (the article spells his name inconsistently), who also directed the theatrical film.
+
+## What is coming next for Season 3?
+
+Reina is described by EventHubs as the last remaining character of the season, with a release "sometime in December". She comes from Tekken 8; see our [Tekken 8 hub](/games/tekken-8/) for that side of the crossover. EventHubs says a hands-on Reina demo will be in the SNK Demo Area at DreamHack Stockholm 2026 during the SNK World Championship, and it expects a gameplay trailer before then. We could not confirm an exact December release date.
+
+The event itself is covered in our [SNK World Championship 2026 Finals preview](/blog/snk-world-championship-2026-finals-preview/). For the latest competitive result, read how [Arslan Ash won Thaiger Uppercut 2026](/blog/fatal-fury-arslan-ash-first-win-thaiger-uppercut-2026/), and visit the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) for brackets and results.
+
+## Frequently asked questions
+
+### When was Laocorn Gaudeamus released in Fatal Fury: City of the Wolves?
+
+He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the sixth DLC character in Season Pass 3.
+
+### Who is the last Season 3 character?
+
+Reina, from Tekken 8. EventHubs says she is scheduled for release in December 2026 and will be playable at DreamHack Stockholm on 27–29 November.
+
+### Can I fight Laocorn without buying the DLC?
+
+EventHubs reports that a compatibility patch lets players who don't own him fight him.
+
+### Where does Laocorn Gaudeamus come from?
+
+He was one of Terry Bogard's opponents in the 1994 film _Fatal Fury: The Motion Picture_, per Saiga NAK and EventHubs.
