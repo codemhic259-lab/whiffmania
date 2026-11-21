@@ -28,11 +28,13 @@ async function bootstrap() {
     onError: (name, err) => console.error(`[${name}]`, err),
   };
   const all = [...document.querySelectorAll('[data-section]')];
-  const empty = all.filter((el) => el.childElementCount === 0);
+  // Text-only sections (the intro summary, "data updated") count as prerendered too.
+  const hasContent = (el) => el.childElementCount > 0 || el.textContent.trim() !== '';
+  const empty = all.filter((el) => !hasContent(el));
   // Prerendered static sections (rankings, charts, FAQs, profiles…) are already final;
   // only live ones (countdowns, filters, buttons, relative dates) are re-rendered.
   const prerendered = all.filter(
-    (el) => el.childElementCount > 0 && isLiveSection(el.dataset.section, document),
+    (el) => hasContent(el) && isLiveSection(el.dataset.section, document),
   );
 
   const render = async (containers) => {
