@@ -366,3 +366,12 @@ showdowns `"guide": "/events/<slug>/"` so their calendar cards link to the guide
 guide gets SportsEvent and FAQPage structured data and is listed on `/events/`. The same
 rules as blog posts apply: every fact sourced, https links only, internal links must
 resolve (tests check).
+
+## Share cards
+
+Every indexable page without its own photo gets a 1200×630 share card at
+`/og/<page-id>.png` (its `og:image`), generated at build time by `build/share-cards.js`:
+page type, title, one fact line (ranking, dates, author and date) and the site's
+four-colour slashes. Text is drawn with the fonts in `build/fonts/` (Rajdhani and Inter,
+SIL Open Font License, licence files alongside), so cards look the same on any build
+machine.

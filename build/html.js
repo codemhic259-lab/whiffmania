@@ -20,6 +20,7 @@ import {
 } from './blog-html.js';
 import { careerFinishesSection } from './career-html.js';
 import { analyticsTag, newsletterHtml, supportCardHtml, supportLinkHtml } from './monetization.js';
+import { cardPath, needsCard } from './share-cards.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -74,10 +75,14 @@ export function headTags(page, siteUrl) {
   const url = siteUrl ? `${siteUrl}${page.path}` : '';
   const photo =
     page.kind === 'post' ? page.post?.image : page.kind === 'game' ? page.game?.photo : null;
-  const image = siteUrl ? `${siteUrl}${photo ? (photo.share ?? photo.src) : '/og-image.png'}` : '';
-  const imageAlt = photo
-    ? photo.alt
-    : `${SITE_NAME} — fighting game esports news, rankings and results`;
+  // A credited photo where the page has one, otherwise the page's generated share card.
+  const imagePath = photo
+    ? (photo.share ?? photo.src)
+    : needsCard(page)
+      ? cardPath(page)
+      : '/og-image.png';
+  const image = siteUrl ? `${siteUrl}${imagePath}` : '';
+  const imageAlt = photo ? photo.alt : `${page.heading} — ${SITE_NAME}`;
   const tags = [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',

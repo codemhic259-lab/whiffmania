@@ -47,7 +47,8 @@ describe('head tags', () => {
     const page = pageById('rankings');
     const withUrl = headTags(page, SITE);
     expect(withUrl).toContain(`<link rel="canonical" href="${SITE}/rankings/" />`);
-    expect(withUrl).toContain(`<meta property="og:image" content="${SITE}/og-image.png" />`);
+    // Each page shares its own generated card.
+    expect(withUrl).toContain(`<meta property="og:image" content="${SITE}/og/rankings.png" />`);
     expect(headTags(page, '')).not.toContain('canonical');
   });
 

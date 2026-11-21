@@ -6,6 +6,7 @@ import { cspPlugin } from './build/csp.js';
 import { prerender } from './build/prerender.js';
 import { virtualPages } from './build/virtual-pages.js';
 import { resolveSiteUrl, siteFiles } from './build/site-files.js';
+import { shareCards } from './build/share-cards.js';
 
 const siteUrl = resolveSiteUrl();
 
@@ -25,6 +26,7 @@ export default defineConfig({
     prerender({ siteUrl }),
     virtualPages({ siteUrl }),
     siteFiles({ siteUrl }),
+    shareCards(),
   ],
   build: {
     target: 'es2022',

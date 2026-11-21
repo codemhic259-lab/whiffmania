@@ -8,6 +8,7 @@ import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { countryName } from '../src/sections/player-link.js';
 import { eventSchedule } from './event-html.js';
+import { cardPath, needsCard } from './share-cards.js';
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -334,7 +335,15 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     dateModified: page.post?.updatedAt ?? data.meta.updatedAt,
     primaryImageOfPage: {
       '@type': 'ImageObject',
-      url: `${base}${page.post?.image ? (page.post.image.share ?? page.post.image.src) : '/og-image.png'}`,
+      url: `${base}${
+        page.post?.image
+          ? (page.post.image.share ?? page.post.image.src)
+          : page.game?.photo
+            ? (page.game.photo.share ?? page.game.photo.src)
+            : needsCard(page)
+              ? cardPath(page)
+              : '/og-image.png'
+      }`,
     },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
     about: page.kind === 'game' ? videoGame(page.game) : undefined,
