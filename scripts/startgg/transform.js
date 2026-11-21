@@ -31,6 +31,33 @@ export function splitTag(name) {
 
 const playerOf = (name) => splitTag(name).player;
 
+const nameKey = (name) =>
+  String(name ?? '')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
+/**
+ * Display names as the site writes them. start.gg shows tags exactly as each player typed
+ * them ("ATIF", "MulGold"); when a name matches a known player (profiles, aliases,
+ * leaderboards) ignoring case and punctuation, use the site's spelling. Unknown names are
+ * left as they are.
+ * @param {Array<string | { name: string, aliases?: string[] }>} known
+ */
+export function displayNames(known = []) {
+  const byKey = new Map();
+  for (const k of known) {
+    const name = typeof k === 'string' ? k : k?.name;
+    if (!name) continue;
+    for (const alias of [name, ...(typeof k === 'object' ? (k.aliases ?? []) : [])]) {
+      const key = nameKey(alias);
+      if (key && !byKey.has(key)) byKey.set(key, name);
+    }
+  }
+  return (name) => byKey.get(nameKey(name)) ?? name;
+}
+
 /** Section a set belongs to, based on start.gg's signed round numbers. */
 function sectionOf(set) {
   const text = str(set.fullRoundText).toLowerCase();
@@ -42,7 +69,7 @@ function sectionOf(set) {
  * Builds bracket sections from the sets of the event's final phase, keeping only sets
  * where both players finished in the top cut (i.e. the top-cut bracket itself).
  */
-export function buildSections(sets, topCutNames) {
+export function buildSections(sets, topCutNames, display = (n) => n) {
   const valid = sets.filter((set) => {
     const [a, b] = set.slots ?? [];
     const names = [str(a?.entrant?.name), str(b?.entrant?.name)];
@@ -68,8 +95,8 @@ export function buildSections(sets, topCutNames) {
     const roundName = str(set.fullRoundText) || `Round ${set.round}`;
     if (!rounds.has(roundName)) rounds.set(roundName, []);
     rounds.get(roundName).push({
-      p1: playerOf(a.entrant.name),
-      p2: playerOf(b.entrant.name),
+      p1: display(playerOf(a.entrant.name)),
+      p2: display(playerOf(b.entrant.name)),
       s1: scoreOf(a),
       s2: scoreOf(b),
     });
@@ -88,18 +115,20 @@ export function buildSections(sets, topCutNames) {
 
 /**
  * @param {object} event  `event` object from the start.gg query
- * @param {{ id: string, slug: string, tier?: string }} config
+ * @param {{ id: string, slug: string, tier?: string, name?: string }} config  `name`
+ *   overrides start.gg's tournament name (e.g. "Thaiger Uppercut 2026" for "TGU 2026")
+ * @param {(name: string) => string} [display]  site spelling for player names
  */
-export function toBracket(event, config) {
+export function toBracket(event, config, display = (n) => n) {
   if (!event || typeof event !== 'object') throw new Error(`No event data for ${config.slug}`);
 
   const standings = (event.standings?.nodes ?? [])
     .filter((n) => Number.isInteger(n?.placement) && str(n?.entrant?.name))
     .sort((a, b) => a.placement - b.placement);
-  const placements = standings.map((n) => ({
-    place: String(n.placement),
-    ...splitTag(n.entrant.name),
-  }));
+  const placements = standings.map((n) => {
+    const { player, team } = splitTag(n.entrant.name);
+    return { place: String(n.placement), player: display(player), team };
+  });
   // Sets are matched on the full start.gg names, then displayed without team tags.
   const topCutNames = new Set(standings.map((n) => str(n.entrant.name)));
 
@@ -110,7 +139,7 @@ export function toBracket(event, config) {
 
   const tournament = event.tournament ?? {};
   const location = [str(tournament.city), str(tournament.countryCode)].filter(Boolean).join(', ');
-  const name = str(tournament.name) || str(event.name);
+  const name = str(config.name) || str(tournament.name) || str(event.name);
 
   return {
     id: config.id,
@@ -125,7 +154,7 @@ export function toBracket(event, config) {
     entrants: Number.isInteger(event.numEntrants) ? event.numEntrants : undefined,
     champion: placements.find((p) => p.place === '1')?.player,
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
-    sections: buildSections(finalPhaseSets, topCutNames),
+    sections: buildSections(finalPhaseSets, topCutNames, display),
     placements,
   };
 }

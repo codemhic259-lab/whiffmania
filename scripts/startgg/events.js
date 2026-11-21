@@ -6,7 +6,24 @@
  */
 import { DELAY_BETWEEN_REQUESTS_MS, gql, sleep } from './client.js';
 import { entrantPlayers } from './players.js';
-import { toBracket } from './transform.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { displayNames, toBracket } from './transform.js';
+
+const DATA = new URL('../../src/data/', import.meta.url);
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, DATA), 'utf8'));
+
+/**
+ * Player names as the site spells them: curated profiles (with aliases) first, then every
+ * name on the points-race leaderboards.
+ */
+export function siteDisplayNames() {
+  const known = [...readJson('players.json')];
+  for (const file of readdirSync(new URL('rankings/', DATA))) {
+    if (!file.endsWith('.json')) continue;
+    for (const s of readJson(`rankings/${file}`).standings ?? []) known.push(s.player);
+  }
+  return displayNames(known);
+}
 
 const SLUG_PATTERN = /^tournament\/[a-z0-9-]+\/event\/[a-z0-9-]+$/;
 // start.gg caps each request at 1,000 returned objects: final phase only (~12 objects/set).
@@ -116,7 +133,7 @@ async function eventIdentities(token, event, entry) {
  * Fetch every configured event (each isolated: one failure never blocks the rest).
  * @returns {Promise<{ brackets: Array, entrants: Array, gameByVideogame: Map<string, string> }>}
  */
-export async function fetchBrackets(token, config) {
+export async function fetchBrackets(token, config, display = siteDisplayNames()) {
   const brackets = [];
   const entrants = [];
   const gameByVideogame = new Map();
@@ -132,7 +149,7 @@ export async function fetchBrackets(token, config) {
         gameByVideogame.set(String(event.videogame.id), entry.game);
       }
       entrants.push(...(await eventIdentities(token, event, entry)));
-      const bracket = toBracket(event, entry);
+      const bracket = toBracket(event, entry, display);
       if (!bracket.placements.length) {
         // Not started yet (e.g. a future qualifier): don't show an empty card.
         console.log(`[start.gg] – ${entry.slug}: no standings yet, skipped`);

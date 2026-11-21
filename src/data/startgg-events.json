@@ -9,7 +9,8 @@
     "id": "b-evo-france-2026",
     "game": "tekken-8",
     "slug": "tournament/evo-france-2026/event/tekken-8-ps5",
-    "tier": "Master+"
+    "tier": "Master+",
+    "name": "Evo France 2026"
   },
   {
     "id": "b-evo-2026",
@@ -27,7 +28,8 @@
     "id": "b-tgu-2026",
     "game": "tekken-8",
     "slug": "tournament/tgu-2026/event/tekken-8-twt-master",
-    "tier": "Master"
+    "tier": "Master",
+    "name": "Thaiger Uppercut 2026"
   },
   {
     "id": "b-headstomper-2026",
@@ -57,19 +59,22 @@
     "id": "b-evo-france-2026-sf6",
     "game": "street-fighter-6",
     "slug": "tournament/evo-france-2026/event/street-fighter-6-ps5",
-    "tier": "Evo"
+    "tier": "Evo",
+    "name": "Evo France 2026"
   },
   {
     "id": "b-evo-france-2026-ggst",
     "game": "guilty-gear-strive",
     "slug": "tournament/evo-france-2026/event/guilty-gear-strive-ps5",
-    "tier": "Evo"
+    "tier": "Evo",
+    "name": "Evo France 2026"
   },
   {
     "id": "b-evo-france-2026-ff",
     "game": "fatal-fury-city-of-the-wolves",
     "slug": "tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5",
-    "tier": "Evo"
+    "tier": "Evo",
+    "name": "Evo France 2026"
   },
   {
     "id": "b-ceo-2026-sf6",
@@ -93,19 +98,22 @@
     "id": "b-tgu-2026-ff",
     "game": "fatal-fury-city-of-the-wolves",
     "slug": "tournament/tgu-2026/event/fatal-fury-city-of-the-wolves",
-    "tier": "Major"
+    "tier": "Major",
+    "name": "Thaiger Uppercut 2026"
   },
   {
     "id": "b-tgu-2026-sf6",
     "game": "street-fighter-6",
     "slug": "tournament/tgu-2026/event/street-fighter-6",
-    "tier": "Major"
+    "tier": "Major",
+    "name": "Thaiger Uppercut 2026"
   },
   {
     "id": "b-tgu-2026-ggst",
     "game": "guilty-gear-strive",
     "slug": "tournament/tgu-2026/event/guilty-gear-strive-awt-gold-event",
-    "tier": "AWT Gold"
+    "tier": "AWT Gold",
+    "name": "Thaiger Uppercut 2026"
   },
   {
     "id": "b-swc-2026-lcq",

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildSections,
   dateLabelFromUnix,
+  displayNames,
   splitTag,
   toBracket,
 } from '../scripts/startgg/transform.js';
@@ -143,5 +144,54 @@ describe('toBracket', () => {
 describe('buildSections', () => {
   it('returns nothing when no sets qualify', () => {
     expect(buildSections([], new Set(['A']))).toEqual([]);
+  });
+});
+
+describe('site spelling for start.gg names', () => {
+  const display = displayNames([
+    { name: 'Atif', aliases: [] },
+    { name: 'Arslan Ash', aliases: ['Arslan Siddique'] },
+    'Mulgold',
+  ]);
+
+  it('uses the site spelling for known players, ignoring case and punctuation', () => {
+    expect(display('ATIF')).toBe('Atif');
+    expect(display('MulGold')).toBe('Mulgold');
+    expect(display('arslan-ash')).toBe('Arslan Ash');
+    expect(display('Arslan Siddique')).toBe('Arslan Ash');
+    expect(display('Somebody New')).toBe('Somebody New');
+  });
+
+  it('applies to champions, placements and sets, and lets config rename the event', () => {
+    const event = {
+      startAt: 0,
+      tournament: { name: 'TGU 2026' },
+      standings: {
+        nodes: [
+          { placement: 1, entrant: { name: 'FAL | ATIF' } },
+          { placement: 2, entrant: { name: 'GEN | MulGold' } },
+        ],
+      },
+      sets: {
+        nodes: [
+          {
+            id: 1,
+            round: 3,
+            fullRoundText: 'Grand Final',
+            slots: [
+              { entrant: { name: 'FAL | ATIF' }, standing: { stats: { score: { value: 3 } } } },
+              { entrant: { name: 'GEN | MulGold' }, standing: { stats: { score: { value: 0 } } } },
+            ],
+          },
+        ],
+      },
+    };
+    const config = { id: 'x', slug: 'tournament/a/event/b', name: 'Thaiger Uppercut 2026' };
+    const b = toBracket(event, config, display);
+    expect(b.event).toBe('Thaiger Uppercut 2026');
+    expect(b.champion).toBe('Atif');
+    expect(b.placements[1]).toMatchObject({ player: 'Mulgold', team: 'GEN' });
+    expect(b.sections[0].rounds[0].sets[0]).toMatchObject({ p1: 'Atif', p2: 'Mulgold' });
+    expect(toBracket(event, { id: 'x', slug: 'tournament/a/event/b' }).event).toBe('TGU 2026');
   });
 });

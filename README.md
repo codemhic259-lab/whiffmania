@@ -131,6 +131,11 @@ site shows before the hand-written brackets.
    [{ "id": "b-my-event", "slug": "tournament/my-event-2026/event/tekken-8", "tier": "Master" }]
    ```
 
+   Add `"name": "Thaiger Uppercut 2026"` when start.gg's tournament name isn't how the
+   site should write it (abbreviations, all capitals). Player names that match a profile
+   or a leaderboard entry (ignoring case and punctuation) are shown with the site's
+   spelling automatically.
+
 Netlify runs the fetch before every build, so redeploying refreshes results. Without a
 token the step is skipped and the build still succeeds. The token is only ever read from
 the environment and sent to `api.start.gg`; it never reaches the browser.
