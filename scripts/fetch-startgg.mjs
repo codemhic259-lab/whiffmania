@@ -24,6 +24,18 @@ import { summarisePlayer } from './startgg/players.js';
 const CONFIG = fileURLToPath(new URL('../src/data/startgg-events.json', import.meta.url));
 const BRACKETS_OUT = fileURLToPath(new URL('../src/data/brackets.startgg.json', import.meta.url));
 const PLAYERS_OUT = fileURLToPath(new URL('../src/data/players.startgg.json', import.meta.url));
+const LITE_OUT = fileURLToPath(new URL('../src/data/players.startgg-lite.json', import.meta.url));
+
+/** What every page needs from start.gg: name, country and set record (flags and cards). */
+export const liteOf = (out) => ({
+  generatedAt: out.generatedAt,
+  players: (out.players ?? []).map(({ key, name, country, record }) => ({
+    key,
+    name,
+    country: country ?? null,
+    record: record ?? null,
+  })),
+});
 const YEAR_S = 365 * 24 * 60 * 60;
 
 // start.gg caps each request at 1,000 returned objects, so every query is kept small.
@@ -144,6 +156,7 @@ async function main() {
   const { players, errors } = await fetchPlayers(token, entrants, gameByVideogame);
   const out = { generatedAt: new Date().toISOString(), players, errors };
   await writeFile(PLAYERS_OUT, `${JSON.stringify(out, null, 2)}\n`);
+  await writeFile(LITE_OUT, `${JSON.stringify(liteOf(out), null, 2)}\n`);
   console.log(`[start.gg] Wrote ${players.length} player profile(s), ${errors.length} error(s)`);
 }
 

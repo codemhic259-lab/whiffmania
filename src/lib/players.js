@@ -149,7 +149,11 @@ export function buildPlayerIndex(data) {
 
   // start.gg profile data (fetched at build time for profiled players)
   const startgg = new Map();
-  for (const sg of data.playersStartgg ?? []) {
+  // Full start.gg data on profile pages; the slim version (name, country, record) elsewhere.
+  const startggList = data.playersStartgg?.length
+    ? data.playersStartgg
+    : (data.playersStartggLite ?? []);
+  for (const sg of startggList) {
     const key = canonical(sg?.key || sg?.name);
     if (key && !startgg.has(key)) startgg.set(key, sg);
   }
@@ -262,8 +266,11 @@ export const PLAYER_NEEDS = [
   'interviews',
   'news',
   'players',
-  'playersStartgg',
+  'playersStartggLite',
 ];
+
+/** Profile sections also need the full start.gg data (results, head-to-head, socials). */
+export const PROFILE_NEEDS = [...PLAYER_NEEDS, 'playersStartgg'];
 
 export const notablePlayers = (index) => index.list.filter((p) => p.notable);
 

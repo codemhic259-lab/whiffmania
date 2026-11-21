@@ -169,3 +169,16 @@ describe('charts', () => {
     expect(out).not.toMatch(/\sstyle="/);
   });
 });
+
+describe('player data per page', () => {
+  it('loads the full start.gg data only on player profiles', async () => {
+    const { SECTIONS } = await import('../src/sections/index.js');
+    const { PLAYER_NEEDS } = await import('../src/lib/players.js');
+    expect(PLAYER_NEEDS).not.toContain('playersStartgg');
+    expect(PLAYER_NEEDS).toContain('playersStartggLite');
+    const full = Object.entries(SECTIONS)
+      .filter(([, s]) => s.needs('home').includes('playersStartgg'))
+      .map(([name]) => name);
+    expect(full.every((name) => name.startsWith('player-'))).toBe(true);
+  });
+});

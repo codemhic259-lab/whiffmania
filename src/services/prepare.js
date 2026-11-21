@@ -28,6 +28,7 @@ export const prepare = {
   players: (raw) => raw ?? [],
   /** Per-player start.gg data (results, record, head-to-head, characters, socials). */
   playersStartgg: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
+  playersStartggLite: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
   /** Whole-career start.gg summaries (only loaded by profile pages: it is the largest file). */
   playersCareers: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
 

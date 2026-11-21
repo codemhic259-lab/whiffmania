@@ -33,6 +33,8 @@ const LOADERS = {
   faq: () => json(() => import('../data/faq.json')),
   players: () => json(() => import('../data/players.json')),
   playersStartgg: () => json(() => import('../data/players.startgg.json')),
+  // Name, country and set record only: enough for flags and cards on every page.
+  playersStartggLite: () => json(() => import('../data/players.startgg-lite.json')),
   playersCareers: () => json(() => import('../data/players.careers.json')),
   brackets: async () => ({
     generated: await json(() => import('../data/brackets.startgg.json')),

@@ -21,7 +21,7 @@ import {
   renderPlayerStandings,
   renderPlayersDirectory,
 } from './players.js';
-import { PLAYER_NEEDS, buildPlayerIndex } from '../lib/players.js';
+import { PLAYER_NEEDS, PROFILE_NEEDS, buildPlayerIndex } from '../lib/players.js';
 import { renderPlayerForm, renderPlayerRecentResults } from './player-startgg.js';
 import { renderPlayerCareer } from './player-career.js';
 import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './chart-sections.js';
@@ -123,7 +123,7 @@ export const SECTIONS = {
     render: (el, d, o) => renderPlayersDirectory(el, o.players, o),
   },
   'player-profile': {
-    needs: () => PLAYER_NEEDS,
+    needs: () => PROFILE_NEEDS,
     render: (el, d, o) => renderPlayerProfile(el, d.player, o),
   },
   'player-standings': {
@@ -135,15 +135,15 @@ export const SECTIONS = {
     render: (el, d, o) => renderPlayerResults(el, d.player, o),
   },
   'player-form': {
-    needs: () => PLAYER_NEEDS,
+    needs: () => PROFILE_NEEDS,
     render: (el, d, o) => renderPlayerForm(el, d.player, o),
   },
   'player-recent': {
-    needs: () => PLAYER_NEEDS,
+    needs: () => PROFILE_NEEDS,
     render: (el, d, o) => renderPlayerRecentResults(el, d.player, o),
   },
   'player-career': {
-    needs: () => [...PLAYER_NEEDS, 'playersCareers'],
+    needs: () => [...PROFILE_NEEDS, 'playersCareers'],
     render: (el, d, o) => renderPlayerCareer(el, d.player, o),
   },
   'player-matches': {
