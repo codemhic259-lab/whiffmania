@@ -43,3 +43,28 @@ describe('which sections the browser re-renders', () => {
     }
   });
 });
+
+describe('player data only where names are linked', () => {
+  it('sections marked players:false never use the player index', () => {
+    const files = {
+      'hero-stats': 'chrome.js',
+      'game-filter': 'games.js',
+      news: 'news.js',
+      showdowns: 'showdowns.js',
+      trailer: 'trailer.js',
+    };
+    for (const [name, file] of Object.entries(files)) {
+      expect(SECTIONS[name].players, name).toBe(false);
+      const src = readFileSync(`src/sections/${file}`, 'utf8');
+      // games.js also holds the game cards and circuits, which do use players.
+      const fn =
+        name === 'game-filter'
+          ? src.slice(
+              src.indexOf('export function renderGameFilter'),
+              src.indexOf('const upcoming'),
+            )
+          : src;
+      expect(/\bplayers\b|playerName|playerLink/.test(fn), `${name} uses player data`).toBe(false);
+    }
+  });
+});

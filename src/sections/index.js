@@ -46,6 +46,9 @@ const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
 const withRankings = (fn) => (el, d, o) => (d.rankings?.standings ? fn(el, d, o) : mount(el));
 
 /**
+ * Sections marked `players: false` never link player names, so rendering only them skips
+ * loading and indexing player data.
+ *
  * Sections marked `live` need the browser: buttons, timers, relative dates or a jump
  * menu. Everything else is final in the prerendered HTML, so the browser skips it when
  * it already has content (see src/main.js).
@@ -60,12 +63,14 @@ export const SECTIONS = {
   faq: { needs: contentNeeds, render: (el, data, o) => renderFaq(el, faqFor(o.page, data)) },
   'hero-stats': {
     live: true,
+    players: false, // never links player names
     needs: () => ['meta', 'games', 'rankings', 'showdowns', 'brackets'],
     render: (el, data) => renderHeroStats(el, data),
   },
   updated: { needs: () => ['meta'], render: (el, data) => renderUpdated(el, data) },
   'game-filter': {
     live: true,
+    players: false, // never links player names
     needs: () => ['games'],
     render: (el, d) => renderGameFilter(el, d.games),
   },
@@ -79,6 +84,7 @@ export const SECTIONS = {
   },
   news: {
     live: true,
+    players: false, // never links player names
     needs: () => ['games', 'news'],
     render: (el, d, o) => renderNews(el, d.news, o),
   },
@@ -92,6 +98,7 @@ export const SECTIONS = {
   },
   showdowns: {
     live: true,
+    players: false, // never links player names
     needs: () => ['games', 'showdowns'],
     render: (el, d, o) => renderShowdowns(el, onlyIds(d.showdowns, o.ids), o),
   },
@@ -114,6 +121,7 @@ export const SECTIONS = {
   // <div data-section="story-cover" data-cover-id="…" data-cover-game="tekken-8"></div>
   trailer: {
     live: true,
+    players: false, // never links player names
     needs: () => ['games'],
     render: (el, d) => renderTrailer(el, d.game),
   },
@@ -223,6 +231,7 @@ function optionsFor(el, page, root, games, players) {
  * once and memoised, so sections rendered in later batches reuse the same index.
  */
 const INDEX_INPUTS = [...PROFILE_NEEDS, 'playersCareers'];
+const EMPTY_INDEX = buildPlayerIndex({});
 let lastIndex = null;
 function cachedPlayerIndex(loaded) {
   const inputs = INDEX_INPUTS.map((name) => loaded[name]);
@@ -244,10 +253,11 @@ export async function renderSections(
   const containers = (only ?? [...root.querySelectorAll('[data-section]')]).filter(
     (el) => SECTIONS[el.dataset.section],
   );
+  // Player data (for linking names to profiles) is only loaded when a section uses it.
+  const usesPlayers = containers.some((el) => SECTIONS[el.dataset.section].players !== false);
   const needs = [
-    // Player data is always loaded so names can link to profiles on every page.
     ...new Set([
-      ...PLAYER_NEEDS,
+      ...(usesPlayers ? PLAYER_NEEDS : []),
       ...containers.flatMap((el) => SECTIONS[el.dataset.section].needs(page)),
     ]),
   ];
@@ -265,7 +275,7 @@ export async function renderSections(
         }),
     ),
   );
-  const players = cachedPlayerIndex(loaded);
+  const players = usesPlayers ? cachedPlayerIndex(loaded) : EMPTY_INDEX;
   const data = scopeToGame(loaded, game);
   data.player = player ? (players.bySlug.get(player) ?? null) : null;
   data.playerIndex = players;
