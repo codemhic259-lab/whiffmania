@@ -144,10 +144,23 @@
     "readMinutes": 3
   },
   {
+    "id": "n-ff-reina",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Tekken 8’s Reina joins Fatal Fury: City of the Wolves in December",
+    "summary": "SNK confirmed Reina as the sixth and final Season 3 Pass fighter, due in December, and fans can try her first at a hands-on demo during the SNK World Championship at DreamHack Stockholm on 27–29 November.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/"
+    },
+    "publishedAt": "2026-11-19T18:19:00Z",
+    "readMinutes": 2
+  },
+  {
     "id": "n-ff-laocorn",
     "game": "fatal-fury-city-of-the-wolves",
     "title": "Laocorn Gaudeamus joins Fatal Fury: City of the Wolves on November 19",
-    "summary": "The antagonist of the 1994 Fatal Fury animated film arrives as the sixth DLC fighter of Season Pass 3, with his own Arcade Mode and Episodes of South Town story.",
+    "summary": "The antagonist of the 1994 Fatal Fury animated film arrives as the fifth DLC fighter of Season Pass 3, with his own Arcade Mode and Episodes of South Town story.",
     "category": "Game",
     "source": {
       "name": "esports.gg",
