@@ -106,6 +106,12 @@ Fighting game esports information is spread across publisher sites, social media
 
 - "Report a correction" on the About page opens a GitHub issue form (public log, no personal data requested).
 
+### 5.10 Revenue and audience (opt-in)
+
+- Cookie-free analytics (Cloudflare Web Analytics), a Ko-fi support link, a weekly newsletter sign-up (Buttondown) and Amazon affiliate links in guides, each enabled by one field in `src/data/monetization.json` and off by default.
+- Affiliate links are marked `rel="sponsored"` and every post that uses them shows a disclosure; the About page explains how the site is funded.
+- No display ads yet: they would need third-party scripts and slow the site; revisit with a custom domain and steady traffic.
+
 ## 6. Content operations
 
 | Job                     | When                         | What it does                                                                                                                                        | Review           |

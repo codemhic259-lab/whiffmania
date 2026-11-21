@@ -27,6 +27,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { affiliateLink, MONETIZATION } from './monetization.js';
 
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -85,18 +86,22 @@ export function parseFrontMatter(text) {
  * wrap a link (**[Name](/players/name/)**) and URLs are never touched by emphasis rules;
  * all text is escaped before any markup is added.
  */
-export function renderInline(text) {
+export function renderInline(text, { affiliate = MONETIZATION, onSponsored } = {}) {
   const links = [];
   const withTokens = String(text)
     .replaceAll('\uE000', '')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
-      const href = safeHref(url);
+      const safe = safeHref(url);
       const inner = emphasis(escapeHtml(label));
-      const external = href?.startsWith('https://');
+      const { href, sponsored } = safe ? affiliateLink(safe, affiliate) : { href: null };
+      if (sponsored) onSponsored?.();
+      const rel = sponsored
+        ? ' rel="sponsored nofollow noopener"'
+        : href?.startsWith('https://')
+          ? ' rel="noopener"'
+          : '';
       links.push(
-        href
-          ? `<a class="text-link" href="${escapeHtml(href)}"${external ? ' rel="noopener"' : ''}>${inner}</a>`
-          : inner,
+        href ? `<a class="text-link" href="${escapeHtml(href)}"${rel}>${inner}</a>` : inner,
       );
       return `\uE000${links.length - 1}\uE000`;
     });
@@ -117,7 +122,15 @@ export const headingId = (text) =>
     .replace(/^-+|-+$/g, '');
 
 /** Block Markdown → HTML. Returns { html, headings } (h2s, for a table of contents). */
-export function renderMarkdown(md) {
+export function renderMarkdown(md, { affiliate = MONETIZATION } = {}) {
+  let sponsored = false;
+  const inline = (s) =>
+    renderInline(s, {
+      affiliate,
+      onSponsored: () => {
+        sponsored = true;
+      },
+    });
   const blocks = String(md)
     .replace(/\r\n/g, '\n')
     .trim()
@@ -131,22 +144,22 @@ export function renderMarkdown(md) {
         const level = h[1].length;
         const id = headingId(h[2]);
         if (level === 2) headings.push({ id, text: h[2] });
-        return `<h${level} id="${id}">${renderInline(h[2])}</h${level}>`;
+        return `<h${level} id="${id}">${inline(h[2])}</h${level}>`;
       }
       if (lines.every((l) => /^-\s+/.test(l))) {
-        return `<ul>${lines.map((l) => `<li>${renderInline(l.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
+        return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
       }
       if (lines.every((l) => /^\d+\.\s+/.test(l))) {
-        return `<ol>${lines.map((l) => `<li>${renderInline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`;
+        return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`;
       }
       if (lines.every((l) => l.startsWith('>'))) {
         const text = lines.map((l) => l.replace(/^>\s?/, '')).join(' ');
-        return `<blockquote><p>${renderInline(text)}</p></blockquote>`;
+        return `<blockquote><p>${inline(text)}</p></blockquote>`;
       }
-      return `<p>${renderInline(lines.join(' '))}</p>`;
+      return `<p>${inline(lines.join(' '))}</p>`;
     })
     .join('\n');
-  return { html, headings };
+  return { html, headings, sponsored };
 }
 
 /** Markdown inline text → plain text (links keep their label, emphasis markers go). */
@@ -232,7 +245,7 @@ function parseImage(meta) {
  * Parse and validate one post. Throws with the file name on any problem, so a broken
  * post fails the build instead of publishing.
  */
-export function parsePost(slug, text, gameIds = []) {
+export function parsePost(slug, text, gameIds = [], { affiliate = MONETIZATION } = {}) {
   const where = `content/blog/${slug}.md`;
   try {
     if (!SLUG.test(slug)) throw new Error('file name must be lowercase-words-with-dashes');
@@ -254,7 +267,7 @@ export function parsePost(slug, text, gameIds = []) {
     });
     if (!sources.length) throw new Error('at least one source is required');
     const image = parseImage(meta);
-    const { html, headings } = renderMarkdown(body);
+    const { html, headings, sponsored } = renderMarkdown(body, { affiliate });
     const words = body.split(/\s+/).filter(Boolean).length;
     return {
       slug,
@@ -267,6 +280,7 @@ export function parsePost(slug, text, gameIds = []) {
       sources,
       image,
       faq: extractFaq(body),
+      sponsored,
       html,
       headings,
       readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),

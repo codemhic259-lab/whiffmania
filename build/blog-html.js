@@ -3,6 +3,7 @@
  * Every value is escaped; post bodies come pre-rendered from build/blog.js.
  */
 import { escapeHtml as esc } from './blog.js';
+import { AFFILIATE_DISCLOSURE } from './monetization.js';
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -70,7 +71,10 @@ export function postBodyHtml(post) {
           .map((h) => `<li><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`)
           .join('')}</ol></nav>`
       : '';
-  return `${cover(post, true)}${toc}<div class="prose post-body">${post.html}</div>`;
+  const disclosure = post.sponsored
+    ? `<p class="affiliate-disclosure">${esc(AFFILIATE_DISCLOSURE)}</p>`
+    : '';
+  return `${disclosure}${cover(post, true)}${toc}<div class="prose post-body">${post.html}</div>`;
 }
 
 export function postSourcesHtml(post) {

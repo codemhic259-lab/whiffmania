@@ -11,6 +11,7 @@ import {
   postSourcesHtml,
 } from './blog-html.js';
 import { careerFinishesSection } from './career-html.js';
+import { analyticsTag, newsletterHtml, supportCardHtml, supportLinkHtml } from './monetization.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -105,6 +106,7 @@ export function headTags(page, siteUrl) {
     '<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />',
     '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />',
     '<link rel="manifest" href="/manifest.webmanifest" />',
+    ...(analyticsTag() ? [analyticsTag()] : []),
     '<!-- JSONLD -->',
   );
   return tags.map((t) => `    ${t}`).join('\n');
@@ -152,7 +154,10 @@ export function transformPage(html, page, siteUrl) {
     );
   out = out
     .replace('<!-- BLOG_LIST -->', postListHtml(POSTS, GAMES))
-    .replace('<!-- BLOG_LATEST -->', postListHtml(POSTS.slice(0, 3), GAMES));
+    .replace('<!-- BLOG_LATEST -->', postListHtml(POSTS.slice(0, 3), GAMES))
+    .replace('<!-- SUPPORT_LINK -->', supportLinkHtml())
+    .replace('<!-- SUPPORT_CARD -->', supportCardHtml())
+    .replace('<!-- NEWSLETTER -->', newsletterHtml());
   if (page.kind === 'post') {
     const { post } = page;
     out = out

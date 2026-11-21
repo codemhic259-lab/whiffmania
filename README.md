@@ -331,3 +331,22 @@ social preview image.
 A post with missing fields, an unknown game or no https source fails the build, and the
 tests check that every internal link in a post points at a real page. Like everything
 else on the site, every fact in a post must come from a listed source.
+
+## Revenue and audience features (off until configured)
+
+Everything is driven by `src/data/monetization.json`. Each feature stays off, and adds
+nothing to the pages or the Content Security Policy, until its field is filled in. The
+build validates every value and fails on a malformed one.
+
+| Field                       | What it turns on                                                                 | Where to get it                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `analytics.cloudflareToken` | Cloudflare Web Analytics on every page (no cookies, no personal data)            | Cloudflare dashboard → Analytics & Logs → Web Analytics → Add a site → copy the token |
+| `support.kofi`              | "Support Whiffmania" link in the footer and a funding section on About           | Your Ko-fi page name (`ko-fi.com/<name>`)                                             |
+| `newsletter.buttondown`     | Email sign-up form on the home page, blog and every post (plain form, no script) | Your Buttondown username                                                              |
+| `affiliate.amazonTag`       | Amazon links in blog posts get your tag, `rel="sponsored"` and a disclosure line | Your Amazon Associates tracking ID (e.g. `name-20`)                                   |
+
+The CSP only opens the hosts a feature needs (`static.cloudflareinsights.com` and
+`cloudflareinsights.com` for analytics, `buttondown.com` for the form), and
+`dist/_headers` is rewritten from the same policy at build time so the header and the
+page always match. In posts, write plain Amazon product links; the tag, the sponsored
+markup and the disclosure are added automatically.
