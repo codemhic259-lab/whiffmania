@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GAMES, PAGES, POSTS, SITE_NAME } from './pages.js';
+import { EVENTS, GAMES, PAGES, POSTS, SITE_NAME } from './pages.js';
+import { loadBuildData } from './data.js';
+import {
+  eventBodyHtml,
+  eventGuidesHtml,
+  eventMetaHtml,
+  eventPostsHtml,
+  eventSourcesHtml,
+} from './event-html.js';
 import {
   morePostsHtml,
   photoFigureHtml,
@@ -136,7 +144,13 @@ export function breadcrumbs(page) {
 
 /** Nav item to mark as current: profiles highlight "Players", posts highlight "Blog". */
 const navId = (page) =>
-  page.kind === 'player' ? 'players' : page.kind === 'post' ? 'blog' : page.id;
+  page.kind === 'player'
+    ? 'players'
+    : page.kind === 'post'
+      ? 'blog'
+      : page.kind === 'event'
+        ? 'events'
+        : page.id;
 
 export function transformPage(html, page, siteUrl) {
   let out = html
@@ -157,7 +171,8 @@ export function transformPage(html, page, siteUrl) {
     .replace('<!-- BLOG_LATEST -->', postListHtml(POSTS.slice(0, 3), GAMES))
     .replace('<!-- SUPPORT_LINK -->', supportLinkHtml())
     .replace('<!-- SUPPORT_CARD -->', supportCardHtml())
-    .replace('<!-- NEWSLETTER -->', newsletterHtml());
+    .replace('<!-- NEWSLETTER -->', newsletterHtml())
+    .replace('<!-- EVENT_GUIDES -->', eventGuidesHtml(EVENTS, loadBuildData().showdowns, GAMES));
   if (page.kind === 'post') {
     const { post } = page;
     out = out
@@ -169,6 +184,16 @@ export function transformPage(html, page, siteUrl) {
   if (page.kind === 'game') {
     const photo = page.game.photo;
     out = out.replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '');
+  }
+  if (page.kind === 'event') {
+    const { event } = page;
+    out = out
+      .replace('<!-- EVENT_META -->', eventMetaHtml(event, loadBuildData().showdowns, GAMES))
+      .replace('<!-- EVENT_BODY -->', eventBodyHtml(event))
+      .replace('<!-- EVENT_SOURCES -->', eventSourcesHtml(event))
+      .replace('<!-- EVENT_POSTS -->', eventPostsHtml(event, POSTS, GAMES))
+      .replace('__EVENT_SHOWDOWNS__', attr(event.showdowns.join(',')))
+      .replace('__EVENT_BRACKETS__', attr(event.brackets.join(',')));
   }
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
@@ -182,6 +207,7 @@ export function transformPage(html, page, siteUrl) {
 
 const PLAYER_URL = /^\/players\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
 const POST_URL = /^\/blog\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
+const EVENT_URL = /^\/events\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/;
 
 /** Dev only: which generated page a template request is for. */
 function devPage(page, originalUrl) {
@@ -192,6 +218,10 @@ function devPage(page, originalUrl) {
   if (page.kind === 'post-template') {
     const slug = originalUrl?.match(POST_URL)?.[1];
     return PAGES.find((p) => p.kind === 'post' && p.post.slug === slug);
+  }
+  if (page.kind === 'event-template') {
+    const slug = originalUrl?.match(EVENT_URL)?.[1];
+    return PAGES.find((p) => p.kind === 'event' && p.event.slug === slug);
   }
   return null;
 }
@@ -206,6 +236,8 @@ export function htmlPages({ siteUrl }) {
         if (player && player[1] !== '_profile') req.url = '/players/_profile/index.html';
         const post = req.url?.match(POST_URL);
         if (post && post[1] !== '_post') req.url = '/blog/_post/index.html';
+        const ev = req.url?.match(EVENT_URL);
+        if (ev && ev[1] !== '_event') req.url = '/events/_event/index.html';
         next();
       });
     },

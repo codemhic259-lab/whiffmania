@@ -2,7 +2,7 @@
 title: SNK World Championship 2026 Finals preview: $1.5 million in Stockholm
 description: Fatal Fury: City of the Wolves crowns its world champion at DreamHack Stockholm on 27–29 November, with 32 players chasing a $1.5 million first prize. Here's what's confirmed and the form going in.
 publishedAt: 2026-11-18T12:00:00Z
-updatedAt: 2026-11-19T13:00:00Z
+updatedAt: 2026-11-21T15:30:00Z
 game: fatal-fury-city-of-the-wolves
 author: Whiffmania Staff
 sources:
@@ -56,7 +56,7 @@ One storyline to watch is a crossover. **[Arslan Ash](/players/arslan-ash/)**, t
 
 ## A new fighter, eight days out
 
-**Laocorn Gaudeamus**, the antagonist of the 1994 _Fatal Fury_ animated film, joins the game on **19 November** as the sixth DLC fighter of Season Pass 3. He arrives eight days before the finals begin.
+**Laocorn Gaudeamus**, the antagonist of the 1994 _Fatal Fury_ animated film, joins the game on **19 November** as the fifth DLC fighter of Season Pass 3. He arrives eight days before the finals begin.
 
 ## The final day
 

@@ -355,3 +355,14 @@ The CSP only opens the hosts a feature needs (`static.cloudflareinsights.com` an
 `dist/_headers` is rewritten from the same policy at build time so the header and the
 page always match. In posts, write plain Amazon product links; the tag, the sponsored
 markup and the disclosure are added automatically.
+
+## Event guides
+
+Major events get a guide at `/events/<slug>/`, written as Markdown in
+`content/events/<slug>.md` (format documented at the top of `build/events.js`). The guide
+lists the event's showdown ids from `showdowns.json`, which supply the dates, venue and a
+live countdown, and optional bracket ids, which appear once results exist. Give those
+showdowns `"guide": "/events/<slug>/"` so their calendar cards link to the guide. Each
+guide gets SportsEvent and FAQPage structured data and is listed on `/events/`. The same
+rules as blog posts apply: every fact sourced, https links only, internal links must
+resolve (tests check).

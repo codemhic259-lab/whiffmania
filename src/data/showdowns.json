@@ -94,7 +94,8 @@
     "timeZone": "Europe/Stockholm",
     "allDay": true,
     "detail": "32 players · $1.5M to the winner",
-    "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/"
+    "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/",
+    "guide": "/events/snk-world-championship-2026/"
   },
   {
     "id": "s-capcom-cup-13",
@@ -136,6 +137,7 @@
     "timeZone": "Europe/Stockholm",
     "allDay": true,
     "detail": "Open · 2 advance to the finals",
-    "url": "https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves"
+    "url": "https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves",
+    "guide": "/events/snk-world-championship-2026/"
   }
 ]

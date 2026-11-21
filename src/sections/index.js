@@ -31,6 +31,9 @@ import { storyCover } from './covers.js';
 import { renderTrailer } from './trailer.js';
 import { scopeToGame } from '../services/prepare.js';
 
+/** Keep only the listed ids, in list order (no ids = everything). */
+const onlyIds = (list = [], ids) => (ids ? list.filter((x) => ids.includes(x.id)) : list);
+
 const contentNeeds = (page) => CONTENT_NEEDS[page] ?? ['games'];
 
 /** Render a leaderboard section only when the (scoped) data has one. */
@@ -69,7 +72,7 @@ export const SECTIONS = {
   },
   showdowns: {
     needs: () => ['games', 'showdowns'],
-    render: (el, d, o) => renderShowdowns(el, d.showdowns, o),
+    render: (el, d, o) => renderShowdowns(el, onlyIds(d.showdowns, o.ids), o),
   },
   matches: {
     needs: () => ['games', 'matches'],
@@ -81,7 +84,7 @@ export const SECTIONS = {
   },
   brackets: {
     needs: () => ['games', 'brackets'],
-    render: (el, d, o) => renderBrackets(el, d.brackets, o),
+    render: (el, d, o) => renderBrackets(el, onlyIds(d.brackets, o.ids), o),
   },
 
   // Generated cover for static content such as blog posts:
@@ -160,7 +163,22 @@ export const SECTIONS = {
 /** Options for a section container, from its data-* attributes. */
 function optionsFor(el, page, root, games, players) {
   const num = (v) => (v === undefined || v === '' ? undefined : Number(v));
-  return { page, root, games, players, limit: num(el.dataset.limit), from: num(el.dataset.from) };
+  // data-ids="a,b" limits a list section to those items (e.g. one event's showdowns).
+  const ids = el.dataset.ids
+    ? el.dataset.ids
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : null;
+  return {
+    page,
+    root,
+    games,
+    players,
+    ids,
+    limit: num(el.dataset.limit),
+    from: num(el.dataset.from),
+  };
 }
 
 /**

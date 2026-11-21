@@ -8,6 +8,7 @@ import { loadBuildData } from './data.js';
 const TEMPLATES = {
   'players/_profile/index.html': 'player',
   'blog/_post/index.html': 'post',
+  'events/_event/index.html': 'event',
 };
 
 /**

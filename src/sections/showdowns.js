@@ -50,7 +50,8 @@ export function renderShowdowns(
         h('span', { class: 'tag tier-tag' }, s.tier),
         gameTag(s, games),
       ),
-      h('h3', {}, h('a', { href: s.url, class: 'stretched-link' }, s.name)),
+      // Events with a Whiffmania guide link to it (it cites the official sources).
+      h('h3', {}, h('a', { href: s.guide ?? s.url, class: 'stretched-link' }, s.name)),
       h('p', { class: 'muted' }, [s.city, s.venue ?? s.country].filter(Boolean).join(' · ')),
       h(
         'dl',

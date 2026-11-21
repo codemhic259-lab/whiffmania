@@ -3398,3 +3398,53 @@ body[data-game] {
     background: var(--c4);
   }
 }
+
+/* Event guides list on /events/. */
+.guide-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .guide-list {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+.guide-card {
+  border-top: 4px solid var(--g, var(--accent));
+}
+
+.guide-link {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-game {
+  color: var(--g-ink, var(--accent));
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-title {
+  font-family: var(--font-display, inherit);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.guide-link:hover .guide-title,
+.guide-link:focus-visible .guide-title {
+  text-decoration: underline;
+}
+
+.event-meta .muted {
+  margin: 0;
+}

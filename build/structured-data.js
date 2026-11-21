@@ -7,6 +7,7 @@ import { GAMES, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { countryName } from '../src/sections/player-link.js';
+import { eventSchedule } from './event-html.js';
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -139,8 +140,40 @@ export function blogPostingNode(post, base = '', games = GAMES) {
   });
 }
 
+/** An event guide as a schema.org SportsEvent, with dates and venue from showdowns.json. */
+export function sportsEventNode(event, base = '', data = {}) {
+  const url = `${base}/events/${event.slug}/`;
+  const s = eventSchedule(event, data.showdowns ?? []);
+  const game = (data.games ?? GAMES).find((g) => g.id === event.game);
+  return clean({
+    '@type': 'SportsEvent',
+    '@id': `${url}#event`,
+    url,
+    name: event.title,
+    description: event.description,
+    startDate: s?.startsAt,
+    endDate: s?.endsAt,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+    location: s?.venue
+      ? {
+          '@type': 'Place',
+          name: s.venue,
+          address: clean({
+            '@type': 'PostalAddress',
+            addressLocality: s.city ?? undefined,
+            addressCountry: s.country ?? undefined,
+          }),
+        }
+      : undefined,
+    about: game ? videoGame(game) : undefined,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+  });
+}
+
 function mainEntityFor(page, data, base = '') {
   if (page.kind === 'post') return blogPostingNode(page.post, base, data.games);
+  if (page.kind === 'event') return sportsEventNode(page.event, base, data);
   if (page.id === 'blog') {
     return {
       '@type': 'Blog',

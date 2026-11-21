@@ -9,6 +9,7 @@
 import { loadBuildData, loadGames } from './data.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { loadPosts } from './blog.js';
+import { loadEvents } from './events.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -156,6 +157,18 @@ const STATIC_PAGES = [
     noindex: true,
   },
   {
+    // Template for /events/<slug>/ guides; build/virtual-pages.js renders one per event.
+    id: 'event-template',
+    kind: 'event-template',
+    file: 'events/_event/index.html',
+    path: '/events/_event/',
+    title: SITE_NAME,
+    description: 'Event guide template.',
+    heading: 'Event',
+    type: 'WebPage',
+    noindex: true,
+  },
+  {
     id: '404',
     file: '404.html',
     path: '/404.html',
@@ -243,14 +256,32 @@ export const postPage = (post) => ({
   lastmod: post.updatedAt,
 });
 
+/** One guide per major event: /events/<slug>/ (rendered from the template). */
+export const eventPage = (event) => ({
+  id: `event-${event.slug}`,
+  kind: 'event',
+  virtual: true,
+  event,
+  file: `events/${event.slug}/index.html`,
+  path: `/events/${event.slug}/`,
+  parent: { name: 'Events', path: '/events/' },
+  title: clip(`${event.title}: Dates, Format & How to Watch | ${SITE_NAME}`, 80),
+  description: clip(event.description, 170),
+  heading: event.title,
+  type: 'WebPage',
+  lastmod: event.updatedAt,
+});
+
 export const GAMES = loadGames();
 export const POSTS = loadPosts(GAMES.map((g) => g.id));
+export const EVENTS = loadEvents(GAMES.map((g) => g.id));
 export const PLAYERS = notablePlayers(buildPlayerIndex(loadSiteData()));
 export const PAGES = [
   ...STATIC_PAGES,
   ...GAMES.map(gamePage),
   ...PLAYERS.map((p) => playerPage(p, GAMES)),
   ...POSTS.map(postPage),
+  ...EVENTS.map(eventPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

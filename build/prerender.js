@@ -5,7 +5,7 @@ import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
 export const pageKey = (page) =>
-  ['game', 'player', 'post'].includes(page.kind) ? page.kind : page.id;
+  ['game', 'player', 'post', 'event'].includes(page.kind) ? page.kind : page.id;
 import { loadBuildData } from './data.js';
 import { isTemplate, pageForPath } from './html.js';
 import { jsonLdScript, structuredData } from './structured-data.js';
@@ -81,9 +81,11 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
     const faqItems =
       page.kind === 'post'
         ? (page.post.faq ?? [])
-        : hasFaq
-          ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
-          : [];
+        : page.kind === 'event'
+          ? (page.event.faq ?? [])
+          : hasFaq
+            ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
+            : [];
     const jsonLd = jsonLdScript(structuredData(page, data, siteUrl, faqItems));
 
     return html

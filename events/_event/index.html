@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="event">
+    <!-- include:header -->
+
+    <main id="main">
+      <article aria-labelledby="page-title">
+        <header class="page-hero">
+          <div class="container">
+            <!-- BREADCRUMBS -->
+            <p class="eyebrow">Event guide</p>
+            <h1 id="page-title"><!-- H1 --></h1>
+            <!-- EVENT_META -->
+          </div>
+        </header>
+
+        <section class="section section-tight" aria-labelledby="schedule-title">
+          <div class="container">
+            <header class="section-head">
+              <h2 id="schedule-title">Schedule and countdown</h2>
+            </header>
+            <div data-section="showdowns" data-ids="__EVENT_SHOWDOWNS__" data-hide-empty></div>
+          </div>
+        </section>
+
+        <section class="section section-alt" aria-labelledby="results-title">
+          <div class="container">
+            <header class="section-head">
+              <h2 id="results-title">Results and bracket</h2>
+              <a class="section-link" href="/brackets/"
+                >All brackets <span aria-hidden="true">→</span></a
+              >
+            </header>
+            <div data-section="brackets" data-ids="__EVENT_BRACKETS__" data-hide-empty></div>
+          </div>
+        </section>
+
+        <div class="section">
+          <div class="container container-narrow">
+            <!-- EVENT_BODY -->
+
+            <section class="post-sources-block" aria-labelledby="sources-title">
+              <h2 id="sources-title">Sources</h2>
+              <!-- EVENT_SOURCES -->
+              <p class="source-line">
+                Spotted a mistake?
+                <a class="text-link" href="/about/#corrections">Let us know</a> and we'll correct
+                it.
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <section class="section section-alt" aria-labelledby="more-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="more-title">From the blog</h2>
+            <a class="section-link" href="/blog/">All posts <span aria-hidden="true">→</span></a>
+          </header>
+          <!-- EVENT_POSTS -->
+        </div>
+      </section>
+      <!-- NEWSLETTER -->
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
