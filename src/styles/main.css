@@ -3336,9 +3336,6 @@ body[data-game] {
   .hero-art span:nth-child(4) {
     left: 75%;
   }
-  .hero-spark {
-    display: none;
-  }
 }
 
 @media (min-width: 960px) {
@@ -3358,6 +3355,10 @@ body[data-game] {
     height: calc(100% - 8px);
     background: var(--c);
     transform: skewX(-16deg);
+    /* Soft light around each slash, in its own colour. */
+    box-shadow:
+      0 0 14px 2px color-mix(in srgb, var(--c) 55%, transparent),
+      0 0 36px 6px color-mix(in srgb, var(--c) 25%, transparent);
   }
   .hero--games .hero-art span:nth-child(1) {
     right: 33%;
@@ -3395,33 +3396,5 @@ body[data-game] {
   }
   .hero-bar b:nth-child(4) {
     background: var(--c4);
-  }
-
-  /* Hit spark: a solid starburst peeking out behind the stats cards. */
-  .hero-spark {
-    position: absolute;
-    top: 9%;
-    right: 3%;
-    width: 150px;
-    height: 150px;
-    background: var(--c1);
-    clip-path: polygon(
-      50% 0,
-      58% 32%,
-      88% 12%,
-      68% 42%,
-      100% 50%,
-      68% 58%,
-      88% 88%,
-      58% 68%,
-      50% 100%,
-      42% 68%,
-      12% 88%,
-      32% 58%,
-      0 50%,
-      32% 42%,
-      12% 12%,
-      42% 32%
-    );
   }
 }
