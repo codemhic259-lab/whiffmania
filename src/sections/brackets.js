@@ -36,16 +36,27 @@ export function renderBrackets(
     select,
     brackets.map((b) => h('option', { value: b.id }, b.event)),
   );
-  const fromHash = brackets.find((b) => `#${b.id}` === window.location.hash)?.id;
-  if (fromHash) select.value = fromHash;
-  if (!select.dataset.wired) {
-    select.dataset.wired = 'true';
-    select.addEventListener('change', () => {
-      const target = container.querySelector(`#${CSS.escape(select.value)}`);
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', `#${select.value}`);
-    });
-  }
+  wireBracketJump(select, container);
+}
+
+/**
+ * "Jump to" menu: scroll to the chosen bracket and keep the URL hash in sync. Works on the
+ * prerendered HTML too, so the brackets themselves never need re-rendering in the browser.
+ */
+// Tracked in memory, not as an attribute: the build runs this code too, and an attribute
+// saved into the prerendered HTML would stop the browser from attaching the listener.
+const wired = new WeakSet();
+
+export function wireBracketJump(select, container) {
+  if (!select || wired.has(select)) return;
+  wired.add(select);
+  const fromHash = [...select.options].find((o) => `#${o.value}` === window.location.hash);
+  if (fromHash) select.value = fromHash.value;
+  select.addEventListener('change', () => {
+    const target = container?.querySelector(`#${CSS.escape(select.value)}`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', `#${select.value}`);
+  });
 }
 
 function bracketCard(b, games, players) {

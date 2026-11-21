@@ -7,19 +7,22 @@ import { loadAll } from './services/api.js';
 import { isLiveSection, renderSections } from './sections/index.js';
 import { initNavigation } from './sections/chrome.js';
 import { applyGameFilter } from './sections/games.js';
+import { wireBracketJump } from './sections/brackets.js';
 
 /**
  * Every page ships fully rendered HTML from the build (for crawlers, answer engines and
- * a fast first paint). This script re-renders the sections with the same code to add
- * interactivity and refresh time-sensitive bits (relative dates, countdowns).
+ * a fast first paint), so most sections are already final. The browser only re-renders
+ * live sections (countdowns, filters, buttons, relative dates), each when it comes near
+ * the viewport, and wires the brackets "jump to" menu directly. The output is identical
+ * to the prerendered HTML, so nothing shifts on screen.
  *
- * To keep phones responsive, prerendered static sections are left as they are, and a live
- * section (countdown, filter, buttons) is re-rendered when it comes near the viewport;
- * empty sections render straight away.
- * The result is identical either way, so nothing shifts on screen.
+ * In development nothing is prerendered, so every section renders straight away.
  */
 async function bootstrap() {
   initNavigation();
+  for (const select of document.querySelectorAll('[data-bracket-select]')) {
+    wireBracketJump(select, document.querySelector('[data-section="brackets"]'));
+  }
   const ctx = {
     page: document.body.dataset.page ?? 'home',
     game: document.body.dataset.game,
@@ -28,27 +31,21 @@ async function bootstrap() {
     onError: (name, err) => console.error(`[${name}]`, err),
   };
   const all = [...document.querySelectorAll('[data-section]')];
-  // Text-only sections (the intro summary, "data updated") count as prerendered too.
-  const hasContent = (el) => el.childElementCount > 0 || el.textContent.trim() !== '';
-  const empty = all.filter((el) => !hasContent(el));
-  // Prerendered static sections (rankings, charts, FAQs, profiles…) are already final;
-  // only live ones (countdowns, filters, buttons, relative dates) are re-rendered.
-  const prerendered = all.filter(
-    (el) => hasContent(el) && isLiveSection(el.dataset.section, document),
-  );
-
   const render = async (containers) => {
     await renderSections(document, loadAll, { ...ctx, containers });
     applyGameFilter(document); // keep the selected game filter on re-rendered cards
   };
 
-  if (empty.length) await render(empty);
-
-  if (!('IntersectionObserver' in window)) {
-    await render(prerendered);
+  if (import.meta.env.DEV) {
+    await render(all);
     return;
   }
-  const waiting = new Set(prerendered);
+  const live = all.filter((el) => isLiveSection(el.dataset.section, document));
+  if (!('IntersectionObserver' in window)) {
+    await render(live);
+    return;
+  }
+  const waiting = new Set(live);
   const observer = new IntersectionObserver(
     (entries) => {
       const visible = entries

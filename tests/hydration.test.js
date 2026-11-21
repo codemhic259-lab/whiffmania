@@ -18,13 +18,8 @@ describe('which sections the browser re-renders', () => {
     );
   });
 
-  it('re-renders brackets only where the jump menu is', () => {
-    const root = document.createElement('div');
-    expect(isLiveSection('brackets', root)).toBe(false);
-    const select = document.createElement('select');
-    select.dataset.bracketSelect = '';
-    root.append(select);
-    expect(isLiveSection('brackets', root)).toBe(true);
+  it('never re-renders brackets: the jump menu is wired on the prerendered HTML', () => {
+    expect(isLiveSection('brackets', document)).toBe(false);
   });
 
   it('keeps interactive renderers marked live', () => {
@@ -34,7 +29,6 @@ describe('which sections the browser re-renders', () => {
       'trailer.js': 'trailer',
       'interviews.js': 'interviews',
       'news.js': 'news',
-      'brackets.js': 'brackets',
     };
     for (const [file, section] of Object.entries(interactive)) {
       const src = readFileSync(`src/sections/${file}`, 'utf8');
@@ -66,5 +60,31 @@ describe('player data only where names are linked', () => {
           : src;
       expect(/\bplayers\b|playerName|playerLink/.test(fn), `${name} uses player data`).toBe(false);
     }
+  });
+});
+
+describe('bracket jump menu', () => {
+  it('scrolls to the chosen bracket on prerendered HTML', async () => {
+    const { wireBracketJump } = await import('../src/sections/brackets.js');
+    const container = document.createElement('div');
+    const card = document.createElement('article');
+    card.id = 'b-test';
+    let scrolled = false;
+    card.scrollIntoView = () => {
+      scrolled = true;
+    };
+    container.append(card);
+    const select = document.createElement('select');
+    for (const id of ['b-other', 'b-test']) {
+      const o = document.createElement('option');
+      o.value = id;
+      select.append(o);
+    }
+    wireBracketJump(select, container);
+    wireBracketJump(select, container); // second call is a no-op
+    select.value = 'b-test';
+    select.dispatchEvent(new Event('change'));
+    expect(scrolled).toBe(true);
+    expect(window.location.hash).toBe('#b-test');
   });
 });

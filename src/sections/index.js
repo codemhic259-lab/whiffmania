@@ -112,7 +112,6 @@ export const SECTIONS = {
     render: (el, d, o) => renderInterviews(el, d.interviews, o),
   },
   brackets: {
-    live: (root) => Boolean(root.querySelector('[data-bracket-select]')),
     needs: () => ['games', 'brackets'],
     render: (el, d, o) => renderBrackets(el, onlyIds(d.brackets, o.ids), o),
   },
