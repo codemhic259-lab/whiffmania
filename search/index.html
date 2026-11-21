@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HEAD -->
+  </head>
+  <body data-page="search">
+    <!-- include:header -->
+
+    <main id="main">
+      <header class="page-hero">
+        <div class="container">
+          <!-- BREADCRUMBS -->
+          <p class="eyebrow">Find anything</p>
+          <h1 id="page-title"><!-- H1 --></h1>
+          <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+            <label class="visually-hidden" for="search-q">Search Whiffmania</label>
+            <input
+              id="search-q"
+              class="search-input"
+              type="search"
+              name="q"
+              placeholder="Player, event, game or story"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button class="btn search-submit" type="submit">Search</button>
+          </form>
+        </div>
+      </header>
+
+      <section class="section section-tight" aria-labelledby="results-title">
+        <div class="container container-narrow">
+          <h2 id="results-title" class="visually-hidden">Results</h2>
+          <noscript
+            ><p class="muted">Search needs JavaScript. Browse the menu above instead.</p></noscript
+          >
+          <div data-section="search"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

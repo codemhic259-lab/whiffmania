@@ -28,6 +28,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { affiliateLink, MONETIZATION } from './monetization.js';
+import { linkPlayerMentions } from './player-links.js';
 
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -245,7 +246,12 @@ function parseImage(meta) {
  * Parse and validate one post. Throws with the file name on any problem, so a broken
  * post fails the build instead of publishing.
  */
-export function parsePost(slug, text, gameIds = [], { affiliate = MONETIZATION } = {}) {
+export function parsePost(
+  slug,
+  text,
+  gameIds = [],
+  { affiliate = MONETIZATION, players = [] } = {},
+) {
   const where = `content/blog/${slug}.md`;
   try {
     if (!SLUG.test(slug)) throw new Error('file name must be lowercase-words-with-dashes');
@@ -267,7 +273,8 @@ export function parsePost(slug, text, gameIds = [], { affiliate = MONETIZATION }
     });
     if (!sources.length) throw new Error('at least one source is required');
     const image = parseImage(meta);
-    const { html, headings, sponsored } = renderMarkdown(body, { affiliate });
+    const linkedBody = linkPlayerMentions(body, players, { game: meta.game });
+    const { html, headings, sponsored } = renderMarkdown(linkedBody, { affiliate });
     const words = body.split(/\s+/).filter(Boolean).length;
     return {
       slug,
@@ -291,7 +298,7 @@ export function parsePost(slug, text, gameIds = [], { affiliate = MONETIZATION }
 }
 
 /** Every post, newest first. */
-export function loadPosts(gameIds = [], dir = BLOG_DIR) {
+export function loadPosts(gameIds = [], dir = BLOG_DIR, { players = [] } = {}) {
   let files;
   try {
     files = readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
@@ -299,6 +306,8 @@ export function loadPosts(gameIds = [], dir = BLOG_DIR) {
     return [];
   }
   return files
-    .map((f) => parsePost(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds))
+    .map((f) =>
+      parsePost(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds, { players }),
+    )
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }

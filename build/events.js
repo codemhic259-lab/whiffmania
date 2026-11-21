@@ -22,6 +22,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractFaq, parseFrontMatter, renderMarkdown, safeHref } from './blog.js';
+import { linkPlayerMentions } from './player-links.js';
 
 const EVENTS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'events');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -29,7 +30,7 @@ const ID = /^[a-z0-9-]+$/;
 
 const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 
-export function parseEvent(slug, text, gameIds = []) {
+export function parseEvent(slug, text, gameIds = [], { players = [] } = {}) {
   const where = `content/events/${slug}.md`;
   try {
     if (!SLUG.test(slug)) throw new Error('file name must be lowercase-words-with-dashes');
@@ -55,7 +56,9 @@ export function parseEvent(slug, text, gameIds = []) {
       return { name, url };
     });
     if (!sources.length) throw new Error('at least one source is required');
-    const { html, headings } = renderMarkdown(body);
+    const { html, headings } = renderMarkdown(
+      linkPlayerMentions(body, players, { game: meta.game }),
+    );
     return {
       slug,
       title: meta.title,
@@ -74,7 +77,7 @@ export function parseEvent(slug, text, gameIds = []) {
   }
 }
 
-export function loadEvents(gameIds = [], dir = EVENTS_DIR) {
+export function loadEvents(gameIds = [], dir = EVENTS_DIR, { players = [] } = {}) {
   let files;
   try {
     files = readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
@@ -82,6 +85,8 @@ export function loadEvents(gameIds = [], dir = EVENTS_DIR) {
     return [];
   }
   return files
-    .map((f) => parseEvent(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds))
+    .map((f) =>
+      parseEvent(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds, { players }),
+    )
     .sort((a, b) => a.slug.localeCompare(b.slug));
 }

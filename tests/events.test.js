@@ -51,9 +51,10 @@ describe('published event guides', () => {
   });
 
   it('only link to pages that exist, and showdown guides point at real guides', async () => {
-    const { PAGES } = await import('../build/pages.js');
+    // The built guides, with automatic player links.
+    const { PAGES, EVENTS } = await import('../build/pages.js');
     const paths = new Set(PAGES.map((p) => p.path));
-    for (const e of events) {
+    for (const e of EVENTS) {
       for (const [, href] of e.html.matchAll(/href="(\/[^"#]*)"/g)) {
         expect(paths.has(href), `${e.slug} links to ${href}`).toBe(true);
       }
@@ -71,6 +72,22 @@ describe('published event guides', () => {
       expect(node.startDate, e.slug).toBeTruthy();
       expect(node.endDate, e.slug).toBeTruthy();
     }
+  });
+
+  it('leave registration and ticket deadlines out of the event dates', () => {
+    const cc = events.find((e) => e.slug === 'capcom-cup-13');
+    const s = eventSchedule(cc, showdowns);
+    expect(s.items.some((x) => x.tier === 'Deadline')).toBe(true);
+    expect(s.startsAt).toBe('2027-03-10T00:00:00+09:00');
+    expect(s.endsAt).toBe('2027-03-14T00:00:00+09:00');
+    const twt = eventSchedule(
+      events.find((e) => e.slug === 'tekken-world-tour-2026-global-finals'),
+      showdowns,
+    );
+    expect([twt.startsAt, twt.endsAt]).toEqual([
+      '2027-01-14T00:00:00+08:00',
+      '2027-01-17T00:00:00+08:00',
+    ]);
   });
 
   it('render dates, venue and a guides list', () => {

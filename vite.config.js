@@ -7,6 +7,7 @@ import { prerender } from './build/prerender.js';
 import { virtualPages } from './build/virtual-pages.js';
 import { resolveSiteUrl, siteFiles } from './build/site-files.js';
 import { shareCards } from './build/share-cards.js';
+import { searchIndex } from './build/search-index.js';
 
 const siteUrl = resolveSiteUrl();
 
@@ -27,6 +28,7 @@ export default defineConfig({
     virtualPages({ siteUrl }),
     siteFiles({ siteUrl }),
     shareCards(),
+    searchIndex(),
   ],
   build: {
     target: 'es2022',

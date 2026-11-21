@@ -29,6 +29,7 @@ import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
 import { storyCover } from './covers.js';
 import { renderTrailer } from './trailer.js';
+import { renderSearch } from './search.js';
 import { scopeToGame } from '../services/prepare.js';
 
 /** Keep only the listed ids, in list order (no ids = everything). */
@@ -123,6 +124,12 @@ export const SECTIONS = {
     players: false, // never links player names
     needs: () => ['games'],
     render: (el, d) => renderTrailer(el, d.game),
+  },
+  search: {
+    live: true,
+    players: false, // fetches its own index
+    needs: () => ['games'],
+    render: (el, d) => renderSearch(el, { games: d.games ?? [] }),
   },
   'story-cover': {
     needs: () => ['games'],

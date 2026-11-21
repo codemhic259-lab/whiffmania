@@ -16,8 +16,11 @@ export function eventSchedule(event, showdowns = []) {
     .filter(Boolean)
     .sort((a, b) => toTime(a.startsAt) - toTime(b.startsAt));
   if (!items.length) return null;
-  const first = items[0];
-  const last = items.reduce((a, s) =>
+  // Registration and ticket deadlines show in the schedule but are not event days.
+  const days = items.filter((s) => s.tier !== 'Deadline');
+  const span = days.length ? days : items;
+  const first = span[0];
+  const last = span.reduce((a, s) =>
     toTime(s.endsAt ?? s.startsAt) > toTime(a.endsAt ?? a.startsAt) ? s : a,
   );
   const main = items.find((s) => s.venue) ?? first;

@@ -169,6 +169,18 @@ const STATIC_PAGES = [
     noindex: true,
   },
   {
+    id: 'search',
+    file: 'search/index.html',
+    path: '/search/',
+    footer: true,
+    title: `Search ${SITE_NAME} — News, Players, Events & Guides`,
+    description:
+      'Search fighting game news, blog posts, event guides, player profiles and game hubs for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-.',
+    heading: 'Search',
+    type: 'SearchResultsPage',
+    noindex: true,
+  },
+  {
     id: '404',
     file: '404.html',
     path: '/404.html',
@@ -273,9 +285,19 @@ export const eventPage = (event) => ({
 });
 
 export const GAMES = loadGames();
-export const POSTS = loadPosts(GAMES.map((g) => g.id));
-export const EVENTS = loadEvents(GAMES.map((g) => g.id));
 export const PLAYERS = notablePlayers(buildPlayerIndex(loadSiteData()));
+// Blog posts and event guides link the first mention of each player with a profile page.
+const linkable = { players: PLAYERS };
+export const POSTS = loadPosts(
+  GAMES.map((g) => g.id),
+  undefined,
+  linkable,
+);
+export const EVENTS = loadEvents(
+  GAMES.map((g) => g.id),
+  undefined,
+  linkable,
+);
 export const PAGES = [
   ...STATIC_PAGES,
   ...GAMES.map(gamePage),

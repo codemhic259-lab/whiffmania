@@ -319,6 +319,11 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     description: SITE_DESCRIPTION,
     inLanguage: 'en',
     publisher: { '@id': org['@id'] },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${base}/search/?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
   };
 
   const graph = [org, website];

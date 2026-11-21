@@ -12,6 +12,7 @@ describe('which sections the browser re-renders', () => {
         'interviews',
         'news',
         'player-quotes',
+        'search',
         'showdowns',
         'trailer',
       ].sort(),

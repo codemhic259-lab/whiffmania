@@ -85,7 +85,7 @@ describe('answer-first content', () => {
     expect(finalsWindow(data.showdowns, T8)).toMatchObject({
       label: '14–17 January 2027',
       city: 'Singapore',
-      venue: 'Marina Bay Sands',
+      venue: 'Marina Bay Sands Expo & Convention Centre',
     });
     expect(finalsWindow(data.showdowns, 'street-fighter-6')).toMatchObject({
       label: '10–14 March 2027',

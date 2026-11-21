@@ -365,7 +365,23 @@ live countdown, and optional bracket ids, which appear once results exist. Give 
 showdowns `"guide": "/events/<slug>/"` so their calendar cards link to the guide. Each
 guide gets SportsEvent and FAQPage structured data and is listed on `/events/`. The same
 rules as blog posts apply: every fact sourced, https links only, internal links must
-resolve (tests check).
+resolve (tests check). Showdowns with `"tier": "Deadline"` (registration or ticket
+deadlines) appear in the guide's schedule but don't count towards the event's dates.
+
+## Automatic player links
+
+Blog posts and event guides link the **first mention** of each player who has a profile
+page (`build/player-links.js`). To avoid wrong links it only matches players of the
+article's game, exact-case whole names of 4+ characters, and never touches headings,
+existing links or inline code. A player you link by hand is left alone.
+
+## Site search
+
+`/search/` searches a small index (`search-index.json`, about 25 KB) built from every
+indexable page plus all news stories (`build/search-index.js`). It runs in the browser
+with no outside service, so the CSP is unchanged. The query lives in the URL
+(`/search/?q=punk`), and the WebSite structured data advertises it as a SearchAction.
+The header has a search icon on every page.
 
 ## Share cards
 

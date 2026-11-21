@@ -23,7 +23,8 @@
     "timeZone": "UTC",
     "allDay": true,
     "detail": "Venue pass + start.gg entry",
-    "url": "https://tekkenworldtour.com/finals"
+    "url": "https://tekkenworldtour.com/finals",
+    "guide": "/events/tekken-world-tour-2026-global-finals/"
   },
   {
     "id": "s-finals-regional",
@@ -31,13 +32,14 @@
     "name": "Global Finals · Regional Group Stage",
     "tier": "Finals",
     "city": "Singapore",
-    "venue": "Marina Bay Sands",
+    "venue": "Marina Bay Sands Expo & Convention Centre",
     "country": "Singapore",
     "startsAt": "2027-01-14T00:00:00+08:00",
     "timeZone": "Asia/Singapore",
     "allDay": true,
     "detail": "15 players · 3 advance",
-    "url": "https://tekkenworldtour.com/finals"
+    "url": "https://tekkenworldtour.com/finals",
+    "guide": "/events/tekken-world-tour-2026-global-finals/"
   },
   {
     "id": "s-finals-global",
@@ -45,13 +47,14 @@
     "name": "Global Finals · Global Group Stage",
     "tier": "Finals",
     "city": "Singapore",
-    "venue": "Marina Bay Sands",
+    "venue": "Marina Bay Sands Expo & Convention Centre",
     "country": "Singapore",
     "startsAt": "2027-01-15T00:00:00+08:00",
     "timeZone": "Asia/Singapore",
     "allDay": true,
     "detail": "16 players · 8 advance",
-    "url": "https://tekkenworldtour.com/finals"
+    "url": "https://tekkenworldtour.com/finals",
+    "guide": "/events/tekken-world-tour-2026-global-finals/"
   },
   {
     "id": "s-finals-lcq",
@@ -59,13 +62,14 @@
     "name": "Global Finals · Last Chance Qualifier",
     "tier": "Finals",
     "city": "Singapore",
-    "venue": "Marina Bay Sands",
+    "venue": "Marina Bay Sands Expo & Convention Centre",
     "country": "Singapore",
     "startsAt": "2027-01-16T00:00:00+08:00",
     "timeZone": "Asia/Singapore",
     "allDay": true,
     "detail": "Open · 1 advances",
-    "url": "https://www.start.gg/tournament/evo-singapore-2027/event/tekken-world-tour-2026-last-chance-qualifier-ps5"
+    "url": "https://www.start.gg/tournament/evo-singapore-2027/event/tekken-world-tour-2026-last-chance-qualifier-ps5",
+    "guide": "/events/tekken-world-tour-2026-global-finals/"
   },
   {
     "id": "s-finals-bracket",
@@ -73,13 +77,14 @@
     "name": "Global Finals · Final Bracket",
     "tier": "Finals",
     "city": "Singapore",
-    "venue": "Marina Bay Sands",
+    "venue": "Marina Bay Sands Expo & Convention Centre",
     "country": "Singapore",
     "startsAt": "2027-01-17T00:00:00+08:00",
     "timeZone": "Asia/Singapore",
     "allDay": true,
     "detail": "Champion crowned",
-    "url": "https://tekkenworldtour.com/finals"
+    "url": "https://tekkenworldtour.com/finals",
+    "guide": "/events/tekken-world-tour-2026-global-finals/"
   },
   {
     "id": "s-swc-2026-finals",
@@ -98,6 +103,20 @@
     "guide": "/events/snk-world-championship-2026/"
   },
   {
+    "id": "s-cc13-ticket-lottery",
+    "game": "street-fighter-6",
+    "name": "Capcom Cup 13 ticket lottery closes",
+    "tier": "Deadline",
+    "city": "Online",
+    "country": "Lawson Ticket / AXS",
+    "startsAt": "2026-12-07T00:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": true,
+    "detail": "Lottery opens 24 Nov",
+    "url": "https://www.haveagood-holiday.com/en/articles/capcom-cup-13-sfl-world-championship-2026-venue-tickets-ryogoku-kokugikan",
+    "guide": "/events/capcom-cup-13/"
+  },
+  {
     "id": "s-capcom-cup-13",
     "game": "street-fighter-6",
     "name": "Capcom Cup 13",
@@ -106,11 +125,28 @@
     "venue": "Ryogoku Kokugikan",
     "country": "Japan",
     "startsAt": "2027-03-10T00:00:00+09:00",
+    "endsAt": "2027-03-13T00:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": true,
+    "detail": "48 players · Top 16 to final on 13 Mar",
+    "url": "https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/",
+    "guide": "/events/capcom-cup-13/"
+  },
+  {
+    "id": "s-sfl-wc-2026",
+    "game": "street-fighter-6",
+    "name": "Street Fighter League World Championship 2026",
+    "tier": "Finals",
+    "city": "Tokyo",
+    "venue": "Ryogoku Kokugikan",
+    "country": "Japan",
+    "startsAt": "2027-03-12T00:00:00+09:00",
     "endsAt": "2027-03-14T00:00:00+09:00",
     "timeZone": "Asia/Tokyo",
     "allDay": true,
-    "detail": "48 players · with SFL World Championship",
-    "url": "https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/"
+    "detail": "3 teams · final on 14 Mar",
+    "url": "https://www.haveagood-holiday.com/en/articles/capcom-cup-13-sfl-world-championship-2026-venue-tickets-ryogoku-kokugikan",
+    "guide": "/events/capcom-cup-13/"
   },
   {
     "id": "s-swc-2026-lcq-deadline",
