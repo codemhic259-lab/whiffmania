@@ -2,6 +2,7 @@
 title: Best leverless controllers for Tekken 8 and Street Fighter 6
 description: Four leverless controllers compared for Tekken 8 and Street Fighter 6, using makers' specs: platforms, switches, SOCD modes and tournament rules.
 publishedAt: 2026-11-21T13:05:00Z
+updatedAt: 2026-11-21T13:50:00Z
 game: tekken-8
 author: Whiffmania Staff
 sources:
@@ -49,7 +50,7 @@ For Street Fighter 6, the Capcom Pro Tour rule TechRadar reported in 2023 says t
 
 ## Is leverless worth it for Tekken 8 and Street Fighter 6?
 
-That comes down to comfort, so try one before you buy if you can. Pads, arcade sticks and leverless controllers are all allowed at Evo under the same rules, so pick the one that feels right in your hands, on the platform you play. See who's winning on our [Tekken 8 rankings](/rankings/) and [player pages](/players/), and follow the scene on the [Tekken 8](/games/tekken-8/) and [Street Fighter 6](/games/street-fighter-6/) hubs.
+That comes down to comfort, so try one before you buy if you can. Pads, arcade sticks and leverless controllers are all allowed at Evo under the same rules, so pick the one that feels right in your hands, on the platform you play. Prefer a joystick? See our [best arcade sticks](/blog/best-arcade-sticks-tekken-8-street-fighter-6/), and set up your buttons with our [Tekken 8 controller settings guide](/blog/tekken-8-controller-settings-special-style-heat/). See who's winning on our [Tekken 8 rankings](/rankings/) and [player pages](/players/), and follow the scene on the [Tekken 8](/games/tekken-8/) and [Street Fighter 6](/games/street-fighter-6/) hubs.
 
 ## Frequently asked questions
 
