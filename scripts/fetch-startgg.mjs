@@ -153,11 +153,27 @@ async function main() {
   await writeFile(BRACKETS_OUT, `${JSON.stringify(brackets, null, 2)}\n`);
   console.log(`[start.gg] Wrote ${brackets.length} bracket(s)`);
 
+  // Live-results runs (.github/workflows/live-results.yml) refresh brackets every hour but
+  // reuse player data fetched earlier the same day, which takes much longer to fetch.
+  if (process.env.STARTGG_BRACKETS_ONLY === '1' && (await hasSavedPlayers())) {
+    console.log('[start.gg] Brackets only: keeping the saved player data');
+    return;
+  }
   const { players, errors } = await fetchPlayers(token, entrants, gameByVideogame);
   const out = { generatedAt: new Date().toISOString(), players, errors };
   await writeFile(PLAYERS_OUT, `${JSON.stringify(out, null, 2)}\n`);
   await writeFile(LITE_OUT, `${JSON.stringify(liteOf(out), null, 2)}\n`);
   console.log(`[start.gg] Wrote ${players.length} player profile(s), ${errors.length} error(s)`);
+}
+
+/** True when player data from an earlier successful fetch is on disk. */
+async function hasSavedPlayers() {
+  try {
+    const saved = JSON.parse(await readFile(PLAYERS_OUT, 'utf8'));
+    return Boolean(saved.generatedAt) && saved.players?.length > 0;
+  } catch {
+    return false;
+  }
 }
 
 /** True when the data files already hold brackets from an earlier successful fetch. */

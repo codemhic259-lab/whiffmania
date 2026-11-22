@@ -3636,3 +3636,35 @@ main > article ~ section {
 .league-note {
   margin: 20px 0 0;
 }
+
+/* Add-to-calendar links on event cards: above the card's stretched link. */
+.calendar-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.calendar-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.calendar-links a:hover {
+  border-color: var(--tier, var(--accent));
+  color: var(--accent);
+}
+
+.calendar-subscribe {
+  margin: 16px 0 0;
+}

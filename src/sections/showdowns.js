@@ -8,6 +8,7 @@ import {
   toDate,
 } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
+import { googleCalendarUrl, icsPath } from '../lib/calendar.js';
 
 // All-day events stay "on" for 24h after their start before they drop off the list.
 const ALL_DAY_MS = 24 * 60 * 60 * 1000;
@@ -79,6 +80,27 @@ export function renderShowdowns(
           : s.detail && h('div', {}, h('dt', {}, 'Format'), h('dd', {}, s.detail)),
       ),
       h('p', { class: 'countdown' }, h('span', { class: 'countdown-label' }, 'Starts in'), clock),
+      h(
+        'p',
+        { class: 'calendar-links' },
+        h(
+          'a',
+          {
+            href: icsPath(s),
+            download: `${s.id}.ics`,
+            'aria-label': `Add ${s.name} to your calendar`,
+          },
+          'Add to calendar',
+        ),
+        h(
+          'a',
+          {
+            href: googleCalendarUrl(s, s.detail ?? ''),
+            'aria-label': `Add ${s.name} to Google Calendar`,
+          },
+          'Google',
+        ),
+      ),
     );
   });
 

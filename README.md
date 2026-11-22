@@ -375,6 +375,34 @@ page (`build/player-links.js`). To avoid wrong links it only matches players of 
 article's game, exact-case whole names of 4+ characters, and never touches headings,
 existing links or inline code. A player you link by hand is left alone.
 
+## Live results on event weekends
+
+`.github/workflows/live-results.yml` rebuilds and deploys the site **every hour during big
+events**, so brackets and top 8s update while the event is on (normal deploys still run
+through Cloudflare on every push). Each event is one `schedule` line covering its days
+and playing hours in UTC; add a line for a new event. The first run each day fetches all
+start.gg data and caches the player part; later runs that day only refresh brackets
+(`STARTGG_BRACKETS_ONLY=1`). If start.gg fails, the run stops without deploying
+(`STARTGG_STRICT=1`), because the data committed to the repo is older than what's live.
+
+Setup: add repository secrets `CLOUDFLARE_API_TOKEN` (a Cloudflare API token with the
+"Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`. `STARTGG_TOKEN` is
+already there for the careers workflow.
+
+To find an event's start.gg slug for `startgg-events.json`, run the workflow by hand
+(Actions → Live results → Run workflow) with a tournament slug such as
+`tournament/snk-world-championship-2026-1`: it lists the tournament's events and slugs.
+Locally: `STARTGG_TOKEN=… node scripts/startgg-list-events.mjs tournament/<slug>`.
+
+## Add to calendar
+
+Every event card has **Add to calendar** (an `.ics` file that opens in Apple Calendar or
+Outlook) and **Google** (a Google Calendar link). The build writes
+`/calendar/<showdown-id>.ics` for each event in `showdowns.json` and
+`/calendar/events.ics` with every current and upcoming event, linked from `/events/`
+(`build/calendar.js`, `src/lib/calendar.js`). All-day events use the event's own time
+zone for the date.
+
 ## Team leagues
 
 Game hubs can show a team league (Street Fighter League on the SF6 hub) from

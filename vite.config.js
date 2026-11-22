@@ -8,6 +8,7 @@ import { virtualPages } from './build/virtual-pages.js';
 import { resolveSiteUrl, siteFiles } from './build/site-files.js';
 import { shareCards } from './build/share-cards.js';
 import { searchIndex } from './build/search-index.js';
+import { calendar } from './build/calendar.js';
 
 const siteUrl = resolveSiteUrl();
 
@@ -29,6 +30,7 @@ export default defineConfig({
     siteFiles({ siteUrl }),
     shareCards(),
     searchIndex(),
+    calendar({ siteUrl }),
   ],
   build: {
     target: 'es2022',
