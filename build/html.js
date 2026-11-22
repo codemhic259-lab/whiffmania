@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EVENTS, GAMES, PAGES, POSTS, SITE_NAME } from './pages.js';
-import { loadBuildData } from './data.js';
+import { EVENTS, GAMES, PAGES, PLAYERS, POSTS, SITE_NAME } from './pages.js';
+import { loadBuildData, loadLeagues } from './data.js';
+import { leagueHtml } from './league-html.js';
 import {
   eventBodyHtml,
   eventGuidesHtml,
@@ -188,7 +189,9 @@ export function transformPage(html, page, siteUrl) {
   }
   if (page.kind === 'game') {
     const photo = page.game.photo;
-    out = out.replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '');
+    out = out
+      .replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '')
+      .replace('<!-- LEAGUE -->', leagueHtml(page.game.id, loadLeagues(), PLAYERS));
   }
   if (page.kind === 'event') {
     const { event } = page;

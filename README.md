@@ -375,6 +375,14 @@ page (`build/player-links.js`). To avoid wrong links it only matches players of 
 article's game, exact-case whole names of 4+ characters, and never touches headings,
 existing links or inline code. A player you link by hand is left alone.
 
+## Team leagues
+
+Game hubs can show a team league (Street Fighter League on the SF6 hub) from
+`src/data/leagues.json`: one card per region with its status (`champion` or
+`in-progress`), team, players, result and a source link. Add `<!-- LEAGUE -->` to a
+hub's HTML to show its league. When Japan's team is decided, set that region to
+`champion` with the team, players, result and source.
+
 ## Site search
 
 `/search/` searches a small index (`search-index.json`, about 25 KB) built from every

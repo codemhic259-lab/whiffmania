@@ -4,7 +4,7 @@
  * URLs are site paths, so the file needs no site URL and works on every deployment.
  */
 import { indexablePages } from './pages.js';
-import { loadBuildData } from './data.js';
+import { loadBuildData, loadLeagues } from './data.js';
 
 const KIND = {
   game: 'Game',
@@ -15,7 +15,18 @@ const KIND = {
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
 
-export function buildSearchIndex(pages = indexablePages(), data = loadBuildData()) {
+export function buildSearchIndex(
+  pages = indexablePages(),
+  data = loadBuildData(),
+  leagues = loadLeagues(),
+) {
+  // Team leagues shown on a game hub: league name and qualified teams.
+  const leagueWords = (gameId) =>
+    leagues
+      .filter((l) => l.game === gameId)
+      .flatMap((l) => [l.name, ...l.regions.map((r) => r.team)])
+      .filter(Boolean)
+      .join(' ');
   const games = data.games ?? [];
   const gameName = (id) => games.find((g) => g.id === id);
   const gameWords = (ids) =>
@@ -52,7 +63,14 @@ export function buildSearchIndex(pages = indexablePages(), data = loadBuildData(
         u: p.path,
         k: kind,
         g: game,
-        w: [game && gameWords([game]), p.game?.circuit, ...mentioned].filter(Boolean).join(' '),
+        w: [
+          game && gameWords([game]),
+          p.game?.circuit,
+          p.game && leagueWords(p.game.id),
+          ...mentioned,
+        ]
+          .filter(Boolean)
+          .join(' '),
         at: p.post?.publishedAt ?? p.event?.updatedAt,
       });
     });

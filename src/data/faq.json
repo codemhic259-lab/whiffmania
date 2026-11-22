@@ -48,10 +48,21 @@
     "game": "street-fighter-6",
     "pages": ["game", "rankings"],
     "question": "How do players qualify for Capcom Cup 13?",
-    "answer": "Winners of the Capcom Pro Tour 2026 Premier events qualify directly, and the top 8 of the Premier points standings advance. 48 players compete at Capcom Cup 13 in Tokyo from 10 to 14 March 2027.",
+    "answer": "Winners of the Capcom Pro Tour 2026 Premier events qualify directly, and the top 8 of the Premier points standings advance. 48 players compete at Capcom Cup 13 in Tokyo from 10 to 13 March 2027.",
     "source": {
       "name": "Saiga NAK",
       "url": "https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/"
+    }
+  },
+  {
+    "id": "faq-sfl-world-championship",
+    "game": "street-fighter-6",
+    "pages": ["game"],
+    "question": "Which teams have qualified for the Street Fighter League World Championship 2026?",
+    "answer": "2GAME (Americas) and RED DUNES (EMEAA) have qualified. Japan's team is still to be decided by Street Fighter League Japan 2026. The World Championship is played at Ryogoku Kokugikan in Tokyo, with the group stage on 12 March 2027 and the final on 14 March.",
+    "source": {
+      "name": "Street Fighter League",
+      "url": "https://www.streetfighterleague.com/street-fighter-league-emeaa-finals-2026-recap/"
     }
   },
   {

@@ -199,13 +199,26 @@
     "id": "n-sfl-americas-2026",
     "game": "street-fighter-6",
     "title": "2GAME win Street Fighter League Americas 2026",
-    "summary": "The team earned a place at the Street Fighter League World Championship 2026, held alongside Capcom Cup 13 in Tokyo in March 2027.",
+    "summary": "2GAME, the third seed, beat top seed BANDITS 70–20 in the final at Anime Pasadena on 8 November, earning a place at the Street Fighter League World Championship 2026 alongside Capcom Cup 13 in Tokyo.",
     "category": "Esports",
     "source": {
-      "name": "Saiga NAK",
-      "url": "https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/"
+      "name": "Street Fighter League",
+      "url": "https://www.streetfighterleague.com/street-fighter-league-americas-2026-finals-recap/"
     },
     "publishedAt": "2026-11-09T00:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-sfl-emeaa-2026",
+    "game": "street-fighter-6",
+    "title": "RED DUNES win Street Fighter League EMEAA 2026",
+    "summary": "RED DUNES beat regular-season leaders GTW 70–30 in the final at MCM Comic Con London on 24 October, taking EMEAA's place at the Street Fighter League World Championship 2026 in Tokyo. YESPORTS finished third.",
+    "category": "Esports",
+    "source": {
+      "name": "Street Fighter League",
+      "url": "https://www.streetfighterleague.com/street-fighter-league-emeaa-finals-2026-recap/"
+    },
+    "publishedAt": "2026-10-24T00:00:00Z",
     "readMinutes": 3
   },
   {

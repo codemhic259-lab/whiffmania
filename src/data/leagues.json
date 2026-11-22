@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sfl-2026",
+    "game": "street-fighter-6",
+    "name": "Street Fighter League 2026",
+    "intro": "Street Fighter League is Capcom's official team league for Street Fighter 6. Each region's champion goes to the Street Fighter League World Championship 2026, played at Ryogoku Kokugikan in Tokyo alongside Capcom Cup 13: group stage on 12 March 2027, final on 14 March.",
+    "worldChampionship": {
+      "guide": "/events/capcom-cup-13/",
+      "source": {
+        "name": "Street Fighter League",
+        "url": "https://www.streetfighterleague.com/street-fighter-league-americas-2026-finals-recap/"
+      }
+    },
+    "defendingChampion": {
+      "text": "REJECT are the defending world champions, having won the Street Fighter League World Championship 2025.",
+      "source": {
+        "name": "Capcom via Games Press",
+        "url": "https://www.gamespress.com/Sahara-Lifts-the-Cup-at-Capcom-Cup-12-While-Team-Reject-Takes-Home-the"
+      }
+    },
+    "regions": [
+      {
+        "region": "Americas",
+        "status": "champion",
+        "team": "2GAME",
+        "players": ["Blaz", "Brayan_Job", "Lugabo", "Shaka22"],
+        "result": "Beat BANDITS, the top seed, 70–20 in the final on 8 November 2026 at Anime Pasadena, California, after entering as the third seed.",
+        "source": {
+          "name": "Street Fighter League: Americas 2026 finals recap",
+          "url": "https://www.streetfighterleague.com/street-fighter-league-americas-2026-finals-recap/"
+        }
+      },
+      {
+        "region": "EMEAA",
+        "status": "champion",
+        "team": "RED DUNES",
+        "players": ["Phenom", "AngryBird", "Juicy Joe", "Big Bird"],
+        "result": "Beat regular-season leaders GTW 70–30 in the final on 24 October 2026 at MCM Comic Con London. YESPORTS finished third.",
+        "source": {
+          "name": "Street Fighter League: EMEAA finals 2026 recap",
+          "url": "https://www.streetfighterleague.com/street-fighter-league-emeaa-finals-2026-recap/"
+        }
+      },
+      {
+        "region": "Japan",
+        "status": "in-progress",
+        "team": null,
+        "players": [],
+        "result": "Street Fighter League Japan 2026 is still being played: 12 teams in two divisions, with the season starting on 25 August 2026. Japan's World Championship team hasn't been decided yet.",
+        "source": {
+          "name": "Japan.co.jp: SFL Japan 2026 season preview",
+          "url": "https://japan.co.jp/e/reports/street-fighter-league-japan-regional-teams-2026.html"
+        }
+      }
+    ]
+  }
+]

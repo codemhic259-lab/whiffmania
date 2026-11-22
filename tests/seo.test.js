@@ -88,7 +88,7 @@ describe('answer-first content', () => {
       venue: 'Marina Bay Sands Expo & Convention Centre',
     });
     expect(finalsWindow(data.showdowns, 'street-fighter-6')).toMatchObject({
-      label: '10–14 March 2027',
+      label: '10–13 March 2027',
       city: 'Tokyo',
     });
     expect(finalsWindow(data.showdowns, 'guilty-gear-strive')).toBeNull();

@@ -3566,3 +3566,73 @@ main > article ~ section {
 .search-desc {
   margin: 6px 0 0;
 }
+
+/* ==========================================================================
+   Team leagues on game hubs (Street Fighter League)
+   ========================================================================== */
+.league-intro {
+  max-width: 72ch;
+  margin: 0 0 20px;
+}
+
+.league-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .league-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.league-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.league-card[data-status='champion'] {
+  border-top: 4px solid var(--success);
+}
+
+.league-region {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.league-team {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.league-card[data-status='in-progress'] .league-team {
+  color: var(--text-muted);
+}
+
+.league-players,
+.league-result,
+.league-source {
+  margin: 0;
+}
+
+.league-source {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.league-note {
+  margin: 20px 0 0;
+}

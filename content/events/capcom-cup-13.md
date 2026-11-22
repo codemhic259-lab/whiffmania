@@ -12,7 +12,9 @@ sources:
   - Holiday Travel: venue tickets and day-by-day schedule | https://www.haveagood-holiday.com/en/articles/capcom-cup-13-sfl-world-championship-2026-venue-tickets-ryogoku-kokugikan
   - Capcom Fighters on X: venue tickets on sale | https://x.com/CapcomFighters/status/2119731895210516509
   - Saiga NAK: Capcom Pro Tour Premier points | https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/
-  - Saiga NAK: SFL Americas 2026 final | https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/
+  - Street Fighter League: Americas 2026 finals recap | https://www.streetfighterleague.com/street-fighter-league-americas-2026-finals-recap/
+  - Street Fighter League: EMEAA finals 2026 recap | https://www.streetfighterleague.com/street-fighter-league-emeaa-finals-2026-recap/
+  - Capcom via Games Press: SFL World Championship 2025 result | https://www.gamespress.com/Sahara-Lifts-the-Cup-at-Capcom-Cup-12-While-Team-Reject-Takes-Home-the
 ---
 
 **Capcom Cup 13** crowns the **Street Fighter 6** world champion. It runs **10–13 March 2027** at **Ryogoku Kokugikan** in Tokyo, the home of sumo, with **48 players** who qualified through the **Capcom Pro Tour 2026**. The **Street Fighter League World Championship 2026** shares the venue that week, with its final on **14 March**.
@@ -41,7 +43,12 @@ That is 8 of the 48 places. The rest are filled through the remaining Capcom Pro
 
 ## What is the Street Fighter League World Championship?
 
-The team championship of Street Fighter 6. **Three teams** meet in Tokyo, one from each of the league's regions: **Japan**, the **Americas** and **EMEAA**. **2GAME** won **Street Fighter League Americas 2026** to take the Americas place.
+The team championship of Street Fighter 6. **Three teams** meet in Tokyo, one from each of the league's regions: **Japan**, the **Americas** and **EMEAA**. Two places are filled:
+
+- **Americas: 2GAME**, who beat top seed BANDITS 70–20 in the Street Fighter League Americas 2026 final on 8 November.
+- **EMEAA: RED DUNES**, who beat GTW 70–30 in the EMEAA 2026 final at MCM Comic Con London on 24 October.
+
+Japan's team is decided by **Street Fighter League Japan 2026**, which is still being played. **REJECT** are the defending world champions. The [Street Fighter 6 hub](/games/street-fighter-6/) tracks all three regions.
 
 ## How do I get Capcom Cup 13 tickets?
 
@@ -76,6 +83,10 @@ At Ryogoku Kokugikan, Tokyo's sumo arena, at 1-3-28 Yokoami, Sumida City.
 ### Who has qualified for Capcom Cup 13 so far?
 
 The Capcom Pro Tour Premier top 8: Punk, Higuchi, Kobayan, Micky, Kilzyou, cosa, Tantanmen and Tachikawa.
+
+### Which teams are in the Street Fighter League World Championship 2026?
+
+2GAME (Americas) and RED DUNES (EMEAA). Japan's team is still to be decided.
 
 ### How do I buy Capcom Cup 13 tickets?
 
