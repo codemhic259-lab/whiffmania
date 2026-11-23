@@ -28,7 +28,7 @@ The tests fail if a game has no page or any content references an unknown game.
 
 Profiles at `/players/<slug>/` are **generated automatically** from the data
 (`src/lib/players.js`): everyone in a points race, every champion, everyone quoted, and
-anyone with 2+ top-8 finishes. Spellings are merged ("ATIF", "Atif", "Falcons | ATIF"),
+anyone with 2+ top-8 finishes or one top 8 at an event of 200+ entrants. Spellings are merged ("ATIF", "Atif", "Falcons | ATIF"),
 and player names across the site link to their profiles. All pages are rendered from
 `players/_profile/index.html` by `build/virtual-pages.js`.
 

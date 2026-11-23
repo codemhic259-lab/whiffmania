@@ -225,5 +225,19 @@
     "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-east-asia-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-east-asia-online-qualifier",
     "tier": "SWC Qualifier",
     "name": "SWC 2026 East Asia Online Qualifier"
+  },
+  {
+    "id": "b-texas-showdown-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/texas-showdown-2026/event/guilty-gear-strive",
+    "tier": "Major",
+    "name": "Texas Showdown 2026"
+  },
+  {
+    "id": "b-texas-showdown-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/texas-showdown-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Major",
+    "name": "Texas Showdown 2026"
   }
 ]

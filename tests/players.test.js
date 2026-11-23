@@ -75,7 +75,7 @@ describe('player index', () => {
   it('only marks players with enough content as notable', () => {
     expect(small.find('Atif').notable).toBe(true);
     expect(small.find('Once').notable).toBe(false);
-    // One top 8 at a major (256+ entrants) is enough.
+    // One top 8 at a major (200+ entrants) is enough.
     expect(small.find('Big').notable).toBe(true);
     expect(small.find('Big').placements[0].entrants).toBe(300);
   });

@@ -260,8 +260,11 @@ export function buildPlayerIndex(data) {
   };
 }
 
-/** A top 8 at an event this size or bigger earns a profile on its own. */
-export const MAJOR_ENTRANTS = 256;
+/**
+ * A top 8 at an event this size or bigger earns a profile on its own. 200 rather than the
+ * usual 256 because smaller scenes (Fatal Fury, Guilty Gear) run majors of 200–250 players.
+ */
+export const MAJOR_ENTRANTS = 200;
 
 /** Datasets the player index is built from. */
 export const PLAYER_NEEDS = [
