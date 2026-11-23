@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EVENTS, GAMES, PAGES, PLAYERS, POSTS, SITE_NAME } from './pages.js';
+import { EVENTS, GAMES, H2H_PAIRS, PAGES, PLAYERS, POSTS, SITE_NAME } from './pages.js';
+import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
 import { loadBuildData, loadLeagues } from './data.js';
 import { leagueHtml } from './league-html.js';
 import {
@@ -156,7 +157,9 @@ const navId = (page) =>
       ? 'blog'
       : page.kind === 'event'
         ? 'events'
-        : page.id;
+        : page.kind === 'h2h'
+          ? 'players'
+          : page.id;
 
 export function transformPage(html, page, siteUrl) {
   let out = html
@@ -203,6 +206,12 @@ export function transformPage(html, page, siteUrl) {
       .replace('__EVENT_SHOWDOWNS__', attr(event.showdowns.join(',')))
       .replace('__EVENT_BRACKETS__', attr(event.brackets.join(',')));
   }
+  if (page.kind === 'h2h') {
+    out = out
+      .replace('<!-- H2H_LEDE -->', text(h2hSummary(page.pair, GAMES)))
+      .replace('<!-- H2H_BODY -->', h2hBodyHtml(page.pair, GAMES, H2H_PAIRS));
+  }
+  out = out.replace('<!-- H2H_LIST -->', h2hListHtml(H2H_PAIRS));
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(

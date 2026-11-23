@@ -11,6 +11,7 @@ const KIND = {
   player: 'Player',
   post: 'Blog',
   event: 'Event guide',
+  h2h: 'Head-to-head',
 };
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
@@ -67,6 +68,7 @@ export function buildSearchIndex(
           game && gameWords([game]),
           p.game?.circuit,
           p.game && leagueWords(p.game.id),
+          p.pair && `${p.pair.a.name} ${p.pair.b.name} head to head versus rivalry`,
           ...mentioned,
         ]
           .filter(Boolean)

@@ -40,9 +40,13 @@ const withTeam = (s) => (s.team ? `${s.player} (${s.team})` : s.player);
 
 /**
  * Finals date window for one game, from its "Finals" entries in showdowns
- * (e.g. "14–17 January 2027"). Entries may span days via `endsAt`.
+ * (e.g. "14–17 January 2027"). Entries may span days via `endsAt`. Returns null once the
+ * finals are over (a day after their last date), so pages never say a past event "takes
+ * place".
  */
-export function finalsWindow(showdowns = [], gameId) {
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function finalsWindow(showdowns = [], gameId, now = Date.now()) {
   // Without a game, use the earliest finals' game so dates from different games never mix.
   const allFinals = showdowns.filter((s) => s.tier === 'Finals');
   const target = gameId ?? [].concat(allFinals[0]?.game ?? [])[0];
@@ -54,6 +58,7 @@ export function finalsWindow(showdowns = [], gameId) {
     .map((s) => s.endsAt ?? s.startsAt)
     .sort((a, b) => (toDate(a)?.getTime() ?? 0) - (toDate(b)?.getTime() ?? 0))
     .at(-1);
+  if ((toDate(lastIso)?.getTime() ?? 0) + DAY_MS <= now) return null;
   const end = longDate(lastIso, tz);
   const sameDay = longDate(first.startsAt, tz) === end;
   return {
@@ -78,8 +83,8 @@ function leaderSentence(game, rankings) {
   return `As of ${longDate(rankings.asOf)}, ${withTeam(lead)} leads the ${game.circuit} with ${pts(lead)}.`;
 }
 
-function finalsSentence(game, showdowns) {
-  const w = finalsWindow(showdowns, game.id);
+function finalsSentence(game, showdowns, now = Date.now()) {
+  const w = finalsWindow(showdowns, game.id, now);
   return w && game.finalsName
     ? `${game.finalsName} takes place ${w.label} at ${w.venue}, ${w.city}.`
     : '';
@@ -131,8 +136,8 @@ export function summaryFor(page, data, now = Date.now()) {
       return [
         leaderSentence(game, data.rankings),
         latest?.champion && `${latest.champion} won ${latest.event} most recently.`,
-        finalsSentence(game, showdowns),
-        !finalsSentence(game, showdowns) &&
+        finalsSentence(game, showdowns, now),
+        !finalsSentence(game, showdowns, now) &&
           next &&
           `Next up: ${next.name} on ${longDate(next.startsAt, next.timeZone)}.`,
       ]
@@ -149,11 +154,19 @@ export function summaryFor(page, data, now = Date.now()) {
     }
     case 'events': {
       const next = nextEvent(showdowns, now);
-      const finals = games.map((g) => finalsSentence(g, showdowns)).filter(Boolean);
+      // World finals in date order; skip the "next date" line when it is one of them.
+      const finals = games
+        .map((g) => ({ g, w: finalsWindow(showdowns, g.id, now) }))
+        .filter(({ g, w }) => w && g.finalsName)
+        .sort(
+          (a, b) => (toDate(a.w.startsAt)?.getTime() ?? 0) - (toDate(b.w.startsAt)?.getTime() ?? 0),
+        );
+      const nextIsFinals = next?.tier === 'Finals' && finals.some(({ g }) => isForGame(next, g.id));
       return [
         next &&
+          !nextIsFinals &&
           `The next date on the calendar is ${next.name} (${next.city}) on ${longDate(next.startsAt, next.timeZone)}.`,
-        ...finals,
+        ...finals.map(({ g }) => finalsSentence(g, showdowns, now)),
       ]
         .filter(Boolean)
         .join(' ');
@@ -222,8 +235,8 @@ function leaderFaq(game, rankings) {
   };
 }
 
-function finalsFaq(game, showdowns) {
-  const w = finalsWindow(showdowns, game.id);
+function finalsFaq(game, showdowns, now = Date.now()) {
+  const w = finalsWindow(showdowns, game.id, now);
   if (!w || !game.finalsName) return null;
   const event = showdowns.find((s) => s.tier === 'Finals' && isForGame(s, game.id));
   return {
@@ -242,7 +255,7 @@ export function faqFor(page, data, now = Date.now()) {
 
   if (page === 'game' && data.game) {
     const game = data.game;
-    items.push(leaderFaq(game, data.rankings), finalsFaq(game, showdowns));
+    items.push(leaderFaq(game, data.rankings), finalsFaq(game, showdowns, now));
     const latest = brackets[0];
     if (latest?.champion) {
       items.push({
@@ -290,7 +303,7 @@ export function faqFor(page, data, now = Date.now()) {
   }
 
   if (page === 'events') {
-    for (const g of games) items.push(finalsFaq(g, showdowns));
+    for (const g of games) items.push(finalsFaq(g, showdowns, now));
   }
 
   return [...items.filter(Boolean), ...faq.filter((f) => f.pages?.includes(page))];

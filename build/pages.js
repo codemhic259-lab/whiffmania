@@ -10,6 +10,8 @@ import { loadBuildData, loadGames } from './data.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { loadPosts } from './blog.js';
 import { loadEvents } from './events.js';
+import { h2hPairs } from '../src/lib/h2h.js';
+import { h2hSummary } from './h2h-html.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -181,6 +183,18 @@ const STATIC_PAGES = [
     noindex: true,
   },
   {
+    // Template for /head-to-head/<a>-vs-<b>/ pages; build/virtual-pages.js renders one per pair.
+    id: 'h2h-template',
+    kind: 'h2h-template',
+    file: 'head-to-head/_pair/index.html',
+    path: '/head-to-head/_pair/',
+    title: SITE_NAME,
+    description: 'Head-to-head template.',
+    heading: 'Head-to-head',
+    type: 'WebPage',
+    noindex: true,
+  },
+  {
     id: '404',
     file: '404.html',
     path: '/404.html',
@@ -284,8 +298,26 @@ export const eventPage = (event) => ({
   lastmod: event.updatedAt,
 });
 
+/** One page per rivalry: /head-to-head/<a>-vs-<b>/ (rendered from the template). */
+export const h2hPage = (pair) => ({
+  id: `h2h-${pair.slug}`,
+  kind: 'h2h',
+  virtual: true,
+  pair,
+  file: `head-to-head/${pair.slug}/index.html`,
+  path: `/head-to-head/${pair.slug}/`,
+  parent: { name: 'Players', path: '/players/' },
+  title: clip(`${pair.a.name} vs ${pair.b.name}: Head-to-Head Record & Stats | ${SITE_NAME}`, 80),
+  description: clip(h2hSummary(pair, GAMES), 170),
+  heading: `${pair.a.name} vs ${pair.b.name}`,
+  type: 'WebPage',
+  lastmod: [pair.a.career?.updatedAt, pair.b.career?.updatedAt].filter(Boolean).sort().at(-1),
+});
+
 export const GAMES = loadGames();
-export const PLAYERS = notablePlayers(buildPlayerIndex(loadSiteData()));
+const PLAYER_INDEX = buildPlayerIndex(loadSiteData());
+export const PLAYERS = notablePlayers(PLAYER_INDEX);
+export const H2H_PAIRS = h2hPairs(PLAYER_INDEX);
 // Blog posts and event guides link the first mention of each player with a profile page.
 const linkable = { players: PLAYERS };
 export const POSTS = loadPosts(
@@ -304,6 +336,7 @@ export const PAGES = [
   ...PLAYERS.map((p) => playerPage(p, GAMES)),
   ...POSTS.map(postPage),
   ...EVENTS.map(eventPage),
+  ...H2H_PAIRS.map(h2hPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

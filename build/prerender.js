@@ -1,11 +1,12 @@
 import { Window } from 'happy-dom';
 import { renderSections } from '../src/sections/index.js';
 import { faqFor } from '../src/lib/content.js';
+import { h2hFaq } from './h2h-html.js';
 import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
 export const pageKey = (page) =>
-  ['game', 'player', 'post', 'event'].includes(page.kind) ? page.kind : page.id;
+  ['game', 'player', 'post', 'event', 'h2h'].includes(page.kind) ? page.kind : page.id;
 import { loadBuildData } from './data.js';
 import { isTemplate, pageForPath } from './html.js';
 import { jsonLdScript, structuredData } from './structured-data.js';
@@ -83,9 +84,11 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
         ? (page.post.faq ?? [])
         : page.kind === 'event'
           ? (page.event.faq ?? [])
-          : hasFaq
-            ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
-            : [];
+          : page.kind === 'h2h'
+            ? h2hFaq(page.pair, data.games ?? [])
+            : hasFaq
+              ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
+              : [];
     const jsonLd = jsonLdScript(structuredData(page, data, siteUrl, faqItems));
 
     return html

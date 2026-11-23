@@ -403,6 +403,18 @@ Outlook) and **Google** (a Google Calendar link). The build writes
 (`build/calendar.js`, `src/lib/calendar.js`). All-day events use the event's own time
 zone for the date.
 
+## Head-to-head pages
+
+Every pair of profiled players with at least 5 sets against each other on start.gg gets a
+page at `/head-to-head/<a>-vs-<b>/` (slugs in alphabetical order): the set score, a side
+by side comparison (team, country, games, circuit ranking, career record, event wins,
+top-8 finishes) and an FAQ with FAQPage data. Pairs come from whole-career start.gg data
+(`players.careers.json`), which counts sets across all games, online and offline; when the
+two players' records disagree, the larger (more complete) count is used
+(`src/lib/h2h.js`, `build/h2h-html.js`). Player profiles link each rivalry that has a page,
+and `/players/` lists the 24 most-played. Pages appear and update automatically as the
+weekly careers refresh brings in new sets.
+
 ## Team leagues
 
 Game hubs can show a team league (Street Fighter League on the SF6 hub) from

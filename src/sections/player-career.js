@@ -10,6 +10,15 @@ import { formatDate, formatNumber } from '../lib/format.js';
 import { barChart } from './charts.js';
 import { playerName } from './player-link.js';
 import { link } from './player-startgg.js';
+import { h2hPairs, pairPath } from '../lib/h2h.js';
+
+// Which rivalries have a head-to-head page (computed once per player index).
+const pairsFor = new WeakMap();
+const pairSlugs = (players) => {
+  if (!players?.list) return new Set();
+  if (!pairsFor.has(players)) pairsFor.set(players, new Set(h2hPairs(players).map((x) => x.slug)));
+  return pairsFor.get(players);
+};
 
 const MIN_SETS_PER_YEAR = 10;
 
@@ -53,6 +62,23 @@ function table(caption, head, rows) {
 }
 
 /** Career totals, per-title table, win rate by year and head-to-head. */
+/** "Head-to-head" link when the rivalry has its own page. */
+function h2hLink(p, opponentName, players) {
+  const o = players?.find?.(opponentName);
+  if (!o || !p?.slug) return null;
+  const path = pairPath(p.slug, o.slug);
+  if (!pairSlugs(players).has(path.split('/')[2])) return null;
+  return h(
+    'a',
+    {
+      class: 'h2h-mini text-link',
+      href: path,
+      'aria-label': `${p.name} vs ${o.name} head-to-head`,
+    },
+    'Head-to-head',
+  );
+}
+
 export function renderPlayerCareer(container, p, { players } = {}) {
   const c = p?.career;
   if (!c || (!c.record && !c.events)) {
@@ -132,7 +158,12 @@ export function renderPlayerCareer(container, p, { players } = {}) {
             h(
               'tr',
               { class: ['result-row', r.wins > r.losses && 'is-title'] },
-              h('td', { 'data-label': 'Opponent' }, h('span', {}, playerName(r.opponent, players))),
+              h(
+                'td',
+                { 'data-label': 'Opponent' },
+                h('span', {}, playerName(r.opponent, players)),
+                h2hLink(p, r.opponent, players),
+              ),
               h('td', { 'data-label': 'Sets', class: 'h2h-score' }, `${r.wins}–${r.losses}`),
             ),
           ),

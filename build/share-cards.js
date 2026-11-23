@@ -120,6 +120,16 @@ export function cardFor(page, { games = [], showdowns = [] } = {}) {
         subtitle: `By ${page.post.author} · ${formatDate(page.post.publishedAt, 'UTC')}`,
         game: page.post.game,
       };
+    case 'h2h': {
+      const { a, b, aWins, bWins, sets } = page.pair;
+      const shared = (a.games ?? []).filter((id) => (b.games ?? []).includes(id));
+      return {
+        eyebrow: ['Head-to-head', ...shared.map(shortOf).filter(Boolean)].join(' · '),
+        title: `${a.name} vs ${b.name}`,
+        subtitle: `${aWins}–${bWins} in ${sets} sets on start.gg`,
+        game: shared[0] ?? a.games?.[0] ?? null,
+      };
+    }
     case 'event': {
       const s = eventSchedule(page.event, showdowns);
       return {
