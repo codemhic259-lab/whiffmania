@@ -337,7 +337,7 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     inLanguage: 'en',
     isPartOf: { '@id': website['@id'] },
     publisher: { '@id': org['@id'] },
-    dateModified: page.post?.updatedAt ?? data.meta.updatedAt,
+    dateModified: page.lastmod ?? page.post?.updatedAt ?? data.meta.updatedAt,
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: `${base}${
@@ -351,7 +351,18 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
       }`,
     },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
-    about: page.kind === 'game' ? videoGame(page.game) : undefined,
+    about:
+      page.kind === 'game'
+        ? videoGame(page.game)
+        : page.kind === 'h2h'
+          ? // The two players, pointing at the Person entities on their profile pages.
+            [page.pair.a, page.pair.b].map((p) => ({
+              '@type': 'Person',
+              '@id': `${base}/players/${p.slug}/#person`,
+              name: p.name,
+              url: `${base}/players/${p.slug}/`,
+            }))
+          : undefined,
     mainEntity: page.id === 'about' ? { '@id': org['@id'] } : mainEntityFor(page, data, base),
   });
   graph.push(webPage);

@@ -41,7 +41,7 @@ const STATIC_PAGES = [
     file: 'news/index.html',
     path: '/news/',
     nav: 'News',
-    title: `Fighting Game News — Tekken, SF6, Fatal Fury & Guilty Gear | ${SITE_NAME}`,
+    title: `Fighting Game News: Tekken 8, SF6, Fatal Fury & GGST | ${SITE_NAME}`,
     description:
       'The latest fighting game news: tournament results, patches, DLC characters and community stories for Tekken 8, SF6, Fatal Fury and GGST, each linked to its source.',
     heading: 'Latest fighting game news',
@@ -52,7 +52,7 @@ const STATIC_PAGES = [
     file: 'rankings/index.html',
     path: '/rankings/',
     nav: 'Rankings',
-    title: `Fighting Game Rankings — TEKKEN World Tour & Capcom Pro Tour | ${SITE_NAME}`,
+    title: `Fighting Game Rankings: TWT & Capcom Pro Tour | ${SITE_NAME}`,
     description:
       'Points races for the TEKKEN World Tour 2026 and Capcom Pro Tour 2026: player points, teams and world finals qualification cutoffs, from official sources.',
     heading: 'Points races & rankings',
@@ -63,7 +63,7 @@ const STATIC_PAGES = [
     file: 'events/index.html',
     path: '/events/',
     nav: 'Events',
-    title: `Upcoming Fighting Game Tournaments & World Finals Schedule | ${SITE_NAME}`,
+    title: `Fighting Game Tournaments & World Finals Schedule | ${SITE_NAME}`,
     description:
       'Upcoming fighting game tournaments and world finals: TWT Global Finals, Capcom Cup 13, SNK World Championship and more, with dates, formats and countdowns.',
     heading: 'Upcoming fighting game events',
@@ -74,7 +74,7 @@ const STATIC_PAGES = [
     file: 'results/index.html',
     path: '/results/',
     nav: 'Results',
-    title: `Fighting Game Tournament Results — Recent Matches & Scores | ${SITE_NAME}`,
+    title: `Fighting Game Tournament Results & Scores | ${SITE_NAME}`,
     description:
       'Recent fighting game tournament results: grand finals and top 8 sets from Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear events, with sources.',
     heading: 'Recent results',
@@ -117,7 +117,7 @@ const STATIC_PAGES = [
     file: 'players/index.html',
     path: '/players/',
     nav: 'Players',
-    title: `Fighting Game Players — Tekken, SF6, Fatal Fury & GGST Pros | ${SITE_NAME}`,
+    title: `Pro Players: Tekken 8, SF6, Fatal Fury & GGST | ${SITE_NAME}`,
     description:
       'Profiles of top fighting game players: points-race standings, titles, top-8 finishes, results and quotes across Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear.',
     heading: 'Players',
@@ -140,7 +140,7 @@ const STATIC_PAGES = [
     file: 'blog/index.html',
     path: '/blog/',
     nav: 'Blog',
-    title: `Fighting Game Esports Blog — Previews, Analysis & Explainers | ${SITE_NAME}`,
+    title: `Fighting Game Esports Blog: Previews & Analysis | ${SITE_NAME}`,
     description:
       'Tournament previews, road-to-finals explainers and analysis for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-, written from sourced facts.',
     heading: 'Blog',
@@ -208,6 +208,27 @@ const STATIC_PAGES = [
 
 const clip = (s, max) => (s.length <= max ? s : `${s.slice(0, max - 1).trimEnd()}…`);
 
+/**
+ * Search results show about 60–65 characters of a title. Use the first candidate that
+ * fits with " | Whiffmania", then the first that fits on its own, then shorten the last.
+ */
+export const TITLE_MAX = 65;
+/** Shorten at a word boundary: "… $1.5 million in…" rather than "… in Stoc…". */
+const clipWords = (s, max) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[s,:;–—-]+$/, '')}…`;
+};
+export function seoTitle(...candidates) {
+  const branded = candidates.map((c) => `${c} | ${SITE_NAME}`).find((t) => t.length <= TITLE_MAX);
+  return (
+    branded ??
+    candidates.find((c) => c.length <= TITLE_MAX) ??
+    clipWords(candidates.at(-1), TITLE_MAX)
+  );
+}
+
 /** One hub page per game: /games/<id>/ */
 export const gamePage = (g) => ({
   id: `game-${g.id}`,
@@ -215,7 +236,11 @@ export const gamePage = (g) => ({
   game: g,
   file: `games/${g.id}/index.html`,
   path: `/games/${g.id}/`,
-  title: clip(`${g.name} Esports — News, ${g.circuit}, Results | ${SITE_NAME}`, 80),
+  title: seoTitle(
+    `${g.name} Esports: News, ${g.circuit} & Results`,
+    `${g.name} Esports: News, Rankings & Results`,
+    `${g.name} Esports: News & Results`,
+  ),
   description: clip(
     `${g.name} esports hub: ${g.description} Updated daily, every fact sourced.`,
     170,
@@ -236,7 +261,7 @@ export const playerPage = (p, games) => {
   const shortNames = p.games.map((id) => games.find((g) => g.id === id)?.short).filter(Boolean);
   const best = p.rankings[0];
   const fact = best
-    ? `#${best.rank} in the ${best.title} with ${best.points} points.`
+    ? `#${best.rank} in the ${best.title} with ${Number(best.points).toLocaleString('en-US')} points.`
     : p.titles.length
       ? `Champion of ${p.titles.map((t) => t.event).join(', ')}.`
       : p.placements[0]
@@ -251,14 +276,20 @@ export const playerPage = (p, games) => {
     path: `/players/${p.slug}/`,
     parent: { name: 'Players', path: '/players/' },
     // Full game names read better in search results; short codes if the title gets long.
-    title: clip(
-      [gameNames, shortNames]
-        .map((names) => `${p.name} — ${names.join(' & ')} Player Profile & Results | ${SITE_NAME}`)
-        .reduce((best, t) => (best.length <= 80 ? best : t)),
-      80,
+    title: seoTitle(
+      `${p.name}: ${gameNames.join(' & ')} Player Profile & Results`,
+      `${p.name}: ${shortNames.join(' & ')} Player Profile & Results`,
+      `${p.name}: ${shortNames.join(' & ')} Player Profile`,
+      `${p.name} Player Profile`,
     ),
     description: clip(
-      `${p.name}${p.team ? ` (${p.team})` : ''}, ${gameNames.join(' and ')} player. ${fact} Results, rankings and quotes, every fact sourced.`,
+      [
+        `${p.name}${p.team ? ` (${p.team})` : ''}, ${gameNames.join(' and ')} player.`,
+        fact,
+        'Results, rankings and quotes, every fact sourced.',
+      ]
+        .filter(Boolean)
+        .join(' '),
       170,
     ),
     heading: p.name,
@@ -275,7 +306,7 @@ export const postPage = (post) => ({
   file: `blog/${post.slug}/index.html`,
   path: `/blog/${post.slug}/`,
   parent: { name: 'Blog', path: '/blog/' },
-  title: clip(`${post.title} | ${SITE_NAME}`, 80),
+  title: seoTitle(post.title),
   description: clip(post.description, 170),
   heading: post.title,
   type: 'WebPage',
@@ -291,7 +322,12 @@ export const eventPage = (event) => ({
   file: `events/${event.slug}/index.html`,
   path: `/events/${event.slug}/`,
   parent: { name: 'Events', path: '/events/' },
-  title: clip(`${event.title}: Dates, Format & How to Watch | ${SITE_NAME}`, 80),
+  title: seoTitle(
+    `${event.title}: Dates, Format & How to Watch`,
+    `${event.title}: Dates & How to Watch`,
+    `${event.title}: Dates & Guide`,
+    event.title,
+  ),
   description: clip(event.description, 170),
   heading: event.title,
   type: 'WebPage',
@@ -307,8 +343,15 @@ export const h2hPage = (pair) => ({
   file: `head-to-head/${pair.slug}/index.html`,
   path: `/head-to-head/${pair.slug}/`,
   parent: { name: 'Players', path: '/players/' },
-  title: clip(`${pair.a.name} vs ${pair.b.name}: Head-to-Head Record & Stats | ${SITE_NAME}`, 80),
-  description: clip(h2hSummary(pair, GAMES), 170),
+  title: seoTitle(
+    `${pair.a.name} vs ${pair.b.name}: Head-to-Head Record & Stats`,
+    `${pair.a.name} vs ${pair.b.name}: Head-to-Head Record`,
+    `${pair.a.name} vs ${pair.b.name} Head-to-Head`,
+  ),
+  description: clip(
+    `${h2hSummary(pair, GAMES)} Compare their career records, event wins and top-8 finishes.`,
+    170,
+  ),
   heading: `${pair.a.name} vs ${pair.b.name}`,
   type: 'WebPage',
   lastmod: [pair.a.career?.updatedAt, pair.b.career?.updatedAt].filter(Boolean).sort().at(-1),

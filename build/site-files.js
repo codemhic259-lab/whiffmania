@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBuildData } from './data.js';
-import { indexablePages, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { H2H_PAIRS, indexablePages, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import { leadText } from '../src/lib/h2h.js';
 import { faqFor, summaryFor } from '../src/lib/content.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 
@@ -151,7 +152,12 @@ export function buildRobots(siteUrl) {
 /** llms.txt (https://llmstxt.org): what the site is, its pages, and today's key facts. */
 export function buildLlmsTxt(siteUrl, data) {
   const link = (p) => `${siteUrl}${p.path}`;
-  const pages = indexablePages().filter((p) => p.id !== 'home');
+  // Players, rivalries and posts have their own sections below; keep "Pages" to the
+  // site's sections, game hubs and event guides.
+  const pages = indexablePages().filter(
+    (p) => p.id !== 'home' && !['player', 'h2h', 'post'].includes(p.kind),
+  );
+  const pts = (n) => Number(n).toLocaleString('en-US');
   const gameName = (item) =>
     data.games.find((g) => g.id === [].concat(item.game ?? [])[0])?.name ?? 'Multiple games';
   const leaderboards = data.games
@@ -164,7 +170,7 @@ Source: ${r.source?.url ?? 'n/a'} · as of ${r.asOf}
 
 ${r.standings
   .slice(0, 10)
-  .map((s) => `${s.rank}. ${s.player}${s.team ? ` (${s.team})` : ''}: ${s.points} points`)
+  .map((s) => `${s.rank}. ${s.player}${s.team ? ` (${s.team})` : ''}: ${pts(s.points)} points`)
   .join('\n')}`;
     })
     .join('\n\n');
@@ -202,11 +208,26 @@ ${notablePlayers(buildPlayerIndex(data))
   .map((p) => {
     const r = p.rankings[0];
     const fact = r
-      ? `#${r.rank} ${r.title} (${r.points} pts)`
+      ? `#${r.rank} ${r.title} (${pts(r.points)} pts)`
       : `${p.titles.length} titles, ${p.placements.length} top-8s`;
     return `- [${p.name}](${siteUrl}/players/${p.slug}/)${p.team ? ` (${p.team})` : ''}: ${fact}`;
   })
   .join('\n')}
+
+All ${notablePlayers(buildPlayerIndex(data)).length} player profiles: ${siteUrl}/players/
+
+## Head-to-head records (most played)
+
+Set scores between profiled players across all their start.gg tournaments.
+
+${H2H_PAIRS.slice(0, 20)
+  .map(
+    (x) =>
+      `- [${x.a.name} vs ${x.b.name}](${siteUrl}/head-to-head/${x.slug}/): ${leadText(x)} (${x.sets} sets)`,
+  )
+  .join('\n')}
+
+All ${H2H_PAIRS.length} head-to-head pages are linked from ${siteUrl}/players/
 
 ## Blog
 
