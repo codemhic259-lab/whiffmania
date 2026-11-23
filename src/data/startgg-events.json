@@ -120,5 +120,12 @@
     "game": "fatal-fury-city-of-the-wolves",
     "slug": "tournament/snk-world-championship-2026-2/event/lcq-fatal-fury-city-of-the-wolves",
     "tier": "LCQ"
+  },
+  {
+    "id": "b-awt-2026-lcq",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/arc-world-tour-finals-2026-2027/event/lcq-guilty-gear-strive",
+    "tier": "LCQ",
+    "name": "Arc World Tour 2026–2027 Finals"
   }
 ]

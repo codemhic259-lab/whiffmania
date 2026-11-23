@@ -91,7 +91,11 @@ describe('answer-first content', () => {
       label: '10–13 March 2027',
       city: 'Tokyo',
     });
-    expect(finalsWindow(data.showdowns, 'guilty-gear-strive')).toBeNull();
+    expect(finalsWindow(data.showdowns, 'guilty-gear-strive')).toMatchObject({
+      label: '5–7 March 2027',
+      city: 'New York City',
+      venue: 'Terminal 5',
+    });
   });
 
   it('states every circuit leader in the rankings summary', () => {
@@ -215,17 +219,17 @@ describe('prerendering', () => {
 
 describe('game hubs', () => {
   it("prerender only that game's content and hide empty sections", async () => {
-    const page = pageById('game-guilty-gear-strive');
+    const page = pageById('game-fatal-fury-city-of-the-wolves');
     const html = transformPage(readFileSync(page.file, 'utf8'), page, SITE);
     const out = await prerenderPage(html, page, SITE, data);
-    expect(out).toContain('Guilty Gear -Strive- esports</h1>');
-    // GGST has no points race, so that section is hidden.
+    expect(out).toContain('Fatal Fury: City of the Wolves esports</h1>');
+    // Fatal Fury has no points race, so that section is hidden.
     expect(out).toMatch(
       /<section[^>]*hidden[^>]*aria-labelledby="standings-title"|<section[^>]*aria-labelledby="standings-title"[^>]*hidden/,
     );
     // No other game's cards leak in.
     expect(out).not.toMatch(/data-game="tekken-8"/);
     expect(out).toContain('games-nav');
-    expect(out).toMatch(/href="\/games\/guilty-gear-strive\/"[^>]*aria-current="page"/);
+    expect(out).toMatch(/href="\/games\/fatal-fury-city-of-the-wolves\/"[^>]*aria-current="page"/);
   });
 });

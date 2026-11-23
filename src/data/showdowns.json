@@ -175,5 +175,36 @@
     "detail": "Open · 2 advance to the finals",
     "url": "https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves",
     "guide": "/events/snk-world-championship-2026/"
+  },
+  {
+    "id": "s-awt-2026-finals",
+    "game": "guilty-gear-strive",
+    "name": "Arc World Tour 2026–2027 Finals",
+    "tier": "Finals",
+    "city": "New York City",
+    "venue": "Terminal 5",
+    "country": "United States",
+    "startsAt": "2027-03-05T00:00:00-05:00",
+    "endsAt": "2027-03-07T00:00:00-05:00",
+    "timeZone": "America/New_York",
+    "allDay": true,
+    "detail": "Top 10 + Platinum winners · LCQ",
+    "url": "https://www.arcsystemworks.jp/awt2026/",
+    "guide": "/events/arc-world-tour-2026-2027-finals/"
+  },
+  {
+    "id": "s-awt-2026-lcq",
+    "game": "guilty-gear-strive",
+    "name": "AWT 2026–2027 Finals · GGST Last Chance Qualifier",
+    "tier": "Finals",
+    "city": "New York City",
+    "venue": "Terminal 5",
+    "country": "United States",
+    "startsAt": "2027-03-06T00:00:00-05:00",
+    "timeZone": "America/New_York",
+    "allDay": true,
+    "detail": "Open entry on start.gg",
+    "url": "https://www.start.gg/tournament/arc-world-tour-finals-2026-2027/event/lcq-guilty-gear-strive",
+    "guide": "/events/arc-world-tour-2026-2027-finals/"
   }
 ]

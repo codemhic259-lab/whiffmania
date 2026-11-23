@@ -77,7 +77,10 @@ describe('content data', () => {
     for (const rankings of Object.values(rankingFiles)) {
       expect(safeUrl(rankings.source.url), rankings.game).not.toBeNull();
       rankings.standings.forEach((s, i) => {
-        expect(s.rank).toBe(i + 1);
+        // Players on equal points may share a rank when the official table shows a tie.
+        const prev = rankings.standings[i - 1];
+        if (prev && s.rank === prev.rank) expect(s.points, rankings.game).toBe(prev.points);
+        else expect(s.rank, rankings.game).toBe(i + 1);
         if (i > 0) expect(s.points).toBeLessThanOrEqual(rankings.standings[i - 1].points);
       });
     }

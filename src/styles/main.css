@@ -3812,3 +3812,8 @@ main > article ~ section {
 .table-scroll {
   overflow-x: auto;
 }
+
+/* Reserve room for results so the footer doesn't jump when they appear. */
+.search-area {
+  min-height: 75vh;
+}

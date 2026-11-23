@@ -25,6 +25,9 @@ on:
     - cron: '15 7-23 27-29 11 *'
     # TEKKEN World Tour 2026 Global Finals, Singapore, 14–17 Jan (00:15–16:15 UTC)
     - cron: '15 0-16 14-17 1 *'
+    # Arc World Tour 2026–2027 Finals, New York, 5–7 Mar (14:15 UTC to 05:15 UTC next day)
+    - cron: '15 14-23 5-7 3 *'
+    - cron: '15 0-5 6-8 3 *'
     # Capcom Cup 13 and SFL World Championship, Tokyo, 10–14 Mar (00:15–15:15 UTC)
     - cron: '15 0-15 10-14 3 *'
 

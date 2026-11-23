@@ -1,0 +1,115 @@
+{
+  "game": "guilty-gear-strive",
+  "title": "Arc World Tour 2026–2027 ranking",
+  "asOf": "2026-11-13T00:00:00Z",
+  "source": {
+    "name": "Arc System Works: AWT 2026–2027 ranking",
+    "url": "https://www.arcsystemworks.jp/awt2026/ranking/ggst/"
+  },
+  "note": "The Platinum Rank winners and the top 10 excluding Platinum winners qualify for the Arc World Tour 2026–2027 Finals, so the cutoff shown is provisional. Qualifiers run until January 2027.",
+  "cutoffs": [
+    {
+      "rank": 10,
+      "label": "Top 10 · Finals spots (provisional)",
+      "status": "AWT Finals"
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "player": "NitroNY",
+      "team": "Fly",
+      "points": 708
+    },
+    {
+      "rank": 2,
+      "player": "RedDitto",
+      "team": "Ditto",
+      "points": 500
+    },
+    {
+      "rank": 3,
+      "player": "Andross_11",
+      "team": "EDEN",
+      "points": 490
+    },
+    {
+      "rank": 4,
+      "player": "Tyurara",
+      "team": "ZETA",
+      "points": 473
+    },
+    {
+      "rank": 5,
+      "player": "Jiro",
+      "team": "E36",
+      "points": 416
+    },
+    {
+      "rank": 6,
+      "player": "Verix",
+      "team": "BMS",
+      "points": 400
+    },
+    {
+      "rank": 7,
+      "player": "Peluna",
+      "team": "ONi",
+      "points": 363
+    },
+    {
+      "rank": 8,
+      "player": "tatuma",
+      "team": null,
+      "points": 300
+    },
+    {
+      "rank": 9,
+      "player": "RedIAmNot",
+      "team": "ONi",
+      "points": 265
+    },
+    {
+      "rank": 10,
+      "player": "NAGE",
+      "team": "JIG",
+      "points": 258
+    },
+    {
+      "rank": 11,
+      "player": "Daru_I-No",
+      "team": "PAR",
+      "points": 252
+    },
+    {
+      "rank": 12,
+      "player": "Tiger_Pop",
+      "team": "ONi",
+      "points": 221
+    },
+    {
+      "rank": 13,
+      "player": "Resil",
+      "team": "YoKai",
+      "points": 195
+    },
+    {
+      "rank": 14,
+      "player": "Kshuewhatdamoo",
+      "team": "EVX",
+      "points": 156
+    },
+    {
+      "rank": 15,
+      "player": "Jack",
+      "team": "PAR",
+      "points": 150
+    },
+    {
+      "rank": 15,
+      "player": "Setchi",
+      "team": "#FreeEddie",
+      "points": 150
+    }
+  ]
+}
