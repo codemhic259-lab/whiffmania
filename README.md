@@ -294,6 +294,9 @@ Editorial rules:
 
 ## Blog
 
+On days with no news, the daily blog routine writes **one** evergreen explainer from the
+backlog in `content/blog/_EVERGREEN.md` (rules in `content/blog/_GUIDE.md`, "Quiet days").
+
 Posts are Markdown files in `content/blog/<slug>.md` (the file name becomes the URL,
 `/blog/<slug>/`). Each starts with front matter:
 
@@ -414,6 +417,16 @@ two players' records disagree, the larger (more complete) count is used
 (`src/lib/h2h.js`, `build/h2h-html.js`). Player profiles link each rivalry that has a page,
 and `/players/` lists the 24 most-played. Pages appear and update automatically as the
 weekly careers refresh brings in new sets.
+
+## Character stats
+
+Each game hub has a **Most-picked characters** section: every character's share of the
+games played by profiled players, how many of them pick it, and whose main it is (their
+most-picked character). It comes from each player's most recent start.gg sets (up to 12),
+which the build fetches with each set's game, so a character in two games (Terry, Mai)
+is counted per game (`src/lib/characters.js`, `renderCharacterStats`). The section hides
+itself when fewer than 4 profiled players have picks for that game. It is rendered at
+build time only, so game hub visitors never download the full start.gg data.
 
 ## Team leagues
 

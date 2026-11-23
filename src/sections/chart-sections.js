@@ -1,4 +1,6 @@
-import { mount } from '../lib/dom.js';
+import { h, mount } from '../lib/dom.js';
+import { formatNumber } from '../lib/format.js';
+import { characterStats, formatShare, MIN_PLAYERS } from '../lib/characters.js';
 import { barChart, resultsTimeline } from './charts.js';
 import { playerName } from './player-link.js';
 
@@ -79,4 +81,70 @@ export function renderPlayerTimeline(container, player) {
     player && resultsTimeline(player.placements, { title: `${player.name}'s results over time` });
   if (chart) mount(container, chart);
   else mount(container);
+}
+
+/**
+ * Most-picked characters in one game, from the start.gg picks of profiled players: a bar
+ * chart of each character's share of games, and who mains the top ones. Hidden when the
+ * sample is too small to say anything.
+ */
+export function renderCharacterStats(container, gameId, { players, limit = 10 } = {}) {
+  const stats = characterStats(players, gameId);
+  if (stats.players < MIN_PLAYERS || stats.rows.length < 3) {
+    mount(container);
+    return;
+  }
+  const top = stats.rows.slice(0, limit);
+  const mainsOf = (r) =>
+    r.mains.length
+      ? r.mains.map((p, i) => [i > 0 && ', ', playerName(p.name, players)])
+      : h('span', { class: 'muted' }, '—');
+  mount(
+    container,
+    barChart({
+      title: `Most-picked characters: share of ${formatNumber(stats.games)} games by ${stats.players} profiled players`,
+      rows: top.map((r) => ({ label: r.name, value: r.share })),
+      format: formatShare,
+    }),
+    h(
+      'div',
+      { class: 'table-scroll' },
+      h(
+        'table',
+        { class: 'results-table character-table is-labelled' },
+        h('caption', { class: 'visually-hidden' }, 'Who plays each character'),
+        h(
+          'thead',
+          {},
+          h(
+            'tr',
+            {},
+            h('th', { scope: 'col' }, 'Character'),
+            h('th', { scope: 'col' }, 'Players'),
+            h('th', { scope: 'col' }, 'Main for'),
+          ),
+        ),
+        h(
+          'tbody',
+          {},
+          top.map((r) =>
+            h(
+              'tr',
+              { class: 'result-row' },
+              h('th', { scope: 'row', 'data-label': 'Character' }, r.name),
+              h('td', { 'data-label': 'Players' }, String(r.players.length)),
+              h('td', { 'data-label': 'Main for' }, mainsOf(r)),
+            ),
+          ),
+        ),
+      ),
+    ),
+    h(
+      'p',
+      { class: 'source-line' },
+      'Source: character picks in each profiled player’s most recent ',
+      h('a', { class: 'text-link', href: 'https://www.start.gg/' }, 'start.gg'),
+      ' sets (up to 12 each). A main is the character a player picked most. Only players with a profile on this site are counted.',
+    ),
+  );
 }

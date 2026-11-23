@@ -79,6 +79,7 @@ query PlayerCharacters($id: ID!, $from: Timestamp!, $perPage: Int!) {
   player(id: $id) {
     sets(page: 1, perPage: $perPage, filters: { updatedAfter: $from }) {
       nodes {
+        event { videogame { id } }
         slots { entrant { id participants { player { id } } } }
         games { selections { entrant { id } character { name } } }
       }

@@ -24,7 +24,12 @@ import {
 import { PLAYER_NEEDS, PROFILE_NEEDS, buildPlayerIndex } from '../lib/players.js';
 import { renderPlayerForm, renderPlayerRecentResults } from './player-startgg.js';
 import { renderPlayerCareer } from './player-career.js';
-import { renderPlayerTimeline, renderPointsChart, renderTop8Chart } from './chart-sections.js';
+import {
+  renderCharacterStats,
+  renderPlayerTimeline,
+  renderPointsChart,
+  renderTop8Chart,
+} from './chart-sections.js';
 import { CONTENT_NEEDS, faqFor, summaryFor } from '../lib/content.js';
 import { emptyState, mount } from '../lib/dom.js';
 import { storyCover } from './covers.js';
@@ -152,6 +157,11 @@ export const SECTIONS = {
   'top8-chart': {
     needs: () => ['brackets'],
     render: (el, d, o) => renderTop8Chart(el, d.brackets, o),
+  },
+  // Character usage from profiled players' start.gg picks (needs the full start.gg data).
+  'character-stats': {
+    needs: () => PROFILE_NEEDS,
+    render: (el, d, o) => renderCharacterStats(el, d.game?.id, o),
   },
   'player-timeline': {
     needs: () => PLAYER_NEEDS,

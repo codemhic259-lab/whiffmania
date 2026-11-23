@@ -162,9 +162,14 @@ export function summarisePlayer({
     }
   }
 
-  // Characters picked, counted per game played.
+  // Characters picked, counted per game played, and per title: Terry and Mai, for example,
+  // are in both Street Fighter 6 and Fatal Fury. Sets from games the site doesn't cover
+  // are skipped; older data without the set's game keeps game: undefined.
   const chars = new Map();
   for (const set of charSets) {
+    const videogame = set?.event?.videogame?.id;
+    const game = videogame === undefined ? undefined : gameByVideogame.get(String(videogame));
+    if (videogame !== undefined && !game) continue;
     const mine = (set?.slots ?? []).find((s) => hasPlayer(s, playerId));
     const entrantId = mine?.entrant?.id;
     if (!entrantId) continue;
@@ -172,7 +177,11 @@ export function summarisePlayer({
       for (const sel of g?.selections ?? []) {
         if (String(sel?.entrant?.id) !== String(entrantId)) continue;
         const name = str(sel?.character?.name);
-        if (name) chars.set(name, (chars.get(name) ?? 0) + 1);
+        if (!name) continue;
+        const key = `${game ?? ''}|${name}`;
+        const row = chars.get(key) ?? { name, games: 0, ...(game ? { game } : {}) };
+        row.games += 1;
+        chars.set(key, row);
       }
     }
   }
@@ -183,8 +192,6 @@ export function summarisePlayer({
     h2h: [...h2h.values()].sort(
       (a, b) => b.wins + b.losses - (a.wins + a.losses) || a.opponent.localeCompare(b.opponent),
     ),
-    characters: [...chars.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .map(([name, games]) => ({ name, games })),
+    characters: [...chars.values()].sort((a, b) => b.games - a.games),
   };
 }

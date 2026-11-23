@@ -1,0 +1,47 @@
+/**
+ * Character usage per game, from the start.gg character picks of profiled players (each
+ * player's most recent sets, fetched at build time by scripts/fetch-startgg.mjs).
+ *
+ * For every character: share of all games played by these players, how many players
+ * picked it, and whose main it is (their most-picked character in that game).
+ */
+
+/** Smallest sample worth showing: fewer players than this says little about a game. */
+export const MIN_PLAYERS = 4;
+
+/**
+ * @param {{ list: Array }} index  player index (buildPlayerIndex)
+ * @param {string} gameId
+ * @returns {{ players: number, games: number, rows: Array<{ name: string, games: number,
+ *   share: number, players: Array, mains: Array }> }}
+ */
+export function characterStats(index, gameId) {
+  const byChar = new Map();
+  let players = 0;
+  let games = 0;
+  for (const p of index?.list ?? []) {
+    if (!p.notable) continue;
+    const picks = (p.startgg?.characters ?? []).filter((c) => c.game === gameId && c.games > 0);
+    if (!picks.length) continue;
+    players += 1;
+    const main = [...picks].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))[0];
+    for (const c of picks) {
+      const row = byChar.get(c.name) ?? { name: c.name, games: 0, players: [], mains: [] };
+      row.games += c.games;
+      row.players.push(p);
+      if (c === main) row.mains.push(p);
+      byChar.set(c.name, row);
+      games += c.games;
+    }
+  }
+  const rows = [...byChar.values()]
+    .map((r) => ({ ...r, share: games ? (100 * r.games) / games : 0 }))
+    .sort(
+      (a, b) =>
+        b.games - a.games || b.players.length - a.players.length || a.name.localeCompare(b.name),
+    );
+  return { players, games, rows };
+}
+
+/** "12.4%" → whole percent, or one decimal under 10%. */
+export const formatShare = (n) => (n >= 10 ? `${Math.round(n)}%` : `${n.toFixed(1)}%`);

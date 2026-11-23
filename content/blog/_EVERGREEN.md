@@ -1,0 +1,52 @@
+# Evergreen explainer backlog
+
+Topics for quiet days, when there is no new, sourced news for any game (see `_GUIDE.md`,
+"Quiet days"). Files starting with `_` are not published.
+
+How to use this list:
+
+- Pick **one** topic per quiet day, for the game with the fewest recent posts.
+- Skip a topic if a post in `content/blog/` already covers it, or if you can't source it
+  from an official page (publisher site, official rules, official tour site). Explainers
+  must stay true for months, so state dates ("as of 23 November 2026") for anything that
+  can change, such as points or rosters.
+- Add new ideas at the end of a section in the same pull request, if you find good ones.
+
+## Tekken 8
+
+- What is the Heat system in Tekken 8, and how do Heat Burst and Heat Smash work?
+- How do Tekken 8 ranked ranks work (rank names, promotion and demotion)?
+- How do TEKKEN World Tour events award points (Master+, Master, Challenger, Dojo)?
+- Which Tekken 8 characters are DLC, and when was each released?
+- Who has won Tekken at Evo? Recent champions, from our brackets and official results.
+
+## Street Fighter 6
+
+- How does Capcom Pro Tour 2026 qualification for Capcom Cup 13 work?
+- What is Street Fighter League, and how do the regions feed the World Championship?
+- What is the Drive system in Street Fighter 6 (Drive Impact, Parry, Rush, Reversal)?
+- Classic, Modern and Dynamic controls in Street Fighter 6: what's the difference, and
+  are Modern controls allowed in tournaments?
+- Which Street Fighter 6 characters are DLC, and in which year pass?
+
+## Fatal Fury: City of the Wolves
+
+- What is the REV system in Fatal Fury: City of the Wolves (REV Arts, REV Blow, REV Guard)?
+- How does SNK World Championship 2026 qualification work?
+- Which characters are in Fatal Fury: City of the Wolves' season passes, and when did
+  each arrive?
+- What are SPG (Selective Potential Gear) and Hyper Defense in City of the Wolves?
+
+## Guilty Gear -Strive-
+
+- How does the Arc World Tour 2026–2027 ranking work, and who qualifies for the finals?
+- What are Wild Assault and Deflect Shield in Guilty Gear -Strive-?
+- Which characters are in Guilty Gear -Strive- Season Pass 5?
+- What is Roman Cancel in Guilty Gear -Strive-, and what do the colours mean?
+
+## All games
+
+- How do fighting game tournament brackets work: double elimination, losers bracket and
+  the grand final reset (source: start.gg's help pages and an official tour ruleset).
+- Which world finals are coming up, and how does each game crown its champion? (Link
+  every event guide on the site.)

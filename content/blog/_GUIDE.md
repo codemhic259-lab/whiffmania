@@ -21,6 +21,21 @@ site; one good post helps it. Never pad, never repeat a post we already have: ch
 `content/blog/` for the same subject first. A follow-up is fine when there is new
 information, and it must say what changed.
 
+### Quiet days: one evergreen explainer
+
+When no game has a genuine news topic, write **one** evergreen explainer instead (one in
+total that day, not one per game), so the site keeps growing. Pick it from
+`content/blog/_EVERGREEN.md`, for the game with the fewest posts in the last 14 days.
+
+- It must answer a question fans search for, and stay true for months. Anything that can
+  change (points, rosters, schedules) gets an "as of" date.
+- Source it from official pages first: the publisher's site, the game's official guide,
+  official tour rules. Fan wikis and outlets can support, not replace, an official source.
+- Never repeat a subject an existing post covers. A news post on the same day always
+  wins: if there is news for any game, skip the explainer.
+- Use the normal structure (section 3). The title is the question or a direct answer to
+  it, such as "Tekken 8 Heat system explained: Heat Burst, Heat Smash and more".
+
 ## 2. Facts
 
 - Every fact comes from a source listed in `sources:` (https only; official sites first,

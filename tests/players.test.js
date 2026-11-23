@@ -179,6 +179,10 @@ describe('player data per page', () => {
     const full = Object.entries(SECTIONS)
       .filter(([, s]) => s.needs('home').includes('playersStartgg'))
       .map(([name]) => name);
-    expect(full.every((name) => name.startsWith('player-'))).toBe(true);
+    // Elsewhere only build-time sections may use it: the browser never re-renders those,
+    // so game hub visitors never download the full file.
+    for (const name of full) {
+      expect(name.startsWith('player-') || !SECTIONS[name].live, name).toBe(true);
+    }
   });
 });
