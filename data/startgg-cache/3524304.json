@@ -4,8 +4,8 @@
   "key": "craime",
   "name": "Craime",
   "complete": true,
-  "cursor": 1795090107,
-  "updatedAt": "2026-11-19T12:08:27.000Z",
+  "cursor": 1795405961,
+  "updatedAt": "2026-11-23T03:52:41.000Z",
   "unmatched": {},
   "sets": [
     ["110144681","SF6",1,"Bekitos",2026],
@@ -1485,7 +1485,14 @@
     ["63301271","SF6",0,"Neokyo",2023],
     ["63113338","SF6",0,"DestroyGodz",2023],
     ["63113331","SF6",1,"Sanatiel",2023],
-    ["63113260","SF6",0,"PlaayLe0",2023]
+    ["63113260","SF6",0,"PlaayLe0",2023],
+    ["110333829","SF6",1,"Blaz",2026],
+    ["110333828","SF6",0,"Blaz",2026],
+    ["110333827","SF6",1,"Blaz",2026],
+    ["110333826","SF6",1,"LordChoripan",2026],
+    ["110329240","SF6",1,"Mate",2026],
+    ["110329236","SF6",1,"Seba12",2026],
+    ["110329228","SF6",1,"Riikardito",2026]
   ],
   "events": [
     ["989023","SF6",1,35,"2023-09-24",1,"Wake up Drive Impact #2","tournament/wake-up-drive-impact-2/event/torneo-de-sf6-crossplay"],
@@ -1659,6 +1666,7 @@
     ["1712840","SF6",3,85,"2026-10-19",1,"Titanomaquia: Torneo semanal octubre 2026","tournament/titanomaquia-torneo-semanal-octubre-2026/event/titanomaquia-semana-iii"],
     ["1700745","SF6",9,62,"2026-09-27",1,"Snow League Vol. 11","tournament/snow-league-vol-11/event/snow-league"],
     ["1602225","SF6",17,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
-    ["1714306","SF6",65,77,"2026-09-30",1,"Mexican Mash Series - #40 - Street Fighter 6","tournament/mexican-mash-series-40-street-fighter-6/event/street-fighter-6-mexican-warrior-1"]
+    ["1714306","SF6",65,77,"2026-09-30",1,"Mexican Mash Series - #40 - Street Fighter 6","tournament/mexican-mash-series-40-street-fighter-6/event/street-fighter-6-mexican-warrior-1"],
+    ["1758766","SF6",1,44,"2026-11-19",1,"2Game Presenta Sushi de Delfín Tournament #34","tournament/2game-presenta-sushi-de-delf-n-tournament-34/event/sushi-de-delfin-tournament-34"]
   ]
 }

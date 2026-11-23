@@ -4,11 +4,11 @@
   "key": "kshuewhatdamoo",
   "name": "Kshuewhatdamoo",
   "complete": true,
-  "cursor": 1795090123,
-  "updatedAt": "2026-11-19T12:08:43.000Z",
+  "cursor": 1795405978,
+  "updatedAt": "2026-11-23T03:52:58.000Z",
   "unmatched": {
-    "Melty Blood Actress Again Current Code": 83,
-    "Marvel Tokon: Fighting Souls": 12,
+    "Melty Blood Actress Again Current Code": 85,
+    "Marvel Tokon: Fighting Souls": 13,
     "Avatar Legends: The Fighting Game": 3,
     "Injustice 2": 3,
     "Duck Game": 3,
@@ -686,7 +686,12 @@
     ["55945776","GGST",0,"Chetoo",2023],
     ["55945757","GGST",1,"OneTrueSnorlax",2023],
     ["55945729","GGST",1,"Meeks",2023],
-    ["55945676","GGST",1,"Destryk",2023]
+    ["55945676","GGST",1,"Destryk",2023],
+    ["110512341","GGST",0,"Jack",2026],
+    ["110512339","GGST",1,"Kriby",2026],
+    ["110502282","GGST",1,"AoiKypher",2026],
+    ["110502220","GGST",0,"*Insert*",2026],
+    ["110502212","GGST",1,"Fauxnix",2026]
   ],
   "events": [
     ["686821","GGST",49,52,"2022-03-01",1,"WOOP STRIVE #30","tournament/woop-strive-30/event/guilty-gear-strive"],
