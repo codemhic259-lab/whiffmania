@@ -127,5 +127,103 @@
     "slug": "tournament/arc-world-tour-finals-2026-2027/event/lcq-guilty-gear-strive",
     "tier": "LCQ",
     "name": "Arc World Tour 2026–2027 Finals"
+  },
+  {
+    "id": "b-evo-japan-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6",
+    "tier": "Evo",
+    "name": "Evo Japan 2026"
+  },
+  {
+    "id": "b-combo-breaker-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/combo-breaker-2026/event/street-fighter-6",
+    "tier": "CPT Premier",
+    "name": "Combo Breaker 2026"
+  },
+  {
+    "id": "b-blink-respawn-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/blink-respawn-2026/event/street-fighter-6-capcom-pro-tour-offline-premier-event",
+    "tier": "CPT Premier",
+    "name": "Blink Respawn 2026"
+  },
+  {
+    "id": "b-frosty-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/frosty-faustings-xviii-2026/event/street-fighter-6",
+    "tier": "Major",
+    "name": "Frosty Faustings XVIII 2026"
+  },
+  {
+    "id": "b-evo-japan-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-guilty-gear-strive",
+    "tier": "Evo",
+    "name": "Evo Japan 2026"
+  },
+  {
+    "id": "b-combo-breaker-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/combo-breaker-2026/event/guilty-gear-strive",
+    "tier": "Major",
+    "name": "Combo Breaker 2026"
+  },
+  {
+    "id": "b-frosty-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/frosty-faustings-xviii-2026/event/guilty-gear-strive-arc-world-tour-qualifier",
+    "tier": "AWT",
+    "name": "Frosty Faustings XVIII 2026"
+  },
+  {
+    "id": "b-awt-2025-finals",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/arc-world-tour-2025-2026-finals/event/awt-finals-guilty-gear-strive-2",
+    "tier": "Finals",
+    "name": "Arc World Tour 2025–2026 Finals"
+  },
+  {
+    "id": "b-evo-japan-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-fatal-fury-city-of-the-wolves",
+    "tier": "Evo",
+    "name": "Evo Japan 2026"
+  },
+  {
+    "id": "b-combo-breaker-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/combo-breaker-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Major",
+    "name": "Combo Breaker 2026"
+  },
+  {
+    "id": "b-frosty-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/frosty-faustings-xviii-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Major",
+    "name": "Frosty Faustings XVIII 2026"
+  },
+  {
+    "id": "b-blink-respawn-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/blink-respawn-2026/event/fatal-fury-city-of-the-wolves-swc-2026-official-tournament",
+    "tier": "SWC Qualifier",
+    "name": "Blink Respawn 2026"
+  },
+  {
+    "id": "b-swc-2026-na-online",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-north-america-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-north-america-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 North America Online Qualifier"
+  },
+  {
+    "id": "b-swc-2026-ea-online",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-east-asia-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-east-asia-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 East Asia Online Qualifier"
   }
 ]
