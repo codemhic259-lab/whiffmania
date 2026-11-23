@@ -4,8 +4,8 @@
   "key": "ty",
   "name": "T Y",
   "complete": true,
-  "cursor": 1795090127,
-  "updatedAt": "2026-11-19T12:08:47.000Z",
+  "cursor": 1795405983,
+  "updatedAt": "2026-11-23T03:53:03.000Z",
   "unmatched": {},
   "sets": [
     ["110195699","GGST",0,"御傍 GOBOU",2026],
@@ -311,7 +311,14 @@
     ["11752200","SFV",0,"YHC-mochi",2018],
     ["11751078","SFV",1,"kamayan",2018],
     ["11751076","SFV",1,"jojo",2018],
-    ["11751073","SFV",1,"ShonenBandcamp",2018]
+    ["11751073","SFV",1,"ShonenBandcamp",2018],
+    ["110405366","GGST",1,"御傍 GOBOU",2026],
+    ["110405365","GGST",1,"MetallicCake",2026],
+    ["110405364","GGST",1,"御傍 GOBOU",2026],
+    ["110404611","GGST",1,"安乐",2026],
+    ["110404609","GGST",1,"Giselle",2026],
+    ["110404605","GGST",1,"羽川喵",2026],
+    ["110404597","GGST",1,"单于笑翠",2026]
   ],
   "events": [
     ["81689","Xrd",9,253,"2018-05-04",0,"KVOxTSB 2018","tournament/kvoxtsb-2018/event/guilty-gear-xrd-rev2-single"],
@@ -369,6 +376,7 @@
     ["1556767","GGST",7,28,"2026-02-19",1,"ONLINE WARRIOR 2026 - GUILTY GEAR -STRIVE-","tournament/online-warrior-2026-guilty-gear-strive/event/guilty-gear-strive"],
     ["1594425","GGST",9,55,"2026-06-06",0,"SOOP Super Tournament 2026","tournament/soop-super-tournament-2026/event/awt2026-guilty-gear-strive"],
     ["1608242","GGST",9,29,"2026-05-28",1,"ONLINE WARRIOR 2026 (#127) - GUILTY GEAR -STRIVE-","tournament/online-warrior-2026-127-guilty-gear-strive/event/guilty-gear-strive"],
-    ["1586230","SF6",1025,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"]
+    ["1586230","SF6",1025,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"],
+    ["1714612","GGST",1,64,"2026-11-21",0,"降龙D3 2026 · 上海丨Dueling Dragons Dojo 2026 Shanghai","tournament/d3-2026-dueling-dragons-dojo-2026-shanghai/event/guilty-gear-strive-awt-gold-3"]
   ]
 }

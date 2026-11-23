@@ -4,8 +4,8 @@
   "key": "kilzyou",
   "name": "Kilzyou",
   "complete": true,
-  "cursor": 1795090105,
-  "updatedAt": "2026-11-19T12:08:25.000Z",
+  "cursor": 1795405959,
+  "updatedAt": "2026-11-23T03:52:39.000Z",
   "unmatched": {},
   "sets": [
     ["108740580","SF6",0,"Xerna",2026],
@@ -825,7 +825,15 @@
     ["14124296","SFV",0,"x3Terror",2018],
     ["14124292","SFV",1,"WolfieKun",2018],
     ["14124168","SFV",0,"Akainu",2018],
-    ["14124157","SFV",1,"hayabuza",2018]
+    ["14124157","SFV",1,"hayabuza",2018],
+    ["110425277","SF6",0,"HeyyPepito",2026],
+    ["110425292","SF6",1,"Valmaster",2026],
+    ["110425276","SF6",0,"HeyyPepito",2026],
+    ["110425275","SF6",1,"Valmaster",2026],
+    ["110416827","SF6",1,"Senor Power",2026],
+    ["110416823","SF6",1,"Ryan Hart",2026],
+    ["110416815","SF6",1,"Verdoyance",2026],
+    ["110416799","SF6",1,"Numéro Quatre",2026]
   ],
   "events": [
     ["120928","SFV",33,149,"2018-09-01",0,"Ultimate Fighting Arena 2018","tournament/ultimate-fighting-arena-2018/event/ufa-2018-street-fighter-v-arcade-edition-capcom-pro-tour"],
@@ -955,6 +963,8 @@
     ["1609152","SF6",65,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"],
     ["1602225","SF6",129,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
     ["1517773","CotW",193,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
-    ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"]
+    ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
+    ["1745831","SF6",2,96,"2026-11-21",0,"BX Dojo #4","tournament/bx-dojo-4/event/street-fighter-6-bx-dojo"],
+    ["1745832","CotW",17,27,"2026-11-21",0,"BX Dojo #4","tournament/bx-dojo-4/event/fatal-fury-city-of-the-wolves-bx-dojo"]
   ]
 }

@@ -4,11 +4,11 @@
   "key": "joecrush",
   "name": "JoeCrush",
   "complete": true,
-  "cursor": 1795090096,
-  "updatedAt": "2026-11-19T12:08:16.000Z",
+  "cursor": 1795405949,
+  "updatedAt": "2026-11-23T03:52:29.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 4,
-    "Tekken 6": 3
+    "Tekken 6": 4
   },
   "sets": [
     ["110289785","T8",1,"jasonleoss",2026],
@@ -4969,7 +4969,11 @@
     ["110304214","T8",0,"N3RO",2026],
     ["110304211","T8",1,"King S3rvbot",2026],
     ["110304171","T8",1,"Zatch",2026],
-    ["110304152","T8",1,"MrRaphTV",2026]
+    ["110304152","T8",1,"MrRaphTV",2026],
+    ["110339063","T8",1,"HorseSquad88",2026],
+    ["110337969","T8",1,"Fghtr_JPN",2026],
+    ["110336905","T8",1,"LTR|fate",2026],
+    ["110335644","T8",1,"Shake",2026]
   ],
   "events": [
     ["361989","T7",1,35,"2019-06-29",0,"River City Rushdown: June 2019","tournament/river-city-rushdown-june-2019/event/tekken-7"],

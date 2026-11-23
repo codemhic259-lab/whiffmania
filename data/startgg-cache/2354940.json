@@ -4,8 +4,8 @@
   "key": "gobou",
   "name": "御傍 GOBOU",
   "complete": true,
-  "cursor": 1795090167,
-  "updatedAt": "2026-11-19T12:09:27.000Z",
+  "cursor": 1795406023,
+  "updatedAt": "2026-11-23T03:53:43.000Z",
   "unmatched": {
     "Granblue Fantasy Versus: Rising": 16
   },
@@ -185,7 +185,16 @@
     ["39608852","GGST",1,"syokusyu",2021],
     ["39608851","GGST",1,"ValeriaRLuxiel",2021],
     ["39608848","GGST",1,"あめや",2021],
-    ["39608842","GGST",1,"みーや",2021]
+    ["39608842","GGST",1,"みーや",2021],
+    ["110405366","GGST",0,"T Y",2026],
+    ["110405381","GGST",1,"MetallicCake",2026],
+    ["110405380","GGST",1,"Daru_I-No",2026],
+    ["110405378","GGST",1,"景明",2026],
+    ["110405364","GGST",0,"T Y",2026],
+    ["110400232","GGST",1,"Daru_I-No",2026],
+    ["110400231","GGST",1,"Shiki",2026],
+    ["110400228","GGST",1,"我不会崩爆",2026],
+    ["110400222","GGST",1,"白芷菌",2026]
   ],
   "events": [
     ["596478","GGST",3,21,"2021-09-02",1,"ICFC GGST ASIA SEASON 1 WEEK 9","tournament/icfc-ggst-asia-season-1-week-9/event/guilty-gear-strive-ps4-ps5"],
@@ -210,6 +219,7 @@
     ["1657242","GGST",7,198,"2026-10-31",0,"王者之战7 | FightClub Championship 7","tournament/7-fightclub-championship-7/event/guilty-gear-strive-awt-platinum"],
     ["1608242","GGST",7,29,"2026-05-28",1,"ONLINE WARRIOR 2026 (#127) - GUILTY GEAR -STRIVE-","tournament/online-warrior-2026-127-guilty-gear-strive/event/guilty-gear-strive"],
     ["1538900","GGST",7,8,"2026-03-22",0,"ARC WORLD TOUR 2025-2026 FINALS","tournament/arc-world-tour-2025-2026-finals/event/awt-finals-guilty-gear-strive-2"],
-    ["1516508","GGST",17,740,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-guilty-gear-strive"]
+    ["1516508","GGST",17,740,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-guilty-gear-strive"],
+    ["1714612","GGST",2,64,"2026-11-21",0,"降龙D3 2026 · 上海丨Dueling Dragons Dojo 2026 Shanghai","tournament/d3-2026-dueling-dragons-dojo-2026-shanghai/event/guilty-gear-strive-awt-gold-3"]
   ]
 }
