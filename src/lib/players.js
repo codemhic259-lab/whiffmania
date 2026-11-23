@@ -118,6 +118,7 @@ export function buildPlayerIndex(data) {
         team: p.team ?? null,
         dateLabel: b.dateLabel,
         sortDate: b.sortDate ?? '',
+        entrants: Number.isInteger(b.entrants) ? b.entrants : null,
         source: b.source,
       });
     }
@@ -213,12 +214,14 @@ export function buildPlayerIndex(data) {
       // Whole start.gg career (present only when the career dataset was loaded).
       career: careers.get(r.key) ?? null,
     };
-    // Notable = enough real content for a useful page (curated details alone are not enough).
+    // Notable = enough real content for a useful page (curated details alone are not enough):
+    // a ranking, a title, a quote, two top-8 finishes, or one top 8 at a major.
     player.notable =
       player.rankings.length > 0 ||
       titles.length > 0 ||
       player.quotes.length > 0 ||
-      player.placements.length >= 2;
+      player.placements.length >= 2 ||
+      player.placements.some((x) => (x.entrants ?? 0) >= MAJOR_ENTRANTS);
     player.score =
       player.rankings.reduce((n, x) => n + 100 - x.rank, 0) +
       titles.length * 40 +
@@ -256,6 +259,9 @@ export function buildPlayerIndex(data) {
       ) ?? null,
   };
 }
+
+/** A top 8 at an event this size or bigger earns a profile on its own. */
+export const MAJOR_ENTRANTS = 256;
 
 /** Datasets the player index is built from. */
 export const PLAYER_NEEDS = [

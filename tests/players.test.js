@@ -48,6 +48,14 @@ describe('player index', () => {
           { place: '2', player: 'Once', team: null },
         ],
       },
+      {
+        id: 'b2',
+        game: 'g',
+        event: 'Major',
+        sortDate: '2026-03-01',
+        entrants: 300,
+        placements: [{ place: '7', player: 'Big', team: null }],
+      },
     ],
     matches: [],
     interviews: [],
@@ -67,6 +75,9 @@ describe('player index', () => {
   it('only marks players with enough content as notable', () => {
     expect(small.find('Atif').notable).toBe(true);
     expect(small.find('Once').notable).toBe(false);
+    // One top 8 at a major (256+ entrants) is enough.
+    expect(small.find('Big').notable).toBe(true);
+    expect(small.find('Big').placements[0].entrants).toBe(300);
   });
 
   it('gives every real notable player a unique slug and a page', () => {
