@@ -43,9 +43,13 @@ const DAY_S = 24 * 60 * 60;
 // re-queried until every window holds fewer.
 const STANDINGS_LIMIT = 20;
 const STANDINGS_SPLIT_AT = STANDINGS_LIMIT;
-const START_SETS_PER_PAGE = 30; // ~18 objects/set; halved automatically if start.gg objects
+// ~50 objects per set with character picks; halved automatically if start.gg objects.
+const START_SETS_PER_PAGE = 16;
 const MAX_MINUTES = Number(process.env.CAREERS_MAX_MINUTES) || 270;
 const CACHE_VERSION = 1;
+// Caches written before set rows carried character picks re-fetch their sets once (not
+// their results), then go back to fetching only what changed.
+const PICKS_VERSION = 1;
 
 const SETS_QUERY = `
 query CareerSets($id: ID!, $page: Int!, $perPage: Int!, $after: Timestamp) {
@@ -60,6 +64,7 @@ query CareerSets($id: ID!, $page: Int!, $perPage: Int!, $after: Timestamp) {
           entrant { id participants { player { id gamerTag } } }
           standing { stats { score { value } } }
         }
+        games { selections { entrant { id } character { name } } }
       }
     }
   }
@@ -193,8 +198,10 @@ async function updatePlayer(token, e, titles) {
   const now = Math.floor(Date.now() / 1000);
   const unmatched = {};
 
-  // Sets: everything on the first run, then only sets updated since the last run.
-  const after = fresh ? null : cache.cursor;
+  // Sets: everything on the first run (or once to add character picks), then only sets
+  // updated since the last run.
+  const refetchSets = fresh || cache.picks !== PICKS_VERSION;
+  const after = refetchSets ? null : cache.cursor;
   const sets = await fetchSets(token, e.playerId, after, titles, unmatched);
 
   // Results: whole history on the first run, then the last 60 days (late-finishing events).
@@ -211,10 +218,11 @@ async function updatePlayer(token, e, titles) {
     key: e.key,
     name: e.name,
     complete: true,
+    picks: PICKS_VERSION,
     cursor: now,
     updatedAt: new Date(now * 1000).toISOString(),
     unmatched: fresh ? unmatched : mergeCounts(cache.unmatched, unmatched),
-    sets: mergeRows(fresh ? [] : cache.sets, sets),
+    sets: mergeRows(refetchSets ? [] : cache.sets, sets),
     events: mergeRows(fresh ? [] : cache.events, events),
   };
   await writeFile(path, serialiseCache(next));

@@ -1,6 +1,7 @@
 /**
- * Character usage per game, from the start.gg character picks of profiled players (each
- * player's most recent sets, fetched at build time by scripts/fetch-startgg.mjs).
+ * Character usage per game, from the start.gg character picks of profiled players: their
+ * whole start.gg career where the careers workflow has fetched it (players.careers.json),
+ * otherwise their most recent sets (fetched at build time by scripts/fetch-startgg.mjs).
  *
  * For every character: share of all games played by these players, how many players
  * picked it, and whose main it is (their most-picked character in that game).
@@ -21,7 +22,10 @@ export function characterStats(index, gameId) {
   let games = 0;
   for (const p of index?.list ?? []) {
     if (!p.notable) continue;
-    const picks = (p.startgg?.characters ?? []).filter((c) => c.game === gameId && c.games > 0);
+    // Whole-career picks (players.careers.json) when we have them, else recent sets.
+    const forGame = (list) => (list ?? []).filter((c) => c.game === gameId && c.games > 0);
+    const career = forGame(p.career?.characters);
+    const picks = career.length ? career : forGame(p.startgg?.characters);
     if (!picks.length) continue;
     players += 1;
     const main = [...picks].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))[0];

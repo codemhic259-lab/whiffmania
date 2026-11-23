@@ -261,3 +261,77 @@ describe('career top-8 finishes (build-time HTML)', () => {
     expect(careerFinishesSection({ career: { startggPlayerId: '../x' } }, games, read)).toBe('');
   });
 });
+
+describe('career character picks', () => {
+  const slot = (entrantId, playerId, tag) => ({
+    entrant: { id: entrantId, participants: [{ player: { id: playerId, gamerTag: tag } }] },
+  });
+  const pick = (entrant, name) => ({ entrant: { id: entrant }, character: { name } });
+
+  it('stores the player’s own picks on the set row, most played first', () => {
+    const { row } = compactSet(
+      {
+        id: 9,
+        winnerId: 'a',
+        event: { startAt: 1_770_000_000, videogame: { displayName: 'Tekken 8' } },
+        slots: [slot('a', 'me', 'Me'), slot('b', 'x', 'Rival')],
+        games: [
+          { selections: [pick('a', 'King'), pick('b', 'Law')] },
+          { selections: [pick('a', 'Bob')] },
+          { selections: [pick('a', 'King')] },
+        ],
+      },
+      'me',
+      titles,
+    );
+    expect(row[5]).toEqual([
+      ['King', 2],
+      ['Bob', 1],
+    ]);
+  });
+
+  it('leaves the picks out when start.gg has none', () => {
+    const { row } = compactSet(
+      {
+        id: 10,
+        winnerId: 'a',
+        event: { startAt: 1_770_000_000, videogame: { displayName: 'Tekken 8' } },
+        slots: [slot('a', 'me', 'Me'), slot('b', 'x', 'Rival')],
+      },
+      'me',
+      titles,
+    );
+    expect(row).toHaveLength(5);
+  });
+
+  it('counts picks per current title only', () => {
+    const summary = summariseCareer(
+      {
+        sets: [
+          ['1', 'T8', 1, 'A', 2026, [['King', 3]]],
+          [
+            '2',
+            'T8',
+            0,
+            'B',
+            2026,
+            [
+              ['King', 1],
+              ['Bob', 2],
+            ],
+          ],
+          ['3', 'T7', 1, 'C', 2019, [['Lucky Chloe', 5]]], // older title: not counted
+          ['4', 'SF6', 1, 'D', 2026, [['Terry', 2]]],
+          ['5', 'T8', 1, 'E', 2026],
+        ],
+        events: [],
+      },
+      titles,
+    );
+    expect(summary.characters).toEqual([
+      { name: 'King', games: 4, game: 'tekken-8' },
+      { name: 'Bob', games: 2, game: 'tekken-8' },
+      { name: 'Terry', games: 2, game: 'street-fighter-6' },
+    ]);
+  });
+});

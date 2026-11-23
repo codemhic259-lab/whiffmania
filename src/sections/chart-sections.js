@@ -142,9 +142,9 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
     h(
       'p',
       { class: 'source-line' },
-      'Source: character picks in each profiled player’s most recent ',
+      'Source: character picks recorded on ',
       h('a', { class: 'text-link', href: 'https://www.start.gg/' }, 'start.gg'),
-      ' sets (up to 12 each). A main is the character a player picked most. Only players with a profile on this site are counted.',
+      ' in profiled players’ sets: their whole start.gg career where we have it, otherwise their most recent sets. Organisers record picks mostly for streamed and top-cut matches. A main is the character a player picked most. Only players with a profile on this site are counted.',
     ),
   );
 }

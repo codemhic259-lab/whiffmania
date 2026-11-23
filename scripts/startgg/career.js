@@ -41,8 +41,23 @@ const scoreOf = (slot) => slot?.standing?.stats?.score?.value;
 const hasPlayer = (slot, playerId) =>
   (slot?.entrant?.participants ?? []).some((p) => String(p?.player?.id) === String(playerId));
 
+/** The player's character picks in a set's games, as [[name, games], …] (most first). */
+function picksOf(node, entrantId) {
+  const counts = new Map();
+  for (const g of node.games ?? []) {
+    for (const sel of g?.selections ?? []) {
+      if (String(sel?.entrant?.id) !== String(entrantId)) continue;
+      const name = str(sel?.character?.name);
+      if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+}
+
 /**
- * One set → [setId, titleShort, won (1|0), opponentTag, year], or why it was skipped.
+ * One set → [setId, titleShort, won (1|0), opponentTag, year, picks?], or why it was
+ * skipped. `picks` ([[character, games], …]) is present only when start.gg recorded the
+ * player's characters (organisers usually enter them for streamed and top-cut sets).
  * @returns {{ row: Array } | { unmatched: string } | null}
  */
 export function compactSet(node, playerId, titles) {
@@ -59,6 +74,7 @@ export function compactSet(node, playerId, titles) {
   const title = titles.match(gameName);
   if (!title) return gameName ? { unmatched: gameName } : null;
   const year = dateOf(node.event?.startAt)?.slice(0, 4) ?? null;
+  const picks = picksOf(node, mine.entrant.id);
   return {
     row: [
       String(node.id),
@@ -66,6 +82,7 @@ export function compactSet(node, playerId, titles) {
       String(node.winnerId) === String(mine.entrant.id) ? 1 : 0,
       str(theirs.entrant.participants[0]?.player?.gamerTag),
       year ? Number(year) : null,
+      ...(picks.length ? [picks] : []),
     ],
   };
 }
@@ -124,10 +141,22 @@ export function summariseCareer(
   };
   const byYear = new Map();
   const h2h = new Map();
+  // Character picks in each game's current title only (Tekken 8, not Tekken 7).
+  const currentShort = new Map();
+  for (const t of titles.order) if (!currentShort.has(t.game)) currentShort.set(t.game, t.short);
+  const gameOfShort = new Map([...currentShort].map(([game, short]) => [short, game]));
+  const chars = new Map();
   let wins = 0;
   let losses = 0;
 
-  for (const [, short, won, opp, year] of sets) {
+  for (const [, short, won, opp, year, picks] of sets) {
+    const game = gameOfShort.get(short);
+    for (const [name, n] of game ? (picks ?? []) : []) {
+      const key = `${game}|${name}`;
+      const row = chars.get(key) ?? { name, games: 0, game };
+      row.games += n;
+      chars.set(key, row);
+    }
     const t = at(short);
     if (won) {
       wins += 1;
@@ -205,6 +234,10 @@ export function summariseCareer(
         (a, b) => b.wins + b.losses - (a.wins + a.losses) || a.opponent.localeCompare(b.opponent),
       )
       .slice(0, 15),
+    // Most-picked characters per current title (top 10 each), for the game hubs.
+    characters: [...chars.values()]
+      .sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))
+      .filter((c, i, all) => all.slice(0, i).filter((x) => x.game === c.game).length < 10),
   };
 }
 

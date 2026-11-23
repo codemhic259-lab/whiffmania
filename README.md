@@ -422,9 +422,11 @@ weekly careers refresh brings in new sets.
 
 Each game hub has a **Most-picked characters** section: every character's share of the
 games played by profiled players, how many of them pick it, and whose main it is (their
-most-picked character). It comes from each player's most recent start.gg sets (up to 12),
-which the build fetches with each set's game, so a character in two games (Terry, Mai)
-is counted per game (`src/lib/characters.js`, `renderCharacterStats`). The section hides
+most-picked character). It uses each player's whole start.gg career where the careers
+workflow has fetched it (character picks are stored on each set row in
+`data/startgg-cache/`), otherwise their most recent start.gg sets (up to 12, fetched by
+the build). Picks are counted per game's current title, so a character in two games
+(Terry, Mai) is counted per game (`src/lib/characters.js`, `renderCharacterStats`). The section hides
 itself when fewer than 4 profiled players have picks for that game. It is rendered at
 build time only, so game hub visitors never download the full start.gg data.
 

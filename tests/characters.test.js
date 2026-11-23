@@ -96,3 +96,18 @@ describe('start.gg character picks per game', () => {
     ]);
   });
 });
+
+describe('career picks take priority', () => {
+  it('uses whole-career picks when a player has them for that game', () => {
+    const p = {
+      slug: 'z',
+      name: 'Z',
+      notable: true,
+      career: { characters: [t8('Nina', 40)] },
+      startgg: { characters: [t8('King', 2)] },
+    };
+    const stats = characterStats({ list: [p] }, 'tekken-8');
+    expect(stats.rows.map((r) => r.name)).toEqual(['Nina']);
+    expect(stats.games).toBe(40);
+  });
+});
