@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "playerId": "5127057",
+  "key": "taketakepiano",
+  "name": "taketake-piano",
+  "complete": true,
+  "picks": 1,
+  "cursor": 1795465199,
+  "updatedAt": "2026-11-23T20:19:59.000Z",
+  "unmatched": {},
+  "sets": [
+    ["102466043","SF6",0,"Shuto",2026],
+    ["102398941","SF6",1,"ランガサミ/rangasamy",2026],
+    ["102398881","SF6",0,"Higuchi",2026],
+    ["102395231","SF6",1,"NL",2026],
+    ["102395229","SF6",1,"へかとん",2026],
+    ["102392045","SF6",1,"Big Bird",2026],
+    ["102392043","SF6",1,"KEY",2026],
+    ["102383702","SF6",1,"theforce90",2026],
+    ["102383700","SF6",1,"あんのです",2026],
+    ["102317241","SF6",1,"あさはる",2026],
+    ["102317239","SF6",1,"めっちゃでかいえび",2026],
+    ["102317235","SF6",1,"たかしまん",2026]
+  ],
+  "events": [
+    ["1516510","SF6",7,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"]
+  ]
+}
