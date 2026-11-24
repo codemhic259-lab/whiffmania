@@ -66,6 +66,13 @@ license requires) or written permission from the photographer/player. Save the f
 only; delete the original afterwards). The tests reject photos without a credit, license and source,
 and the page always shows the credit. Without a photo, profiles show an initials badge.
 
+To find candidates, run **Actions → Player photo finder → Run workflow**
+(`scripts/find-player-photos.mjs`). It lists freely licensed Wikimedia Commons photos
+(public domain, CC0, CC BY, CC BY-SA) whose name, category or description names a
+profiled player, with author and licence, as a downloadable artifact with previews.
+Nothing is added automatically: check each photo really shows that player (the same
+handle can belong to someone else entirely) before adding it.
+
 ## Stack
 
 - Plain HTML + modern CSS + vanilla ES modules (no runtime framework)

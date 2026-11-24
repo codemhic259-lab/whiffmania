@@ -96,7 +96,17 @@
   {
     "name": "NOBI",
     "country": "JP",
-    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
+    "countrySource": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8",
+    "photo": {
+      "src": "/players/photos/nobi.webp",
+      "alt": "NOBI on stage at the World Cyber Games 2011 grand finals",
+      "width": 320,
+      "height": 320,
+      "credit": "xReDeYe (cropped)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nobi_at_WCG_2011.jpg"
+    }
   },
   {
     "name": "Ninjakilla_212",
@@ -244,6 +254,45 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:NYChrisG_at_EVO_2012_(cropped).jpg"
+    }
+  },
+  {
+    "name": "GO1",
+    "photo": {
+      "src": "/players/photos/go1.webp",
+      "alt": "GO1 in glasses, watching a match at Evo 2016",
+      "width": 320,
+      "height": 320,
+      "credit": "Nelo Hotsuma (cropped)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snake_Eyez_and_Goichi_at_Evo_2016.jpg"
+    }
+  },
+  {
+    "name": "Fuudo",
+    "photo": {
+      "src": "/players/photos/fuudo.webp",
+      "alt": "Fuudo in glasses and a headset, playing at Capcom Cup 2015",
+      "width": 320,
+      "height": 320,
+      "credit": "Vincent Samaco (cropped)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuudo_at_Capcom_Cup_2015_(cropped).jpg"
+    }
+  },
+  {
+    "name": "Oil King",
+    "photo": {
+      "src": "/players/photos/oil-king.webp",
+      "alt": "Oil King in a cap and glasses, holding a microphone on stage in 2024",
+      "width": 320,
+      "height": 320,
+      "credit": "Solomon203 (cropped)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oil_King_and_ET_standing_on_the_stage_20240729a.jpg"
     }
   }
 ]
