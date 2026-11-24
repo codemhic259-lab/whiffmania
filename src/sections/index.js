@@ -160,7 +160,8 @@ export const SECTIONS = {
   },
   // Character usage from profiled players' start.gg picks (needs the full start.gg data).
   'character-stats': {
-    needs: () => PROFILE_NEEDS,
+    // Whole-career picks come from the careers dataset; recent picks from start.gg data.
+    needs: () => [...PROFILE_NEEDS, 'playersCareers'],
     render: (el, d, o) => renderCharacterStats(el, d.game?.id, o),
   },
   'player-timeline': {

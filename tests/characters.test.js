@@ -111,3 +111,11 @@ describe('career picks take priority', () => {
     expect(stats.games).toBe(40);
   });
 });
+
+describe('character stats section', () => {
+  it('loads the careers dataset, so whole-career picks are used', async () => {
+    const { SECTIONS } = await import('../src/sections/index.js');
+    expect(SECTIONS['character-stats'].needs('game')).toContain('playersCareers');
+    expect(SECTIONS['character-stats'].live).toBeFalsy();
+  });
+});
