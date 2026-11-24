@@ -299,3 +299,38 @@ describe('matchProfiled', () => {
     expect(matchProfiled([e('Somebody', 'tekken-8', 1)], index)).toEqual([]);
   });
 });
+
+describe('countryCode flags', () => {
+  it('maps United Kingdom to GB, not the reserved UK code', () => {
+    expect(countryCode('United Kingdom')).toBe('GB');
+    expect(countryCode('UK')).toBe('GB');
+    expect(countryCode('Germany')).toBe('DE');
+    expect(countryCode('Russia')).toBe('RU');
+  });
+
+  it('gives every country name a code that has a flag file', async () => {
+    const { existsSync } = await import('node:fs');
+    const names = new Intl.DisplayNames(['en'], { type: 'region' });
+    const missing = [];
+    for (let i = 65; i < 91; i++) {
+      for (let j = 65; j < 91; j++) {
+        const code = String.fromCharCode(i, j);
+        let label;
+        try {
+          label = names.of(code);
+        } catch {
+          continue;
+        }
+        if (!label || label === code) continue;
+        const mapped = countryCode(label);
+        if (
+          mapped &&
+          !existsSync(`node_modules/flag-icons/flags/4x3/${mapped.toLowerCase()}.svg`)
+        ) {
+          missing.push(`${label} → ${mapped}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});

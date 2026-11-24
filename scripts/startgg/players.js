@@ -8,6 +8,13 @@ import { splitTag } from './transform.js';
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
+// Region codes Intl knows that are not current ISO 3166-1 country codes.
+const NOT_ISO = new Set(
+  'AC AN BU CP CQ CS DD DG DY EA EU EZ FX HV IC NH QO RH SU TA TP UK UN VD XA XB YD YU ZR ZZ'.split(
+    ' ',
+  ),
+);
+
 let nameToCode;
 /** "Pakistan" → "PK" (start.gg stores country names; flags use ISO codes). */
 export function countryCode(name) {
@@ -26,6 +33,9 @@ export function countryCode(name) {
         } catch {
           continue;
         }
+        // Skip reserved and withdrawn codes (UK, DD, CS, …): they share a name with the
+        // real ISO code (United Kingdom = GB) and have no flag file.
+        if (NOT_ISO.has(code)) continue;
         if (label && label !== code) nameToCode.set(label.toLowerCase(), code);
       }
     }
