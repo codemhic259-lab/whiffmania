@@ -1,0 +1,28 @@
+name: Player photo finder
+
+# On demand: lists freely licensed Wikimedia Commons photos that name a profiled player,
+# with licence and author, as a downloadable artifact for review. It changes nothing on
+# the site; photos are added by hand after checking (see scripts/find-player-photos.mjs).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/find-player-photos.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photo-candidates
+          path: photo-candidates/
+          retention-days: 7
