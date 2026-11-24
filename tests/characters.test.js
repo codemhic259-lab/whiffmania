@@ -48,7 +48,10 @@ describe('character stats', () => {
     expect(MIN_PLAYERS).toBe(4);
     const el = document.createElement('div');
     renderCharacterStats(el, 'tekken-8', { players: INDEX });
-    expect(el.querySelectorAll('.bar-row')).toHaveLength(3);
+    // Two charts: share of games and share of players.
+    expect(el.querySelectorAll('.bar-chart, .chart')).not.toHaveLength(0);
+    expect(el.querySelectorAll('.bar-row')).toHaveLength(6);
+    expect(el.textContent).toContain('Share of players who play it');
     expect(el.querySelectorAll('.character-table tbody tr')).toHaveLength(3);
     expect(el.textContent).toContain('26 games by 4 profiled players');
     const empty = document.createElement('div');
@@ -117,5 +120,26 @@ describe('character stats section', () => {
     const { SECTIONS } = await import('../src/sections/index.js');
     expect(SECTIONS['character-stats'].needs('game')).toContain('playersCareers');
     expect(SECTIONS['character-stats'].live).toBeFalsy();
+  });
+});
+
+describe('share of players', () => {
+  it('counts each player once, only for characters they play regularly', () => {
+    const idx = {
+      list: [
+        // King is the main; Bob is 5% of games (a one-off pick): not counted.
+        player('p1', [t8('King', 19), t8('Bob', 1)]),
+        player('p2', [t8('Bob', 5), t8('King', 5)]),
+        player('p3', [t8('Law', 9), t8('King', 1)]), // King 10%: counts
+        player('p4', [t8('Law', 3)]),
+      ],
+    };
+    const { rows, players } = characterStats(idx, 'tekken-8');
+    const by = Object.fromEntries(rows.map((r) => [r.name, r]));
+    expect(players).toBe(4);
+    expect(by.King.players.map((p) => p.slug)).toEqual(['p1', 'p2', 'p3']);
+    expect(by.King.playerShare).toBe(75);
+    expect(by.Bob.players.map((p) => p.slug)).toEqual(['p2']);
+    expect(by.Law.playerShare).toBe(50);
   });
 });

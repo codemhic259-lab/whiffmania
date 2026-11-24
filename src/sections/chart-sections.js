@@ -84,9 +84,10 @@ export function renderPlayerTimeline(container, player) {
 }
 
 /**
- * Most-picked characters in one game, from the start.gg picks of profiled players: a bar
- * chart of each character's share of games, and who mains the top ones. Hidden when the
- * sample is too small to say anything.
+ * Most-picked characters in one game, from the start.gg picks of profiled players, two
+ * ways: share of games played (heavy players count more) and share of players who play
+ * the character regularly (each player counts once). The table lists both, and whose
+ * main it is. Hidden when the sample is too small to say anything.
  */
 export function renderCharacterStats(container, gameId, { players, limit = 10 } = {}) {
   const stats = characterStats(players, gameId);
@@ -94,18 +95,41 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
     mount(container);
     return;
   }
-  const top = stats.rows.slice(0, limit);
+  const byGames = stats.rows.slice(0, limit);
+  const byPlayers = [...stats.rows]
+    .sort(
+      (a, b) =>
+        b.players.length - a.players.length || b.games - a.games || a.name.localeCompare(b.name),
+    )
+    .slice(0, limit);
+  // Table: the top characters by either measure, most-played first.
+  const top = [...new Set([...byGames, ...byPlayers])].sort((a, b) => b.games - a.games);
   const mainsOf = (r) =>
     r.mains.length
       ? r.mains.map((p, i) => [i > 0 && ', ', playerName(p.name, players)])
       : h('span', { class: 'muted' }, '—');
   mount(
     container,
-    barChart({
-      title: `Most-picked characters: share of ${formatNumber(stats.games)} games by ${stats.players} profiled players`,
-      rows: top.map((r) => ({ label: r.name, value: r.share })),
-      format: formatShare,
-    }),
+    h(
+      'p',
+      { class: 'character-summary muted' },
+      `${formatNumber(stats.games)} games by ${stats.players} profiled players. `,
+      'Share of games shows what gets played most; share of players shows how widespread a character is, with each player counted once.',
+    ),
+    h(
+      'div',
+      { class: 'character-charts' },
+      barChart({
+        title: 'Share of games played',
+        rows: byGames.map((r) => ({ label: r.name, value: r.share })),
+        format: formatShare,
+      }),
+      barChart({
+        title: 'Share of players who play it',
+        rows: byPlayers.map((r) => ({ label: r.name, value: r.playerShare })),
+        format: formatShare,
+      }),
+    ),
     h(
       'div',
       { class: 'table-scroll' },
@@ -120,6 +144,7 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
             'tr',
             {},
             h('th', { scope: 'col' }, 'Character'),
+            h('th', { scope: 'col' }, 'Share of games'),
             h('th', { scope: 'col' }, 'Players'),
             h('th', { scope: 'col' }, 'Main for'),
           ),
@@ -132,7 +157,12 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
               'tr',
               { class: 'result-row' },
               h('th', { scope: 'row', 'data-label': 'Character' }, r.name),
-              h('td', { 'data-label': 'Players' }, String(r.players.length)),
+              h('td', { 'data-label': 'Share of games' }, formatShare(r.share)),
+              h(
+                'td',
+                { 'data-label': 'Players' },
+                `${r.players.length} (${formatShare(r.playerShare)})`,
+              ),
               h('td', { 'data-label': 'Main for' }, mainsOf(r)),
             ),
           ),
@@ -144,7 +174,7 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
       { class: 'source-line' },
       'Source: character picks recorded on ',
       h('a', { class: 'text-link', href: 'https://www.start.gg/' }, 'start.gg'),
-      ' in profiled players’ sets: their whole start.gg career where we have it, otherwise their most recent sets. Organisers record picks mostly for streamed and top-cut matches. A main is the character a player picked most. Only players with a profile on this site are counted.',
+      ' in profiled players’ sets: their whole start.gg career where we have it, otherwise their most recent sets. Organisers record picks mostly for streamed and top-cut matches. A player plays a character regularly if it is their main (their most-picked character) or at least 10% of their recorded games. Only players with a profile on this site are counted.',
     ),
   );
 }

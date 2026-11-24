@@ -11,10 +11,19 @@
 export const MIN_PLAYERS = 4;
 
 /**
+ * A player counts towards a character they play regularly: their main, or at least this
+ * share of their recorded games in that game (so one-off picks don't inflate the count).
+ */
+export const REGULAR_SHARE = 0.1;
+
+/**
+ * Two views of the same picks:
+ *   share        share of all games played (heavy players count more)
+ *   playerShare  share of players who play it regularly (each player counts once)
  * @param {{ list: Array }} index  player index (buildPlayerIndex)
  * @param {string} gameId
  * @returns {{ players: number, games: number, rows: Array<{ name: string, games: number,
- *   share: number, players: Array, mains: Array }> }}
+ *   share: number, playerShare: number, players: Array, mains: Array }> }}
  */
 export function characterStats(index, gameId) {
   const byChar = new Map();
@@ -29,17 +38,22 @@ export function characterStats(index, gameId) {
     if (!picks.length) continue;
     players += 1;
     const main = [...picks].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))[0];
+    const total = picks.reduce((n, c) => n + c.games, 0);
     for (const c of picks) {
       const row = byChar.get(c.name) ?? { name: c.name, games: 0, players: [], mains: [] };
       row.games += c.games;
-      row.players.push(p);
+      if (c === main || c.games / total >= REGULAR_SHARE) row.players.push(p);
       if (c === main) row.mains.push(p);
       byChar.set(c.name, row);
       games += c.games;
     }
   }
   const rows = [...byChar.values()]
-    .map((r) => ({ ...r, share: games ? (100 * r.games) / games : 0 }))
+    .map((r) => ({
+      ...r,
+      share: games ? (100 * r.games) / games : 0,
+      playerShare: players ? (100 * r.players.length) / players : 0,
+    }))
     .sort(
       (a, b) =>
         b.games - a.games || b.players.length - a.players.length || a.name.localeCompare(b.name),

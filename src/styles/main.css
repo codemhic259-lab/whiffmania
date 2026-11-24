@@ -3817,3 +3817,21 @@ main > article ~ section {
 .search-area {
   min-height: 75vh;
 }
+
+/* Character stats: share of games and share of players side by side on wide screens. */
+.character-summary {
+  margin: 0 0 16px;
+  max-width: 72ch;
+}
+
+.character-charts {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 960px) {
+  .character-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
