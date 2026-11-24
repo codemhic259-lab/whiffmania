@@ -4,15 +4,16 @@
   "key": "xiaohu",
   "name": "Xiao Hu",
   "complete": true,
-  "cursor": 1795406020,
-  "updatedAt": "2026-11-23T03:53:40.000Z",
+  "picks": 1,
+  "cursor": 1795514168,
+  "updatedAt": "2026-11-24T09:56:08.000Z",
   "unmatched": {
-    "The King of Fighters XV": 24
+    "The King of Fighters XV": 33
   },
   "sets": [
-    ["110200235","SF6",0,"NYChrisG",2026],
-    ["110198875","SF6",1,"Vita",2026],
-    ["110198849","SF6",0,"XiaoZhai",2026],
+    ["110200235","SF6",0,"NYChrisG",2026,[["Chun-Li",3]]],
+    ["110198875","SF6",1,"Vita",2026,[["Chun-Li",3]]],
+    ["110198849","SF6",0,"XiaoZhai",2026,[["Chun-Li",3]]],
     ["110195120","SF6",1,"Yendor",2026],
     ["110119125","CotW",0,"Arslan Ash",2026],
     ["110119109","CotW",0,"NYChrisG",2026],
@@ -120,7 +121,7 @@
     ["78288885","SF6",1,"SURINI",2024],
     ["78288884","SF6",1,"Qiuqiu",2024],
     ["78288882","SF6",1,"SURINI",2024],
-    ["78288902","SF6",1,"Armperor",2024],
+    ["78288902","SF6",1,"Armperor",2024,[["Chun-Li",1]]],
     ["78289017","SF6",1,"Micky",2024],
     ["77910750","SF6",0,"Dual Kevin",2024],
     ["77837428","SF6",1,"张昔日z_xiri",2024],

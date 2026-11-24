@@ -5,8 +5,8 @@
   "name": "Shadow 20z",
   "complete": true,
   "picks": 1,
-  "cursor": 1795458497,
-  "updatedAt": "2026-11-23T18:28:17.000Z",
+  "cursor": 1795514291,
+  "updatedAt": "2026-11-24T09:58:11.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 12,
     "Melty Blood: Type Lumina": 21,
@@ -4772,7 +4772,16 @@
     ["7756442","T7",1,"Deleted user",2017],
     ["7756440","T7",1,"Deleted user",2017],
     ["7756409","T7",0,"Deleted user",2017],
-    ["7756406","T7",1,"Rick_Tha_Rular",2017]
+    ["7756406","T7",1,"Rick_Tha_Rular",2017],
+    ["110534371","T8",1,"ThuhRealMak",2026],
+    ["110534370","T8",1,"ThuhRealMak",2026],
+    ["110534368","T8",1,".Smajo",2026],
+    ["110527034","T8",1,"slytiger",2026],
+    ["110527026","T8",1,"Shank",2026],
+    ["110527010","T8",1,"Chai",2026],
+    ["110475935","T8",1,"John3:16",2026],
+    ["110475934","T8",1,"John3:16",2026],
+    ["110475933","T8",1,"TTVCAVEMANAT370",2026]
   ],
   "events": [
     ["37283","T7",2,88,"2017-09-10",1,"Tekken World Tour Online 2017: North America East (Xbox One)","tournament/tekken-world-tour-online-2017-north-america-east-xbox-one/event/tekken-7-singles"],
@@ -5341,6 +5350,7 @@
     ["1596543","T8",4,128,"2026-10-24",0,"Electric Clash 2026","tournament/electric-clash-2026/event/tekken-8-singles-twt-2026-challenger-event"],
     ["1739008","T8",5,215,"2026-10-28",1,"TNS TEKKEN 8 #139","tournament/tns-tekken-8-139/event/tekken-8"],
     ["1754042","T8",5,191,"2026-11-18",1,"TNS TEKKEN 8 #142","tournament/tns-tekken-8-142/event/tekken-8"],
-    ["1717112","T8",49,72,"2026-10-23",0,"Stun City Pre-Clash - Tekken 8 TWT Dojo Tournament","tournament/stun-city-pre-clash-tekken-8-twt-dojo-tournament/event/tekken-8-ps5"]
+    ["1717112","T8",49,72,"2026-10-23",0,"Stun City Pre-Clash - Tekken 8 TWT Dojo Tournament","tournament/stun-city-pre-clash-tekken-8-twt-dojo-tournament/event/tekken-8-ps5"],
+    ["1758006","T8",1,42,"2026-11-24",1,"Kanme Klash Tekken 8 #53","tournament/kanme-klash-tekken-8-53/event/tekken-8-1v1"]
   ]
 }

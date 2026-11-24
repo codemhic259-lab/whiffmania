@@ -5,8 +5,8 @@
   "name": "Reborn",
   "complete": true,
   "picks": 1,
-  "cursor": 1795460726,
-  "updatedAt": "2026-11-23T19:05:26.000Z",
+  "cursor": 1795514314,
+  "updatedAt": "2026-11-24T09:58:34.000Z",
   "unmatched": {
     "DRAGON BALL FighterZ": 39
   },
@@ -696,7 +696,10 @@
     ["77922257","GGST",1,"GATTI SINCLAIR",2024],
     ["77922226","GGST",1,"J.",2024],
     ["74449568","T8",0,"ayyyyyeZach",2024],
-    ["74449439","T8",0,"osocoolguy",2024]
+    ["74449439","T8",0,"osocoolguy",2024],
+    ["110527149","T8",0,"Kelvaro",2026],
+    ["110527021","T8",0,"ThuhRealMak",2026],
+    ["110527001","T8",1,"Selfish",2026]
   ],
   "events": [
     ["1260237","T8",4,15,"2024-11-21",0,"Juicy Game Night #104","tournament/juicy-game-night-104/event/tekken-8-ps5"],
@@ -820,6 +823,7 @@
     ["1517783","T8",5,788,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/tekken-8"],
     ["1647892","T8",5,21,"2026-06-20",0,"Tekken Takeover #33 Flash Bullet for My Valentine","tournament/tekken-takeover-33-flash-bullet-for-my-valentine-1/event/tekken-8-1v1"],
     ["1749127","T8",13,177,"2026-11-11",1,"TNS TEKKEN 8 #141","tournament/tns-tekken-8-141/event/tekken-8"],
-    ["1647235","T8",17,71,"2026-06-18",1,"BREAKOUT Rivals Spring 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-spring-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"]
+    ["1647235","T8",17,71,"2026-06-18",1,"BREAKOUT Rivals Spring 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-spring-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"],
+    ["1758006","T8",17,42,"2026-11-24",1,"Kanme Klash Tekken 8 #53","tournament/kanme-klash-tekken-8-53/event/tekken-8-1v1"]
   ]
 }

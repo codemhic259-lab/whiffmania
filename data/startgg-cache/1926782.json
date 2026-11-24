@@ -5,10 +5,10 @@
   "name": "Supergrenas",
   "complete": true,
   "picks": 1,
-  "cursor": 1795456260,
-  "updatedAt": "2026-11-23T17:51:00.000Z",
+  "cursor": 1795514270,
+  "updatedAt": "2026-11-24T09:57:50.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1104,
+    "The King of Fighters XV": 1107,
     "The King of Fighters 2002": 6,
     "2XKO": 2,
     "The King of Fighters '98": 2,
@@ -3544,7 +3544,13 @@
     ["61233844","SF6",0,"Rhinorut",2023],
     ["61233726","SF6",0,"LGM88",2023],
     ["61233717","SF6",1,"Voltampt",2023],
-    ["61233700","SF6",1,"alyssa",2023]
+    ["61233700","SF6",1,"alyssa",2023],
+    ["110532236","CotW",1,"ARMENTA",2026],
+    ["110532235","CotW",1,"CientifiKOF",2026],
+    ["110532233","CotW",1,"ARMENTA",2026],
+    ["110532229","CotW",1,"Hokuto",2026],
+    ["110532221","CotW",1,"bufon669",2026],
+    ["110532205","CotW",1,"EsAldito",2026]
   ],
   "events": [
     ["500253","SFV",65,92,"2020-07-25",1,"Tales of Revolution: Street Fighter V: Champion Edition","tournament/tales-of-revolution-street-fighter-v-champion-edition/event/torneo-sfv-ce"],
@@ -4123,6 +4129,7 @@
     ["1757178","CotW",5,33,"2026-11-20",1,"BREAKOUT Series: City of the Wolves | Week #71","tournament/breakout-series-city-of-the-wolves-week-71/event/city-of-the-wolves-week-71"],
     ["1758476","CotW",5,24,"2026-11-21",1,"South Town Circuit - Boss Only Tournament","tournament/south-town-circuit-boss-only-tournament/event/fatal-fury-cotw-singles-double-elimination"],
     ["1748319","CotW",33,56,"2026-11-10",1,"City of the Cream 89 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-89-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
-    ["1754686","CotW",33,47,"2026-11-19",1,"FATAL FRAME #76 - JFR Fatal Fury: City of the Wolves NA Weekly","tournament/fatal-frame-76-jfr-fatal-fury-city-of-the-wolves-na-weekly/event/fatal-fury-city-of-the-wolves"]
+    ["1754686","CotW",33,47,"2026-11-19",1,"FATAL FRAME #76 - JFR Fatal Fury: City of the Wolves NA Weekly","tournament/fatal-frame-76-jfr-fatal-fury-city-of-the-wolves-na-weekly/event/fatal-fury-city-of-the-wolves"],
+    ["1757987","CotW",1,58,"2026-11-24",1,"City of the Cream 91 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-91-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"]
   ]
 }

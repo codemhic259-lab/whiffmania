@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-23T21:18:23.607Z",
+  "generatedAt": "2026-11-24T10:01:02.064Z",
   "players": [
     {
       "key": "abbysairaf",
       "name": "Abbysairaf",
       "startggPlayerId": "1027819",
-      "updatedAt": "2026-11-23T20:21:22.000Z",
+      "updatedAt": "2026-11-24T09:59:48.000Z",
       "since": "2021-08-01",
       "record": {
         "wins": 622,
@@ -133,7 +133,7 @@
       "key": "abuomar",
       "name": "AbuOmar",
       "startggPlayerId": "2897105",
-      "updatedAt": "2026-11-23T03:53:11.000Z",
+      "updatedAt": "2026-11-24T09:20:00.000Z",
       "since": "2022-07-15",
       "record": {
         "wins": 337,
@@ -279,13 +279,34 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Dong Hwan",
+          "games": 49,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kevin",
+          "games": 6,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kim",
+          "games": 2,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "A.K.I.",
+          "games": 1,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "ak",
       "name": "AK",
       "startggPlayerId": "405337",
-      "updatedAt": "2026-11-23T20:46:07.000Z",
+      "updatedAt": "2026-11-24T10:00:22.000Z",
       "since": "2017-08-20",
       "record": {
         "wins": 700,
@@ -483,7 +504,7 @@
       "key": "andross11",
       "name": "Andross_11",
       "startggPlayerId": "3493308",
-      "updatedAt": "2026-11-23T17:45:03.000Z",
+      "updatedAt": "2026-11-24T09:57:45.000Z",
       "since": "2023-04-29",
       "record": {
         "wins": 231,
@@ -611,7 +632,7 @@
       "key": "arslanash",
       "name": "Arslan Ash",
       "startggPlayerId": "768254",
-      "updatedAt": "2026-11-23T21:01:30.000Z",
+      "updatedAt": "2026-11-24T10:00:43.000Z",
       "since": "2018-07-06",
       "record": {
         "wins": 700,
@@ -829,7 +850,7 @@
       "key": "atif",
       "name": "ATIF",
       "startggPlayerId": "1342232",
-      "updatedAt": "2026-11-23T21:07:21.000Z",
+      "updatedAt": "2026-11-24T10:00:54.000Z",
       "since": "2019-08-31",
       "record": {
         "wins": 487,
@@ -1027,7 +1048,7 @@
       "key": "blaz",
       "name": "Blaz",
       "startggPlayerId": "4143648",
-      "updatedAt": "2026-11-23T18:39:55.000Z",
+      "updatedAt": "2026-11-24T09:58:15.000Z",
       "since": "2024-07-06",
       "record": {
         "wins": 694,
@@ -1185,7 +1206,7 @@
       "key": "bloo",
       "name": "Bloo",
       "startggPlayerId": "3875051",
-      "updatedAt": "2026-11-23T16:45:58.000Z",
+      "updatedAt": "2026-11-24T09:56:54.000Z",
       "since": "2024-03-16",
       "record": {
         "wins": 806,
@@ -1333,7 +1354,7 @@
       "key": "boocelee",
       "name": "Booce_Lee",
       "startggPlayerId": "2972996",
-      "updatedAt": "2026-11-23T17:13:44.000Z",
+      "updatedAt": "2026-11-24T09:57:22.000Z",
       "since": "2022-10-06",
       "record": {
         "wins": 945,
@@ -1511,7 +1532,7 @@
       "key": "caba",
       "name": "Caba",
       "startggPlayerId": "224697",
-      "updatedAt": "2026-11-23T17:31:14.000Z",
+      "updatedAt": "2026-11-24T09:57:31.000Z",
       "since": "2016-11-12",
       "record": {
         "wins": 2083,
@@ -1714,7 +1735,7 @@
       "key": "cbm",
       "name": "CBM",
       "startggPlayerId": "714198",
-      "updatedAt": "2026-11-23T20:41:17.000Z",
+      "updatedAt": "2026-11-24T10:00:11.000Z",
       "since": "2018-08-03",
       "record": {
         "wins": 536,
@@ -1892,7 +1913,7 @@
       "key": "cheryo",
       "name": "Cheryo",
       "startggPlayerId": "1911494",
-      "updatedAt": "2026-11-23T03:52:55.000Z",
+      "updatedAt": "2026-11-24T09:06:48.000Z",
       "since": "2020-06-28",
       "record": {
         "wins": 1968,
@@ -2098,21 +2119,32 @@
           "losses": 3
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Goldlewis",
+          "games": 370,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Ky",
+          "games": 3,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "cientifikof",
       "name": "CientifiKOF",
       "startggPlayerId": "540683",
-      "updatedAt": "2026-11-23T17:00:19.000Z",
+      "updatedAt": "2026-11-24T09:57:11.000Z",
       "since": "2017-11-10",
       "record": {
-        "wins": 865,
-        "losses": 370
+        "wins": 868,
+        "losses": 372
       },
-      "events": 208,
+      "events": 209,
       "titles": 24,
-      "top8": 109,
+      "top8": 110,
       "byTitle": [
         {
           "short": "SF6",
@@ -2148,11 +2180,11 @@
           "short": "CotW",
           "name": "Fatal Fury: City of the Wolves",
           "game": "fatal-fury-city-of-the-wolves",
-          "wins": 709,
-          "losses": 253,
-          "events": 139,
+          "wins": 712,
+          "losses": 255,
+          "events": 140,
           "titles": 24,
-          "top8": 97
+          "top8": 98
         },
         {
           "short": "GGST",
@@ -2213,8 +2245,8 @@
         },
         {
           "year": 2026,
-          "wins": 467,
-          "losses": 175
+          "wins": 470,
+          "losses": 177
         }
       ],
       "highlights": [],
@@ -2222,7 +2254,7 @@
         {
           "opponent": "Supergrenas",
           "wins": 20,
-          "losses": 26
+          "losses": 27
         },
         {
           "opponent": "Kula",
@@ -2332,25 +2364,25 @@
       "key": "classified",
       "name": "Classified",
       "startggPlayerId": "1950868",
-      "updatedAt": "2026-11-23T18:56:01.000Z",
+      "updatedAt": "2026-11-24T09:58:25.000Z",
       "since": "2022-03-13",
       "record": {
-        "wins": 1391,
-        "losses": 613
+        "wins": 1400,
+        "losses": 615
       },
-      "events": 260,
+      "events": 261,
       "titles": 38,
-      "top8": 169,
+      "top8": 170,
       "byTitle": [
         {
           "short": "GGST",
           "name": "Guilty Gear -Strive-",
           "game": "guilty-gear-strive",
-          "wins": 1391,
-          "losses": 613,
-          "events": 260,
+          "wins": 1400,
+          "losses": 615,
+          "events": 261,
           "titles": 38,
-          "top8": 169
+          "top8": 170
         }
       ],
       "byYear": [
@@ -2376,15 +2408,15 @@
         },
         {
           "year": 2026,
-          "wins": 406,
-          "losses": 139
+          "wins": 415,
+          "losses": 141
         }
       ],
       "highlights": [],
       "h2h": [
         {
           "opponent": "RedIAmNot",
-          "wins": 16,
+          "wins": 17,
           "losses": 44
         },
         {
@@ -2461,7 +2493,7 @@
       "characters": [
         {
           "name": "Giovanna",
-          "games": 545,
+          "games": 550,
           "game": "guilty-gear-strive"
         },
         {
@@ -2490,7 +2522,7 @@
       "key": "cloned",
       "name": "Cloned",
       "startggPlayerId": "3528519",
-      "updatedAt": "2026-11-23T20:29:47.000Z",
+      "updatedAt": "2026-11-24T09:59:55.000Z",
       "since": "2023-07-23",
       "record": {
         "wins": 976,
@@ -2643,7 +2675,7 @@
       "key": "cosa",
       "name": "cosa",
       "startggPlayerId": "2237431",
-      "updatedAt": "2026-11-23T20:43:57.000Z",
+      "updatedAt": "2026-11-24T10:00:16.000Z",
       "since": "2021-04-17",
       "record": {
         "wins": 289,
@@ -2811,25 +2843,25 @@
       "key": "craime",
       "name": "Craime",
       "startggPlayerId": "3524304",
-      "updatedAt": "2026-11-23T03:52:41.000Z",
+      "updatedAt": "2026-11-24T08:53:32.000Z",
       "since": "2023-06-24",
       "record": {
-        "wins": 1201,
-        "losses": 284
+        "wins": 1205,
+        "losses": 285
       },
-      "events": 173,
+      "events": 174,
       "titles": 77,
-      "top8": 146,
+      "top8": 147,
       "byTitle": [
         {
           "short": "SF6",
           "name": "Street Fighter 6",
           "game": "street-fighter-6",
-          "wins": 1201,
-          "losses": 276,
-          "events": 171,
+          "wins": 1205,
+          "losses": 277,
+          "events": 172,
           "titles": 77,
-          "top8": 146
+          "top8": 147
         },
         {
           "short": "CotW",
@@ -2860,8 +2892,8 @@
         },
         {
           "year": 2026,
-          "wins": 462,
-          "losses": 99
+          "wins": 466,
+          "losses": 100
         }
       ],
       "highlights": [],
@@ -2942,13 +2974,29 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Ryu",
+          "games": 72,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ken",
+          "games": 43,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "M. Bison",
+          "games": 14,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "crossoverrd",
       "name": "CrossoverRD",
       "startggPlayerId": "291254",
-      "updatedAt": "2026-11-23T19:59:37.000Z",
+      "updatedAt": "2026-11-24T09:59:26.000Z",
       "since": "2017-02-26",
       "record": {
         "wins": 2281,
@@ -3196,7 +3244,7 @@
       "key": "danyelmaza",
       "name": "Dany \"El Maza\"",
       "startggPlayerId": "1727136",
-      "updatedAt": "2026-11-23T18:09:01.000Z",
+      "updatedAt": "2026-11-24T09:58:02.000Z",
       "since": "2021-06-20",
       "record": {
         "wins": 4752,
@@ -3404,7 +3452,7 @@
       "key": "darkangel",
       "name": "DarkAngel",
       "startggPlayerId": "2543577",
-      "updatedAt": "2026-11-23T20:33:59.000Z",
+      "updatedAt": "2026-11-24T09:59:57.000Z",
       "since": "2023-07-28",
       "record": {
         "wins": 247,
@@ -3547,7 +3595,7 @@
       "key": "daruino",
       "name": "Daru_I-No",
       "startggPlayerId": "378444",
-      "updatedAt": "2026-11-23T17:36:42.000Z",
+      "updatedAt": "2026-11-24T09:57:34.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 327,
@@ -3730,7 +3778,7 @@
       "key": "dawoodsikandar",
       "name": "Dawood Sikandar",
       "startggPlayerId": "1372734",
-      "updatedAt": "2026-11-23T18:27:02.000Z",
+      "updatedAt": "2026-11-24T09:58:09.000Z",
       "since": "2019-08-31",
       "record": {
         "wins": 332,
@@ -3898,11 +3946,11 @@
       "key": "dogura",
       "name": "Dogura",
       "startggPlayerId": "266493",
-      "updatedAt": "2026-11-23T03:52:44.000Z",
+      "updatedAt": "2026-11-24T08:56:30.000Z",
       "since": "2017-01-27",
       "record": {
-        "wins": 606,
-        "losses": 203
+        "wins": 490,
+        "losses": 176
       },
       "events": 99,
       "titles": 7,
@@ -3922,8 +3970,8 @@
           "short": "T7",
           "name": "Tekken 7",
           "game": "tekken-8",
-          "wins": 23,
-          "losses": 18,
+          "wins": 18,
+          "losses": 15,
           "events": 8,
           "titles": 1,
           "top8": 1
@@ -3942,8 +3990,8 @@
           "short": "SFV",
           "name": "Street Fighter V",
           "game": "street-fighter-6",
-          "wins": 294,
-          "losses": 104,
+          "wins": 241,
+          "losses": 86,
           "events": 41,
           "titles": 0,
           "top8": 9
@@ -3972,8 +4020,8 @@
           "short": "Xrd",
           "name": "Guilty Gear Xrd",
           "game": "guilty-gear-strive",
-          "wins": 58,
-          "losses": 6,
+          "wins": 0,
+          "losses": 0,
           "events": 8,
           "titles": 5,
           "top8": 6
@@ -3982,8 +4030,8 @@
       "byYear": [
         {
           "year": 2017,
-          "wins": 122,
-          "losses": 33
+          "wins": 6,
+          "losses": 6
         },
         {
           "year": 2018,
@@ -4035,13 +4083,8 @@
       "h2h": [
         {
           "opponent": "GO1",
-          "wins": 6,
-          "losses": 3
-        },
-        {
-          "opponent": "Tokido",
-          "wins": 1,
-          "losses": 6
+          "wins": 3,
+          "losses": 2
         },
         {
           "opponent": "Nemo",
@@ -4049,14 +4092,19 @@
           "losses": 3
         },
         {
-          "opponent": "Oil King",
+          "opponent": "Punk",
           "wins": 2,
           "losses": 3
         },
         {
-          "opponent": "Punk",
+          "opponent": "Tokido",
+          "wins": 0,
+          "losses": 5
+        },
+        {
+          "opponent": "Oil King",
           "wins": 2,
-          "losses": 3
+          "losses": 2
         },
         {
           "opponent": "xiaohai",
@@ -4094,28 +4142,44 @@
           "losses": 0
         },
         {
-          "opponent": "POONGKO",
-          "wins": 1,
-          "losses": 1
-        },
-        {
           "opponent": "Problem X",
           "wins": 1,
           "losses": 1
         },
         {
-          "opponent": "SR NuckleDu",
+          "opponent": "Tachikawa",
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "opponent": "Wabiichi",
           "wins": 1,
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Elena",
+          "games": 49,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "M. Bison",
+          "games": 9,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Dee Jay",
+          "games": 5,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "doram",
       "name": "doram",
       "startggPlayerId": "3732081",
-      "updatedAt": "2026-11-23T19:47:30.000Z",
+      "updatedAt": "2026-11-24T09:59:10.000Z",
       "since": "2023-11-18",
       "record": {
         "wins": 33,
@@ -4218,7 +4282,7 @@
       "key": "dualkevin",
       "name": "Dual Kevin",
       "startggPlayerId": "141329",
-      "updatedAt": "2026-11-23T03:53:14.000Z",
+      "updatedAt": "2026-11-24T09:21:03.000Z",
       "since": "2016-08-29",
       "record": {
         "wins": 2229,
@@ -4384,13 +4448,29 @@
           "losses": 2
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Rashid",
+          "games": 615,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Luke",
+          "games": 91,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "JP",
+          "games": 8,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "edge",
       "name": "EDGE",
       "startggPlayerId": "535015",
-      "updatedAt": "2026-11-23T20:44:42.000Z",
+      "updatedAt": "2026-11-24T10:00:18.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 238,
@@ -4543,7 +4623,7 @@
       "key": "farzeen",
       "name": "Farzeen",
       "startggPlayerId": "1341970",
-      "updatedAt": "2026-11-23T20:58:21.000Z",
+      "updatedAt": "2026-11-24T10:00:38.000Z",
       "since": "2019-08-31",
       "record": {
         "wins": 459,
@@ -4721,7 +4801,7 @@
       "key": "fenritti",
       "name": "Fenritti",
       "startggPlayerId": "565962",
-      "updatedAt": "2026-11-23T03:53:09.000Z",
+      "updatedAt": "2026-11-24T09:18:23.000Z",
       "since": "2021-08-13",
       "record": {
         "wins": 298,
@@ -4872,13 +4952,34 @@
           "losses": 2
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Mr. Karate",
+          "games": 38,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kain",
+          "games": 28,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "JP",
+          "games": 6,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Blanka",
+          "games": 2,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "fuudo",
       "name": "Fuudo",
       "startggPlayerId": "565873",
-      "updatedAt": "2026-11-23T19:35:16.000Z",
+      "updatedAt": "2026-11-24T09:59:06.000Z",
       "since": "2018-01-26",
       "record": {
         "wins": 413,
@@ -5051,11 +5152,11 @@
       "key": "go1",
       "name": "GO1",
       "startggPlayerId": "266549",
-      "updatedAt": "2026-11-23T03:53:23.000Z",
+      "updatedAt": "2026-11-24T09:42:37.000Z",
       "since": "2017-01-27",
       "record": {
-        "wins": 530,
-        "losses": 175
+        "wins": 460,
+        "losses": 147
       },
       "events": 102,
       "titles": 11,
@@ -5075,8 +5176,8 @@
           "short": "SFV",
           "name": "Street Fighter V",
           "game": "street-fighter-6",
-          "wins": 145,
-          "losses": 70,
+          "wins": 93,
+          "losses": 50,
           "events": 27,
           "titles": 0,
           "top8": 2
@@ -5095,8 +5196,8 @@
           "short": "Xrd",
           "name": "Guilty Gear Xrd",
           "game": "guilty-gear-strive",
-          "wins": 18,
-          "losses": 8,
+          "wins": 0,
+          "losses": 0,
           "events": 4,
           "titles": 0,
           "top8": 3
@@ -5105,8 +5206,8 @@
       "byYear": [
         {
           "year": 2017,
-          "wins": 71,
-          "losses": 30
+          "wins": 1,
+          "losses": 2
         },
         {
           "year": 2018,
@@ -5147,11 +5248,6 @@
       "highlights": [],
       "h2h": [
         {
-          "opponent": "Dogura",
-          "wins": 3,
-          "losses": 6
-        },
-        {
           "opponent": "Nemo",
           "wins": 6,
           "losses": 2
@@ -5172,14 +5268,14 @@
           "losses": 2
         },
         {
+          "opponent": "Dogura",
+          "wins": 2,
+          "losses": 3
+        },
+        {
           "opponent": "Laggia",
           "wins": 4,
           "losses": 1
-        },
-        {
-          "opponent": "NYChrisG",
-          "wins": 3,
-          "losses": 2
         },
         {
           "opponent": "Vxbao",
@@ -5192,9 +5288,9 @@
           "losses": 3
         },
         {
-          "opponent": "Tokido",
-          "wins": 0,
-          "losses": 4
+          "opponent": "NYChrisG",
+          "wins": 3,
+          "losses": 1
         },
         {
           "opponent": "ZJZ",
@@ -5220,15 +5316,51 @@
           "opponent": "Masao",
           "wins": 2,
           "losses": 1
+        },
+        {
+          "opponent": "Punk",
+          "wins": 2,
+          "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Marco",
+          "games": 114,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Chun-Li",
+          "games": 34,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Kain",
+          "games": 24,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Mr. Karate",
+          "games": 11,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Rock",
+          "games": 3,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kenshiro",
+          "games": 1,
+          "game": "fatal-fury-city-of-the-wolves"
+        }
+      ]
     },
     {
       "key": "gummy",
       "name": "Gummy",
       "startggPlayerId": "65415",
-      "updatedAt": "2026-11-23T17:08:20.000Z",
+      "updatedAt": "2026-11-24T09:57:17.000Z",
       "since": "2021-07-02",
       "record": {
         "wins": 269,
@@ -5406,7 +5538,7 @@
       "key": "hdope",
       "name": "H-DOPE",
       "startggPlayerId": "2098545",
-      "updatedAt": "2026-11-23T19:20:53.000Z",
+      "updatedAt": "2026-11-24T09:58:52.000Z",
       "since": "2020-11-28",
       "record": {
         "wins": 274,
@@ -5629,7 +5761,7 @@
       "key": "hafiztanveer",
       "name": "Hafiz Tanveer",
       "startggPlayerId": "2082339",
-      "updatedAt": "2026-11-23T19:55:30.000Z",
+      "updatedAt": "2026-11-24T09:59:19.000Z",
       "since": "2022-09-04",
       "record": {
         "wins": 322,
@@ -5782,7 +5914,7 @@
       "key": "hendo",
       "name": "Hendo",
       "startggPlayerId": "1378378",
-      "updatedAt": "2026-11-23T19:56:45.000Z",
+      "updatedAt": "2026-11-24T09:59:21.000Z",
       "since": "2019-08-17",
       "record": {
         "wins": 857,
@@ -5950,7 +6082,7 @@
       "key": "higuchi",
       "name": "Higuchi",
       "startggPlayerId": "632437",
-      "updatedAt": "2026-11-23T20:52:35.000Z",
+      "updatedAt": "2026-11-24T10:00:29.000Z",
       "since": "2018-03-24",
       "record": {
         "wins": 443,
@@ -6118,7 +6250,7 @@
       "key": "hope",
       "name": "Hope",
       "startggPlayerId": "4295277",
-      "updatedAt": "2026-11-23T18:43:05.000Z",
+      "updatedAt": "2026-11-24T09:58:20.000Z",
       "since": "2024-09-21",
       "record": {
         "wins": 164,
@@ -6226,7 +6358,7 @@
       "key": "hotashi",
       "name": "Hotashi",
       "startggPlayerId": "21591",
-      "updatedAt": "2026-11-23T19:22:12.000Z",
+      "updatedAt": "2026-11-24T09:58:54.000Z",
       "since": "2016-06-25",
       "record": {
         "wins": 1413,
@@ -6459,7 +6591,7 @@
       "key": "immsummit",
       "name": "IMM Summit(サミット)",
       "startggPlayerId": "340511",
-      "updatedAt": "2026-11-23T19:47:50.000Z",
+      "updatedAt": "2026-11-24T09:59:12.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 281,
@@ -6652,7 +6784,7 @@
       "key": "jack",
       "name": "Jack",
       "startggPlayerId": "3300447",
-      "updatedAt": "2026-11-23T16:49:09.000Z",
+      "updatedAt": "2026-11-24T09:56:59.000Z",
       "since": "2023-03-03",
       "record": {
         "wins": 2252,
@@ -6815,7 +6947,7 @@
       "key": "jeondding",
       "name": "JeonDDing",
       "startggPlayerId": "1126451",
-      "updatedAt": "2026-11-23T20:53:42.000Z",
+      "updatedAt": "2026-11-24T10:00:32.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 807,
@@ -7028,7 +7160,7 @@
       "key": "jiro",
       "name": "Jiro",
       "startggPlayerId": "527580",
-      "updatedAt": "2026-11-23T03:53:00.000Z",
+      "updatedAt": "2026-11-24T09:15:48.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 205,
@@ -7194,13 +7326,24 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Anji",
+          "games": 53,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Jamie",
+          "games": 1,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "joebrownie",
       "name": "Joe Brownie",
       "startggPlayerId": "3712481",
-      "updatedAt": "2026-11-23T20:24:33.000Z",
+      "updatedAt": "2026-11-24T09:59:53.000Z",
       "since": "2023-11-06",
       "record": {
         "wins": 1324,
@@ -7338,7 +7481,7 @@
       "key": "joecrush",
       "name": "JoeCrush",
       "startggPlayerId": "1170570",
-      "updatedAt": "2026-11-23T21:08:33.000Z",
+      "updatedAt": "2026-11-24T10:00:57.000Z",
       "since": "2019-04-06",
       "record": {
         "wins": 4036,
@@ -7521,7 +7664,7 @@
       "key": "jr",
       "name": "Jr.",
       "startggPlayerId": "2243649",
-      "updatedAt": "2026-11-23T18:03:34.000Z",
+      "updatedAt": "2026-11-24T09:57:57.000Z",
       "since": "2021-04-17",
       "record": {
         "wins": 438,
@@ -7679,7 +7822,7 @@
       "key": "ktop",
       "name": "K-TOP",
       "startggPlayerId": "2098538",
-      "updatedAt": "2026-11-23T19:09:42.000Z",
+      "updatedAt": "2026-11-24T09:58:39.000Z",
       "since": "2020-11-28",
       "record": {
         "wins": 275,
@@ -7897,7 +8040,7 @@
       "key": "kermit",
       "name": "Kermit",
       "startggPlayerId": "226251",
-      "updatedAt": "2026-11-23T17:42:13.000Z",
+      "updatedAt": "2026-11-24T09:57:40.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 425,
@@ -8060,7 +8203,7 @@
       "key": "kilzyou",
       "name": "Kilzyou",
       "startggPlayerId": "699782",
-      "updatedAt": "2026-11-23T03:52:39.000Z",
+      "updatedAt": "2026-11-24T08:51:50.000Z",
       "since": "2018-05-05",
       "record": {
         "wins": 618,
@@ -8226,13 +8369,54 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Mai",
+          "games": 177,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Cammy",
+          "games": 142,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Juri",
+          "games": 87,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ryu",
+          "games": 35,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Preecha",
+          "games": 23,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Rashid",
+          "games": 10,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Manon",
+          "games": 2,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Luke",
+          "games": 1,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "kindevu",
       "name": "Kindevu",
       "startggPlayerId": "876408",
-      "updatedAt": "2026-11-23T03:53:25.000Z",
+      "updatedAt": "2026-11-24T09:44:26.000Z",
       "since": "2018-09-15",
       "record": {
         "wins": 188,
@@ -8388,13 +8572,44 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Kain",
+          "games": 43,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Andy",
+          "games": 14,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Marco",
+          "games": 9,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kenshiro",
+          "games": 8,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Kim",
+          "games": 8,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Ken",
+          "games": 1,
+          "game": "fatal-fury-city-of-the-wolves"
+        }
+      ]
     },
     {
       "key": "kingreyjr",
       "name": "KingReyJr",
       "startggPlayerId": "151821",
-      "updatedAt": "2026-11-23T03:52:34.000Z",
+      "updatedAt": "2026-11-24T08:40:12.000Z",
       "since": "2017-03-11",
       "record": {
         "wins": 3147,
@@ -8575,13 +8790,49 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Asuka",
+          "games": 1042,
+          "game": "tekken-8"
+        },
+        {
+          "name": "Armor King",
+          "games": 54,
+          "game": "tekken-8"
+        },
+        {
+          "name": "Jun",
+          "games": 24,
+          "game": "tekken-8"
+        },
+        {
+          "name": "Dragunov",
+          "games": 17,
+          "game": "tekken-8"
+        },
+        {
+          "name": "King",
+          "games": 9,
+          "game": "tekken-8"
+        },
+        {
+          "name": "Clive",
+          "games": 8,
+          "game": "tekken-8"
+        },
+        {
+          "name": "Paul",
+          "games": 5,
+          "game": "tekken-8"
+        }
+      ]
     },
     {
       "key": "kingsvega",
       "name": "kingsvega",
       "startggPlayerId": "3757151",
-      "updatedAt": "2026-11-23T20:03:05.000Z",
+      "updatedAt": "2026-11-24T09:59:33.000Z",
       "since": "2023-12-10",
       "record": {
         "wins": 242,
@@ -8714,7 +8965,7 @@
       "key": "kkokkoma",
       "name": "kkokkoma",
       "startggPlayerId": "304592",
-      "updatedAt": "2026-11-23T20:47:52.000Z",
+      "updatedAt": "2026-11-24T10:00:25.000Z",
       "since": "2017-03-11",
       "record": {
         "wins": 620,
@@ -8902,7 +9153,7 @@
       "key": "knee",
       "name": "KNEE",
       "startggPlayerId": "415882",
-      "updatedAt": "2026-11-23T20:42:43.000Z",
+      "updatedAt": "2026-11-24T10:00:13.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 532,
@@ -9120,7 +9371,7 @@
       "key": "kobayan",
       "name": "kobayan",
       "startggPlayerId": "1231457",
-      "updatedAt": "2026-11-23T03:53:21.000Z",
+      "updatedAt": "2026-11-24T09:41:54.000Z",
       "since": "2019-09-14",
       "record": {
         "wins": 277,
@@ -9261,21 +9512,27 @@
           "losses": 2
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Zangief",
+          "games": 114,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "kshuewhatdamoo",
       "name": "Kshuewhatdamoo",
       "startggPlayerId": "2678705",
-      "updatedAt": "2026-11-23T03:52:58.000Z",
+      "updatedAt": "2026-11-24T09:13:49.000Z",
       "since": "2022-03-01",
       "record": {
         "wins": 563,
         "losses": 105
       },
-      "events": 80,
+      "events": 81,
       "titles": 39,
-      "top8": 65,
+      "top8": 66,
       "byTitle": [
         {
           "short": "GGST",
@@ -9283,9 +9540,9 @@
           "game": "guilty-gear-strive",
           "wins": 563,
           "losses": 105,
-          "events": 80,
+          "events": 81,
           "titles": 39,
-          "top8": 65
+          "top8": 66
         }
       ],
       "byYear": [
@@ -9388,13 +9645,29 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Johnny",
+          "games": 94,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "I-No",
+          "games": 55,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Bridget",
+          "games": 1,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "kula",
       "name": "Kula",
       "startggPlayerId": "468616",
-      "updatedAt": "2026-11-23T16:53:55.000Z",
+      "updatedAt": "2026-11-24T09:57:01.000Z",
       "since": "2023-08-26",
       "record": {
         "wins": 1199,
@@ -9562,7 +9835,7 @@
       "key": "laggia",
       "name": "Laggia",
       "startggPlayerId": "528997",
-      "updatedAt": "2026-11-23T17:41:16.000Z",
+      "updatedAt": "2026-11-24T09:57:38.000Z",
       "since": "2023-08-04",
       "record": {
         "wins": 109,
@@ -9715,7 +9988,7 @@
       "key": "lasagnaslayer",
       "name": "Lasagna_Slayer",
       "startggPlayerId": "2893573",
-      "updatedAt": "2026-11-23T19:15:27.000Z",
+      "updatedAt": "2026-11-24T09:58:50.000Z",
       "since": "2024-01-24",
       "record": {
         "wins": 1462,
@@ -9858,7 +10131,7 @@
       "key": "lexx",
       "name": "Lexx",
       "startggPlayerId": "547837",
-      "updatedAt": "2026-11-23T20:00:41.000Z",
+      "updatedAt": "2026-11-24T09:59:30.000Z",
       "since": "2018-07-07",
       "record": {
         "wins": 711,
@@ -10041,7 +10314,7 @@
       "key": "lowhigh",
       "name": "LowHigh",
       "startggPlayerId": "529161",
-      "updatedAt": "2026-11-23T20:55:54.000Z",
+      "updatedAt": "2026-11-24T10:00:34.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 586,
@@ -10224,7 +10497,7 @@
       "key": "mzubair",
       "name": "M. Zubair",
       "startggPlayerId": "3646013",
-      "updatedAt": "2026-11-23T20:37:52.000Z",
+      "updatedAt": "2026-11-24T10:00:02.000Z",
       "since": "2023-10-07",
       "record": {
         "wins": 186,
@@ -10347,7 +10620,7 @@
       "key": "mangja",
       "name": "Mangja",
       "startggPlayerId": "1294185",
-      "updatedAt": "2026-11-23T20:45:20.000Z",
+      "updatedAt": "2026-11-24T10:00:20.000Z",
       "since": "2019-07-13",
       "record": {
         "wins": 282,
@@ -10515,7 +10788,7 @@
       "key": "martinski",
       "name": "Martinski",
       "startggPlayerId": "4552691",
-      "updatedAt": "2026-11-23T20:40:15.000Z",
+      "updatedAt": "2026-11-24T10:00:06.000Z",
       "since": "2025-02-16",
       "record": {
         "wins": 42,
@@ -10562,7 +10835,7 @@
       "key": "masao",
       "name": "Masao",
       "startggPlayerId": "1300581",
-      "updatedAt": "2026-11-23T18:41:58.000Z",
+      "updatedAt": "2026-11-24T09:58:18.000Z",
       "since": "2025-05-09",
       "record": {
         "wins": 134,
@@ -10705,7 +10978,7 @@
       "key": "menard",
       "name": "MenaRD",
       "startggPlayerId": "224650",
-      "updatedAt": "2026-11-23T03:52:36.000Z",
+      "updatedAt": "2026-11-24T08:47:53.000Z",
       "since": "2017-02-26",
       "record": {
         "wins": 1323,
@@ -10896,13 +11169,54 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Blanka",
+          "games": 190,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Luke",
+          "games": 75,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "M. Bison",
+          "games": 28,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Nagoriyuki",
+          "games": 19,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "JP",
+          "games": 15,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Akuma",
+          "games": 13,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Zangief",
+          "games": 6,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ryu",
+          "games": 1,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "meoil",
       "name": "Meo-IL",
       "startggPlayerId": "1199355",
-      "updatedAt": "2026-11-23T21:03:26.000Z",
+      "updatedAt": "2026-11-24T10:00:45.000Z",
       "since": "2019-05-11",
       "record": {
         "wins": 290,
@@ -11075,7 +11389,7 @@
       "key": "metalliccake",
       "name": "MetallicCake",
       "startggPlayerId": "2412917",
-      "updatedAt": "2026-11-23T19:01:51.000Z",
+      "updatedAt": "2026-11-24T09:58:27.000Z",
       "since": "2021-08-24",
       "record": {
         "wins": 236,
@@ -11223,7 +11537,7 @@
       "key": "mi2ha4",
       "name": "mi2ha4",
       "startggPlayerId": "4675929",
-      "updatedAt": "2026-11-23T03:53:07.000Z",
+      "updatedAt": "2026-11-24T09:18:04.000Z",
       "since": "2025-05-09",
       "record": {
         "wins": 124,
@@ -11334,13 +11648,29 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Rock",
+          "games": 89,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Hotaru",
+          "games": 24,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Hokutomaru",
+          "games": 4,
+          "game": "fatal-fury-city-of-the-wolves"
+        }
+      ]
     },
     {
       "key": "micky",
       "name": "Micky",
       "startggPlayerId": "2891290",
-      "updatedAt": "2026-11-23T03:53:29.000Z",
+      "updatedAt": "2026-11-24T09:46:29.000Z",
       "since": "2022-07-23",
       "record": {
         "wins": 296,
@@ -11476,13 +11806,29 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Cammy",
+          "games": 44,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Mai",
+          "games": 38,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Luke",
+          "games": 35,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "mok",
       "name": "mok",
       "startggPlayerId": "2393717",
-      "updatedAt": "2026-11-23T19:04:06.000Z",
+      "updatedAt": "2026-11-24T09:58:32.000Z",
       "since": "2023-08-04",
       "record": {
         "wins": 133,
@@ -11640,7 +11986,7 @@
       "key": "mulgold",
       "name": "Mulgold",
       "startggPlayerId": "566237",
-      "updatedAt": "2026-11-23T20:40:27.000Z",
+      "updatedAt": "2026-11-24T10:00:09.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 344,
@@ -11823,7 +12169,7 @@
       "key": "nage",
       "name": "NAGE",
       "startggPlayerId": "341824",
-      "updatedAt": "2026-11-23T20:37:15.000Z",
+      "updatedAt": "2026-11-24T09:59:59.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 137,
@@ -11971,7 +12317,7 @@
       "key": "naiwang",
       "name": "NaiWang",
       "startggPlayerId": "3834635",
-      "updatedAt": "2026-11-23T18:39:17.000Z",
+      "updatedAt": "2026-11-24T09:58:13.000Z",
       "since": "2025-05-09",
       "record": {
         "wins": 93,
@@ -12094,7 +12440,7 @@
       "key": "naooonn",
       "name": "naooonn",
       "startggPlayerId": "551325",
-      "updatedAt": "2026-11-23T19:34:21.000Z",
+      "updatedAt": "2026-11-24T09:59:03.000Z",
       "since": "2018-01-26",
       "record": {
         "wins": 249,
@@ -12257,7 +12603,7 @@
       "key": "neku",
       "name": "Neku",
       "startggPlayerId": "910115",
-      "updatedAt": "2026-11-23T19:49:06.000Z",
+      "updatedAt": "2026-11-24T09:59:14.000Z",
       "since": "2019-11-30",
       "record": {
         "wins": 618,
@@ -12460,7 +12806,7 @@
       "key": "nemo",
       "name": "Nemo",
       "startggPlayerId": "385095",
-      "updatedAt": "2026-11-23T17:05:23.000Z",
+      "updatedAt": "2026-11-24T09:57:13.000Z",
       "since": "2017-06-24",
       "record": {
         "wins": 584,
@@ -12663,7 +13009,7 @@
       "key": "ninjakilla212",
       "name": "Ninjakilla_212",
       "startggPlayerId": "659147",
-      "updatedAt": "2026-11-23T21:06:39.000Z",
+      "updatedAt": "2026-11-24T10:00:52.000Z",
       "since": "2019-11-16",
       "record": {
         "wins": 75,
@@ -12776,7 +13122,7 @@
       "key": "nitrony",
       "name": "NitroNY",
       "startggPlayerId": "1274962",
-      "updatedAt": "2026-11-23T03:52:53.000Z",
+      "updatedAt": "2026-11-24T09:02:47.000Z",
       "since": "2021-06-12",
       "record": {
         "wins": 715,
@@ -12927,13 +13273,44 @@
           "losses": 2
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Leo",
+          "games": 130,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Sol",
+          "games": 96,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Giovanna",
+          "games": 74,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Jack-O",
+          "games": 42,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Ramlethal",
+          "games": 11,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Chipp",
+          "games": 4,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "noahtheprodigy",
       "name": "NoahTheProdigy",
       "startggPlayerId": "1816209",
-      "updatedAt": "2026-11-23T17:25:56.000Z",
+      "updatedAt": "2026-11-24T09:57:29.000Z",
       "since": "2020-05-02",
       "record": {
         "wins": 2063,
@@ -13126,7 +13503,7 @@
       "key": "nobi",
       "name": "NOBI",
       "startggPlayerId": "328111",
-      "updatedAt": "2026-11-23T21:05:27.000Z",
+      "updatedAt": "2026-11-24T10:00:50.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 484,
@@ -13309,7 +13686,7 @@
       "key": "numanch",
       "name": "Numan Ch",
       "startggPlayerId": "1396313",
-      "updatedAt": "2026-11-23T19:54:33.000Z",
+      "updatedAt": "2026-11-24T09:59:17.000Z",
       "since": "2019-11-03",
       "record": {
         "wins": 274,
@@ -13467,11 +13844,11 @@
       "key": "nychrisg",
       "name": "NYChrisG",
       "startggPlayerId": "148649",
-      "updatedAt": "2026-11-23T03:53:34.000Z",
+      "updatedAt": "2026-11-24T09:49:15.000Z",
       "since": "2016-08-20",
       "record": {
-        "wins": 1459,
-        "losses": 406
+        "wins": 1176,
+        "losses": 304
       },
       "events": 317,
       "titles": 132,
@@ -13492,7 +13869,7 @@
           "name": "Tekken 7",
           "game": "tekken-8",
           "wins": 0,
-          "losses": 2,
+          "losses": 0,
           "events": 1,
           "titles": 0,
           "top8": 0
@@ -13511,8 +13888,8 @@
           "short": "SFV",
           "name": "Street Fighter V",
           "game": "street-fighter-6",
-          "wins": 398,
-          "losses": 182,
+          "wins": 142,
+          "losses": 88,
           "events": 76,
           "titles": 5,
           "top8": 34
@@ -13521,8 +13898,8 @@
           "short": "USF4",
           "name": "Ultra Street Fighter IV",
           "game": "street-fighter-6",
-          "wins": 79,
-          "losses": 18,
+          "wins": 52,
+          "losses": 12,
           "events": 14,
           "titles": 6,
           "top8": 9
@@ -13550,19 +13927,9 @@
       ],
       "byYear": [
         {
-          "year": 2016,
-          "wins": 68,
-          "losses": 16
-        },
-        {
-          "year": 2017,
-          "wins": 133,
-          "losses": 47
-        },
-        {
           "year": 2018,
-          "wins": 116,
-          "losses": 47
+          "wins": 34,
+          "losses": 8
         },
         {
           "year": 2019,
@@ -13608,16 +13975,6 @@
       "highlights": [],
       "h2h": [
         {
-          "opponent": "SR NuckleDu",
-          "wins": 1,
-          "losses": 13
-        },
-        {
-          "opponent": "Punk",
-          "wins": 1,
-          "losses": 11
-        },
-        {
           "opponent": "Dual Kevin",
           "wins": 6,
           "losses": 5
@@ -13628,17 +13985,22 @@
           "losses": 4
         },
         {
+          "opponent": "Punk",
+          "wins": 0,
+          "losses": 8
+        },
+        {
           "opponent": "Reynald",
           "wins": 4,
           "losses": 4
         },
         {
           "opponent": "GO1",
-          "wins": 2,
+          "wins": 1,
           "losses": 3
         },
         {
-          "opponent": "Tokido",
+          "opponent": "SR NuckleDu",
           "wins": 1,
           "losses": 3
         },
@@ -13681,15 +14043,91 @@
           "opponent": "Vxbao",
           "wins": 2,
           "losses": 1
+        },
+        {
+          "opponent": "Arslan Ash",
+          "wins": 0,
+          "losses": 2
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Chun-Li",
+          "games": 161,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Hokutomaru",
+          "games": 59,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Axl",
+          "games": 36,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Mai",
+          "games": 33,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "M. Bison",
+          "games": 10,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Jamie",
+          "games": 7,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ryu",
+          "games": 5,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Terry",
+          "games": 5,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Tizoc",
+          "games": 4,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Salvatore",
+          "games": 3,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Yasmine",
+          "games": 3,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ky",
+          "games": 2,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Andy",
+          "games": 1,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Chipp",
+          "games": 1,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "oilking",
       "name": "Oil King",
       "startggPlayerId": "214100",
-      "updatedAt": "2026-11-23T19:36:34.000Z",
+      "updatedAt": "2026-11-24T09:59:08.000Z",
       "since": "2017-03-10",
       "record": {
         "wins": 643,
@@ -13902,7 +14340,7 @@
       "key": "pangma",
       "name": "Pangma",
       "startggPlayerId": "820868",
-      "updatedAt": "2026-11-23T19:32:16.000Z",
+      "updatedAt": "2026-11-24T09:58:59.000Z",
       "since": "2025-06-13",
       "record": {
         "wins": 72,
@@ -14025,7 +14463,7 @@
       "key": "pedrito",
       "name": "pedrito",
       "startggPlayerId": "1687659",
-      "updatedAt": "2026-11-23T17:06:58.000Z",
+      "updatedAt": "2026-11-24T09:57:15.000Z",
       "since": "2021-09-25",
       "record": {
         "wins": 246,
@@ -14178,7 +14616,7 @@
       "key": "peluna",
       "name": "Peluna",
       "startggPlayerId": "419570",
-      "updatedAt": "2026-11-23T03:53:31.000Z",
+      "updatedAt": "2026-11-24T09:47:12.000Z",
       "since": "2021-11-17",
       "record": {
         "wins": 487,
@@ -14299,13 +14737,24 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Dizzy",
+          "games": 135,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Anji",
+          "games": 10,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "poongko",
       "name": "POONGKO",
       "startggPlayerId": "238752",
-      "updatedAt": "2026-11-23T19:02:52.000Z",
+      "updatedAt": "2026-11-24T09:58:30.000Z",
       "since": "2017-06-24",
       "record": {
         "wins": 235,
@@ -14508,7 +14957,7 @@
       "key": "problemx",
       "name": "Problem X",
       "startggPlayerId": "314782",
-      "updatedAt": "2026-11-23T19:11:08.000Z",
+      "updatedAt": "2026-11-24T09:58:45.000Z",
       "since": "2017-04-15",
       "record": {
         "wins": 929,
@@ -14726,13 +15175,13 @@
       "key": "punk",
       "name": "Punk",
       "startggPlayerId": "240230",
-      "updatedAt": "2026-11-23T03:53:18.000Z",
+      "updatedAt": "2026-11-24T09:29:06.000Z",
       "since": "2016-10-24",
       "record": {
         "wins": 4648,
         "losses": 969
       },
-      "events": 591,
+      "events": 592,
       "titles": 211,
       "top8": 442,
       "byTitle": [
@@ -14742,7 +15191,7 @@
           "game": "street-fighter-6",
           "wins": 3066,
           "losses": 512,
-          "events": 275,
+          "events": 276,
           "titles": 124,
           "top8": 228
         },
@@ -14912,13 +15361,79 @@
           "losses": 4
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Cammy",
+          "games": 1107,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Sol",
+          "games": 200,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Akuma",
+          "games": 171,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ryu",
+          "games": 152,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Terry",
+          "games": 73,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ed",
+          "games": 68,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Millia",
+          "games": 67,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Luke",
+          "games": 57,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Kimberly",
+          "games": 45,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Marisa",
+          "games": 37,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Juri",
+          "games": 29,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "C. Viper",
+          "games": 28,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Hotaru",
+          "games": 9,
+          "game": "fatal-fury-city-of-the-wolves"
+        }
+      ]
     },
     {
       "key": "qasimmeer",
       "name": "Qasim Meer",
       "startggPlayerId": "1341030",
-      "updatedAt": "2026-11-23T21:04:10.000Z",
+      "updatedAt": "2026-11-24T10:00:47.000Z",
       "since": "2019-08-23",
       "record": {
         "wins": 435,
@@ -15096,7 +15611,7 @@
       "key": "rangchu",
       "name": "Rangchu",
       "startggPlayerId": "543721",
-      "updatedAt": "2026-11-23T20:59:30.000Z",
+      "updatedAt": "2026-11-24T10:00:41.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 783,
@@ -15319,7 +15834,7 @@
       "key": "rb",
       "name": "RB",
       "startggPlayerId": "710711",
-      "updatedAt": "2026-11-23T20:04:39.000Z",
+      "updatedAt": "2026-11-24T09:59:37.000Z",
       "since": "2018-05-19",
       "record": {
         "wins": 161,
@@ -15512,13 +16027,13 @@
       "key": "reborn",
       "name": "Reborn",
       "startggPlayerId": "3264719",
-      "updatedAt": "2026-11-23T19:05:26.000Z",
+      "updatedAt": "2026-11-24T09:58:34.000Z",
       "since": "2024-05-08",
       "record": {
-        "wins": 485,
-        "losses": 201
+        "wins": 486,
+        "losses": 203
       },
-      "events": 122,
+      "events": 123,
       "titles": 35,
       "top8": 89,
       "byTitle": [
@@ -15526,9 +16041,9 @@
           "short": "T8",
           "name": "Tekken 8",
           "game": "tekken-8",
-          "wins": 482,
-          "losses": 197,
-          "events": 120,
+          "wins": 483,
+          "losses": 199,
+          "events": 121,
           "titles": 35,
           "top8": 89
         },
@@ -15566,8 +16081,8 @@
         },
         {
           "year": 2026,
-          "wins": 156,
-          "losses": 47
+          "wins": 157,
+          "losses": 49
         }
       ],
       "highlights": [],
@@ -15625,7 +16140,7 @@
       "key": "redditto",
       "name": "RedDitto",
       "startggPlayerId": "2345477",
-      "updatedAt": "2026-11-23T03:52:48.000Z",
+      "updatedAt": "2026-11-24T08:59:03.000Z",
       "since": "2021-07-17",
       "record": {
         "wins": 1240,
@@ -15766,21 +16281,32 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Ramlethal",
+          "games": 677,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "May",
+          "games": 7,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "rediamnot",
       "name": "RedIAmNot",
       "startggPlayerId": "2455503",
-      "updatedAt": "2026-11-23T17:16:10.000Z",
+      "updatedAt": "2026-11-24T09:57:24.000Z",
       "since": "2023-01-27",
       "record": {
-        "wins": 3647,
-        "losses": 1043
+        "wins": 3655,
+        "losses": 1045
       },
-      "events": 716,
+      "events": 717,
       "titles": 264,
-      "top8": 579,
+      "top8": 580,
       "byTitle": [
         {
           "short": "SF6",
@@ -15796,11 +16322,11 @@
           "short": "GGST",
           "name": "Guilty Gear -Strive-",
           "game": "guilty-gear-strive",
-          "wins": 3645,
-          "losses": 1039,
-          "events": 712,
+          "wins": 3653,
+          "losses": 1041,
+          "events": 713,
           "titles": 264,
-          "top8": 578
+          "top8": 579
         }
       ],
       "byYear": [
@@ -15826,8 +16352,8 @@
         },
         {
           "year": 2026,
-          "wins": 946,
-          "losses": 200
+          "wins": 954,
+          "losses": 202
         }
       ],
       "highlights": [],
@@ -15850,7 +16376,7 @@
         {
           "opponent": "Classified",
           "wins": 44,
-          "losses": 16
+          "losses": 17
         },
         {
           "opponent": "Lasagna_Slayer",
@@ -15911,7 +16437,7 @@
       "characters": [
         {
           "name": "Goldlewis",
-          "games": 1344,
+          "games": 1347,
           "game": "guilty-gear-strive"
         },
         {
@@ -15930,7 +16456,7 @@
       "key": "resil",
       "name": "Resil",
       "startggPlayerId": "2858367",
-      "updatedAt": "2026-11-23T19:14:12.000Z",
+      "updatedAt": "2026-11-24T09:58:48.000Z",
       "since": "2022-06-24",
       "record": {
         "wins": 342,
@@ -16073,7 +16599,7 @@
       "key": "rest",
       "name": "REST",
       "startggPlayerId": "1087453",
-      "updatedAt": "2026-11-23T17:43:44.000Z",
+      "updatedAt": "2026-11-24T09:57:42.000Z",
       "since": "2019-02-23",
       "record": {
         "wins": 419,
@@ -16271,7 +16797,7 @@
       "key": "reynald",
       "name": "Reynald",
       "startggPlayerId": "376274",
-      "updatedAt": "2026-11-23T20:05:29.000Z",
+      "updatedAt": "2026-11-24T09:59:39.000Z",
       "since": "2017-05-26",
       "record": {
         "wins": 302,
@@ -16499,13 +17025,13 @@
       "key": "riddles",
       "name": "Riddles",
       "startggPlayerId": "160464",
-      "updatedAt": "2026-11-23T18:43:48.000Z",
+      "updatedAt": "2026-11-24T09:58:22.000Z",
       "since": "2017-01-10",
       "record": {
-        "wins": 1274,
-        "losses": 499
+        "wins": 1277,
+        "losses": 501
       },
-      "events": 259,
+      "events": 260,
       "titles": 18,
       "top8": 110,
       "byTitle": [
@@ -16533,9 +17059,9 @@
           "short": "SF6",
           "name": "Street Fighter 6",
           "game": "street-fighter-6",
-          "wins": 1270,
-          "losses": 493,
-          "events": 251,
+          "wins": 1273,
+          "losses": 495,
+          "events": 252,
           "titles": 18,
           "top8": 110
         },
@@ -16583,8 +17109,8 @@
         },
         {
           "year": 2026,
-          "wins": 255,
-          "losses": 88
+          "wins": 258,
+          "losses": 90
         }
       ],
       "highlights": [],
@@ -16692,7 +17218,7 @@
       "key": "score",
       "name": "SCORE",
       "startggPlayerId": "281087",
-      "updatedAt": "2026-11-23T19:07:19.000Z",
+      "updatedAt": "2026-11-24T09:58:36.000Z",
       "since": "2019-05-26",
       "record": {
         "wins": 163,
@@ -16885,25 +17411,25 @@
       "key": "shadow20z",
       "name": "Shadow 20z",
       "startggPlayerId": "313573",
-      "updatedAt": "2026-11-23T18:28:17.000Z",
+      "updatedAt": "2026-11-24T09:58:11.000Z",
       "since": "2017-03-11",
       "record": {
-        "wins": 3808,
+        "wins": 3817,
         "losses": 949
       },
-      "events": 567,
-      "titles": 152,
-      "top8": 411,
+      "events": 568,
+      "titles": 153,
+      "top8": 412,
       "byTitle": [
         {
           "short": "T8",
           "name": "Tekken 8",
           "game": "tekken-8",
-          "wins": 2219,
+          "wins": 2228,
           "losses": 480,
-          "events": 255,
-          "titles": 71,
-          "top8": 194
+          "events": 256,
+          "titles": 72,
+          "top8": 195
         },
         {
           "short": "T7",
@@ -16984,7 +17510,7 @@
         },
         {
           "year": 2026,
-          "wins": 877,
+          "wins": 886,
           "losses": 160
         }
       ],
@@ -17123,7 +17649,7 @@
       "key": "shigematsu",
       "name": "Shigematsu",
       "startggPlayerId": "3916330",
-      "updatedAt": "2026-11-23T17:13:02.000Z",
+      "updatedAt": "2026-11-24T09:57:20.000Z",
       "since": "2024-03-16",
       "record": {
         "wins": 226,
@@ -17251,7 +17777,7 @@
       "key": "shuto",
       "name": "Shuto",
       "startggPlayerId": "486860",
-      "updatedAt": "2026-11-23T19:33:05.000Z",
+      "updatedAt": "2026-11-24T09:59:01.000Z",
       "since": "2017-09-02",
       "record": {
         "wins": 391,
@@ -17444,7 +17970,7 @@
       "key": "srnuckledu",
       "name": "SR NuckleDu",
       "startggPlayerId": "131806",
-      "updatedAt": "2026-11-23T20:08:19.000Z",
+      "updatedAt": "2026-11-24T09:59:41.000Z",
       "since": "2016-06-24",
       "record": {
         "wins": 4428,
@@ -17647,7 +18173,7 @@
       "key": "stealth",
       "name": "Stealth",
       "startggPlayerId": "146079",
-      "updatedAt": "2026-11-23T18:05:02.000Z",
+      "updatedAt": "2026-11-24T09:57:59.000Z",
       "since": "2016-06-25",
       "record": {
         "wins": 850,
@@ -17800,15 +18326,15 @@
       "key": "supergrenas",
       "name": "Supergrenas",
       "startggPlayerId": "1926782",
-      "updatedAt": "2026-11-23T17:51:00.000Z",
+      "updatedAt": "2026-11-24T09:57:50.000Z",
       "since": "2020-07-25",
       "record": {
-        "wins": 2540,
+        "wins": 2546,
         "losses": 990
       },
-      "events": 577,
-      "titles": 116,
-      "top8": 352,
+      "events": 578,
+      "titles": 117,
+      "top8": 353,
       "byTitle": [
         {
           "short": "SF6",
@@ -17834,11 +18360,11 @@
           "short": "CotW",
           "name": "Fatal Fury: City of the Wolves",
           "game": "fatal-fury-city-of-the-wolves",
-          "wins": 2086,
+          "wins": 2092,
           "losses": 700,
-          "events": 390,
-          "titles": 114,
-          "top8": 294
+          "events": 391,
+          "titles": 115,
+          "top8": 295
         }
       ],
       "byYear": [
@@ -17859,7 +18385,7 @@
         },
         {
           "year": 2026,
-          "wins": 1115,
+          "wins": 1121,
           "losses": 286
         }
       ],
@@ -17872,7 +18398,7 @@
         },
         {
           "opponent": "CientifiKOF",
-          "wins": 26,
+          "wins": 27,
           "losses": 20
         },
         {
@@ -17988,7 +18514,7 @@
       "key": "ty",
       "name": "T Y",
       "startggPlayerId": "544917",
-      "updatedAt": "2026-11-23T03:53:03.000Z",
+      "updatedAt": "2026-11-24T09:16:40.000Z",
       "since": "2018-01-26",
       "record": {
         "wins": 212,
@@ -18149,13 +18675,29 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Giovanna",
+          "games": 72,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Slayer",
+          "games": 19,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Chipp",
+          "games": 3,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "tachikawa",
       "name": "Tachikawa",
       "startggPlayerId": "404179",
-      "updatedAt": "2026-11-23T03:53:16.000Z",
+      "updatedAt": "2026-11-24T09:27:36.000Z",
       "since": "2017-06-24",
       "record": {
         "wins": 415,
@@ -18336,13 +18878,39 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "C. Viper",
+          "games": 38,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Manon",
+          "games": 20,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Luke",
+          "games": 12,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ed",
+          "games": 11,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Dee Jay",
+          "games": 1,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "taketakepiano",
       "name": "taketake-piano",
       "startggPlayerId": "5127057",
-      "updatedAt": "2026-11-23T20:19:59.000Z",
+      "updatedAt": "2026-11-24T09:59:44.000Z",
       "since": "2026-05-01",
       "record": {
         "wins": 10,
@@ -18389,7 +18957,7 @@
       "key": "tatuma",
       "name": "tatuma",
       "startggPlayerId": "3884414",
-      "updatedAt": "2026-11-23T18:24:19.000Z",
+      "updatedAt": "2026-11-24T09:58:04.000Z",
       "since": "2024-04-11",
       "record": {
         "wins": 122,
@@ -18517,7 +19085,7 @@
       "key": "tetsu",
       "name": "Tetsu",
       "startggPlayerId": "718880",
-      "updatedAt": "2026-11-23T20:49:29.000Z",
+      "updatedAt": "2026-11-24T10:00:27.000Z",
       "since": "2018-06-02",
       "record": {
         "wins": 1155,
@@ -18730,7 +19298,7 @@
       "key": "ticklememour",
       "name": "Ticklememour",
       "startggPlayerId": "466317",
-      "updatedAt": "2026-11-23T19:27:17.000Z",
+      "updatedAt": "2026-11-24T09:58:57.000Z",
       "since": "2021-01-11",
       "record": {
         "wins": 1067,
@@ -18888,11 +19456,11 @@
       "key": "tokido",
       "name": "Tokido",
       "startggPlayerId": "148527",
-      "updatedAt": "2026-11-23T03:53:27.000Z",
+      "updatedAt": "2026-11-24T09:45:06.000Z",
       "since": "2016-06-25",
       "record": {
-        "wins": 716,
-        "losses": 216
+        "wins": 536,
+        "losses": 174
       },
       "events": 109,
       "titles": 19,
@@ -18922,8 +19490,8 @@
           "short": "SFV",
           "name": "Street Fighter V",
           "game": "street-fighter-6",
-          "wins": 415,
-          "losses": 123,
+          "wins": 235,
+          "losses": 81,
           "events": 59,
           "titles": 13,
           "top8": 39
@@ -18941,19 +19509,9 @@
       ],
       "byYear": [
         {
-          "year": 2016,
-          "wins": 24,
-          "losses": 5
-        },
-        {
-          "year": 2017,
-          "wins": 66,
-          "losses": 18
-        },
-        {
           "year": 2018,
-          "wins": 100,
-          "losses": 25
+          "wins": 10,
+          "losses": 6
         },
         {
           "year": 2019,
@@ -18999,44 +19557,19 @@
       "highlights": [],
       "h2h": [
         {
-          "opponent": "Fuudo",
-          "wins": 9,
-          "losses": 6
-        },
-        {
           "opponent": "Yamaguchi",
           "wins": 8,
           "losses": 6
         },
         {
-          "opponent": "Punk",
-          "wins": 4,
-          "losses": 7
+          "opponent": "Fuudo",
+          "wins": 8,
+          "losses": 4
         },
         {
           "opponent": "Nemo",
           "wins": 6,
-          "losses": 3
-        },
-        {
-          "opponent": "SR NuckleDu",
-          "wins": 5,
-          "losses": 4
-        },
-        {
-          "opponent": "MenaRD",
-          "wins": 3,
-          "losses": 5
-        },
-        {
-          "opponent": "Dogura",
-          "wins": 6,
-          "losses": 1
-        },
-        {
-          "opponent": "Problem X",
-          "wins": 4,
-          "losses": 3
+          "losses": 2
         },
         {
           "opponent": "Shuto",
@@ -19049,9 +19582,19 @@
           "losses": 2
         },
         {
+          "opponent": "MenaRD",
+          "wins": 2,
+          "losses": 3
+        },
+        {
           "opponent": "Oil King",
           "wins": 5,
           "losses": 0
+        },
+        {
+          "opponent": "Punk",
+          "wins": 1,
+          "losses": 4
         },
         {
           "opponent": "Booce_Lee",
@@ -19059,7 +19602,7 @@
           "losses": 2
         },
         {
-          "opponent": "GO1",
+          "opponent": "Dogura",
           "wins": 4,
           "losses": 0
         },
@@ -19072,15 +19615,46 @@
           "opponent": "kobayan",
           "wins": 1,
           "losses": 3
+        },
+        {
+          "opponent": "Problem X",
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "opponent": "Micky",
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "NoahTheProdigy",
+          "wins": 3,
+          "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "JP",
+          "games": 61,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ken",
+          "games": 54,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Akuma",
+          "games": 2,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "tsuchiya",
       "name": "Tsuchiya",
       "startggPlayerId": "3290365",
-      "updatedAt": "2026-11-23T20:24:12.000Z",
+      "updatedAt": "2026-11-24T09:59:50.000Z",
       "since": "2023-03-31",
       "record": {
         "wins": 40,
@@ -19163,7 +19737,7 @@
       "key": "tyurara",
       "name": "Tyurara",
       "startggPlayerId": "500360",
-      "updatedAt": "2026-11-23T16:48:22.000Z",
+      "updatedAt": "2026-11-24T09:56:56.000Z",
       "since": "2018-01-27",
       "record": {
         "wins": 185,
@@ -19346,7 +19920,7 @@
       "key": "ulsan",
       "name": "ULSAN",
       "startggPlayerId": "2976369",
-      "updatedAt": "2026-11-23T20:57:17.000Z",
+      "updatedAt": "2026-11-24T10:00:36.000Z",
       "since": "2022-09-03",
       "record": {
         "wins": 460,
@@ -19524,7 +20098,7 @@
       "key": "umisho",
       "name": "UMISHO",
       "startggPlayerId": "2346211",
-      "updatedAt": "2026-11-23T17:45:48.000Z",
+      "updatedAt": "2026-11-24T09:57:47.000Z",
       "since": "2021-08-21",
       "record": {
         "wins": 1692,
@@ -19702,7 +20276,7 @@
       "key": "verix",
       "name": "Verix",
       "startggPlayerId": "2303771",
-      "updatedAt": "2026-11-23T03:52:50.000Z",
+      "updatedAt": "2026-11-24T09:02:12.000Z",
       "since": "2021-06-12",
       "record": {
         "wins": 214,
@@ -19833,13 +20407,24 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Nagoriyuki",
+          "games": 108,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Slayer",
+          "games": 31,
+          "game": "guilty-gear-strive"
+        }
+      ]
     },
     {
       "key": "vxbao",
       "name": "Vxbao",
       "startggPlayerId": "1212885",
-      "updatedAt": "2026-11-23T20:20:14.000Z",
+      "updatedAt": "2026-11-24T09:59:46.000Z",
       "since": "2019-05-12",
       "record": {
         "wins": 283,
@@ -20012,7 +20597,7 @@
       "key": "wabiichi",
       "name": "Wabiichi",
       "startggPlayerId": "3631257",
-      "updatedAt": "2026-11-23T20:03:56.000Z",
+      "updatedAt": "2026-11-24T09:59:35.000Z",
       "since": "2023-10-14",
       "record": {
         "wins": 197,
@@ -20160,7 +20745,7 @@
       "key": "walter",
       "name": "Walter",
       "startggPlayerId": "154415",
-      "updatedAt": "2026-11-23T17:37:42.000Z",
+      "updatedAt": "2026-11-24T09:57:36.000Z",
       "since": "2021-07-28",
       "record": {
         "wins": 1091,
@@ -20338,7 +20923,7 @@
       "key": "xiaohu",
       "name": "Xiao Hu",
       "startggPlayerId": "3628585",
-      "updatedAt": "2026-11-23T03:53:40.000Z",
+      "updatedAt": "2026-11-24T09:56:08.000Z",
       "since": "2023-09-23",
       "record": {
         "wins": 102,
@@ -20454,13 +21039,19 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Chun-Li",
+          "games": 10,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "xiaohai",
       "name": "xiaohai",
       "startggPlayerId": "4004146",
-      "updatedAt": "2026-11-23T03:53:05.000Z",
+      "updatedAt": "2026-11-24T09:17:17.000Z",
       "since": "2024-05-31",
       "record": {
         "wins": 283,
@@ -20586,13 +21177,44 @@
           "losses": 0
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Mr. Karate",
+          "games": 47,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Mai",
+          "games": 44,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Billy",
+          "games": 21,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "Hotaru",
+          "games": 21,
+          "game": "fatal-fury-city-of-the-wolves"
+        },
+        {
+          "name": "M. Bison",
+          "games": 16,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Cammy",
+          "games": 14,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "yagami",
       "name": "Yagami",
       "startggPlayerId": "1666147",
-      "updatedAt": "2026-11-23T20:38:21.000Z",
+      "updatedAt": "2026-11-24T10:00:04.000Z",
       "since": "2020-10-17",
       "record": {
         "wins": 803,
@@ -20795,7 +21417,7 @@
       "key": "yamaguchi",
       "name": "Yamaguchi",
       "startggPlayerId": "2360463",
-      "updatedAt": "2026-11-23T16:45:10.000Z",
+      "updatedAt": "2026-11-24T09:56:52.000Z",
       "since": "2021-08-14",
       "record": {
         "wins": 276,
@@ -20958,7 +21580,7 @@
       "key": "zhen",
       "name": "Zhen",
       "startggPlayerId": "1455289",
-      "updatedAt": "2026-11-23T19:59:39.000Z",
+      "updatedAt": "2026-11-24T09:59:28.000Z",
       "since": "2019-09-28",
       "record": {
         "wins": 269,
@@ -21136,7 +21758,7 @@
       "key": "zjz",
       "name": "ZJZ",
       "startggPlayerId": "405400",
-      "updatedAt": "2026-11-23T18:24:49.000Z",
+      "updatedAt": "2026-11-24T09:58:06.000Z",
       "since": "2017-07-14",
       "record": {
         "wins": 378,
@@ -21359,7 +21981,7 @@
       "key": "tantanmen",
       "name": "タンタンメン/Tantanmen",
       "startggPlayerId": "4157356",
-      "updatedAt": "2026-11-23T03:52:46.000Z",
+      "updatedAt": "2026-11-24T08:58:10.000Z",
       "since": "2024-06-27",
       "record": {
         "wins": 334,
@@ -21470,13 +22092,29 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Jamie",
+          "games": 168,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Terry",
+          "games": 9,
+          "game": "street-fighter-6"
+        },
+        {
+          "name": "Ken",
+          "games": 5,
+          "game": "street-fighter-6"
+        }
+      ]
     },
     {
       "key": "hinao",
       "name": "ひなお/Hinao",
       "startggPlayerId": "5091007",
-      "updatedAt": "2026-11-23T19:11:06.000Z",
+      "updatedAt": "2026-11-24T09:58:43.000Z",
       "since": "2025-11-20",
       "record": {
         "wins": 93,
@@ -21609,7 +22247,7 @@
       "key": "gobou",
       "name": "御傍 GOBOU",
       "startggPlayerId": "2354940",
-      "updatedAt": "2026-11-23T03:53:43.000Z",
+      "updatedAt": "2026-11-24T09:56:31.000Z",
       "since": "2021-08-13",
       "record": {
         "wins": 140,
@@ -21735,109 +22373,130 @@
           "losses": 1
         }
       ],
-      "characters": []
+      "characters": [
+        {
+          "name": "Asuka R♯",
+          "games": 64,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Zato",
+          "games": 43,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "Goldlewis",
+          "games": 26,
+          "game": "guilty-gear-strive"
+        },
+        {
+          "name": "A.B.A.",
+          "games": 2,
+          "game": "guilty-gear-strive"
+        }
+      ]
     }
   ],
   "otherTitles": [
     {
-      "name": "The King of Fighters XV",
-      "count": 7195
+      "name": "DRAGON BALL FighterZ",
+      "count": 9064
     },
     {
-      "name": "DRAGON BALL FighterZ",
-      "count": 6724
+      "name": "The King of Fighters XV",
+      "count": 7751
     },
     {
       "name": "Ultimate",
-      "count": 4443
+      "count": 4905
     },
     {
       "name": "Ultimate Marvel vs Capcom 3",
-      "count": 1269
+      "count": 2042
     },
     {
       "name": "Granblue Fantasy Versus: Rising",
-      "count": 849
-    },
-    {
-      "name": "Marvel vs. Capcom: Infinite",
-      "count": 664
-    },
-    {
-      "name": "Mortal Kombat 11",
-      "count": 644
+      "count": 1232
     },
     {
       "name": "2XKO",
-      "count": 604
+      "count": 950
     },
     {
-      "name": "SAMURAI SHODOWN",
-      "count": 542
+      "name": "Marvel vs. Capcom: Infinite",
+      "count": 871
+    },
+    {
+      "name": "Mortal Kombat 11",
+      "count": 819
     },
     {
       "name": "Marvel Tokon: Fighting Souls",
-      "count": 512
-    },
-    {
-      "name": "The King of Fighters XIV",
-      "count": 449
-    },
-    {
-      "name": "Super Smash Bros. for Wii U",
-      "count": 398
-    },
-    {
-      "name": "Granblue Fantasy: Versus",
-      "count": 396
-    },
-    {
-      "name": "Mortal Kombat 1",
-      "count": 392
+      "count": 766
     },
     {
       "name": "Under Night In-Birth II Sys:Celes",
-      "count": 389
+      "count": 661
+    },
+    {
+      "name": "SAMURAI SHODOWN",
+      "count": 641
     },
     {
       "name": "BlazBlue: Central Fiction",
-      "count": 304
+      "count": 505
     },
     {
-      "name": "BlazBlue: Cross Tag Battle",
-      "count": 270
+      "name": "Super Smash Bros. for Wii U",
+      "count": 465
     },
     {
-      "name": "DNF Duel",
-      "count": 267
+      "name": "Granblue Fantasy: Versus",
+      "count": 461
+    },
+    {
+      "name": "The King of Fighters XIV",
+      "count": 461
+    },
+    {
+      "name": "Mortal Kombat 1",
+      "count": 461
     },
     {
       "name": "Street Fighter III: 3rd Strike",
-      "count": 258
+      "count": 428
     },
     {
-      "name": "Guilty Gear XX Accent Core Plus R",
-      "count": 219
+      "name": "DNF Duel",
+      "count": 428
+    },
+    {
+      "name": "BlazBlue: Cross Tag Battle",
+      "count": 405
     },
     {
       "name": "Virtua Fighter 5 R.E.V.O.",
-      "count": 219
+      "count": 400
     },
     {
       "name": "Mario Tennis Aces",
-      "count": 206
+      "count": 387
     },
     {
-      "name": "Other",
-      "count": 203
+      "name": "Guilty Gear XX Accent Core Plus R",
+      "count": 347
     },
     {
       "name": "Melty Blood Actress Again Current Code",
-      "count": 176
+      "count": 309
     },
     {
-      "name": "Melee",
-      "count": 175
+      "name": "Other",
+      "count": 237
+    },
+    {
+      "name": "Under Night In-Birth Exe: Late[st]",
+      "count": 209
     }
   ]
 }
