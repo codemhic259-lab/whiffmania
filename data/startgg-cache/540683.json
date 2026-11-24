@@ -5,12 +5,12 @@
   "name": "CientifiKOF",
   "complete": true,
   "picks": 1,
-  "cursor": 1795453219,
-  "updatedAt": "2026-11-23T17:00:19.000Z",
+  "cursor": 1795514231,
+  "updatedAt": "2026-11-24T09:57:11.000Z",
   "unmatched": {
     "2XKO": 13,
-    "The King of Fighters XV": 309,
-    "Marvel Tokon: Fighting Souls": 88,
+    "The King of Fighters XV": 310,
+    "Marvel Tokon: Fighting Souls": 91,
     "The King of Fighters '98": 4,
     "ACA NEOGEO ART OF FIGHTING 3": 4,
     "DRAGON BALL FighterZ": 850,
@@ -20,7 +20,7 @@
     "Double Dragon": 3,
     "Skullgirls: 2nd Encore": 4,
     "The King of Fighters XIII": 18,
-    "Super Street Fighter II Turbo / X": 1
+    "Super Street Fighter II Turbo / X": 2
   },
   "sets": [
     ["110310331","CotW",0,"BlckSpider88",2026,[["Cristiano",2],["Gato",1]]],
@@ -1257,7 +1257,12 @@
     ["16300735","SFV",1,"CymaticBruce",2018],
     ["11147472","SFV",0,"yei_keino",2017,[["Akuma",1]]],
     ["11147345","SFV",0,"CHOCO",2017,[["Akuma",1]]],
-    ["11147338","SFV",1,"Boyka_OSC",2017,[["Akuma",1]]]
+    ["11147338","SFV",1,"Boyka_OSC",2017,[["Akuma",1]]],
+    ["110532363","CotW",0,"ARMENTA",2026],
+    ["110532235","CotW",0,"Supergrenas",2026],
+    ["110532234","CotW",1,"PsicRogelio",2026],
+    ["110532232","CotW",1,"Johny",2026],
+    ["110532227","CotW",1,"BETA|DRChaz",2026]
   ],
   "events": [
     ["61021","SFV",9,34,"2017-11-10",1,"The New Challengers 34","tournament/the-new-challengers-34/event/street-fighter-v-singles"],
@@ -1467,6 +1472,7 @@
     ["1744879","CotW",5,45,"2026-11-04",1,"Gop - Fatal Fury City Of The Friends 56","tournament/gop-fatal-fury-city-of-the-friends-56/event/city-of-the-friends-56"],
     ["1733285","CotW",9,54,"2026-10-20",1,"City of the Cream 86 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-86-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
     ["1738468","CotW",17,53,"2026-10-27",1,"City of the Cream 87 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-87-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
-    ["1708431","SF6",65,81,"2026-10-17",0,"Bloc Party #2: Electric Blocaloo - Friday, October 16th","tournament/bloc-party-2-electric-blocaloo-friday-october-16th/event/street-fighter-6"]
+    ["1708431","SF6",65,81,"2026-10-17",0,"Bloc Party #2: Electric Blocaloo - Friday, October 16th","tournament/bloc-party-2-electric-blocaloo-friday-october-16th/event/street-fighter-6"],
+    ["1757987","CotW",3,58,"2026-11-24",1,"City of the Cream 91 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-91-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"]
   ]
 }

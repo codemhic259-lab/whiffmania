@@ -5,8 +5,8 @@
   "name": "RedIAmNot",
   "complete": true,
   "picks": 1,
-  "cursor": 1795454170,
-  "updatedAt": "2026-11-23T17:16:10.000Z",
+  "cursor": 1795514244,
+  "updatedAt": "2026-11-24T09:57:24.000Z",
   "unmatched": {
     "Duck Game": 7,
     "Ultimate": 2,
@@ -4705,7 +4705,17 @@
     ["40737978","GGST",1,"PullUpPat",2021],
     ["40737972","GGST",0,"muffinz",2021],
     ["40737944","GGST",0,"KaiserD",2021],
-    ["40737588","GGST",1,"nionnex",2021]
+    ["40737588","GGST",1,"nionnex",2021],
+    ["110534130","GGST",0,"Classified",2026],
+    ["110534128","GGST",1,"FubukiVr",2026],
+    ["110534126","GGST",1,"Mouqui",2026,[["Goldlewis",3]]],
+    ["110532472","GGST",1,"MjKurase",2026],
+    ["110532468","GGST",1,"satanbug",2026],
+    ["110532460","GGST",1,"Shockjoc",2026],
+    ["110528317","GGST",1,"flyinbacon",2026],
+    ["110528314","GGST",1,"rug ! !",2026],
+    ["110528252","GGST",0,"satanbug",2026],
+    ["110528244","GGST",1,"BurpoMode",2026]
   ],
   "events": [
     ["865904","GGST",9,27,"2023-02-24",1,"Fightsticks & Flashkicks Weekly #24","tournament/fightsticks-flashkicks-weekly-24/event/open-bracket-guilty-gear-strive"],
@@ -5423,6 +5433,7 @@
     ["1744917","GGST",2,18,"2026-11-05",0,"Juicy Game Night #186","tournament/juicy-game-night-186/event/guilty-gear-strive-ps4-ver-on-ps5"],
     ["1753251","GGST",3,122,"2026-11-17",1,"TNS Guilty Gear Strive #231","tournament/tns-guilty-gear-strive-231/event/guilty-gear-strive-crossplay"],
     ["1752999","GGST",3,23,"2026-11-12",0,"Juicy Game Night #187","tournament/juicy-game-night-187/event/guilty-gear-strive-ps4-ver-on-ps5"],
-    ["1711110","GGST",3,12,"2026-11-08",0,"Juicy Monthly - November 7th, 2026","tournament/juicy-monthly-november-7th-2026/event/guilty-gear-strive"]
+    ["1711110","GGST",3,12,"2026-11-08",0,"Juicy Monthly - November 7th, 2026","tournament/juicy-monthly-november-7th-2026/event/guilty-gear-strive"],
+    ["1758825","GGST",4,105,"2026-11-24",1,"TNS Guilty Gear Strive #232","tournament/tns-guilty-gear-strive-232/event/guilty-gear-strive-crossplay"]
   ]
 }

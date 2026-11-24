@@ -5,8 +5,8 @@
   "name": "Classified",
   "complete": true,
   "picks": 1,
-  "cursor": 1795460161,
-  "updatedAt": "2026-11-23T18:56:01.000Z",
+  "cursor": 1795514305,
+  "updatedAt": "2026-11-24T09:58:25.000Z",
   "unmatched": {
     "Marvel Tokon: Fighting Souls": 10,
     "DRAGON BALL FighterZ": 411,
@@ -2017,7 +2017,18 @@
     ["54996815","GGST",0,"Kazam",2022],
     ["54996808","GGST",1,"Cambdiff",2022],
     ["45929825","GGST",0,"Triiiclops",2022],
-    ["45929686","GGST",0,"Smooth viper",2022]
+    ["45929686","GGST",0,"Smooth viper",2022],
+    ["110534116","GGST",0,"SQ",2026],
+    ["110534131","GGST",1,"*Insert*",2026],
+    ["110534130","GGST",1,"RedIAmNot",2026],
+    ["110534129","GGST",1,"Magician Girl",2026],
+    ["110534127","GGST",1,"tipyourwaiter",2026,[["Giovanna",5]]],
+    ["110532475","GGST",1,"CloverDragon",2026],
+    ["110532471","GGST",1,"FishyFishy",2026],
+    ["110532467","GGST",1,"vendum",2026],
+    ["110528432","GGST",0,"Kaneda",2026],
+    ["110528424","GGST",1,"NuclearMonje",2026],
+    ["110528408","GGST",1,"PABLOMATIC",2026]
   ],
   "events": [
     ["691698","GGST",97,126,"2022-03-13",1,"Next Level Battle Circuit: Online Edition #104 - Guilty Gear Strive","tournament/next-level-battle-circuit-online-edition-104-guilty-gear-strive/event/ggst-singles-pc"],
@@ -2279,6 +2290,7 @@
     ["1743628","GGST",3,112,"2026-11-03",1,"TNS Guilty Gear Strive #229","tournament/tns-guilty-gear-strive-229/event/guilty-gear-strive-crossplay"],
     ["1754985","GGST",5,53,"2026-11-14",1,"The Jeekly 114","tournament/the-jeekly-114-1/event/guilty-gear-strive"],
     ["1753251","GGST",13,122,"2026-11-17",1,"TNS Guilty Gear Strive #231","tournament/tns-guilty-gear-strive-231/event/guilty-gear-strive-crossplay"],
-    ["1758753","GGST",17,53,"2026-11-21",1,"The Jeekly 115","tournament/the-jeekly-115/event/guilty-gear-strive"]
+    ["1758753","GGST",17,53,"2026-11-21",1,"The Jeekly 115","tournament/the-jeekly-115/event/guilty-gear-strive"],
+    ["1758825","GGST",2,105,"2026-11-24",1,"TNS Guilty Gear Strive #232","tournament/tns-guilty-gear-strive-232/event/guilty-gear-strive-crossplay"]
   ]
 }

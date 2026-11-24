@@ -5,8 +5,8 @@
   "name": "Riddles",
   "complete": true,
   "picks": 1,
-  "cursor": 1795459428,
-  "updatedAt": "2026-11-23T18:43:48.000Z",
+  "cursor": 1795514302,
+  "updatedAt": "2026-11-24T09:58:22.000Z",
   "unmatched": {
     "Ultimate": 2926,
     "Marvel Tokon: Fighting Souls": 3,
@@ -1790,7 +1790,12 @@
     ["56631134","T7",0,"VON",2023],
     ["38072709","GGST",0,"TempleNUT!",2021],
     ["38072647","GGST",0,"Ferno",2021],
-    ["38072644","GGST",1,"Cronos",2021]
+    ["38072644","GGST",1,"Cronos",2021],
+    ["110531072","SF6",0,"JordonYaDig",2026],
+    ["110531012","SF6",0,"Shine",2026],
+    ["110527967","SF6",1,"Play_guy",2026],
+    ["110527963","SF6",1,"Beast_o",2026],
+    ["110527955","SF6",1,"Yamakookie",2026]
   ],
   "events": [
     ["23085","SFV",193,424,"2017-01-10",1,"Savage Series Week 1","tournament/savage-series-week-1/event/street-fighter-v-singles"],
@@ -2051,6 +2056,7 @@
     ["1717132","SF6",13,90,"2026-09-29",1,"MA: SF6 NA #161 (Crossplay) - SUBTember Monday!","tournament/ma-sf6-na-161-crossplay-subtember-monday/event/ma-sf6-na-161-crossplay-subtember-monday"],
     ["1592051","SF6",25,90,"2026-10-18",1,"World Warrior 2026 - US/Canada East 5","tournament/world-warrior-2026-us-canada-east-5/event/street-fighter-6"],
     ["1602225","SF6",49,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
-    ["1609152","SF6",65,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"]
+    ["1609152","SF6",65,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"],
+    ["1758768","SF6",9,82,"2026-11-24",1,"MA: SF6 NA #169 (Crossplay) - Happy Thanksgiving","tournament/ma-sf6-na-169-crossplay-happy-thanksgiving/event/ma-sf6-na-169-crossplay-happy-thanksgiving"]
   ]
 }
