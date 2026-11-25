@@ -216,7 +216,17 @@
   {
     "name": "EDGE",
     "country": "KR",
-    "countrySource": "https://www.esportsearnings.com/players/147514-edge-lee-ju-hyung"
+    "countrySource": "https://www.esportsearnings.com/players/147514-edge-lee-ju-hyung",
+    "photo": {
+      "src": "/players/photos/edge.webp",
+      "alt": "EDGE in a navy T1 team jersey",
+      "width": 320,
+      "height": 320,
+      "credit": "T1, shared by EDGE (cropped)",
+      "license": "Used with permission",
+      "sourceUrl": "https://x.com/EDGE_1223",
+      "permission": "Granted by EDGE to Whiffmania on 25 Nov 2026"
+    }
   },
   {
     "name": "Yagami",
