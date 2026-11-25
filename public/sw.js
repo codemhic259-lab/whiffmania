@@ -10,7 +10,7 @@
  *
  * Bump CACHE_VERSION to force old caches to be dropped.
  */
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE = `wm-${CACHE_VERSION}`;
 const PAGES = ['/', '/news/', '/rankings/', '/events/', '/results/', '/brackets/', '/interviews/'];
 // Game hubs (/games/<id>/) are cached the first time they are visited.

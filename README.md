@@ -77,7 +77,7 @@ handle can belong to someone else entirely) before adding it.
 
 - Plain HTML + modern CSS + vanilla ES modules (no runtime framework)
 - [Vite](https://vite.dev) for dev server and production build
-- Self-hosted fonts via Fontsource (Rajdhani + Inter Variable)
+- Self-hosted fonts via Fontsource (Rajdhani, Inter Variable and Anton for the wordmark)
 - ESLint (flat config) + Prettier
 
 ## Getting started
@@ -457,7 +457,17 @@ The header has a search icon on every page.
 
 Every indexable page without its own photo gets a 1200×630 share card at
 `/og/<page-id>.png` (its `og:image`), generated at build time by `build/share-cards.js`:
-page type, title, one fact line (ranking, dates, author and date) and the site's
-four-colour slashes. Text is drawn with the fonts in `build/fonts/` (Rajdhani and Inter,
-SIL Open Font License, licence files alongside), so cards look the same on any build
+page type, title, one fact line (ranking, dates, author and date), the logo and the site's
+four-colour slashes. Text is drawn with the fonts in `build/fonts/` (Rajdhani, Inter and
+Anton, SIL Open Font License, licence files alongside), so cards look the same on any build
 machine.
+
+## Logo
+
+The logo (a player tearing his hair out on the main stage after a K.O.) lives in
+`build/brand.js` as plain SVG shapes, with the tagline "We whiffed so you don’t have to".
+The header inlines it, and share cards draw it. After changing it, run
+`node scripts/make-brand-assets.mjs` to regenerate `public/favicon.svg` (a simplified
+version that reads at 16 px), the app icons in `public/icons/` and the default share image
+`public/og-image.png`, then commit them. The wordmark uses Anton (Fontsource on the site,
+`build/fonts/Anton-Regular.ttf` for generated images).

@@ -23,6 +23,7 @@ import {
 import { careerFinishesSection } from './career-html.js';
 import { analyticsTag, newsletterHtml, supportCardHtml, supportLinkHtml } from './monetization.js';
 import { cardPath, needsCard } from './share-cards.js';
+import { TAGLINE, headerMark } from './brand.js';
 
 /**
  * Vite plugin (dev + build) that turns each page's skeleton into a full document:
@@ -47,7 +48,9 @@ const PARTIALS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'partia
 
 const partial = (name) => {
   if (!/^[a-z-]+$/.test(name)) throw new Error(`Invalid partial name: ${name}`);
-  return readFileSync(join(PARTIALS_DIR, `${name}.html`), 'utf8');
+  return readFileSync(join(PARTIALS_DIR, `${name}.html`), 'utf8')
+    .replace('<!-- BRAND_MARK -->', headerMark())
+    .replaceAll('<!-- BRAND_TAGLINE -->', text(TAGLINE));
 };
 
 /** Page config for a Vite HTML request path such as "/news/index.html". */

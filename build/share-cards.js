@@ -14,11 +14,15 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { eventSchedule } from './event-html.js';
 import { formatDate } from '../src/lib/format.js';
+import { TAGLINE, brandMarkInner } from './brand.js';
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts');
-const FONT_FILES = ['Rajdhani-Bold.ttf', 'Rajdhani-SemiBold.ttf', 'Inter.ttf'].map((f) =>
-  join(FONT_DIR, f),
-);
+export const FONT_FILES = [
+  'Rajdhani-Bold.ttf',
+  'Rajdhani-SemiBold.ttf',
+  'Inter.ttf',
+  'Anton-Regular.ttf',
+].map((f) => join(FONT_DIR, f));
 
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
@@ -145,7 +149,7 @@ export function cardFor(page, { games = [], showdowns = [] } = {}) {
       return {
         eyebrow: page.id === 'home' ? 'Fighting game esports' : (page.nav ?? page.heading),
         title: page.heading,
-        subtitle: page.id === 'home' ? 'Every hit. Every upset. Every point.' : page.description,
+        subtitle: page.id === 'home' ? TAGLINE : page.description,
         game: null,
       };
   }
@@ -195,7 +199,8 @@ export function cardSvg({ eyebrow, title, subtitle, game }) {
         `<text x="72" y="${subTop + i * 42}" font-family="Inter" font-size="30" fill="${MUTED}">${xml(l)}</text>`,
     )
     .join('\n  ')}
-  <text x="72" y="${CARD_HEIGHT - 56}" font-family="Rajdhani" font-weight="700" font-size="40" letter-spacing="2"><tspan fill="${INK}">WHIFF</tspan><tspan fill="${SITE_RED}">MANIA</tspan></text>
+  <svg x="72" y="${CARD_HEIGHT - 104}" width="60" height="60" viewBox="0 0 64 64">${brandMarkInner('card')}</svg>
+  <text x="146" y="${CARD_HEIGHT - 55}" font-family="Anton" font-size="46" letter-spacing="1"><tspan fill="${INK}">WHIFF</tspan><tspan fill="${SITE_RED}">MANIA</tspan></text>
   ${bar}
 </svg>`;
 }

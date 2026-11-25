@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource/rajdhani/600.css';
 import '@fontsource/rajdhani/700.css';
+import '@fontsource/anton/latin-400.css';
 import './styles/main.css';
 
 import { loadAll } from './services/api.js';

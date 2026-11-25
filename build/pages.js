@@ -17,7 +17,7 @@ import { h2hSummary } from './h2h-html.js';
 const loadSiteData = () => loadBuildData();
 
 export const SITE_NAME = 'Whiffmania';
-export const SITE_TAGLINE = 'Every hit. Every upset. Every point.';
+export const SITE_TAGLINE = 'We whiffed so you don’t have to';
 export const SITE_DESCRIPTION =
   'Independent, fan-run fighting game esports coverage: Tekken 8, Street Fighter 6, Fatal Fury: City of the Wolves and Guilty Gear -Strive- news, rankings, results, brackets and events, with every fact linked to its source.';
 

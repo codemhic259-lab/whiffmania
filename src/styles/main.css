@@ -8,6 +8,7 @@
   --radius-sm: 10px;
 
   --font-display: 'Rajdhani', system-ui, sans-serif;
+  --font-brand: 'Anton', Impact, 'Arial Narrow', sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --bg: #ffffff;
@@ -259,32 +260,44 @@ textarea {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   flex: none;
 }
 
-.brand-mark-bg {
-  fill: var(--surface-2);
-}
-.brand-mark-a {
-  fill: var(--accent);
-}
-.brand-mark-b {
-  fill: var(--amber);
+.brand-words {
+  display: grid;
+  gap: 3px;
 }
 
 .brand-text {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-family: var(--font-brand);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 .brand-text strong {
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 400;
+}
+
+.brand-tagline {
+  display: none;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .brand-tagline {
+    display: block;
+  }
 }
 
 .nav-toggle {
