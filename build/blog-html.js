@@ -4,6 +4,7 @@
  */
 import { escapeHtml as esc } from './blog.js';
 import { AFFILIATE_DISCLOSURE } from './monetization.js';
+import { postThumbPaths } from './thumb-paths.js';
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -32,17 +33,37 @@ const photoImg = (img, { alt, lazy, sizes = '(max-width: 860px) 100vw, 820px' })
 export const photoFigureHtml = (img, className = 'post-photo') =>
   `<figure class="${esc(className)}">${photoImg(img, { alt: img.alt })}<figcaption>${img.caption ? `${esc(img.caption)} ` : ''}Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
 
+/** A post's generated thumbnail as an image (1200×630, with a 640px copy). */
+const thumbImage = (post) => {
+  const p = postThumbPaths(post);
+  return {
+    src: p.webp,
+    width: 1200,
+    height: 630,
+    small: { src: p.webpSmall, width: 640 },
+  };
+};
+
+/** Credit line for official fan-kit art in a thumbnail. */
+const artCredit = (art) =>
+  `Art: ${esc(art.character)}, <a class="text-link" href="${esc(art.kit.url)}" rel="noopener">${esc(art.kit.name)}</a> ${esc(art.kit.notice)}`;
+
 /**
- * The post's cover: its credited photo when it has one, otherwise a generated cover
- * (rendered by the story-cover section, in the post's game colour). On cards the photo is
- * decorative (the link carries the title), so its alt text is empty there.
+ * The post's cover: its credited photo when it has one, otherwise its generated thumbnail
+ * (build/thumbnails.js; official fan-kit art is credited under it). The thumbnail repeats
+ * the title, so it is decorative (empty alt); on cards the link carries the title too.
  */
 const cover = (post, featured = false) => {
   const img = post.image;
   if (img && featured) return photoFigureHtml(img);
   if (img)
     return `<div class="post-cover post-cover-photo">${photoImg(img, { alt: '', lazy: true, sizes: '(max-width: 640px) 100vw, 400px' })}</div>`;
-  return `<div class="post-cover" data-section="story-cover" data-cover-id="post-${esc(post.slug)}" data-cover-game="${esc(post.game)}"${featured ? ' data-featured' : ''}></div>`;
+  const thumb = thumbImage(post);
+  if (featured) {
+    const caption = post.art ? `<figcaption>${artCredit(post.art)}</figcaption>` : '';
+    return `<figure class="post-photo post-thumb">${photoImg(thumb, { alt: '' })}${caption}</figure>`;
+  }
+  return `<div class="post-cover post-cover-photo post-cover-thumb">${photoImg(thumb, { alt: '', lazy: true, sizes: '(max-width: 640px) 100vw, 400px' })}</div>`;
 };
 
 const gameTag = (games, id) => {

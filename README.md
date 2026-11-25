@@ -462,6 +462,22 @@ four-colour slashes. Text is drawn with the fonts in `build/fonts/` (Rajdhani, I
 Anton, SIL Open Font License, licence files alongside), so cards look the same on any build
 machine.
 
+## Blog thumbnails
+
+Blog posts without a photo get a designed thumbnail (`build/thumbnails.js`), used as the
+post's cover, its card image and its share image: `/og/post-<slug>.jpg` for sharing and
+`.webp` / `-640w.webp` for the site. Each game has its own colours and background lettering.
+
+- **Guilty Gear -Strive-** posts show a character from Arc System Works' official fan kit
+  (`art:` in the front matter, files in `build/fankit/ggst/`, list in `build/fan-art.js`),
+  with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for
+  non-commercial use only, so the build fails if Ko-fi or Amazon affiliate links are
+  switched on while it is used. See `build/fankit/ggst/README.md` for the terms.
+- **Tekken 8, Street Fighter 6 and Fatal Fury** have no public fan kit, so their posts use
+  original motifs: a trophy for results, an arcade stick for gear and settings, a "NEW!"
+  burst for releases and the mascot otherwise (`thumb:` in the front matter, or guessed
+  from the title). Add their official art only once the publisher gives permission.
+
 ## Logo
 
 The logo (a player tearing his hair out on the main stage after a K.O.) lives in

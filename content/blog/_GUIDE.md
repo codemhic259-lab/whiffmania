@@ -98,4 +98,15 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
 - Optional `updatedAt` when revising an existing post.
 - Photos only if openly licensed or official press-kit material with permission, saved
   as WebP (see the README). Otherwise leave the image fields out; the post gets a
-  generated cover.
+  generated thumbnail (cover, card and share image) in its game's colours.
+- Thumbnail art, Guilty Gear -Strive- posts only: add `art:` with the character the post
+  is about, from the list in `build/fan-art.js` (`ggst-sol`, `ggst-ky`, `ggst-may`,
+  `ggst-ramlethal`, `ggst-nagoriyuki`, `ggst-giovanna`, `ggst-i-no`, `ggst-bridget`,
+  `ggst-asuka`). These are Arc System Works' official fan-kit renders. Pick one that fits
+  the post (a character it discusses, or the post's winner) and avoid using the same
+  character as the newest Guilty Gear post. Never use art from any other source, and never
+  add art for Tekken 8, Street Fighter 6 or Fatal Fury: their publishers have not given
+  permission.
+- Thumbnail motif, other games: optional `thumb:` = `results` (trophy: wins, results),
+  `gear` (arcade stick: controllers, settings), `release` ("NEW!" burst: launches, DLC)
+  or `mascot` (everything else). Leave it out to let the build pick from the title.

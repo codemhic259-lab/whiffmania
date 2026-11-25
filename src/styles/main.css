@@ -3134,6 +3134,15 @@ body[data-game] {
   background: var(--surface-2);
 }
 
+/* Generated thumbnails carry the title, so they are shown whole (never cropped). */
+.post-cover-thumb img,
+.post-thumb img {
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  background: var(--surface-2);
+}
+
 .post-photo figcaption {
   margin-top: 8px;
   font-size: 0.8125rem;

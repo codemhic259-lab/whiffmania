@@ -1,0 +1,238 @@
+/**
+ * Blog thumbnails: one 1200×630 image per post without a photo, used as the post's cover,
+ * its card image on the blog and home page, and its social share image.
+ *
+ * Each game has its own look (colours, background lettering, energy lines). Posts with
+ * official fan-kit art (build/fan-art.js) show the character on the right with the kit's
+ * copyright notice; the others show the Whiffmania mascot. The fan-kit file itself is only
+ * resized and placed, never altered.
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
+import { brandMarkInner } from './brand.js';
+import { FONT_FILES, wrap } from './share-cards.js';
+
+const KIT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fankit');
+export const THUMB_WIDTH = 1200;
+export const THUMB_HEIGHT = 630;
+export const THUMB_SMALL = 640;
+
+/** Per-game look. `mark` is the big background lettering. */
+export const THEMES = {
+  'tekken-8': { bg: '#16070b', accent: '#e5333d', glow: '#ff7a2f', label: 'Tekken 8', mark: 'T8' },
+  'street-fighter-6': {
+    bg: '#171005',
+    accent: '#f5a524',
+    glow: '#ff4fa3',
+    label: 'Street Fighter 6',
+    mark: 'SF6',
+  },
+  'fatal-fury-city-of-the-wolves': {
+    bg: '#06101f',
+    accent: '#3d8bff',
+    glow: '#ffb347',
+    label: 'Fatal Fury',
+    mark: 'FF',
+  },
+  'guilty-gear-strive': {
+    bg: '#12071d',
+    accent: '#a26bff',
+    glow: '#e5333d',
+    label: 'Guilty Gear -Strive-',
+    mark: 'GG',
+  },
+};
+const FALLBACK = {
+  bg: '#12141b',
+  accent: '#d1202b',
+  glow: '#ffc53d',
+  label: 'Fighting games',
+  mark: 'FGC',
+};
+
+const xml = (s) =>
+  String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+/** Title size and lines: Anton is narrow, roughly 0.47 em per capital. */
+function titleLayout(title, maxWidth) {
+  const upper = String(title ?? '').toUpperCase();
+  for (const size of [92, 80, 70, 62, 54]) {
+    const lines = wrap(upper, Math.floor(maxWidth / (size * 0.47)), 4);
+    const fits = lines.length * size * 1.02 <= 330 && !lines.at(-1).endsWith('…');
+    if (fits) return { size, lines };
+  }
+  return { size: 54, lines: wrap(upper, Math.floor(maxWidth / (54 * 0.47)), 4) };
+}
+
+/** Speed lines fanning out behind the right-hand figure (same every render). */
+function speedLines(color) {
+  const lines = [];
+  for (let i = 0; i < 14; i++) {
+    const y = 40 + i * 44;
+    const len = 160 + ((i * 97) % 220);
+    const x = 1200 - len - ((i * 53) % 120);
+    lines.push(
+      `<rect x="${x}" y="${y}" width="${len}" height="${2 + (i % 3)}" rx="1.5" fill="${color}" opacity="${0.12 + (i % 4) * 0.05}" transform="rotate(-18 ${x + len / 2} ${y})"/>`,
+    );
+  }
+  return lines.join('');
+}
+
+/** Thumbnail motifs for posts without fan-kit art. */
+export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release'];
+
+/** The motif a post gets: its `thumb` front matter, else a guess from the title. */
+export function thumbKind(post) {
+  if (THUMB_KINDS.includes(post.thumb)) return post.thumb;
+  const t = String(post.title ?? '').toLowerCase();
+  if (/\b(results?|wins?|beats|champion|crowned|top 8)\b/.test(t)) return 'results';
+  if (/\b(sticks?|controllers?|leverless|settings|pad|hitbox)\b/.test(t)) return 'gear';
+  if (/\b(release|dlc|launch|out now|is out|early access|season)\b/.test(t)) return 'release';
+  return 'mascot';
+}
+
+/** A jagged burst polygon around (cx, cy). */
+function burstPoints(cx, cy, outer, inner, n = 14) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+    const r = i % 2 ? inner : outer - ((i * 37) % 5) * 6;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+const INK = '#0b0d14';
+
+/** Original right-hand illustrations (no publisher art). */
+const MOTIFS = {
+  mascot: (t) =>
+    `<g transform="rotate(7 935 330)"><circle cx="935" cy="330" r="214" fill="${t.accent}" opacity="0.25"/><svg x="745" y="140" width="380" height="380" viewBox="0 0 64 64">${brandMarkInner('thumb')}</svg></g>`,
+  results: (t) => `<g transform="translate(935 300) rotate(-6)">
+    <polygon points="${burstPoints(0, 0, 250, 170, 16)}" fill="${t.accent}" opacity="0.35"/>
+    <path d="M-110 -120C-200 -120-200 20-70 30M110 -120C200 -120 200 20 70 30" fill="none" stroke="${INK}" stroke-width="36" stroke-linecap="round"/>
+    <path d="M-110 -120C-200 -120-200 20-70 30M110 -120C200 -120 200 20 70 30" fill="none" stroke="#ffc53d" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-120 -160H120V-70C120 20 60 78 0 84C-60 78-120 20-120 -70Z" fill="#ffc53d" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-80 -135V-70C-80 -10-50 30-18 48" fill="none" stroke="#fff3b0" stroke-width="16" stroke-linecap="round" opacity="0.8"/>
+    <polygon points="${burstPoints(0, -52, 46, 20, 5)}" fill="#ffffff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-26" y="84" width="52" height="58" fill="#e0a92e" stroke="${INK}" stroke-width="7"/>
+    <rect x="-110" y="140" width="220" height="58" rx="12" fill="#2a1f1a" stroke="${INK}" stroke-width="7"/>
+    <rect x="-64" y="156" width="128" height="26" rx="5" fill="#ffc53d"/>
+    <g fill="#ffffff"><rect x="-210" y="-190" width="14" height="8" transform="rotate(30 -203 -186)"/><rect x="190" y="-170" width="14" height="8" fill="${t.accent}" transform="rotate(-25 197 -166)"/><rect x="200" y="60" width="12" height="7" transform="rotate(50 206 63)"/><rect x="-230" y="80" width="12" height="7" fill="#ffc53d" transform="rotate(-40 -224 83)"/></g>
+  </g>`,
+  gear: (t) => `<g transform="translate(935 360) rotate(-8)">
+    <ellipse cx="0" cy="175" rx="250" ry="26" fill="#000000" opacity="0.35"/>
+    <rect x="-225" y="-40" width="450" height="190" rx="34" fill="#20232e" stroke="${INK}" stroke-width="7"/>
+    <rect x="-207" y="-26" width="414" height="104" rx="24" fill="${t.accent}"/>
+    <rect x="-207" y="-26" width="414" height="22" rx="11" fill="#ffffff" opacity="0.18"/>
+    <ellipse cx="-120" cy="22" rx="46" ry="16" fill="${INK}"/>
+    <rect x="-128" y="-140" width="16" height="160" rx="6" fill="#c9ccd6" stroke="${INK}" stroke-width="5"/>
+    <circle cx="-120" cy="-160" r="52" fill="#e5333d" stroke="${INK}" stroke-width="7"/>
+    <circle cx="-138" cy="-178" r="14" fill="#ffffff" opacity="0.7"/>
+    ${[0, 1, 2, 3]
+      .map(
+        (i) =>
+          `<circle cx="${10 + i * 52}" cy="${-2 - (i === 0 ? 10 : 0)}" r="20" fill="${['#ffc53d', '#5b9bff', '#ffffff', '#ff6b74'][i]}" stroke="${INK}" stroke-width="5"/><circle cx="${10 + i * 52}" cy="${46 - (i === 0 ? 10 : 0)}" r="20" fill="${['#ff6b74', '#ffffff', '#5b9bff', '#ffc53d'][i]}" stroke="${INK}" stroke-width="5"/>`,
+      )
+      .join('')}
+    <rect x="-190" y="100" width="380" height="34" rx="10" fill="#12141b"/>
+  </g>`,
+  release: (t) => `<g transform="translate(935 315) rotate(-8)">
+    <polygon points="${burstPoints(10, 10, 230, 160, 16)}" fill="${INK}"/>
+    <polygon points="${burstPoints(0, 0, 230, 160, 16)}" fill="#ffc53d" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="${burstPoints(0, 0, 150, 112, 16)}" fill="${t.accent}"/>
+    <text x="0" y="48" text-anchor="middle" font-family="Anton" font-size="150" letter-spacing="2" fill="#ffffff" stroke="${INK}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">NEW!</text>
+  </g>`,
+};
+
+/**
+ * The thumbnail as SVG.
+ * @param {{ title: string, game: string }} post
+ * @param {{ artHref?: string, artNotice?: string }} [opts]  artHref: a data: URI of the PNG
+ */
+export function thumbnailSvg(post, { artHref, artNotice } = {}) {
+  const t = THEMES[post.game] ?? FALLBACK;
+  const { size, lines } = titleLayout(post.title, 600);
+  const titleTop = 196 + size * 0.82;
+  const barY = titleTop + (lines.length - 1) * size * 1.02 + 34;
+  const label = t.label.toUpperCase();
+  const pillW = Math.round(label.length * 14.5 + 56);
+
+  const figure = artHref
+    ? `<image href="${artHref}" x="560" y="-70" width="760" height="760" preserveAspectRatio="xMidYMid meet"/>`
+    : MOTIFS[thumbKind(post)](t);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${THUMB_WIDTH}" height="${THUMB_HEIGHT}" viewBox="0 0 ${THUMB_WIDTH} ${THUMB_HEIGHT}">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${t.glow}" stop-opacity="0.75"/><stop offset="0.55" stop-color="${t.accent}" stop-opacity="0.35"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="scrim" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${t.bg}" stop-opacity="0.96"/><stop offset="0.55" stop-color="${t.bg}" stop-opacity="0.82"/><stop offset="1" stop-color="${t.bg}" stop-opacity="0"/></linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#ffffff" opacity="0.09"/></pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="${t.bg}"/>
+  <polygon points="640,0 1200,0 1200,630 470,630" fill="${t.accent}" opacity="0.16"/>
+  <polygon points="760,0 800,0 630,630 590,630" fill="${t.accent}" opacity="0.35"/>
+  <circle cx="940" cy="330" r="420" fill="url(#glow)"/>
+  <text x="1190" y="610" text-anchor="end" font-family="Anton" font-size="330" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.1">${xml(t.mark)}</text>
+  ${speedLines('#ffffff')}
+  ${figure}
+  <rect width="760" height="630" fill="url(#scrim)"/>
+  <rect width="560" height="630" fill="url(#dots)"/>
+  <rect x="60" y="78" width="${pillW}" height="44" rx="22" fill="${t.accent}"/>
+  <text x="88" y="108" font-family="Inter" font-weight="700" font-size="20" letter-spacing="3" fill="#ffffff">${xml(label)}</text>
+  ${lines
+    .map(
+      (l, i) =>
+        `<text x="60" y="${Math.round(titleTop + i * size * 1.02)}" font-family="Anton" font-size="${size}" letter-spacing="1" fill="#ffffff">${xml(l)}</text>`,
+    )
+    .join('\n  ')}
+  <rect x="62" y="${Math.round(barY)}" width="120" height="8" rx="4" fill="${t.accent}"/>
+  ${
+    artHref || thumbKind(post) !== 'mascot'
+      ? `<svg x="60" y="530" width="56" height="56" viewBox="0 0 64 64">${brandMarkInner('thumbmark')}</svg>
+  <text x="130" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
+      : `<text x="60" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
+  }
+  ${artNotice ? `<text x="1180" y="612" text-anchor="end" font-family="Inter" font-weight="600" font-size="17" fill="#ffffff" opacity="0.9">${xml(artNotice)}</text>` : ''}
+  <rect y="${THUMB_HEIGHT - 10}" width="${THUMB_WIDTH}" height="10" fill="${t.accent}"/>
+</svg>`;
+}
+
+/** The fan-kit PNG, resized, as a data: URI for the SVG. */
+async function artDataUri(file) {
+  const png = await sharp(readFileSync(join(KIT_DIR, file)))
+    .resize(900, 900, { fit: 'inside' })
+    .png({ compressionLevel: 6 })
+    .toBuffer();
+  return `data:image/png;base64,${png.toString('base64')}`;
+}
+
+/**
+ * Render a post's thumbnail: { jpg } for sharing, { webp, webpSmall } for the site.
+ * @param {{ title: string, game: string, art?: { file: string, kit: { notice: string } } | null }} post
+ */
+export async function renderThumbnail(post) {
+  const opts = post.art
+    ? { artHref: await artDataUri(post.art.file), artNotice: post.art.kit.notice }
+    : {};
+  const png = new Resvg(thumbnailSvg(post, opts), {
+    fitTo: { mode: 'width', value: THUMB_WIDTH },
+    font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: 'Inter' },
+  })
+    .render()
+    .asPng();
+  const image = sharp(png);
+  return {
+    jpg: await image.clone().jpeg({ quality: 84, mozjpeg: true }).toBuffer(),
+    webp: await image.clone().webp({ quality: 80 }).toBuffer(),
+    webpSmall: await image.clone().resize(THUMB_SMALL).webp({ quality: 78 }).toBuffer(),
+  };
+}
+
+export { postThumbPaths } from './thumb-paths.js';

@@ -15,6 +15,7 @@ import sharp from 'sharp';
 import { eventSchedule } from './event-html.js';
 import { formatDate } from '../src/lib/format.js';
 import { TAGLINE, brandMarkInner } from './brand.js';
+import { postThumbPaths } from './thumb-paths.js';
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts');
 export const FONT_FILES = [
@@ -215,8 +216,9 @@ export async function renderCard(svg) {
   return sharp(resvg.render().asPng()).png({ palette: true, quality: 90, effort: 8 }).toBuffer();
 }
 
-/** Where a page's card is published. */
-export const cardPath = (page) => `/og/${page.id}.png`;
+/** Where a page's card is published (posts: their thumbnail). */
+export const cardPath = (page) =>
+  page.kind === 'post' ? postThumbPaths(page.post).jpg : `/og/${page.id}.png`;
 
 /** Pages that get a generated card (indexable pages without their own photo). */
 export const needsCard = (page) =>
@@ -232,8 +234,18 @@ export function shareCards() {
     async generateBundle() {
       const { PAGES, GAMES } = await import('./pages.js');
       const { loadBuildData } = await import('./data.js');
+      const { renderThumbnail } = await import('./thumbnails.js');
       const context = { games: GAMES, showdowns: loadBuildData().showdowns };
       for (const page of PAGES.filter(needsCard)) {
+        if (page.kind === 'post') {
+          // Posts get a designed thumbnail: share JPEG plus WebP copies for the site.
+          const files = await renderThumbnail(page.post);
+          const paths = postThumbPaths(page.post);
+          for (const key of ['jpg', 'webp', 'webpSmall']) {
+            this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
+          }
+          continue;
+        }
         const source = await renderCard(cardSvg(cardFor(page, context)));
         this.emitFile({ type: 'asset', fileName: cardPath(page).slice(1), source });
       }

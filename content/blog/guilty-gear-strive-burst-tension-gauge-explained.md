@@ -3,6 +3,7 @@ title: Guilty Gear -Strive- Burst and Tension gauges explained
 description: Guilty Gear -Strive- has two meters: the Burst Gauge pays for Psych Burst, Counter Blitz and Deflect Shield, and the Tension Gauge pays for Overdrives and Roman Cancel.
 publishedAt: 2026-11-25T09:00:00Z
 game: guilty-gear-strive
+art: ggst-ky
 author: Whiffmania Staff
 sources:
   - Arc System Works: Guilty Gear -Strive- System | https://www.guiltygear.com/ggst/en/system/

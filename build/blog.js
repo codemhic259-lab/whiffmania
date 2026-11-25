@@ -19,7 +19,15 @@
  *   imageSource: https://commons.wikimedia.org/wiki/File:…
  *   imageSize: 1200x675
  *   imageCaption: What and when, if it isn't this event   (optional)
+ *   art: ggst-sol                              (optional official fan-kit character for the
+ *                                               generated thumbnail; see build/fan-art.js)
+ *   thumb: results                             (optional thumbnail motif without fan art:
+ *                                               mascot, results, gear or release; guessed
+ *                                               from the title when left out)
  *   ---
+ *
+ * Posts without a photo get a generated thumbnail (build/thumbnails.js): official fan-kit
+ * art where the publisher allows it (Guilty Gear -Strive-), an original design otherwise.
  *
  * Supported Markdown: ## and ### headings, paragraphs, - and 1. lists, > quotes,
  * **bold**, *italic* and [links](https://… or /path/). Anything else is plain text.
@@ -29,6 +37,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { affiliateLink, MONETIZATION } from './monetization.js';
 import { linkPlayerMentions } from './player-links.js';
+import { resolveFanArt } from './fan-art.js';
 
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -273,6 +282,14 @@ export function parsePost(
     });
     if (!sources.length) throw new Error('at least one source is required');
     const image = parseImage(meta);
+    if (meta.art !== undefined && typeof meta.art !== 'string')
+      throw new Error('art must be a key');
+    // A photo cover replaces the generated thumbnail, so fan art only applies without one.
+    const art = image ? null : resolveFanArt(meta.art, meta.game, affiliate);
+    const THUMBS = ['mascot', 'results', 'gear', 'release'];
+    if (meta.thumb !== undefined && !THUMBS.includes(meta.thumb)) {
+      throw new Error(`thumb must be one of ${THUMBS.join(', ')}`);
+    }
     const linkedBody = linkPlayerMentions(body, players, { game: meta.game });
     const { html, headings, sponsored } = renderMarkdown(linkedBody, { affiliate });
     const words = body.split(/\s+/).filter(Boolean).length;
@@ -286,6 +303,8 @@ export function parsePost(
       author: meta.author,
       sources,
       image,
+      art,
+      thumb: meta.thumb ?? null,
       faq: extractFaq(body),
       sponsored,
       html,

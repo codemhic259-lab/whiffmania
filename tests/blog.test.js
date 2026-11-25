@@ -143,10 +143,10 @@ imageSize: 1200x675`;
     });
   });
 
-  it('keeps the generated cover without a photo', () => {
+  it('uses the generated thumbnail without a photo', () => {
     const p = parsePost('p', post(FRONT), GAME_IDS);
     expect(p.image).toBeNull();
-    expect(postBodyHtml(p)).toContain('data-section="story-cover"');
+    expect(postBodyHtml(p)).toContain('src="/og/post-p.webp"');
   });
 
   it('rejects photos without full credit or from outside /blog/images/', () => {

@@ -3,6 +3,7 @@ title: Guilty Gear -Strive- Arc World Tour 2026–27: points and slots
 description: How Arc World Tour 2026-2027 qualification works for Guilty Gear -Strive-: 22 Finals slots, tour points from 45 to 400 and the tiebreakers, per the official rules.
 publishedAt: 2026-11-24T12:00:00Z
 game: guilty-gear-strive
+art: ggst-sol
 author: Whiffmania Staff
 sources:
   - Arc System Works: ARC WORLD TOUR 2026-2027 Official Rules, Guilty Gear -Strive- (May 1, 2026 release) | https://www.arcsystemworks.jp/awt2026/assets/pdf/AWT26_27OfficialRules_EN.pdf

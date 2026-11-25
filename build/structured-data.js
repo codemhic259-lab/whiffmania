@@ -9,6 +9,7 @@ import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { countryName } from '../src/sections/player-link.js';
 import { eventSchedule } from './event-html.js';
 import { cardPath, needsCard } from './share-cards.js';
+import { postThumbPaths } from './thumb-paths.js';
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -135,7 +136,12 @@ export function blogPostingNode(post, base = '', games = GAMES) {
           creditText: post.image.credit,
           copyrightNotice: post.image.license,
         }
-      : `${base}/og-image.png`,
+      : {
+          '@type': 'ImageObject',
+          url: `${base}${postThumbPaths(post).jpg}`,
+          width: 1200,
+          height: 630,
+        },
     about: game ? videoGame(game) : undefined,
     citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
   });
