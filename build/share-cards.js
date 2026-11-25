@@ -235,7 +235,25 @@ export function shareCards() {
       const { PAGES, GAMES } = await import('./pages.js');
       const { loadBuildData } = await import('./data.js');
       const { renderThumbnail } = await import('./thumbnails.js');
-      const context = { games: GAMES, showdowns: loadBuildData().showdowns };
+      const data = loadBuildData();
+      const context = { games: GAMES, showdowns: data.showdowns };
+
+      // News stories link to their source, so their thumbnail is only a card image.
+      const { newsFanArt } = await import('./fan-art.js');
+      const { MONETIZATION } = await import('./monetization.js');
+      const { newsThumbPaths } = await import('../src/lib/thumbs.js');
+      for (const item of data.news ?? []) {
+        const game = [].concat(item.game ?? [])[0];
+        const art = newsFanArt(item, MONETIZATION);
+        const files = await renderThumbnail(
+          { title: item.title, game, art, thumb: null },
+          { jpg: false },
+        );
+        const paths = newsThumbPaths(item);
+        for (const key of ['webp', 'webpSmall']) {
+          this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
+        }
+      }
       for (const page of PAGES.filter(needsCard)) {
         if (page.kind === 'post') {
           // Posts get a designed thumbnail: share JPEG plus WebP copies for the site.

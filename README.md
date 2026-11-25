@@ -468,6 +468,12 @@ Blog posts without a photo get a designed thumbnail (`build/thumbnails.js`), use
 post's cover, its card image and its share image: `/og/post-<slug>.jpg` for sharing and
 `.webp` / `-640w.webp` for the site. Each game has its own colours and background lettering.
 
+News stories get the same design as their card image (`/og/news-<id>.webp` and
+`-640w.webp`). Their character is the one the title or summary names, an optional `"art"`
+key on the story in `src/data/news.json`, or otherwise a fixed pick from the game's
+characters (by publish hour). If a story's image is missing (the dev server, or a story
+added after the last build), the card falls back to its drawn cover.
+
 - **Guilty Gear -Strive-** posts show a character from Arc System Works' official fan kit
   (`art:` in the front matter, files in `build/fankit/ggst/`, list in `build/fan-art.js`),
   with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for

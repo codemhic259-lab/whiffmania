@@ -139,3 +139,47 @@ export function resolveFanArt(key, game, monetization = {}) {
     kit,
   };
 }
+
+/** Short names a news story might use for a character (besides the full name). */
+const ALIASES = {
+  'ggst-sol': ['Sol'],
+  'ggst-ky': ['Ky'],
+  'ggst-ramlethal': ['Ramlethal'],
+  'ggst-asuka': ['Asuka'],
+  'tekken-jin': ['Jin'],
+  'tekken-kazuya': ['Kazuya'],
+  'tekken-paul': ['Paul'],
+  'tekken-roger-jr': ['Roger Jr'],
+  'ff-terry': ['Terry'],
+  'ff-rock': ['Rock Howard'],
+  'ff-laocorn': ['Laocorn'],
+};
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const mentions = (text, name) =>
+  new RegExp(`(^|[^\\p{L}])${escapeRe(name)}($|[^\\p{L}])`, 'u').test(text);
+
+/**
+ * Art for a news story's thumbnail: its `art` field, else a character the title or
+ * summary names, else a fixed pick (by story id) from the game's portraits. Null when the
+ * game has no art (Street Fighter 6) or the art is switched off.
+ */
+export function newsFanArt(item, monetization = {}) {
+  const game = [].concat(item?.game ?? [])[0];
+  if (item?.art) return resolveFanArt(item.art, game, monetization);
+  const own = Object.entries(FAN_ART).filter(([, a]) => FAN_KITS[a.kit].game === game);
+  const text = `${item?.title ?? ''} ${item?.summary ?? ''}`;
+  const named = own.find(([key, a]) =>
+    [a.character, ...(ALIASES[key] ?? [])].some((n) => mentions(text, n)),
+  );
+  if (named) return resolveFanArt(named[0], game, monetization);
+  const pool = own.filter(([, a]) => a.fit !== 'scene').map(([key]) => key);
+  if (!pool.length) return null;
+  // Stable per story and spread out: rotate by the hour the story was published (stories
+  // come out at different times), falling back to the id's characters.
+  const hour = Math.floor(Date.parse(item?.publishedAt) / 3_600_000);
+  const hash = Number.isFinite(hour)
+    ? hour
+    : [...String(item?.id ?? '')].reduce((n, c) => n + c.charCodeAt(0), 0);
+  return resolveFanArt(pool[hash % pool.length], game, monetization);
+}

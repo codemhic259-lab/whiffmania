@@ -65,7 +65,9 @@ function titleLayout(title, maxWidth) {
   const upper = String(title ?? '').toUpperCase();
   for (const size of [92, 80, 70, 62, 54]) {
     const lines = wrap(upper, Math.floor(maxWidth / (size * 0.47)), 4);
-    const fits = lines.length * size * 1.02 <= 330 && !lines.at(-1).endsWith('…');
+    // The last line and its accent bar must stay clear of the logo at y = 530.
+    const lastBaseline = 196 + size * 0.82 + (lines.length - 1) * size * 1.02;
+    const fits = lastBaseline <= 468 && !lines.at(-1).endsWith('…');
     if (fits) return { size, lines };
   }
   return { size: 54, lines: wrap(upper, Math.floor(maxWidth / (54 * 0.47)), 4) };
@@ -212,25 +214,33 @@ export function thumbnailSvg(post, { artHref, artNotice, artFit = 'full' } = {})
   <text x="130" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
       : `<text x="60" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
   }
-  ${artNotice ? `<rect x="${Math.round(1192 - artNotice.length * 8.6)}" y="590" width="${Math.round(artNotice.length * 8.6 + 8)}" height="30" rx="6" fill="${t.bg}" opacity="0.72"/><text x="1180" y="612" text-anchor="end" font-family="Inter" font-weight="600" font-size="17" fill="#ffffff" opacity="0.9">${xml(artNotice)}</text>` : ''}
+  ${artNotice ? `<rect x="${Math.round(1192 - artNotice.length * 10.4)}" y="590" width="${Math.round(artNotice.length * 10.4 + 8)}" height="30" rx="6" fill="${t.bg}" opacity="0.72"/><text x="1180" y="612" text-anchor="end" font-family="Inter" font-weight="600" font-size="17" fill="#ffffff" opacity="0.9">${xml(artNotice)}</text>` : ''}
   <rect y="${THUMB_HEIGHT - 10}" width="${THUMB_WIDTH}" height="10" fill="${t.accent}"/>
 </svg>`;
 }
 
 /** The fan-kit PNG, resized, as a data: URI for the SVG. */
-async function artDataUri(file) {
-  const png = await sharp(readFileSync(join(KIT_DIR, file)))
-    .resize(900, 900, { fit: 'inside' })
-    .png({ compressionLevel: 6 })
-    .toBuffer();
-  return `data:image/png;base64,${png.toString('base64')}`;
+const artCache = new Map();
+function artDataUri(file) {
+  // Each character appears on many thumbnails: resize it once per build.
+  if (!artCache.has(file)) {
+    artCache.set(
+      file,
+      sharp(readFileSync(join(KIT_DIR, file)))
+        .resize(900, 900, { fit: 'inside' })
+        .png({ compressionLevel: 1 })
+        .toBuffer()
+        .then((png) => `data:image/png;base64,${png.toString('base64')}`),
+    );
+  }
+  return artCache.get(file);
 }
 
 /**
  * Render a post's thumbnail: { jpg } for sharing, { webp, webpSmall } for the site.
  * @param {{ title: string, game: string, art?: { file: string, kit: { notice: string } } | null }} post
  */
-export async function renderThumbnail(post) {
+export async function renderThumbnail(post, { jpg = true } = {}) {
   const opts = post.art
     ? {
         artHref: await artDataUri(post.art.file),
@@ -246,7 +256,7 @@ export async function renderThumbnail(post) {
     .asPng();
   const image = sharp(png);
   return {
-    jpg: await image.clone().jpeg({ quality: 84, mozjpeg: true }).toBuffer(),
+    jpg: jpg ? await image.clone().jpeg({ quality: 84, mozjpeg: true }).toBuffer() : null,
     webp: await image.clone().webp({ quality: 80 }).toBuffer(),
     webpSmall: await image.clone().resize(THUMB_SMALL).webp({ quality: 78 }).toBuffer(),
   };

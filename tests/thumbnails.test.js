@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ART, FAN_ART, FAN_KITS, resolveFanArt } from '../build/fan-art.js';
+import { DEFAULT_ART, FAN_ART, FAN_KITS, newsFanArt, resolveFanArt } from '../build/fan-art.js';
+import { newsThumbPaths } from '../src/lib/thumbs.js';
+import { renderNews } from '../src/sections/news.js';
 import { THEMES, thumbKind, thumbnailSvg } from '../build/thumbnails.js';
 import { postThumbPaths } from '../build/thumb-paths.js';
 import { postCardHtml, postBodyHtml } from '../build/blog-html.js';
@@ -36,6 +38,44 @@ describe('fan-kit art', () => {
   it('refuses the non-commercial fan kit once Ko-fi or affiliate links are on', () => {
     expect(() => resolveFanArt('ggst-sol', GGST, { kofi: 'whiffmania' })).toThrow(/non-commercial/);
     expect(() => resolveFanArt('ggst-sol', GGST, { amazonTag: 'wm-21' })).toThrow(/non-commercial/);
+  });
+});
+
+describe('news thumbnails', () => {
+  const story = (over) => ({
+    id: 'n-test',
+    game: 'tekken-8',
+    title: 'Something happened',
+    summary: '',
+    category: 'Esports',
+    publishedAt: '2026-11-20T10:00:00Z',
+    readMinutes: 2,
+    source: { name: 'Example', url: 'https://example.com/a' },
+    ...over,
+  });
+
+  it('shows a character the story names, else a stable pick, and none for Street Fighter 6', () => {
+    // A character from another game never crosses over.
+    expect(newsFanArt(story({ title: 'Laocorn is out' }))?.kit.game).toBe('tekken-8');
+    expect(
+      newsFanArt(story({ game: 'fatal-fury-city-of-the-wolves', title: 'Laocorn is out' }))?.key,
+    ).toBe('ff-laocorn');
+    const pick = newsFanArt(story());
+    expect(pick?.kit.game).toBe('tekken-8');
+    expect(newsFanArt(story())?.key).toBe(pick.key);
+    expect(newsFanArt(story({ game: 'street-fighter-6' }))).toBeNull();
+  });
+
+  it('puts the thumbnail on each card and falls back to the drawn cover if it is missing', () => {
+    const el = document.createElement('div');
+    renderNews(el, [story({ featured: true }), story({ id: 'n-two' })], { root: el });
+    const imgs = el.querySelectorAll('.news-thumb img');
+    expect(imgs).toHaveLength(2);
+    expect(imgs[0].getAttribute('src')).toBe(newsThumbPaths({ id: 'n-test' }).webp);
+    expect(imgs[1].getAttribute('src')).toBe(newsThumbPaths({ id: 'n-two' }).webpSmall);
+    imgs[1].dispatchEvent(new Event('error'));
+    expect(el.querySelectorAll('.news-thumb')).toHaveLength(1);
+    expect(el.querySelector('.story-cover')).toBeTruthy();
   });
 });
 

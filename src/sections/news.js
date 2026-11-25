@@ -3,6 +3,31 @@ import { formatDate, formatRelative } from '../lib/format.js';
 import { gameData, gameTag } from './game-tag.js';
 import { applyGameFilter } from './games.js';
 import { storyCover } from './covers.js';
+import { newsThumbPaths } from '../lib/thumbs.js';
+
+/**
+ * The story's generated thumbnail (build/thumbnails.js). If the image is missing (dev
+ * server, or a story added after the last build), the drawn cover takes its place.
+ */
+function newsThumb(article, games, featured) {
+  const p = newsThumbPaths(article);
+  const wrap = h(
+    'div',
+    { class: ['news-thumb', featured && 'news-thumb-lg'], 'aria-hidden': 'true' },
+    h('img', {
+      src: featured ? p.webp : p.webpSmall,
+      srcset: `${p.webpSmall} 640w, ${p.webp} 1200w`,
+      sizes: featured ? '(max-width: 860px) 100vw, 760px' : '(max-width: 640px) 100vw, 400px',
+      width: 1200,
+      height: 630,
+      alt: '',
+      loading: featured ? 'eager' : 'lazy',
+      decoding: 'async',
+      on: { error: () => wrap.replaceWith(storyCover(article, games, { featured })) },
+    }),
+  );
+  return wrap;
+}
 
 const ALL = 'All';
 const MAX_QUERY = 80;
@@ -104,7 +129,7 @@ function articleCard(article, games, featured = false) {
       id: article.id,
       dataset: gameData(article),
     },
-    storyCover(article, games, { featured }),
+    newsThumb(article, games, featured),
     h(
       'div',
       { class: 'news-meta' },
