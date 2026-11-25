@@ -473,10 +473,14 @@ post's cover, its card image and its share image: `/og/post-<slug>.jpg` for shar
   with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for
   non-commercial use only, so the build fails if Ko-fi or Amazon affiliate links are
   switched on while it is used. See `build/fankit/ggst/README.md` for the terms.
-- **Tekken 8, Street Fighter 6 and Fatal Fury** have no public fan kit, so their posts use
-  original motifs: a trophy for results, an arcade stick for gear and settings, a "NEW!"
-  burst for releases and the mascot otherwise (`thumb:` in the front matter, or guessed
-  from the title). Add their official art only once the publisher gives permission.
+- **Tekken 8 and Fatal Fury** posts can show official character art taken from Bandai
+  Namco's and SNK's own sites (`build/fankit/bandai/`, `build/fankit/snk/`), credited with
+  each publisher's notice. There is **no permission for these yet** (requests pending);
+  `PENDING_PERMISSION_ART = false` in `build/fan-art.js` removes them all at once.
+- Posts without art (including every Street Fighter 6 post: Capcom's site refuses
+  automated downloads) use original motifs: a trophy for results, an arcade stick for gear
+  and settings, a "NEW!" burst for releases and the mascot otherwise (`thumb:` in the
+  front matter, or guessed from the title).
 
 ## Logo
 

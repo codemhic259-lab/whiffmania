@@ -27,6 +27,12 @@ describe('fan-kit art', () => {
     expect(() => resolveFanArt('ggst-sol', 'tekken-8')).toThrow(/not tekken-8/);
   });
 
+  it('marks art without permission so one switch can remove it', () => {
+    expect(resolveFanArt('tekken-jin', 'tekken-8')?.kit.pendingPermission).toBe(true);
+    expect(resolveFanArt('ff-terry', 'fatal-fury-city-of-the-wolves')?.fit).toBe('tall');
+    expect(FAN_KITS.ggst.pendingPermission).toBeUndefined();
+  });
+
   it('refuses the non-commercial fan kit once Ko-fi or affiliate links are on', () => {
     expect(() => resolveFanArt('ggst-sol', GGST, { kofi: 'whiffmania' })).toThrow(/non-commercial/);
     expect(() => resolveFanArt('ggst-sol', GGST, { amazonTag: 'wm-21' })).toThrow(/non-commercial/);

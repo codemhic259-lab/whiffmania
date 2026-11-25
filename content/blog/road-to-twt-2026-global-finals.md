@@ -3,6 +3,7 @@ title: Road to the TEKKEN World Tour 2026 Global Finals
 description: How the TWT 2026 Global Finals in Singapore work, who's in qualifying position on the leaderboard, and the December 15 deadline for the Last Chance Qualifier.
 publishedAt: 2026-11-18T11:00:00Z
 game: tekken-8
+art: tekken-kazuya
 author: Whiffmania Staff
 sources:
   - Official TEKKEN World Tour leaderboard | https://tekken-esports.bn-ent.net/ranking?lang=en

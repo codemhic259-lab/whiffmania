@@ -157,7 +157,7 @@ const MOTIFS = {
  * @param {{ title: string, game: string }} post
  * @param {{ artHref?: string, artNotice?: string }} [opts]  artHref: a data: URI of the PNG
  */
-export function thumbnailSvg(post, { artHref, artNotice } = {}) {
+export function thumbnailSvg(post, { artHref, artNotice, artFit = 'full' } = {}) {
   const t = THEMES[post.game] ?? FALLBACK;
   const { size, lines } = titleLayout(post.title, 600);
   const titleTop = 196 + size * 0.82;
@@ -165,9 +165,22 @@ export function thumbnailSvg(post, { artHref, artNotice } = {}) {
   const label = t.label.toUpperCase();
   const pillW = Math.round(label.length * 14.5 + 56);
 
-  const figure = artHref
-    ? `<image href="${artHref}" x="560" y="-70" width="760" height="760" preserveAspectRatio="xMidYMid meet"/>`
-    : MOTIFS[thumbKind(post)](t);
+  // full: full-body cut-out; bust: waist-up cut-out, standing on the bottom edge;
+  // scene: a rectangular picture, shown as a tilted framed print.
+  const ART_FIGURES = {
+    full: () =>
+      `<image href="${artHref}" x="560" y="-70" width="760" height="760" preserveAspectRatio="xMidYMid meet"/>`,
+    tall: () =>
+      `<image href="${artHref}" x="620" y="14" width="640" height="660" preserveAspectRatio="xMidYMin meet"/>`,
+    bust: () =>
+      `<image href="${artHref}" x="700" y="0" width="480" height="630" preserveAspectRatio="xMidYMax meet"/>`,
+    scene: () => `<g transform="rotate(4 940 300)">
+    <clipPath id="scene-clip"><rect x="760" y="50" width="360" height="456" rx="18"/></clipPath>
+    <rect x="748" y="38" width="384" height="480" rx="26" fill="#ffffff"/>
+    <image href="${artHref}" x="760" y="50" width="360" height="456" preserveAspectRatio="xMidYMid slice" clip-path="url(#scene-clip)"/>
+  </g>`,
+  };
+  const figure = artHref ? (ART_FIGURES[artFit] ?? ART_FIGURES.full)() : MOTIFS[thumbKind(post)](t);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${THUMB_WIDTH}" height="${THUMB_HEIGHT}" viewBox="0 0 ${THUMB_WIDTH} ${THUMB_HEIGHT}">
   <defs>
@@ -199,7 +212,7 @@ export function thumbnailSvg(post, { artHref, artNotice } = {}) {
   <text x="130" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
       : `<text x="60" y="572" font-family="Anton" font-size="40" letter-spacing="1"><tspan fill="#ffffff">WHIFF</tspan><tspan fill="${t.accent}">MANIA</tspan></text>`
   }
-  ${artNotice ? `<text x="1180" y="612" text-anchor="end" font-family="Inter" font-weight="600" font-size="17" fill="#ffffff" opacity="0.9">${xml(artNotice)}</text>` : ''}
+  ${artNotice ? `<rect x="${Math.round(1192 - artNotice.length * 8.6)}" y="590" width="${Math.round(artNotice.length * 8.6 + 8)}" height="30" rx="6" fill="${t.bg}" opacity="0.72"/><text x="1180" y="612" text-anchor="end" font-family="Inter" font-weight="600" font-size="17" fill="#ffffff" opacity="0.9">${xml(artNotice)}</text>` : ''}
   <rect y="${THUMB_HEIGHT - 10}" width="${THUMB_WIDTH}" height="10" fill="${t.accent}"/>
 </svg>`;
 }
@@ -219,7 +232,11 @@ async function artDataUri(file) {
  */
 export async function renderThumbnail(post) {
   const opts = post.art
-    ? { artHref: await artDataUri(post.art.file), artNotice: post.art.kit.notice }
+    ? {
+        artHref: await artDataUri(post.art.file),
+        artNotice: post.art.kit.notice,
+        artFit: post.art.fit,
+      }
     : {};
   const png = new Resvg(thumbnailSvg(post, opts), {
     fitTo: { mode: 'width', value: THUMB_WIDTH },

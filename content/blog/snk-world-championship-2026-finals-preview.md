@@ -4,6 +4,7 @@ description: Fatal Fury: City of the Wolves crowns its world champion at DreamHa
 publishedAt: 2026-11-18T12:00:00Z
 updatedAt: 2026-11-21T15:30:00Z
 game: fatal-fury-city-of-the-wolves
+art: ff-terry
 author: Whiffmania Staff
 sources:
   - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/

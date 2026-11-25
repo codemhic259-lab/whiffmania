@@ -99,14 +99,15 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
 - Photos only if openly licensed or official press-kit material with permission, saved
   as WebP (see the README). Otherwise leave the image fields out; the post gets a
   generated thumbnail (cover, card and share image) in its game's colours.
-- Thumbnail art, Guilty Gear -Strive- posts only: add `art:` with the character the post
-  is about, from the list in `build/fan-art.js` (`ggst-sol`, `ggst-ky`, `ggst-may`,
-  `ggst-ramlethal`, `ggst-nagoriyuki`, `ggst-giovanna`, `ggst-i-no`, `ggst-bridget`,
-  `ggst-asuka`). These are Arc System Works' official fan-kit renders. Pick one that fits
-  the post (a character it discusses, or the post's winner) and avoid using the same
-  character as the newest Guilty Gear post. Never use art from any other source, and never
-  add art for Tekken 8, Street Fighter 6 or Fatal Fury: their publishers have not given
-  permission.
+- Thumbnail art: add `art:` with an official character from the list in
+  `build/fan-art.js` that fits the post (a character it discusses, the character a winner
+  used, or a DLC it covers), and avoid repeating the character of the newest post for the
+  same game. Guilty Gear -Strive-: `ggst-sol`, `ggst-ky`, `ggst-may`, `ggst-ramlethal`,
+  `ggst-nagoriyuki`, `ggst-giovanna`, `ggst-i-no`, `ggst-bridget`, `ggst-asuka`. Tekken 8:
+  `tekken-jin`, `tekken-kazuya`, `tekken-king`, `tekken-paul`, `tekken-roger-jr`. Fatal
+  Fury: `ff-terry`, `ff-rock`, `ff-mr-karate`, `ff-laocorn`. Street Fighter 6 has none.
+  Only claim a player used a character if a source says so. Never add art files or use
+  art from any other source; the site owner adds new art.
 - Thumbnail motif, other games: optional `thumb:` = `results` (trophy: wins, results),
   `gear` (arcade stick: controllers, settings), `release` ("NEW!" burst: launches, DLC)
   or `mascot` (everything else). Leave it out to let the build pick from the title.

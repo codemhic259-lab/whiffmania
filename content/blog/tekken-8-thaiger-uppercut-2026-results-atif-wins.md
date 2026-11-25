@@ -3,6 +3,7 @@ title: Tekken 8 Thaiger Uppercut 2026 results: Atif beats Meo-IL
 description: Atif won Thaiger Uppercut 2026 in Thailand, beating Meo-IL 3-0 in the grand final after a losers run. Full Tekken 8 top 8 and the bracket path.
 publishedAt: 2026-11-20T15:00:00Z
 game: tekken-8
+art: tekken-jin
 author: Whiffmania Staff
 sources:
   - EventHubs: Thaiger Uppercut 2026 results | https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/

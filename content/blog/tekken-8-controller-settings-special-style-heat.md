@@ -3,6 +3,7 @@ title: Tekken 8 controller settings: Special Style, Heat and TWT rules
 description: How Tekken 8's Special Style and Heat buttons work, which settings TEKKEN World Tour events allow, and Bandai Namco's own tips for smoother play on PC.
 publishedAt: 2026-11-21T13:45:00Z
 game: tekken-8
+art: tekken-king
 author: Whiffmania Staff
 sources:
   - Bandai Namco: TEKKEN 8 Basic Operations | https://tk8.tekken-official.jp/en/battle/basic_operations.php
