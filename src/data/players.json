@@ -239,6 +239,11 @@
     "countrySource": "https://saiganak.com/en/news/streetfighter-6-falcons-esport-micky-join/"
   },
   {
+    "name": "CrossoverRD",
+    "aliases": ["EVG CrossoverRD"],
+    "aliasSource": "Both start.gg tags link the same X (@Crossover_RD) and Twitch (crossoverrd) accounts"
+  },
+  {
     "name": "RedDitto",
     "country": "US",
     "countrySource": "https://dashfight.com/news/red-ditto-wins-awt-2024-and-details-revealed-for-awt-2025-7205"
