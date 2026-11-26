@@ -48,11 +48,23 @@ describe('character pages', () => {
     expect(characterPath(G, 'Chun-Li')).toBe('/characters/street-fighter-6/chun-li/');
   });
 
-  it('only gives a page to characters at least two players play regularly', () => {
+  it('gives a page to the top picks and to characters two players play regularly', () => {
     const pages = characterPages(INDEX, [G]);
-    // Ryu (Ann main, Bob 40%), Luke (Bob main, Cat main), Ken (Ann 10%, Dan main).
-    // Juri has one player; Eve's 2 Ryu games are under a tenth of hers.
-    expect(pages.map((p) => p.name).sort()).toEqual(['Ken', 'Luke', 'Ryu']);
+    // Ryu (Ann main, Bob 40%), Luke (Bob main, Cat main), Ken (Ann 10%, Dan main), and
+    // Juri: one player, but in the top 10 picks. Eve's 2 Ryu games are under a tenth.
+    expect(pages.map((p) => p.name).sort()).toEqual(['Juri', 'Ken', 'Luke', 'Ryu']);
+    // Outside the top 10, one player is not enough.
+    const many = {
+      list: [
+        ...INDEX.list,
+        ...Array.from({ length: 12 }, (_, i) =>
+          player(`P${i}`, [[`C${String(i).padStart(2, '0')}`, 50 - i]]),
+        ),
+      ],
+    };
+    const names = characterPages(many, [G]).map((p) => p.name);
+    expect(names).toContain('C00');
+    expect(names).not.toContain('C11');
     const ryu = pages.find((p) => p.name === 'Ryu');
     expect(ryu.players.map((x) => [x.player.name, x.games, x.main])).toEqual([
       ['Ann', 90, true],

@@ -66,10 +66,13 @@ export function characterStats(index, gameId) {
 }
 
 /**
- * A character gets its own page (/characters/<game>/<character>/) once at least this many
- * profiled players play it regularly, in a game with enough players to compare.
+ * A character gets its own page (/characters/<game>/<character>/), in a game with enough
+ * players to compare, when it is one of the game's CHARACTER_PAGE_TOP most-picked
+ * characters (so the top picks are never missing) or at least CHARACTER_PAGE_MIN
+ * profiled players play it regularly.
  */
 export const CHARACTER_PAGE_MIN = 2;
+export const CHARACTER_PAGE_TOP = 10;
 
 export const characterSlug = (name) =>
   String(name ?? '')
@@ -83,8 +86,11 @@ export const characterSlug = (name) =>
 export const characterPath = (gameId, name) => `/characters/${gameId}/${characterSlug(name)}/`;
 
 /** Whether a characterStats() row (in a game with `stats.players` players) has a page. */
-export const hasCharacterPage = (row, stats) =>
-  (stats?.players ?? 0) >= MIN_PLAYERS && (row?.players?.length ?? 0) >= CHARACTER_PAGE_MIN;
+export const hasCharacterPage = (row, stats) => {
+  if ((stats?.players ?? 0) < MIN_PLAYERS || !row?.players?.length) return false;
+  const rank = (stats.rows ?? []).indexOf(row) + 1;
+  return (rank > 0 && rank <= CHARACTER_PAGE_TOP) || row.players.length >= CHARACTER_PAGE_MIN;
+};
 
 /**
  * Every character page: [{ gameId, name, slug, path, rank, row, stats, players }], where

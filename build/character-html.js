@@ -37,7 +37,7 @@ export function characterFaq(page, games) {
     {
       id: 'faq-char-who',
       question: `Which pro players play ${name} in ${game?.name}?`,
-      answer: `Among the players we profile, ${listNames(top)} play ${name} regularly, by their start.gg character picks${players.length > 5 ? `, along with ${players.length - 5} more listed on this page` : ''}.`,
+      answer: `Among the players we profile, ${listNames(top)} ${top.length === 1 ? 'plays' : 'play'} ${name} regularly, by their start.gg character picks${players.length > 5 ? `, along with ${players.length - 5} more listed on this page` : ''}.`,
     },
     {
       id: 'faq-char-popular',

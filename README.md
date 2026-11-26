@@ -405,8 +405,9 @@ stream is confirmed by a source, to add a **Watch live** button.
 of profiled players (`src/lib/characters.js`, `build/character-html.js`): pick rank,
 share of games, how many players play the character regularly (their main, or at least a
 tenth of their games), whose main it is, a table of those players, an FAQ and links to the
-game's other characters. A character gets a page once at least two profiled players play
-it regularly, in a game with at least four players to compare, so the set grows by itself
+game's other characters. A character gets a page when it is one of the game's ten most-picked
+characters or at least two profiled players play it regularly, in a game with at least
+four players to compare, so the set grows by itself
 as data comes in. Each page shows the character's official render beside the stats,
 matched by name from `build/fan-art.js` (Guilty Gear fan kit, tekken.com, SNK's site and
 Capcom renders saved by hand), trimmed and credited. A character with no render shows no
