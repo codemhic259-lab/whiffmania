@@ -994,24 +994,37 @@ a.stat:hover {
 }
 
 .news-title-lg {
-  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
 }
 
-@media (min-width: 960px) {
-  .news-layout {
-    grid-template-columns: 1.15fr 2fr;
-    align-items: start;
-  }
-
+/* Wide screens: the featured story is a wide card (thumbnail left, text right) and the
+   rest sit in even rows below, so every thumbnail in the grid has the same size. */
+@media (min-width: 860px) {
   .news-card-featured {
-    position: sticky;
-    top: calc(var(--header-h) + 16px);
-    min-height: 340px;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 32px;
+    row-gap: 12px;
+    align-content: center;
   }
 
-  .news-layout > .news-grid:only-child {
-    grid-column: 1 / -1;
+  .news-card-featured > * {
+    grid-column: 2;
+  }
+
+  /* (.news-layout raises specificity over the edge-to-edge rules further down.) */
+  .news-layout .news-card-featured > .news-thumb,
+  .news-layout .news-card-featured > .story-cover {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .news-layout .news-card-featured > .story-cover svg {
+    height: auto;
+    aspect-ratio: 400 / 170;
   }
 }
 
