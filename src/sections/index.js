@@ -35,6 +35,7 @@ import { emptyState, mount } from '../lib/dom.js';
 import { storyCover } from './covers.js';
 import { renderTrailer } from './trailer.js';
 import { renderSearch } from './search.js';
+import { renderLiveBanner } from './live-banner.js';
 import { scopeToGame } from '../services/prepare.js';
 
 /** Keep only the listed ids, in list order (no ids = everything). */
@@ -135,6 +136,18 @@ export const SECTIONS = {
     players: false, // fetches its own index
     needs: () => ['games'],
     render: (el, d) => renderSearch(el, { games: d.games ?? [] }),
+  },
+  // <div data-section="live-banner" data-hide-empty></div> in the header: shown only
+  // while a world finals is on, worked out in the browser.
+  'live-banner': {
+    live: true,
+    players: false,
+    needs: () => ['games', 'showdowns'],
+    render: (el, d) =>
+      renderLiveBanner(el, {
+        showdowns: d.allShowdowns ?? d.showdowns,
+        games: d.allGames ?? d.games,
+      }),
   },
   'story-cover': {
     needs: () => ['games'],
@@ -294,6 +307,9 @@ export async function renderSections(
   );
   const players = usesPlayers ? cachedPlayerIndex(loaded) : EMPTY_INDEX;
   const data = scopeToGame(loaded, game);
+  // Site-wide sections (the live banner) see every game's events, even on a game hub.
+  data.allShowdowns = loaded.showdowns ?? [];
+  data.allGames = loaded.games ?? [];
   data.player = player ? (players.bySlug.get(player) ?? null) : null;
   data.playerIndex = players;
 

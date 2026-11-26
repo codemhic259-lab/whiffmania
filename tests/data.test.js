@@ -110,6 +110,14 @@ describe('content data', () => {
       }
     }
   });
+
+  it('stream links are named https links', () => {
+    for (const s of showdowns.filter((x) => x.stream)) {
+      expect(s.stream.name, s.id).toBeTruthy();
+      expect(s.stream.url, s.id).toMatch(/^https:\/\//);
+      expect(safeUrl(s.stream.url), s.id).not.toBeNull();
+    }
+  });
 });
 
 describe('game photos', () => {

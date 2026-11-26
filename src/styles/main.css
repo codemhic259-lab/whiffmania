@@ -2610,6 +2610,104 @@ a.stat:hover {
 }
 
 /* ==========================================================================
+   Live now banner (src/sections/live-banner.js), in the live event's game colour
+   ========================================================================== */
+.live-banner-slot:empty {
+  display: none;
+}
+
+.live-banner {
+  background: var(--g-ink, var(--accent));
+  color: #ffffff;
+}
+
+.live-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-block: 10px;
+}
+
+.live-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  box-shadow: 0 0 0 0 rgb(255 77 77 / 0.7);
+  animation: live-pulse 1.6s ease-out infinite;
+}
+
+@keyframes live-pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(255 77 77 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 77 77 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+
+.live-banner-text {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.live-banner-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.live-banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.live-banner-link:hover,
+.live-banner-link:focus-visible {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.live-banner-watch {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--g-ink, var(--accent));
+}
+
+.live-banner-watch:hover,
+.live-banner-watch:focus-visible {
+  background: rgb(255 255 255 / 0.88);
+}
+
+/* ==========================================================================
    Game colours (validated: distinct for normal and colour-blind vision; the
    game's short name always accompanies the colour, so it's never colour-alone)
    --g: base · --g-ink: text-safe shade · --g-soft: tint background

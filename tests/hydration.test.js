@@ -10,6 +10,7 @@ describe('which sections the browser re-renders', () => {
         'game-filter',
         'hero-stats',
         'interviews',
+        'live-banner',
         'news',
         'player-quotes',
         'search',

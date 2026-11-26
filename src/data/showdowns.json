@@ -39,7 +39,11 @@
     "allDay": true,
     "detail": "15 players · 3 advance",
     "url": "https://tekkenworldtour.com/finals",
-    "guide": "/events/tekken-world-tour-2026-global-finals/"
+    "guide": "/events/tekken-world-tour-2026-global-finals/",
+    "stream": {
+      "name": "Twitch: tekken",
+      "url": "https://www.twitch.tv/tekken"
+    }
   },
   {
     "id": "s-finals-global",
@@ -54,7 +58,11 @@
     "allDay": true,
     "detail": "16 players · 8 advance",
     "url": "https://tekkenworldtour.com/finals",
-    "guide": "/events/tekken-world-tour-2026-global-finals/"
+    "guide": "/events/tekken-world-tour-2026-global-finals/",
+    "stream": {
+      "name": "Twitch: tekken",
+      "url": "https://www.twitch.tv/tekken"
+    }
   },
   {
     "id": "s-finals-lcq",
@@ -69,7 +77,11 @@
     "allDay": true,
     "detail": "Open · 1 advances",
     "url": "https://www.start.gg/tournament/evo-singapore-2027/event/tekken-world-tour-2026-last-chance-qualifier-ps5",
-    "guide": "/events/tekken-world-tour-2026-global-finals/"
+    "guide": "/events/tekken-world-tour-2026-global-finals/",
+    "stream": {
+      "name": "Twitch: tekken",
+      "url": "https://www.twitch.tv/tekken"
+    }
   },
   {
     "id": "s-finals-bracket",
@@ -84,7 +96,11 @@
     "allDay": true,
     "detail": "Champion crowned",
     "url": "https://tekkenworldtour.com/finals",
-    "guide": "/events/tekken-world-tour-2026-global-finals/"
+    "guide": "/events/tekken-world-tour-2026-global-finals/",
+    "stream": {
+      "name": "Twitch: tekken",
+      "url": "https://www.twitch.tv/tekken"
+    }
   },
   {
     "id": "s-swc-2026-finals",
@@ -100,7 +116,11 @@
     "allDay": true,
     "detail": "32 players · $1.5M to the winner",
     "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/",
-    "guide": "/events/snk-world-championship-2026/"
+    "guide": "/events/snk-world-championship-2026/",
+    "stream": {
+      "name": "Twitch: snkofficial",
+      "url": "https://www.twitch.tv/snkofficial"
+    }
   },
   {
     "id": "s-cc13-ticket-lottery",
@@ -174,7 +194,11 @@
     "allDay": true,
     "detail": "Open · 2 advance to the finals",
     "url": "https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves",
-    "guide": "/events/snk-world-championship-2026/"
+    "guide": "/events/snk-world-championship-2026/",
+    "stream": {
+      "name": "Twitch: snkofficial",
+      "url": "https://www.twitch.tv/snkofficial"
+    }
   },
   {
     "id": "s-awt-2026-finals",
