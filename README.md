@@ -264,6 +264,10 @@ tests/                    Vitest unit, SEO and content guard-rail tests
 
 ## Updating content
 
+Where to look for news (official sites, outlets, official YouTube channel feeds, Reddit
+as leads only) and how to handle player quotes is listed in `content/SOURCES.md`; the daily
+routines read it before researching.
+
 Edit the JSON files in `src/data/`; no UI code changes are needed. For example, to
 publish a story add an object to `news.json`:
 

@@ -56,6 +56,8 @@ section so the list never runs dry.
 
 ## 2. Facts
 
+- Research with `content/SOURCES.md`: official sites and outlets, the official YouTube
+  channel feeds (new videos and announcements) and Reddit (leads only, never cited).
 - Every fact comes from a source listed in `sources:` (https only; official sites first,
   then reputable outlets: EventHubs, Dexerto, Shacknews, Saiga NAK, esports.gg, Gematsu,
   Liquipedia, start.gg). Never invent or estimate scores, dates, prize money, quotes,
