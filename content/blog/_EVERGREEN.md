@@ -1,16 +1,18 @@
 # Evergreen explainer backlog
 
-Topics for quiet days, when there is no new, sourced news for any game (see `_GUIDE.md`,
+Topics for a game's daily post when that game has no new, sourced news (see `_GUIDE.md`,
 "Quiet days"). Files starting with `_` are not published.
 
 How to use this list:
 
-- Pick **one** topic per quiet day, for the game with the fewest recent posts.
+- Use a topic from the game's own section when that game has no news today (each game
+  gets one post a day).
 - Skip a topic if a post in `content/blog/` already covers it, or if you can't source it
   from an official page (publisher site, official rules, official tour site). Explainers
   must stay true for months, so state dates ("as of 23 November 2026") for anything that
   can change, such as points or rosters.
-- Add new ideas at the end of a section in the same pull request, if you find good ones.
+- Each time you use a topic, add at least one new, sourceable idea to the end of the same
+  section in the same pull request, so the list never runs dry.
 
 ## Tekken 8
 

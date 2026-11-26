@@ -4,7 +4,23 @@ This file is the standard for every post in `content/blog/` (files starting with
 not published). The daily blog routine follows it, and so should anyone writing by hand.
 The README's "Blog" section has the front matter format.
 
-## 1. Only write when there is something real to say
+## 1. How many posts: one per game every day, more during a tournament
+
+The site publishes **one post per game every day** (four a day while it covers four
+games). Each game's post is its best news topic from the last ~7 days; when a game has no
+news, its post is an evergreen explainer for that game (see "Quiet days" below).
+
+**Tournament days:** while a game has a major event running or just finished (a world
+finals, an Evo, a Master+/Premier/major circuit stop, or another event in
+`src/data/showdowns.json` with roughly 200+ entrants or a big prize pool), that game may get
+**up to three posts** that day, each on a different subject, for example: the day's
+results and top 8, a preview of what's left (bracket, who's still in, schedule and how to
+watch), and a storyline (an upset, a player's run, what the result means for the points
+race). Every one still needs its own sourced facts; never split one story into three thin
+posts.
+
+Quality still comes first: if a game has neither a sourced news topic nor an explainer you
+can source from official pages today, skip that game rather than publish filler.
 
 A post needs a **genuine, sourced topic** from the last ~7 days, or a clearly useful
 evergreen explainer. Good topics:
@@ -16,23 +32,25 @@ evergreen explainer. Good topics:
 - a player storyline backed by data (form, career milestones from our player pages)
 - an explainer fans actually search for ("How does TWT qualification work?")
 
-If there is no such topic for a game today, **skip that game**. Four thin posts hurt the
-site; one good post helps it. Never pad, never repeat a post we already have: check
-`content/blog/` for the same subject first. A follow-up is fine when there is new
-information, and it must say what changed.
+Never pad, never repeat a post we already have: check `content/blog/` for the same
+subject first. A follow-up is fine when there is new information, and it must say what
+changed.
 
-### Quiet days: one evergreen explainer
+### Quiet days: an evergreen explainer for that game
 
-When no game has a genuine news topic, write **one** evergreen explainer instead (one in
-total that day, not one per game), so the site keeps growing. Pick it from
-`content/blog/_EVERGREEN.md`, for the game with the fewest posts in the last 14 days.
+When a game has no genuine news topic today, its post is an evergreen explainer for that
+game. Pick it from that game's section of `content/blog/_EVERGREEN.md`. Other good
+evergreen subjects: a player spotlight built from our own player pages (career record,
+titles, head-to-heads, with start.gg as the source), or a guide to an upcoming event.
+Whenever you use a backlog topic, add at least one new, sourceable idea to the same game's
+section so the list never runs dry.
 
 - It must answer a question fans search for, and stay true for months. Anything that can
   change (points, rosters, schedules) gets an "as of" date.
 - Source it from official pages first: the publisher's site, the game's official guide,
   official tour rules. Fan wikis and outlets can support, not replace, an official source.
-- Never repeat a subject an existing post covers. A news post on the same day always
-  wins: if there is news for any game, skip the explainer.
+- Never repeat a subject an existing post covers. News always wins for that game: write
+  the explainer only when the game has no news topic today.
 - Use the normal structure (section 3). The title is the question or a direct answer to
   it, such as "Tekken 8 Heat system explained: Heat Burst, Heat Smash and more".
 
