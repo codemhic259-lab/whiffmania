@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBuildData } from './data.js';
-import { H2H_PAIRS, indexablePages, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import {
+  CHARACTER_PAGES,
+  H2H_PAIRS,
+  indexablePages,
+  POSTS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+} from './pages.js';
 import { leadText } from '../src/lib/h2h.js';
 import { faqFor, summaryFor } from '../src/lib/content.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
@@ -155,7 +162,7 @@ export function buildLlmsTxt(siteUrl, data) {
   // Players, rivalries and posts have their own sections below; keep "Pages" to the
   // site's sections, game hubs and event guides.
   const pages = indexablePages().filter(
-    (p) => p.id !== 'home' && !['player', 'h2h', 'post'].includes(p.kind),
+    (p) => p.id !== 'home' && !['player', 'h2h', 'post', 'character'].includes(p.kind),
   );
   const pts = (n) => Number(n).toLocaleString('en-US');
   const gameName = (item) =>
@@ -228,6 +235,10 @@ ${H2H_PAIRS.slice(0, 20)
   .join('\n')}
 
 All ${H2H_PAIRS.length} head-to-head pages are linked from ${siteUrl}/players/
+
+## Characters
+
+Pick rates among profiled players (share of games, who plays each character regularly, whose main it is), from start.gg character picks: ${CHARACTER_PAGES.length} character pages at ${siteUrl}/characters/
 
 ## Blog
 

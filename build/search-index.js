@@ -12,6 +12,7 @@ const KIND = {
   post: 'Blog',
   event: 'Event guide',
   h2h: 'Head-to-head',
+  character: 'Character',
 };
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));

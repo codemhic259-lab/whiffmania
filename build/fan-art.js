@@ -202,3 +202,23 @@ export function newsFanArt(item, monetization = {}) {
   const hash = (Number.isFinite(hour) ? Math.floor(hour / 24) + hour : 0) + idSum;
   return resolveFanArt(pool[hash % pool.length], game, monetization);
 }
+
+const nameKey = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+
+/**
+ * Official art for a character page, matched by start.gg's character name ("Sol" matches
+ * "Sol Badguy", "Jin" matches "Jin Kazama"). Null when we have none.
+ */
+export function characterFanArt(gameId, name, monetization = {}) {
+  const want = nameKey(name);
+  const hit = Object.entries(FAN_ART).find(([, a]) => {
+    if (FAN_KITS[a.kit].game !== gameId) return false;
+    const full = nameKey(a.character);
+    const first = nameKey(a.character.split(' ')[0]);
+    return want === full || want === first;
+  });
+  return hit ? resolveFanArt(hit[0], gameId, monetization) : null;
+}

@@ -399,6 +399,18 @@ zone), a **Live now** strip under the header on every page shows the event, the 
 tekken", "url": "https://www.twitch.tv/tekken" }` to the showdown, once the official
 stream is confirmed by a source, to add a **Watch live** button.
 
+## Character pages
+
+`/characters/<game>/<character>/` pages are generated from the start.gg character picks
+of profiled players (`src/lib/characters.js`, `build/character-html.js`): pick rank,
+share of games, how many players play the character regularly (their main, or at least a
+tenth of their games), whose main it is, a table of those players, an FAQ and links to the
+game's other characters. A character gets a page once at least two profiled players play
+it regularly, in a game with at least four players to compare, so the set grows by itself
+as data comes in. The header and share image use the character's official art where
+`build/fan-art.js` has it (matched by name), otherwise the mascot. `/characters/` lists
+them all, and the "Most-picked characters" table on each game hub links to them.
+
 ## Automatic player links
 
 Blog posts and event guides link the **first mention** of each player who has a profile

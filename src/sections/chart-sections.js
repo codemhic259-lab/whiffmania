@@ -1,6 +1,12 @@
 import { h, mount } from '../lib/dom.js';
 import { formatNumber } from '../lib/format.js';
-import { characterStats, formatShare, MIN_PLAYERS } from '../lib/characters.js';
+import {
+  characterPath,
+  characterStats,
+  formatShare,
+  hasCharacterPage,
+  MIN_PLAYERS,
+} from '../lib/characters.js';
 import { barChart, resultsTimeline } from './charts.js';
 import { playerName } from './player-link.js';
 
@@ -156,7 +162,13 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
             h(
               'tr',
               { class: 'result-row' },
-              h('th', { scope: 'row', 'data-label': 'Character' }, r.name),
+              h(
+                'th',
+                { scope: 'row', 'data-label': 'Character' },
+                hasCharacterPage(r, stats)
+                  ? h('a', { class: 'text-link', href: characterPath(gameId, r.name) }, r.name)
+                  : r.name,
+              ),
               h('td', { 'data-label': 'Share of games' }, formatShare(r.share)),
               h(
                 'td',

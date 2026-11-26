@@ -15,7 +15,7 @@ import sharp from 'sharp';
 import { eventSchedule } from './event-html.js';
 import { formatDate } from '../src/lib/format.js';
 import { TAGLINE, brandMarkInner } from './brand.js';
-import { postThumbPaths } from './thumb-paths.js';
+import { characterThumbPaths, postThumbPaths } from './thumb-paths.js';
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts');
 export const FONT_FILES = [
@@ -218,7 +218,11 @@ export async function renderCard(svg) {
 
 /** Where a page's card is published (posts: their thumbnail). */
 export const cardPath = (page) =>
-  page.kind === 'post' ? postThumbPaths(page.post).jpg : `/og/${page.id}.png`;
+  page.kind === 'post'
+    ? postThumbPaths(page.post).jpg
+    : page.kind === 'character'
+      ? characterThumbPaths(page.character.gameId, page.character.slug).jpg
+      : `/og/${page.id}.png`;
 
 /** Pages that get a generated card (indexable pages without their own photo). */
 export const needsCard = (page) =>
@@ -259,6 +263,23 @@ export function shareCards() {
           // Posts get a designed thumbnail: share JPEG plus WebP copies for the site.
           const files = await renderThumbnail(page.post);
           const paths = postThumbPaths(page.post);
+          for (const key of ['jpg', 'webp', 'webpSmall']) {
+            this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
+          }
+          continue;
+        }
+        if (page.kind === 'character') {
+          // Character pages: the character's official art where we have it, as header and card.
+          const { characterFanArt } = await import('./fan-art.js');
+          const { MONETIZATION } = await import('./monetization.js');
+          const c = page.character;
+          const files = await renderThumbnail({
+            title: c.name,
+            game: c.gameId,
+            art: characterFanArt(c.gameId, c.name, MONETIZATION),
+            thumb: 'mascot',
+          });
+          const paths = characterThumbPaths(c.gameId, c.slug);
           for (const key of ['jpg', 'webp', 'webpSmall']) {
             this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
           }

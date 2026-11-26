@@ -3,3 +3,9 @@ export const postThumbPaths = (post) => {
   const base = `/og/post-${post.slug}`;
   return { jpg: `${base}.jpg`, webp: `${base}.webp`, webpSmall: `${base}-640w.webp` };
 };
+
+/** A character page's header and share image. */
+export const characterThumbPaths = (gameId, slug) => {
+  const base = `/og/character-${gameId}-${slug}`;
+  return { jpg: `${base}.jpg`, webp: `${base}.webp`, webpSmall: `${base}-640w.webp` };
+};

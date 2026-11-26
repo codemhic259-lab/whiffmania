@@ -25,16 +25,20 @@ export const REGULAR_SHARE = 0.1;
  * @returns {{ players: number, games: number, rows: Array<{ name: string, games: number,
  *   share: number, playerShare: number, players: Array, mains: Array }> }}
  */
+/** A player's character picks in one game: whole career when we have it, else recent sets. */
+export function picksFor(p, gameId) {
+  const forGame = (list) => (list ?? []).filter((c) => c.game === gameId && c.games > 0);
+  const career = forGame(p.career?.characters);
+  return career.length ? career : forGame(p.startgg?.characters);
+}
+
 export function characterStats(index, gameId) {
   const byChar = new Map();
   let players = 0;
   let games = 0;
   for (const p of index?.list ?? []) {
     if (!p.notable) continue;
-    // Whole-career picks (players.careers.json) when we have them, else recent sets.
-    const forGame = (list) => (list ?? []).filter((c) => c.game === gameId && c.games > 0);
-    const career = forGame(p.career?.characters);
-    const picks = career.length ? career : forGame(p.startgg?.characters);
+    const picks = picksFor(p, gameId);
     if (!picks.length) continue;
     players += 1;
     const main = [...picks].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))[0];
@@ -59,6 +63,65 @@ export function characterStats(index, gameId) {
         b.games - a.games || b.players.length - a.players.length || a.name.localeCompare(b.name),
     );
   return { players, games, rows };
+}
+
+/**
+ * A character gets its own page (/characters/<game>/<character>/) once at least this many
+ * profiled players play it regularly, in a game with enough players to compare.
+ */
+export const CHARACTER_PAGE_MIN = 2;
+
+export const characterSlug = (name) =>
+  String(name ?? '')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/♯/g, '-sharp')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+export const characterPath = (gameId, name) => `/characters/${gameId}/${characterSlug(name)}/`;
+
+/** Whether a characterStats() row (in a game with `stats.players` players) has a page. */
+export const hasCharacterPage = (row, stats) =>
+  (stats?.players ?? 0) >= MIN_PLAYERS && (row?.players?.length ?? 0) >= CHARACTER_PAGE_MIN;
+
+/**
+ * Every character page: [{ gameId, name, slug, path, rank, row, stats, players }], where
+ * `players` lists who plays it regularly with their games on it and share of their games.
+ */
+export function characterPages(index, gameIds = []) {
+  const pages = [];
+  for (const gameId of gameIds) {
+    const stats = characterStats(index, gameId);
+    stats.rows.forEach((row, i) => {
+      if (!hasCharacterPage(row, stats)) return;
+      const players = row.players
+        .map((p) => {
+          const picks = picksFor(p, gameId);
+          const total = picks.reduce((n, c) => n + c.games, 0);
+          const games = picks.find((c) => c.name === row.name)?.games ?? 0;
+          return {
+            player: p,
+            games,
+            share: total ? (100 * games) / total : 0,
+            main: row.mains.includes(p),
+          };
+        })
+        .sort((a, b) => b.games - a.games || a.player.name.localeCompare(b.player.name));
+      pages.push({
+        gameId,
+        name: row.name,
+        slug: characterSlug(row.name),
+        path: characterPath(gameId, row.name),
+        rank: i + 1,
+        row,
+        stats,
+        players,
+      });
+    });
+  }
+  return pages;
 }
 
 /** "12.4%" → whole percent, or one decimal under 10%. */

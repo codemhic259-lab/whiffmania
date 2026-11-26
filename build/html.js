@@ -1,7 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EVENTS, GAMES, H2H_PAIRS, PAGES, PLAYERS, POSTS, SITE_NAME } from './pages.js';
+import {
+  CHARACTER_PAGES,
+  EVENTS,
+  GAMES,
+  H2H_PAIRS,
+  PAGES,
+  PLAYERS,
+  POSTS,
+  SITE_NAME,
+} from './pages.js';
+import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
+import { characterFanArt } from './fan-art.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
 import { loadBuildData, loadLeagues } from './data.js';
 import { leagueHtml } from './league-html.js';
@@ -21,7 +32,13 @@ import {
   postSourcesHtml,
 } from './blog-html.js';
 import { careerFinishesSection } from './career-html.js';
-import { analyticsTag, newsletterHtml, supportCardHtml, supportLinkHtml } from './monetization.js';
+import {
+  analyticsTag,
+  MONETIZATION,
+  newsletterHtml,
+  supportCardHtml,
+  supportLinkHtml,
+} from './monetization.js';
 import { cardPath, needsCard } from './share-cards.js';
 import { TAGLINE, headerMark } from './brand.js';
 
@@ -65,7 +82,9 @@ export function pageForPath(path) {
 export const isTemplate = (page) => String(page.kind ?? '').endsWith('-template');
 
 export const crumbName = (page) =>
-  page.nav ?? page.game?.name ?? (page.id === 'about' ? 'About' : page.heading);
+  page.kind === 'character'
+    ? page.heading
+    : (page.nav ?? page.game?.name ?? (page.id === 'about' ? 'About' : page.heading));
 
 /** Secondary navigation listing every game hub. */
 export function gamesNav(page) {
@@ -160,7 +179,7 @@ const navId = (page) =>
       ? 'blog'
       : page.kind === 'event'
         ? 'events'
-        : page.kind === 'h2h'
+        : page.kind === 'h2h' || page.kind === 'character' || page.id === 'characters'
           ? 'players'
           : page.id;
 
@@ -215,6 +234,22 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- H2H_BODY -->', h2hBodyHtml(page.pair, GAMES, H2H_PAIRS));
   }
   out = out.replace('<!-- H2H_LIST -->', h2hListHtml(H2H_PAIRS));
+  if (page.kind === 'character') {
+    const c = page.character;
+    out = out
+      .replace('<!-- CHARACTER_EYEBROW -->', text(`Character · ${page.game.short}`))
+      .replace('<!-- CHARACTER_LEDE -->', text(characterSummary(c, GAMES)))
+      .replace(
+        '<!-- CHARACTER_BODY -->',
+        characterBodyHtml(
+          c,
+          GAMES,
+          CHARACTER_PAGES,
+          characterFanArt(c.gameId, c.name, MONETIZATION),
+        ),
+      );
+  }
+  out = out.replace('<!-- CHARACTER_LIST -->', characterListHtml(CHARACTER_PAGES, GAMES));
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(

@@ -12,6 +12,8 @@ import { loadPosts } from './blog.js';
 import { loadEvents } from './events.js';
 import { h2hPairs } from '../src/lib/h2h.js';
 import { h2hSummary } from './h2h-html.js';
+import { characterPages } from '../src/lib/characters.js';
+import { characterSummary } from './character-html.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -180,6 +182,28 @@ const STATIC_PAGES = [
       'Search fighting game news, blog posts, event guides, player profiles and game hubs for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-.',
     heading: 'Search',
     type: 'SearchResultsPage',
+    noindex: true,
+  },
+  {
+    id: 'characters',
+    file: 'characters/index.html',
+    path: '/characters/',
+    title: `Pro Character Picks: Tekken 8, SF6, FF & GGST | ${SITE_NAME}`,
+    description:
+      'Fighting game character pick rates among pro players: share of games, who plays each character regularly and whose main they are, in Tekken 8, SF6, Fatal Fury and GGST.',
+    heading: 'Characters',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /characters/<game>/<character>/ pages; one per character page.
+    id: 'character-template',
+    kind: 'character-template',
+    file: 'characters/_character/index.html',
+    path: '/characters/_character/',
+    title: SITE_NAME,
+    description: 'Character template.',
+    heading: 'Character',
+    type: 'WebPage',
     noindex: true,
   },
   {
@@ -357,10 +381,37 @@ export const h2hPage = (pair) => ({
   lastmod: [pair.a.career?.updatedAt, pair.b.career?.updatedAt].filter(Boolean).sort().at(-1),
 });
 
+/** One page per character with enough players: /characters/<game>/<character>/. */
+export const characterPage = (c) => {
+  const game = GAMES.find((g) => g.id === c.gameId);
+  return {
+    id: `character-${c.gameId}-${c.slug}`,
+    kind: 'character',
+    virtual: true,
+    character: c,
+    game,
+    file: `${c.path.slice(1)}index.html`,
+    path: c.path,
+    parent: { name: 'Characters', path: '/characters/' },
+    title: seoTitle(
+      `${c.name} in ${game.name}: Pro Players & Pick Rate`,
+      `${c.name} in ${game.short}: Pro Players & Pick Rate`,
+      `${c.name} (${game.short}): Pro Players`,
+    ),
+    description: clip(characterSummary(c, GAMES), 170),
+    heading: `${c.name}`,
+    type: 'WebPage',
+  };
+};
+
 export const GAMES = loadGames();
 const PLAYER_INDEX = buildPlayerIndex(loadSiteData());
 export const PLAYERS = notablePlayers(PLAYER_INDEX);
 export const H2H_PAIRS = h2hPairs(PLAYER_INDEX);
+export const CHARACTER_PAGES = characterPages(
+  PLAYER_INDEX,
+  GAMES.map((g) => g.id),
+);
 // Blog posts and event guides link the first mention of each player with a profile page.
 const linkable = { players: PLAYERS };
 export const POSTS = loadPosts(
@@ -380,6 +431,7 @@ export const PAGES = [
   ...POSTS.map(postPage),
   ...EVENTS.map(eventPage),
   ...H2H_PAIRS.map(h2hPage),
+  ...CHARACTER_PAGES.map(characterPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);
