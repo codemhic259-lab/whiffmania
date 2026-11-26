@@ -96,16 +96,19 @@ npm run format
 ## Deploying
 
 The live site runs on **Cloudflare Workers** (static assets, free plan) at
-<https://whiffmania.codemhic259.workers.dev>, built and deployed by Workers Builds on every
-push to `main`. `wrangler.jsonc` serves `dist/`, returns `404.html` with a real 404 for
-unknown URLs, and normalises trailing slashes. `npm run build` runs `prebuild` first,
-which fetches start.gg data (when `STARTGG_TOKEN` is set) and syncs flags.
+<https://whiffmania.codemhic259.workers.dev>. `wrangler.jsonc` serves `dist/`, returns
+`404.html` with a real 404 for unknown URLs, and normalises trailing slashes.
+`npm run build` runs `prebuild` first, which fetches start.gg data (when `STARTGG_TOKEN`
+is set) and syncs flags.
 
-| Workers Builds setting | Value                                                                |
-| ---------------------- | -------------------------------------------------------------------- |
-| Build command          | `npm run build`                                                      |
-| Deploy command         | `npx wrangler deploy`                                                |
-| Build variable         | `STARTGG_TOKEN` (_Settings → Build → Variables and secrets_, Secret) |
+Deploys run in **GitHub Actions** (`.github/workflows/deploy.yml`) on every push to
+`main`, by hand from the Actions tab, and hourly during event weekends
+(`live-results.yml`). start.gg player data is cached per day, so a deploy takes about
+2–5 minutes, against 20–45 minutes for Cloudflare's own Workers Builds. Workers Builds
+should stay **switched off** (Cloudflare dashboard → the `whiffmania` Worker → _Settings →
+Build_ → disconnect the repository), or its slower build can finish after a newer GitHub
+deploy and briefly put an older version back. Secrets: `STARTGG_TOKEN`,
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository's Actions secrets.
 
 The site URL for canonical links, the sitemap and the feed comes from `homepage` in
 `package.json`; change it there when moving to a custom domain (or set `SITE_URL`).
@@ -384,6 +387,12 @@ rules as blog posts apply: every fact sourced, https links only, internal links 
 resolve (tests check). Showdowns with `"tier": "Deadline"` (registration or ticket
 deadlines) appear in the guide's schedule but don't count towards the event's dates.
 
+While a `Finals` or `Team finals` showdown is on (every day it covers, in its own time
+zone), a **Live now** strip under the header on every page shows the event, the day
+("Day 2 of 3") and links to the guide and brackets. Add `"stream": { "name": "Twitch:
+tekken", "url": "https://www.twitch.tv/tekken" }` to the showdown, once the official
+stream is confirmed by a source, to add a **Watch live** button.
+
 ## Automatic player links
 
 Blog posts and event guides link the **first mention** of each player who has a profile
@@ -394,8 +403,8 @@ existing links or inline code. A player you link by hand is left alone.
 ## Live results on event weekends
 
 `.github/workflows/live-results.yml` rebuilds and deploys the site **every hour during big
-events**, so brackets and top 8s update while the event is on (normal deploys still run
-through Cloudflare on every push). Each event is one `schedule` line covering its days
+events**, so brackets and top 8s update while the event is on, using the same build and
+deploy as every push (`deploy.yml`). Each event is one `schedule` line covering its days
 and playing hours in UTC; add a line for a new event. The first run each day fetches all
 start.gg data and caches the player part; later runs that day only refresh brackets
 (`STARTGG_BRACKETS_ONLY=1`). If start.gg fails, the run stops without deploying

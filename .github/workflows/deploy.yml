@@ -1,0 +1,109 @@
+name: Deploy
+
+# Builds the site and deploys it to Cloudflare. Runs on every push to main (merged pull
+# requests included), by hand from the Actions tab, and from the hourly live-results
+# workflow during event weekends.
+#
+# Fast because start.gg player data (the slow part of a build) is cached per day: the
+# first deploy of the day fetches it (about 5 minutes), later deploys reuse it and only
+# refresh brackets (about 2 minutes). Cloudflare's own Workers Builds took 20-45 minutes
+# and should be switched off so it can't overwrite a newer deploy with an older commit.
+#
+# Needs repository secrets: STARTGG_TOKEN, CLOUDFLARE_API_TOKEN (a token with "Edit
+# Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'content/SOURCES.md'
+      - 'content/blog/_*.md'
+      - 'build/fankit/**/README.md'
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      STARTGG_TOKEN:
+        required: true
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # One deploy at a time; a waiting deploy runs after the current one, so the newest
+    # commit always ends up live.
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    steps:
+      - name: Check the Cloudflare secrets are set
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Today's date (player data is cached per day)
+        id: day
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # Player data takes much longer to fetch than brackets, so the first deploy of the
+      # day fetches it and later deploys reuse it.
+      - name: Restore today's player data
+        id: players
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/data/players.startgg.json
+            src/data/players.startgg-lite.json
+          key: startgg-players-${{ steps.day.outputs.date }}
+
+      - run: npm ci
+
+      # STARTGG_STRICT: if start.gg fails, stop here. The data committed to the repo is
+      # older than what's live, so deploying it would roll the site back.
+      - name: Build with fresh start.gg results
+        env:
+          STARTGG_TOKEN: ${{ secrets.STARTGG_TOKEN }}
+          STARTGG_BRACKETS_ONLY: '1'
+          STARTGG_STRICT: '1'
+        run: npm run build
+
+      - name: Check the player data before caching it
+        id: check
+        run: |
+          node -e 'const d=require("./src/data/players.startgg.json"); process.exit(d.generatedAt && d.players.length ? 0 : 1)' \
+            && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "::warning::No player data fetched; not caching."
+
+      - name: Save today's player data
+        if: steps.players.outputs.cache-hit != 'true' && steps.check.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/data/players.startgg.json
+            src/data/players.startgg-lite.json
+          key: startgg-players-${{ steps.day.outputs.date }}
+
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.154.0 deploy
