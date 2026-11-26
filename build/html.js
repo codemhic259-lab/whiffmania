@@ -251,7 +251,12 @@ export function transformPage(html, page, siteUrl) {
         ),
       );
   }
-  out = out.replace('<!-- CHARACTER_LIST -->', characterListHtml(CHARACTER_PAGES, GAMES));
+  out = out.replace(
+    '<!-- CHARACTER_LIST -->',
+    characterListHtml(CHARACTER_PAGES, GAMES, (c) =>
+      characterFanArt(c.gameId, c.name, MONETIZATION),
+    ),
+  );
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(

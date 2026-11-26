@@ -5,7 +5,12 @@ import {
   characterSlug,
   hasCharacterPage,
 } from '../src/lib/characters.js';
-import { characterBodyHtml, characterFaq, characterSummary } from '../build/character-html.js';
+import {
+  characterBodyHtml,
+  characterFaq,
+  characterListHtml,
+  characterSummary,
+} from '../build/character-html.js';
 import { characterFanArt } from '../build/fan-art.js';
 import { CHARACTER_PAGES, GAMES, PAGES } from '../build/pages.js';
 
@@ -84,6 +89,14 @@ describe('character pages', () => {
     expect(art('fatal-fury-city-of-the-wolves', 'Cristiano')).toBe('Cristiano Ronaldo');
     expect(art('street-fighter-6', 'Ken')).toBe('Ken');
     expect(art('street-fighter-6', 'Mai')).toBeNull();
+  });
+
+  it('shows every character on the index as a card, with art where we have it', () => {
+    const pages = characterPages(INDEX, [G]);
+    const html = characterListHtml(pages, GAMES_, (c) => characterFanArt(c.gameId, c.name));
+    expect((html.match(/class="card character-card"/g) ?? []).length).toBe(pages.length);
+    expect(html).toContain('src="/characters/img/street-fighter-6-ryu.webp"');
+    expect(html).toContain('href="/characters/street-fighter-6/ken/"');
   });
 
   it('has one page per character page in the site, all in /characters/', () => {

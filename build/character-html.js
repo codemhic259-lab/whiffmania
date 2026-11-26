@@ -151,7 +151,21 @@ export function characterBodyHtml(page, games, all = [], art = null) {
 }
 
 /** The /characters/ index: every character page, grouped by game. */
-export function characterListHtml(all, games) {
+/** One character as a card: official art (when we have it), name and headline stats. */
+function characterCard(x, art) {
+  const mains = x.row.mains.map((p) => p.name);
+  const img = art
+    ? `<img src="${esc(characterPortraitPath(x.gameId, x.slug))}" alt="" width="240" height="300" loading="lazy" decoding="async" />`
+    : `<span class="character-card-blank" aria-hidden="true">${esc(x.name.slice(0, 1))}</span>`;
+  return `<li><a class="card character-card" href="${esc(x.path)}" data-game="${esc(x.gameId)}"><span class="character-card-art">${img}</span><span class="character-card-body"><span class="character-card-name">${esc(x.name)}</span><span class="muted small">#${x.rank} pick · ${esc(formatShare(x.row.share))} of games</span><span class="muted small">${x.row.players.length} players${mains.length ? ` · main of ${esc(mains.slice(0, 2).join(', '))}${mains.length > 2 ? ` +${mains.length - 2}` : ''}` : ''}</span></span></a></li>`;
+}
+
+/**
+ * The /characters/ index: every character page as a card, grouped by game, so the
+ * characters are visible without opening each page.
+ * @param {(page: object) => object|null} [artFor]  official art for a character page
+ */
+export function characterListHtml(all, games, artFor = () => null) {
   if (!all.length) return '<p class="empty-state">No character pages yet.</p>';
   return games
     .map((g) => {
@@ -160,12 +174,7 @@ export function characterListHtml(all, games) {
       return `<section class="section section-tight" aria-labelledby="chars-${esc(g.id)}">
   <div class="container">
     <header class="section-head"><h2 id="chars-${esc(g.id)}">${esc(g.name)}</h2></header>
-    <ul class="h2h-links">${list
-      .map(
-        (x) =>
-          `<li><a class="h2h-link" href="${esc(x.path)}">${esc(x.name)}</a><span class="muted small">#${x.rank} · ${x.row.players.length} players · ${esc(formatShare(x.row.share))} of games</span></li>`,
-      )
-      .join('')}</ul>
+    <ul class="character-grid">${list.map((x) => characterCard(x, artFor(x))).join('')}</ul>
   </div>
 </section>`;
     })
