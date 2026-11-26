@@ -301,8 +301,10 @@ Editorial rules:
 
 ## Blog
 
-On days with no news, the daily blog routine writes **one** evergreen explainer from the
-backlog in `content/blog/_EVERGREEN.md` (rules in `content/blog/_GUIDE.md`, "Quiet days").
+The daily blog routine writes **one post per game every day**: that game's best news
+topic, or an evergreen explainer from `content/blog/_EVERGREEN.md` when it has no news.
+A game with a major event running gets up to three posts that day (rules in
+`content/blog/_GUIDE.md`, section 1).
 
 Posts are Markdown files in `content/blog/<slug>.md` (the file name becomes the URL,
 `/blog/<slug>/`). Each starts with front matter:
