@@ -179,9 +179,11 @@ const navId = (page) =>
       ? 'blog'
       : page.kind === 'event'
         ? 'events'
-        : page.kind === 'h2h' || page.kind === 'character' || page.id === 'characters'
+        : page.kind === 'h2h'
           ? 'players'
-          : page.id;
+          : page.kind === 'character'
+            ? 'characters'
+            : page.id;
 
 export function transformPage(html, page, siteUrl) {
   let out = html

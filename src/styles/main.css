@@ -286,6 +286,7 @@ textarea {
 
 .brand-tagline {
   display: none;
+  white-space: nowrap;
   font-size: 0.6rem;
   font-weight: 600;
   line-height: 1.2;
@@ -297,6 +298,13 @@ textarea {
 @media (min-width: 640px) {
   .brand-tagline {
     display: block;
+  }
+}
+
+/* With the full menu showing, the header has no room for the tagline. */
+@media (min-width: 1240px) {
+  .brand-tagline {
+    display: none;
   }
 }
 
@@ -405,7 +413,7 @@ textarea {
   background: var(--accent);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1240px) {
   .nav-toggle {
     display: none;
   }
@@ -427,6 +435,12 @@ textarea {
   .site-nav a {
     padding: 8px 14px;
     font-size: 0.98rem;
+  }
+}
+
+@media (min-width: 1240px) and (max-width: 1399px) {
+  .site-nav a {
+    padding: 8px 10px;
   }
 }
 
@@ -3698,7 +3712,7 @@ main > article ~ section {
   border-color: var(--accent);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1240px) {
   .header-search {
     order: 3;
     margin-left: 0;

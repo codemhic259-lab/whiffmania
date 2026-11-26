@@ -1,7 +1,7 @@
 import { h, mount } from '../lib/dom.js';
 import { formatDateTime, formatNumber, countdownParts, toDate } from '../lib/format.js';
 
-const DESKTOP_NAV_QUERY = '(min-width: 900px)';
+const DESKTOP_NAV_QUERY = '(min-width: 1240px)'; // matches the full-menu breakpoint in main.css
 
 /** Mobile navigation toggle and header shadow on scroll. */
 export function initNavigation() {
