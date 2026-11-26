@@ -407,7 +407,8 @@ share of games, how many players play the character regularly (their main, or at
 tenth of their games), whose main it is, a table of those players, an FAQ and links to the
 game's other characters. A character gets a page once at least two profiled players play
 it regularly, in a game with at least four players to compare, so the set grows by itself
-as data comes in. The header and share image use the character's official art where
+as data comes in. The pages themselves carry no images; the share image
+shown when a page is posted on social media uses the character's official art where
 `build/fan-art.js` has it (matched by name), otherwise the mascot. `/characters/` lists
 them all, and the "Most-picked characters" table on each game hub links to them.
 

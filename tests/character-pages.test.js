@@ -66,7 +66,7 @@ describe('character pages', () => {
     const html = characterBodyHtml(ryu, GAMES_, characterPages(INDEX, [G]));
     expect(html).toContain('href="/players/ann/"');
     expect(html).toContain('/characters/street-fighter-6/luke/');
-    expect(html).toContain('/og/character-street-fighter-6-ryu.webp');
+    expect(html).not.toContain('<img');
   });
 
   it('uses official art when the character has some', () => {

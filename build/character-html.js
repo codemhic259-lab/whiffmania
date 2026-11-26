@@ -6,7 +6,6 @@
  */
 import { escapeHtml as esc } from './blog.js';
 import { formatShare } from '../src/lib/characters.js';
-import { characterThumbPaths } from './thumb-paths.js';
 
 const n = (v) => Number(v ?? 0).toLocaleString('en-US');
 const gameOf = (games, id) => games.find((g) => g.id === id);
@@ -64,14 +63,6 @@ function faqHtml(items) {
     .join('')}</div>`;
 }
 
-function figure(page, art) {
-  const p = characterThumbPaths(page.gameId, page.slug);
-  const credit = art
-    ? `<figcaption>Art: ${esc(art.character)}, <a class="text-link" href="${esc(art.kit.url)}" rel="noopener">${esc(art.kit.name)}</a> ${esc(art.kit.notice)}</figcaption>`
-    : '';
-  return `<figure class="post-photo post-thumb character-art"><img src="${esc(p.webp)}" srcset="${esc(p.webpSmall)} 640w, ${esc(p.webp)} 1200w" sizes="(max-width: 860px) 100vw, 820px" width="1200" height="630" alt="" decoding="async" fetchpriority="high" />${credit}</figure>`;
-}
-
 function statCards(page) {
   const { row, stats, rank } = page;
   const card = (label, value, note) =>
@@ -109,12 +100,11 @@ function otherCharacters(page, all) {
     .join('')}</ul>`;
 }
 
-export function characterBodyHtml(page, games, all = [], art = null) {
+export function characterBodyHtml(page, games, all = []) {
   const game = gameOf(games, page.gameId);
   const more = otherCharacters(page, all);
   return `<section class="section section-tight" aria-labelledby="char-stats-title">
   <div class="container container-narrow">
-    ${figure(page, art)}
     <h2 id="char-stats-title" class="visually-hidden">${esc(page.name)} at a glance</h2>
     ${statCards(page)}
   </div>
