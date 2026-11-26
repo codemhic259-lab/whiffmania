@@ -402,8 +402,8 @@ stream is confirmed by a source, to add a **Watch live** button.
 ## Character pages
 
 `/characters/<game>/<character>/` pages are generated from the start.gg character picks
-of profiled players (`src/lib/characters.js`, `build/character-html.js`): pick rank,
-share of games, how many players play the character regularly (their main, or at least a
+of profiled players (`src/lib/characters.js`, `build/character-html.js`): who has played the character
+most, share of games, how many players play the character regularly (their main, or at least a
 tenth of their games), whose main it is, a table of those players, an FAQ and links to the
 game's other characters. A character gets a page when it is one of the game's ten most-picked
 characters or at least two profiled players play it regularly, in a game with at least

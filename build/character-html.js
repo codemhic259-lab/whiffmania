@@ -17,10 +17,10 @@ const listNames = (names) =>
 /** The page's opening answer (also its meta description). */
 export function characterSummary(page, games) {
   const game = gameOf(games, page.gameId);
-  const { row, stats, rank, name } = page;
+  const { row, stats, name } = page;
   const mains = row.mains.map((p) => p.name);
   return [
-    `${name} is played regularly by ${row.players.length} of the ${stats.players} profiled ${game?.name ?? ''} players we track (${formatShare(row.playerShare)}) and makes up ${formatShare(row.share)} of their recorded games on start.gg, the #${rank} pick among them.`,
+    `${name} is played regularly by ${row.players.length} of the ${stats.players} profiled ${game?.name ?? ''} players we track (${formatShare(row.playerShare)}) and makes up ${formatShare(row.share)} of their recorded games on start.gg.`,
     mains.length
       ? `${name} is the main of ${listNames(mains.slice(0, 4))}${mains.length > 4 ? ` and ${mains.length - 4} more` : ''}.`
       : '',
@@ -31,7 +31,7 @@ export function characterSummary(page, games) {
 
 export function characterFaq(page, games) {
   const game = gameOf(games, page.gameId);
-  const { row, stats, rank, name, players } = page;
+  const { row, stats, name, players } = page;
   const top = players.slice(0, 5).map((x) => x.player.name);
   const items = [
     {
@@ -42,7 +42,7 @@ export function characterFaq(page, games) {
     {
       id: 'faq-char-popular',
       question: `How popular is ${name} in ${game?.name} esports?`,
-      answer: `${name} is the #${rank} pick, by number of players, among the ${stats.players} profiled ${game?.name} players we track, with ${formatShare(row.share)} of their recorded games and ${row.players.length} players (${formatShare(row.playerShare)}) picking ${name} regularly.`,
+      answer: `${row.players.length} of the ${stats.players} profiled ${game?.name} players we track (${formatShare(row.playerShare)}) pick ${name} regularly, and ${name} makes up ${formatShare(row.share)} of their recorded games.`,
     },
   ];
   if (row.mains.length) {
@@ -65,11 +65,12 @@ function faqHtml(items) {
 }
 
 function statCards(page) {
-  const { row, stats, rank } = page;
+  const { row, stats, players } = page;
+  const top = players[0];
   const card = (label, value, note) =>
     `<div class="card stat-tile"><dt class="stat-label">${esc(label)}</dt><dd class="stat-value">${esc(value)}</dd><dd class="stat-note muted small">${esc(note)}</dd></div>`;
   return `<dl class="stat-tiles">${[
-    card('Pick rank', `#${rank}`, `by players, of ${stats.rows.length} picked`),
+    top && card('Most games', top.player.name, `${n(top.games)} games as ${page.name}`),
     card('Share of games', formatShare(row.share), `${n(row.games)} of ${n(stats.games)} games`),
     card(
       'Players',
@@ -77,7 +78,9 @@ function statCards(page) {
       `${formatShare(row.playerShare)} play them regularly`,
     ),
     card('Mains', String(row.mains.length), 'their most-picked character'),
-  ].join('')}</dl>`;
+  ]
+    .filter(Boolean)
+    .join('')}</dl>`;
 }
 
 function playersTable(page) {
@@ -157,7 +160,7 @@ function characterCard(x, art) {
   const img = art
     ? `<img src="${esc(characterPortraitPath(x.gameId, x.slug))}" alt="" width="240" height="300" loading="lazy" decoding="async" />`
     : `<span class="character-card-blank" aria-hidden="true">${esc(x.name.slice(0, 1))}</span>`;
-  return `<li><a class="card character-card" href="${esc(x.path)}" data-game="${esc(x.gameId)}"><span class="character-card-art">${img}</span><span class="character-card-body"><span class="character-card-name">${esc(x.name)}</span><span class="muted small">#${x.rank} pick · ${esc(formatShare(x.row.share))} of games</span><span class="muted small">${x.row.players.length} players${mains.length ? ` · main of ${esc(mains.slice(0, 2).join(', '))}${mains.length > 2 ? ` +${mains.length - 2}` : ''}` : ''}</span></span></a></li>`;
+  return `<li><a class="card character-card" href="${esc(x.path)}" data-game="${esc(x.gameId)}"><span class="character-card-art">${img}</span><span class="character-card-body"><span class="character-card-name">${esc(x.name)}</span><span class="muted small">${esc(formatShare(x.row.share))} of games</span><span class="muted small">${x.row.players.length} players${mains.length ? ` · main of ${esc(mains.slice(0, 2).join(', '))}${mains.length > 2 ? ` +${mains.length - 2}` : ''}` : ''}</span></span></a></li>`;
 }
 
 /**
