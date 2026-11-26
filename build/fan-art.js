@@ -52,78 +52,146 @@ export const FAN_KITS = {
   },
 };
 
-/** Characters available as `art:` in a post's front matter. */
-export const FAN_ART = {
-  'ggst-sol': { kit: 'ggst', file: 'chara01_sol.png', character: 'Sol Badguy' },
-  'ggst-ky': { kit: 'ggst', file: 'chara02_kyk.png', character: 'Ky Kiske' },
-  'ggst-may': { kit: 'ggst', file: 'chara03_may.png', character: 'May' },
-  'ggst-ramlethal': { kit: 'ggst', file: 'chara10_ram.png', character: 'Ramlethal Valentine' },
-  'ggst-nagoriyuki': { kit: 'ggst', file: 'chara12_nag.png', character: 'Nagoriyuki' },
-  'ggst-giovanna': { kit: 'ggst', file: 'chara13_gio.png', character: 'Giovanna' },
-  'ggst-i-no': { kit: 'ggst', file: 'chara15_ino.png', character: 'I-No' },
-  'ggst-bridget': { kit: 'ggst', file: 'chara21_bgt.png', character: 'Bridget' },
-  'ggst-asuka': { kit: 'ggst', file: 'chara24_ask.png', character: 'Asuka R♯' },
-  // Tekken 8 character-select portraits (transparent, cut off at the waist) and one scene.
-  'tekken-jin': {
-    kit: 'bandai',
-    file: 'jin-fighter-select.webp',
-    character: 'Jin Kazama',
-    fit: 'bust',
-  },
-  'tekken-kazuya': {
-    kit: 'bandai',
-    file: 'kazuya-fighter-select.webp',
-    character: 'Kazuya Mishima',
-    fit: 'bust',
-  },
-  'tekken-king': {
-    kit: 'bandai',
-    file: 'king-fighter-select.webp',
-    character: 'King',
-    fit: 'bust',
-  },
-  'tekken-paul': {
-    kit: 'bandai',
-    file: 'paul-fighter-select.webp',
-    character: 'Paul Phoenix',
-    fit: 'bust',
-  },
-  'tekken-roger-jr': {
-    kit: 'bandai',
-    file: 'tk8-roger-jr-crop.png',
-    character: 'Roger Jr.',
-    fit: 'scene',
-  },
-  // Fatal Fury: City of the Wolves full-body renders.
-  'ff-terry': {
-    kit: 'snk',
-    file: 'character_main_terry.png',
-    character: 'Terry Bogard',
-    fit: 'tall',
-  },
-  'ff-rock': { kit: 'snk', file: 'character_main_rock.png', character: 'Rock Howard', fit: 'tall' },
-  'ff-mr-karate': {
-    kit: 'snk',
-    file: 'character_main_karate.webp',
-    character: 'Mr. Karate',
-    fit: 'tall',
-  },
-  'ff-laocorn': {
-    kit: 'snk',
-    file: 'character_main_laocorn.webp',
-    character: 'Laocorn Gaudeamus',
-    fit: 'tall',
-  },
-  // Street Fighter 6 full-body renders (with their official paint-splash backdrops).
-  'sf6-ryu': { kit: 'capcom', file: 'ryu.webp', character: 'Ryu', fit: 'tall' },
-  'sf6-ken': { kit: 'capcom', file: 'ken.webp', character: 'Ken', fit: 'tall' },
-  'sf6-luke': { kit: 'capcom', file: 'luke.webp', character: 'Luke', fit: 'tall' },
-  'sf6-chun-li': { kit: 'capcom', file: 'chun-li.webp', character: 'Chun-Li', fit: 'tall' },
-  'sf6-cammy': { kit: 'capcom', file: 'cammy.webp', character: 'Cammy', fit: 'tall' },
-  'sf6-juri': { kit: 'capcom', file: 'juri.webp', character: 'Juri' },
-  'sf6-akuma': { kit: 'capcom', file: 'akuma.webp', character: 'Akuma', fit: 'tall' },
-  'sf6-m-bison': { kit: 'capcom', file: 'm-bison.webp', character: 'M. Bison', fit: 'tall' },
+/** Every render we have, per kit: [key, file, character name, layout if not the kit's]. */
+const KIT_ENTRIES = {
+  // Guilty Gear -Strive- fan kit (square full-body renders). Lucy is excluded (see above).
+  ggst: [
+    ['ggst-sol', 'chara01_sol.webp', 'Sol Badguy'],
+    ['ggst-ky', 'chara02_kyk.webp', 'Ky Kiske'],
+    ['ggst-may', 'chara03_may.webp', 'May'],
+    ['ggst-axl', 'chara04_axl.webp', 'Axl Low'],
+    ['ggst-chipp', 'chara05_chipp.webp', 'Chipp Zanuff'],
+    ['ggst-potemkin', 'chara06_pot.webp', 'Potemkin'],
+    ['ggst-faust', 'chara07_fau.webp', 'Faust'],
+    ['ggst-millia', 'chara08_mll.webp', 'Millia Rage'],
+    ['ggst-zato', 'chara09_zat.webp', 'Zato-1'],
+    ['ggst-ramlethal', 'chara10_ram.webp', 'Ramlethal Valentine'],
+    ['ggst-leo', 'chara11_leo.webp', 'Leo Whitefang'],
+    ['ggst-nagoriyuki', 'chara12_nag.webp', 'Nagoriyuki'],
+    ['ggst-giovanna', 'chara13_gio.webp', 'Giovanna'],
+    ['ggst-anji', 'chara14_anj.webp', 'Anji Mito'],
+    ['ggst-i-no', 'chara15_ino.webp', 'I-No'],
+    ['ggst-goldlewis', 'chara16_gld.webp', 'Goldlewis Dickinson'],
+    ['ggst-jack-o', 'chara17_jko.webp', "Jack-O'"],
+    ['ggst-happy-chaos', 'chara18_cos.webp', 'Happy Chaos'],
+    ['ggst-baiken', 'chara19_bkn.webp', 'Baiken'],
+    ['ggst-testament', 'chara20_tst.webp', 'Testament'],
+    ['ggst-bridget', 'chara21_bgt.webp', 'Bridget'],
+    ['ggst-sin', 'chara22_sin.webp', 'Sin Kiske'],
+    ['ggst-bedman', 'chara23_bed.webp', 'Bedman?'],
+    ['ggst-asuka', 'chara24_ask.webp', 'Asuka R♯'],
+    ['ggst-johnny', 'chara25_jhn.webp', 'Johnny'],
+    ['ggst-elphelt', 'chara26_elp.webp', 'Elphelt Valentine'],
+    ['ggst-aba', 'chara27_aba.webp', 'A.B.A'],
+    ['ggst-slayer', 'chara28_sly.webp', 'Slayer'],
+    ['ggst-dizzy', 'chara29_dzy.webp', 'Queen Dizzy'],
+    ['ggst-venom', 'chara30_ven.webp', 'Venom'],
+    ['ggst-unika', 'chara31_uni.webp', 'Unika'],
+    ['ggst-jam', 'chara33_jam.webp', 'Jam Kuradoberi'],
+    ['ggst-robo-ky', 'chara34_rbk.webp', 'Robo-Ky'],
+  ],
+  // Tekken 8 character-select portraits from tekken.com (transparent, cut off at the waist).
+  bandai: [
+    ['tekken-kazuya', 'tk-kazuya.webp', 'Kazuya Mishima'],
+    ['tekken-jin', 'tk-jin.webp', 'Jin Kazama'],
+    ['tekken-king', 'tk-king.webp', 'King'],
+    ['tekken-jun', 'tk-jun.webp', 'Jun Kazama'],
+    ['tekken-paul', 'tk-paul-phoenix.webp', 'Paul Phoenix'],
+    ['tekken-law', 'tk-law.webp', 'Marshall Law'],
+    ['tekken-jack-8', 'tk-jack-8.webp', 'Jack-8'],
+    ['tekken-lars', 'tk-lars-alexandersson.webp', 'Lars Alexandersson'],
+    ['tekken-xiaoyu', 'tk-xiaoyu.webp', 'Ling Xiaoyu'],
+    ['tekken-nina', 'tk-nina.webp', 'Nina Williams'],
+    ['tekken-leroy', 'tk-leroy.webp', 'Leroy Smith'],
+    ['tekken-asuka', 'tk-asuka.webp', 'Asuka Kazama'],
+    ['tekken-lili', 'tk-lili.webp', 'Lili'],
+    ['tekken-hwoarang', 'tk-hworang.webp', 'Hwoarang'],
+    ['tekken-claudio', 'tk-claudio.webp', 'Claudio Serafino'],
+    ['tekken-azucena', 'tk-azucena-milagros-ortiz-castillo.webp', 'Azucena'],
+    ['tekken-raven', 'tk-raven.webp', 'Raven'],
+    ['tekken-leo', 'tk-leo.webp', 'Leo'],
+    ['tekken-steve', 'tk-steve-fox.webp', 'Steve Fox'],
+    ['tekken-kuma', 'tk-kuma.webp', 'Kuma'],
+    ['tekken-yoshimitsu', 'tk-yoshimitsu.webp', 'Yoshimitsu'],
+    ['tekken-shaheen', 'tk-shaheen.webp', 'Shaheen'],
+    ['tekken-dragunov', 'tk-sergei-dragunov.webp', 'Sergei Dragunov'],
+    ['tekken-feng', 'tk-feng-wei.webp', 'Feng Wei'],
+    ['tekken-panda', 'tk-panda.webp', 'Panda'],
+    ['tekken-lee', 'tk-lee-chaolan.webp', 'Lee Chaolan'],
+    ['tekken-alisa', 'tk-alisa-bosconovitch.webp', 'Alisa Bosconovitch'],
+    ['tekken-zafina', 'tk-zafina.webp', 'Zafina'],
+    ['tekken-devil-jin', 'tk-devil-jin.webp', 'Devil Jin'],
+    ['tekken-victor', 'tk-victor-chevalier.webp', 'Victor Chevalier'],
+    ['tekken-reina', 'tk-reina.webp', 'Reina'],
+    ['tekken-eddy', 'tk-eddy.webp', 'Eddy Gordo'],
+    ['tekken-clive', 'tk-clive.webp', 'Clive Rosfield'],
+    ['tekken-anna', 'tk-anna.webp', 'Anna Williams'],
+    ['tekken-fahkumram', 'tk-fahkumram.webp', 'Fahkumram'],
+    ['tekken-armor-king', 'tk-armor-king.webp', 'Armor King'],
+    ['tekken-miary-zo', 'tk-miary-zo.webp', 'Miary Zo'],
+    ['tekken-kunimitsu', 'tk-kunimitsu.webp', 'Kunimitsu'],
+    ['tekken-bob', 'tk-bob.webp', 'Bob'],
+    ['tekken-roger-jr', 'tk-roger-jr.webp', 'Roger Jr.'],
+  ],
+  // Fatal Fury: City of the Wolves full-body renders, named as SNK's site names them.
+  snk: [
+    ['ff-terry', 'ff-terry.webp', 'Terry Bogard'],
+    ['ff-rock', 'ff-rock.webp', 'Rock Howard'],
+    ['ff-mr-karate', 'ff-mrkarate.webp', 'Mr. Karate'],
+    ['ff-laocorn', 'ff-laocorn.webp', 'Laocorn Gaudeamus'],
+    ['ff-andy', 'ff-andy.webp', 'Andy Bogard'],
+    ['ff-billy', 'ff-billy.webp', 'Billy Kane'],
+    ['ff-blue-mary', 'ff-bluemary.webp', 'Blue Mary'],
+    ['ff-chun-li', 'ff-chun-li.webp', 'Chun-Li'],
+    ['ff-cristiano', 'ff-cr7.webp', 'Cristiano Ronaldo'],
+    ['ff-kim-dong-hwan', 'ff-donghwan.webp', 'Kim Dong Hwan'],
+    ['ff-ken-ryuguji', 'ff-draken.webp', 'Ken Ryuguji'],
+    ['ff-duck-king', 'ff-duck.webp', 'Duck King'],
+    ['ff-ganacci', 'ff-ganacci.webp', 'Salvatore Ganacci'],
+    ['ff-gato', 'ff-gato.webp', 'Gato'],
+    ['ff-geese', 'ff-geese.webp', 'Nightmare Geese'],
+    ['ff-hokutomaru', 'ff-hokutomaru.webp', 'Hokutomaru'],
+    ['ff-hotaru', 'ff-hotaru.webp', 'Hotaru Futaba'],
+    ['ff-kim-jae-hoon', 'ff-jaehoon.webp', 'Kim Jae Hoon'],
+    ['ff-b-jenet', 'ff-jenet.webp', 'B. Jenet'],
+    ['ff-joe', 'ff-joe.webp', 'Joe Higashi'],
+    ['ff-kain', 'ff-kain.webp', 'Kain R. Heinlein'],
+    ['ff-kim-kaphwan', 'ff-kaphwan.webp', 'Kim Kaphwan'],
+    ['ff-ken', 'ff-ken.webp', 'Ken'],
+    ['ff-kenshiro', 'ff-kenshiro.webp', 'Kenshiro'],
+    ['ff-kevin', 'ff-kevin.webp', 'Kevin Rian'],
+    ['ff-krauser', 'ff-krauser.webp', 'Wolfgang Krauser'],
+    ['ff-marco', 'ff-marco.webp', 'Marco Rodrigues'],
+    ['ff-manjiro', 'ff-mikey.webp', 'Manjiro Sano'],
+    ['ff-mr-big', 'ff-mrbig.webp', 'Mr. Big'],
+    ['ff-preecha', 'ff-preecha.webp', 'Preecha'],
+    ['ff-rick', 'ff-rick.webp', 'Rick Strowd'],
+    ['ff-tizoc', 'ff-tizoc.webp', 'Tizoc'],
+    ['ff-vox', 'ff-vox.webp', 'Vox Reaper'],
+  ],
+  // Street Fighter 6 renders saved by the site owner from streetfighter.com.
+  capcom: [
+    ['sf6-ryu', 'ryu.webp', 'Ryu'],
+    ['sf6-ken', 'ken.webp', 'Ken'],
+    ['sf6-luke', 'luke.webp', 'Luke'],
+    ['sf6-chun-li', 'chun-li.webp', 'Chun-Li'],
+    ['sf6-cammy', 'cammy.webp', 'Cammy'],
+    ['sf6-juri', 'juri.webp', 'Juri', 'full'],
+    ['sf6-akuma', 'akuma.webp', 'Akuma'],
+    ['sf6-m-bison', 'm-bison.webp', 'M. Bison'],
+  ],
 };
+const KIT_FIT = { ggst: 'full', bandai: 'bust', snk: 'tall', capcom: 'tall' };
+
+/** Characters available as `art:` in a post's front matter, by key. */
+export const FAN_ART = Object.fromEntries(
+  Object.entries(KIT_ENTRIES).flatMap(([kit, list]) =>
+    list.map(([key, file, character, fit]) => [
+      key,
+      { kit, file, character, fit: fit ?? KIT_FIT[kit] },
+    ]),
+  ),
+);
 
 /** Used when a post of this game names no `art`. */
 export const DEFAULT_ART = { 'guilty-gear-strive': 'ggst-sol' };
@@ -214,11 +282,14 @@ const nameKey = (s) =>
  */
 export function characterFanArt(gameId, name, monetization = {}) {
   const want = nameKey(name);
-  const hit = Object.entries(FAN_ART).find(([, a]) => {
-    if (FAN_KITS[a.kit].game !== gameId) return false;
-    const full = nameKey(a.character);
-    const first = nameKey(a.character.split(' ')[0]);
-    return want === full || want === first;
-  });
+  if (!want) return null;
+  const own = Object.entries(FAN_ART).filter(([, a]) => FAN_KITS[a.kit].game === gameId);
+  const words = (a) => a.character.split(' ');
+  // Full name first, then first name ("Jin" → Jin Kazama), then surname ("Law" →
+  // Marshall Law), so "Jin" never lands on Devil Jin and "King" never on Armor King.
+  const hit =
+    own.find(([, a]) => nameKey(a.character) === want) ??
+    own.find(([, a]) => nameKey(words(a)[0]) === want) ??
+    own.find(([, a]) => nameKey(words(a).at(-1)) === want);
   return hit ? resolveFanArt(hit[0], gameId, monetization) : null;
 }

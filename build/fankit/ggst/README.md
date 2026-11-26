@@ -1,7 +1,9 @@
 # Guilty Gear -Strive- fan kit files
 
 Official character illustrations from Arc System Works' Guilty Gear -Strive- fan kit,
-downloaded unmodified from https://www.guiltygear.com/ggst/en/fankit/ on 26 November 2026.
+downloaded from https://www.guiltygear.com/ggst/en/fankit/ on 26 November 2026 and
+resized to WebP (at most 1000 px), the minor processing the terms allow. Every character
+except Lucy.
 
 © ARC SYSTEM WORKS
 

@@ -66,12 +66,24 @@ describe('character pages', () => {
     const html = characterBodyHtml(ryu, GAMES_, characterPages(INDEX, [G]));
     expect(html).toContain('href="/players/ann/"');
     expect(html).toContain('/characters/street-fighter-6/luke/');
+    // No art: no image at all, never a placeholder.
     expect(html).not.toContain('<img');
+    const withArt = characterBodyHtml(ryu, GAMES_, [], characterFanArt('street-fighter-6', 'Ryu'));
+    expect(withArt).toContain('src="/characters/img/street-fighter-6-ryu.webp"');
+    expect(withArt).toContain('©CAPCOM');
   });
 
-  it('uses official art when the character has some', () => {
-    expect(characterFanArt('guilty-gear-strive', 'Sol')?.key).toBe('ggst-sol');
-    expect(characterFanArt('street-fighter-6', 'Mai')).toBeNull();
+  it('matches art to the right character', () => {
+    const art = (game, name) => characterFanArt(game, name)?.character ?? null;
+    expect(art('guilty-gear-strive', 'Sol')).toBe('Sol Badguy');
+    expect(art('tekken-8', 'Jin')).toBe('Jin Kazama'); // not Devil Jin
+    expect(art('tekken-8', 'King')).toBe('King'); // not Armor King
+    expect(art('tekken-8', 'Law')).toBe('Marshall Law');
+    expect(art('tekken-8', 'Dragunov')).toBe('Sergei Dragunov');
+    expect(art('fatal-fury-city-of-the-wolves', 'Ken')).toBe('Ken'); // not Ken Ryuguji
+    expect(art('fatal-fury-city-of-the-wolves', 'Cristiano')).toBe('Cristiano Ronaldo');
+    expect(art('street-fighter-6', 'Ken')).toBe('Ken');
+    expect(art('street-fighter-6', 'Mai')).toBeNull();
   });
 
   it('has one page per character page in the site, all in /characters/', () => {

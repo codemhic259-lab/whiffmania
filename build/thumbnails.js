@@ -220,6 +220,16 @@ export function thumbnailSvg(post, { artHref, artNotice, artFit = 'full' } = {})
 }
 
 /** The fan-kit PNG, resized, as a data: URI for the SVG. */
+/** A character page portrait: the render itself, transparent, at most 820px tall. */
+export function renderPortrait(file) {
+  // Trim the empty transparent margin some kits add, so every character fills the frame.
+  return sharp(readFileSync(join(KIT_DIR, file)))
+    .trim({ threshold: 1 })
+    .resize(820, 820, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 84, alphaQuality: 92 })
+    .toBuffer();
+}
+
 const artCache = new Map();
 function artDataUri(file) {
   // Each character appears on many thumbnails: resize it once per build.
@@ -240,7 +250,7 @@ function artDataUri(file) {
  * Render a post's thumbnail: { jpg } for sharing, { webp, webpSmall } for the site.
  * @param {{ title: string, game: string, art?: { file: string, kit: { notice: string } } | null }} post
  */
-export async function renderThumbnail(post, { jpg = true } = {}) {
+export async function renderThumbnail(post, { jpg = true, webp = true } = {}) {
   const opts = post.art
     ? {
         artHref: await artDataUri(post.art.file),
@@ -257,8 +267,10 @@ export async function renderThumbnail(post, { jpg = true } = {}) {
   const image = sharp(png);
   return {
     jpg: jpg ? await image.clone().jpeg({ quality: 84, mozjpeg: true }).toBuffer() : null,
-    webp: await image.clone().webp({ quality: 80 }).toBuffer(),
-    webpSmall: await image.clone().resize(THUMB_SMALL).webp({ quality: 78 }).toBuffer(),
+    webp: webp ? await image.clone().webp({ quality: 80 }).toBuffer() : null,
+    webpSmall: webp
+      ? await image.clone().resize(THUMB_SMALL).webp({ quality: 78 }).toBuffer()
+      : null,
   };
 }
 

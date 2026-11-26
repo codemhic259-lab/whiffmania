@@ -3011,6 +3011,52 @@ body[data-game] {
   margin: 0 0 16px;
 }
 
+/* Character pages: the official render beside the stats (above them on phones). */
+.character-top {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.character-portrait {
+  margin: 0;
+}
+
+.character-portrait img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: var(--radius);
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--g-soft, var(--surface-2)),
+    var(--bg-alt) 72%
+  );
+}
+
+.character-portrait figcaption {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 720px) {
+  .character-top.has-portrait {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+
+  .character-top.has-portrait .stat-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+
+  .character-portrait img {
+    height: 380px;
+  }
+}
+
 .stat-tile {
   padding: 16px 18px;
 }

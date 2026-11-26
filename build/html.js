@@ -31,7 +31,14 @@ import {
   postSourcesHtml,
 } from './blog-html.js';
 import { careerFinishesSection } from './career-html.js';
-import { analyticsTag, newsletterHtml, supportCardHtml, supportLinkHtml } from './monetization.js';
+import {
+  analyticsTag,
+  MONETIZATION,
+  newsletterHtml,
+  supportCardHtml,
+  supportLinkHtml,
+} from './monetization.js';
+import { characterFanArt } from './fan-art.js';
 import { cardPath, needsCard } from './share-cards.js';
 import { TAGLINE, headerMark } from './brand.js';
 
@@ -232,7 +239,15 @@ export function transformPage(html, page, siteUrl) {
     out = out
       .replace('<!-- CHARACTER_EYEBROW -->', text(`Character · ${page.game.short}`))
       .replace('<!-- CHARACTER_LEDE -->', text(characterSummary(c, GAMES)))
-      .replace('<!-- CHARACTER_BODY -->', characterBodyHtml(c, GAMES, CHARACTER_PAGES));
+      .replace(
+        '<!-- CHARACTER_BODY -->',
+        characterBodyHtml(
+          c,
+          GAMES,
+          CHARACTER_PAGES,
+          characterFanArt(c.gameId, c.name, MONETIZATION),
+        ),
+      );
   }
   out = out.replace('<!-- CHARACTER_LIST -->', characterListHtml(CHARACTER_PAGES, GAMES));
   if (page.kind === 'player') {

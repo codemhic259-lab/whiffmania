@@ -9,3 +9,6 @@ export const characterThumbPaths = (gameId, slug) => {
   const base = `/og/character-${gameId}-${slug}`;
   return { jpg: `${base}.jpg`, webp: `${base}.webp`, webpSmall: `${base}-640w.webp` };
 };
+
+/** A character page's portrait (the official render, resized). */
+export const characterPortraitPath = (gameId, slug) => `/characters/img/${gameId}-${slug}.webp`;

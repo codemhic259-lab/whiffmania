@@ -6,6 +6,7 @@
  */
 import { escapeHtml as esc } from './blog.js';
 import { formatShare } from '../src/lib/characters.js';
+import { characterPortraitPath } from './thumb-paths.js';
 
 const n = (v) => Number(v ?? 0).toLocaleString('en-US');
 const gameOf = (games, id) => games.find((g) => g.id === id);
@@ -100,13 +101,22 @@ function otherCharacters(page, all) {
     .join('')}</ul>`;
 }
 
-export function characterBodyHtml(page, games, all = []) {
+/** The character's official render, with its credit (no image when we have no art). */
+function portrait(page, art) {
+  if (!art) return '';
+  return `<figure class="character-portrait" data-game="${esc(page.gameId)}"><img src="${esc(characterPortraitPath(page.gameId, page.slug))}" alt="${esc(`${art.character}, official ${art.kit.name.replace(/ official site$/, '')} art`)}" decoding="async" fetchpriority="high" /><figcaption>Art: <a class="text-link" href="${esc(art.kit.url)}" rel="noopener">${esc(art.kit.name)}</a> ${esc(art.kit.notice)}</figcaption></figure>`;
+}
+
+export function characterBodyHtml(page, games, all = [], art = null) {
   const game = gameOf(games, page.gameId);
   const more = otherCharacters(page, all);
   return `<section class="section section-tight" aria-labelledby="char-stats-title">
   <div class="container container-narrow">
     <h2 id="char-stats-title" class="visually-hidden">${esc(page.name)} at a glance</h2>
-    ${statCards(page)}
+    <div class="character-top${art ? ' has-portrait' : ''}">
+      ${portrait(page, art)}
+      ${statCards(page)}
+    </div>
   </div>
 </section>
 <section class="section section-alt" aria-labelledby="char-players-title">

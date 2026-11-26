@@ -407,9 +407,10 @@ share of games, how many players play the character regularly (their main, or at
 tenth of their games), whose main it is, a table of those players, an FAQ and links to the
 game's other characters. A character gets a page once at least two profiled players play
 it regularly, in a game with at least four players to compare, so the set grows by itself
-as data comes in. The pages themselves carry no images; the share image
-shown when a page is posted on social media uses the character's official art where
-`build/fan-art.js` has it (matched by name), otherwise the mascot. `/characters/` lists
+as data comes in. Each page shows the character's official render beside the stats,
+matched by name from `build/fan-art.js` (Guilty Gear fan kit, tekken.com, SNK's site and
+Capcom renders saved by hand), trimmed and credited. A character with no render shows no
+image, never a stand-in. The share card uses the same art, or the mascot when there is none. `/characters/` lists
 them all, and the "Most-picked characters" table on each game hub links to them.
 
 ## Automatic player links

@@ -15,7 +15,7 @@ import sharp from 'sharp';
 import { eventSchedule } from './event-html.js';
 import { formatDate } from '../src/lib/format.js';
 import { TAGLINE, brandMarkInner } from './brand.js';
-import { characterThumbPaths, postThumbPaths } from './thumb-paths.js';
+import { characterPortraitPath, characterThumbPaths, postThumbPaths } from './thumb-paths.js';
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts');
 export const FONT_FILES = [
@@ -269,20 +269,28 @@ export function shareCards() {
           continue;
         }
         if (page.kind === 'character') {
-          // Character pages: the character's official art where we have it, as header and card.
+          // Character pages: the official render as the page portrait, and a share card.
           const { characterFanArt } = await import('./fan-art.js');
           const { MONETIZATION } = await import('./monetization.js');
+          const { renderPortrait } = await import('./thumbnails.js');
           const c = page.character;
-          const files = await renderThumbnail({
-            title: c.name,
-            game: c.gameId,
-            art: characterFanArt(c.gameId, c.name, MONETIZATION),
-            thumb: 'mascot',
-          });
-          const paths = characterThumbPaths(c.gameId, c.slug);
-          for (const key of ['jpg', 'webp', 'webpSmall']) {
-            this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
+          const art = characterFanArt(c.gameId, c.name, MONETIZATION);
+          if (art) {
+            this.emitFile({
+              type: 'asset',
+              fileName: characterPortraitPath(c.gameId, c.slug).slice(1),
+              source: await renderPortrait(art.file),
+            });
           }
+          const files = await renderThumbnail(
+            { title: c.name, game: c.gameId, art, thumb: 'mascot' },
+            { webp: false },
+          );
+          this.emitFile({
+            type: 'asset',
+            fileName: characterThumbPaths(c.gameId, c.slug).jpg.slice(1),
+            source: files.jpg,
+          });
           continue;
         }
         const source = await renderCard(cardSvg(cardFor(page, context)));
