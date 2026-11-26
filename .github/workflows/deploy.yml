@@ -10,7 +10,8 @@ name: Deploy
 # and should be switched off so it can't overwrite a newer deploy with an older commit.
 #
 # Needs repository secrets: STARTGG_TOKEN, CLOUDFLARE_API_TOKEN (a token with "Edit
-# Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID.
+# Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID. Optional: BLUESKY_HANDLE and
+# BLUESKY_APP_PASSWORD, to post new blog posts to Bluesky after each deploy.
 on:
   push:
     branches: [main]
@@ -28,6 +29,10 @@ on:
         required: true
       CLOUDFLARE_ACCOUNT_ID:
         required: true
+      BLUESKY_HANDLE:
+        required: false
+      BLUESKY_APP_PASSWORD:
+        required: false
 
 permissions:
   contents: read
@@ -107,3 +112,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.154.0 deploy
+
+      # New blog posts go out as Bluesky link cards (scripts/post-bluesky.mjs). Skipped
+      # until the BLUESKY_HANDLE and BLUESKY_APP_PASSWORD secrets exist; never fails the
+      # deploy.
+      - name: Post new blog posts to Bluesky
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node scripts/post-bluesky.mjs

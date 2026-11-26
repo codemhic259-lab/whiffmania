@@ -110,6 +110,12 @@ Build_ → disconnect the repository), or its slower build can finish after a ne
 deploy and briefly put an older version back. Secrets: `STARTGG_TOKEN`,
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository's Actions secrets.
 
+After each deploy, new blog posts from the last three days are posted to **Bluesky** as
+link cards with their thumbnail and game hashtags (`scripts/post-bluesky.mjs`). It reads
+the live RSS feed and skips posts the account has already linked, so nothing is posted
+twice. It stays off until the `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD` (an app
+password, not the account password) secrets are added.
+
 The site URL for canonical links, the sitemap and the feed comes from `homepage` in
 `package.json`; change it there when moving to a custom domain (or set `SITE_URL`).
 
