@@ -42,7 +42,7 @@ export function characterFaq(page, games) {
     {
       id: 'faq-char-popular',
       question: `How popular is ${name} in ${game?.name} esports?`,
-      answer: `${name} is the #${rank} most-picked character among the ${stats.players} profiled ${game?.name} players we track, with ${formatShare(row.share)} of their recorded games and ${row.players.length} players (${formatShare(row.playerShare)}) picking ${name} regularly.`,
+      answer: `${name} is the #${rank} pick, by number of players, among the ${stats.players} profiled ${game?.name} players we track, with ${formatShare(row.share)} of their recorded games and ${row.players.length} players (${formatShare(row.playerShare)}) picking ${name} regularly.`,
     },
   ];
   if (row.mains.length) {
@@ -69,7 +69,7 @@ function statCards(page) {
   const card = (label, value, note) =>
     `<div class="card stat-tile"><dt class="stat-label">${esc(label)}</dt><dd class="stat-value">${esc(value)}</dd><dd class="stat-note muted small">${esc(note)}</dd></div>`;
   return `<dl class="stat-tiles">${[
-    card('Pick rank', `#${rank}`, `of ${stats.rows.length} characters picked`),
+    card('Pick rank', `#${rank}`, `by players, of ${stats.rows.length} picked`),
     card('Share of games', formatShare(row.share), `${n(row.games)} of ${n(stats.games)} games`),
     card(
       'Players',

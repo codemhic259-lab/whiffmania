@@ -101,15 +101,14 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
     mount(container);
     return;
   }
-  const byGames = stats.rows.slice(0, limit);
-  const byPlayers = [...stats.rows]
-    .sort(
-      (a, b) =>
-        b.players.length - a.players.length || b.games - a.games || a.name.localeCompare(b.name),
-    )
+  // stats.rows is in pick-rank order: most players first.
+  const byPlayers = stats.rows.slice(0, limit);
+  const byGames = [...stats.rows]
+    .sort((a, b) => b.games - a.games || a.name.localeCompare(b.name))
     .slice(0, limit);
-  // Table: the top characters by either measure, most-played first.
-  const top = [...new Set([...byGames, ...byPlayers])].sort((a, b) => b.games - a.games);
+  // Table: the top characters by either measure, in pick-rank order.
+  const rank = new Map(stats.rows.map((r, i) => [r, i]));
+  const top = [...new Set([...byPlayers, ...byGames])].sort((a, b) => rank.get(a) - rank.get(b));
   const mainsOf = (r) =>
     r.mains.length
       ? r.mains.map((p, i) => [i > 0 && ', ', playerName(p.name, players)])
@@ -120,19 +119,19 @@ export function renderCharacterStats(container, gameId, { players, limit = 10 } 
       'p',
       { class: 'character-summary muted' },
       `${formatNumber(stats.games)} games by ${stats.players} profiled players. `,
-      'Share of games shows what gets played most; share of players shows how widespread a character is, with each player counted once.',
+      'Characters are ranked by how many players play them regularly, each player counted once; share of games shows what gets played most.',
     ),
     h(
       'div',
       { class: 'character-charts' },
       barChart({
-        title: 'Share of games played',
-        rows: byGames.map((r) => ({ label: r.name, value: r.share })),
+        title: 'Share of players who play it',
+        rows: byPlayers.map((r) => ({ label: r.name, value: r.playerShare })),
         format: formatShare,
       }),
       barChart({
-        title: 'Share of players who play it',
-        rows: byPlayers.map((r) => ({ label: r.name, value: r.playerShare })),
+        title: 'Share of games played',
+        rows: byGames.map((r) => ({ label: r.name, value: r.share })),
         format: formatShare,
       }),
     ),

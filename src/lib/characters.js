@@ -58,9 +58,11 @@ export function characterStats(index, gameId) {
       share: games ? (100 * r.games) / games : 0,
       playerShare: players ? (100 * r.players.length) / players : 0,
     }))
+    // Pick rank: the character the most players play regularly comes first; total games
+    // only break ties, so one very active player can't make a character #1.
     .sort(
       (a, b) =>
-        b.games - a.games || b.players.length - a.players.length || a.name.localeCompare(b.name),
+        b.players.length - a.players.length || b.games - a.games || a.name.localeCompare(b.name),
     );
   return { players, games, rows };
 }
