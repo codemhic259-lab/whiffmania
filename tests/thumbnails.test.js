@@ -54,7 +54,7 @@ describe('news thumbnails', () => {
     ...over,
   });
 
-  it('shows a character the story names, else a stable pick, and none for Street Fighter 6', () => {
+  it('shows a character the story names, else a stable pick from its own game', () => {
     // A character from another game never crosses over.
     expect(newsFanArt(story({ title: 'Laocorn is out' }))?.kit.game).toBe('tekken-8');
     expect(
@@ -63,7 +63,21 @@ describe('news thumbnails', () => {
     const pick = newsFanArt(story());
     expect(pick?.kit.game).toBe('tekken-8');
     expect(newsFanArt(story())?.key).toBe(pick.key);
-    expect(newsFanArt(story({ game: 'street-fighter-6' }))).toBeNull();
+    expect(newsFanArt(story({ game: 'street-fighter-6', title: 'Juri wins' }))?.key).toBe(
+      'sf6-juri',
+    );
+    expect(newsFanArt(story({ game: 'street-fighter-6' }))?.kit.notice).toBe('©CAPCOM');
+  });
+
+  it('spreads date-only stories across characters', () => {
+    const keys = new Set(
+      ['a', 'b', 'c', 'd', 'e', 'f'].map(
+        (id) =>
+          newsFanArt(story({ id: `n-${id}`, game: 'street-fighter-6', publishedAt: '2026-11-01' }))
+            ?.key,
+      ),
+    );
+    expect(keys.size).toBeGreaterThan(2);
   });
 
   it('puts the thumbnail on each card and falls back to the drawn cover if it is missing', () => {

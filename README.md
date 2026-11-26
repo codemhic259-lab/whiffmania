@@ -479,12 +479,12 @@ added after the last build), the card falls back to its drawn cover.
   with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for
   non-commercial use only, so the build fails if Ko-fi or Amazon affiliate links are
   switched on while it is used. See `build/fankit/ggst/README.md` for the terms.
-- **Tekken 8 and Fatal Fury** posts can show official character art taken from Bandai
-  Namco's and SNK's own sites (`build/fankit/bandai/`, `build/fankit/snk/`), credited with
-  each publisher's notice. There is **no permission for these yet** (requests pending);
-  `PENDING_PERMISSION_ART = false` in `build/fan-art.js` removes them all at once.
-- Posts without art (including every Street Fighter 6 post: Capcom's site refuses
-  automated downloads) use original motifs: a trophy for results, an arcade stick for gear
+- **Tekken 8, Fatal Fury and Street Fighter 6** posts can show official character art from
+  Bandai Namco's, SNK's and Capcom's own sites (`build/fankit/bandai/`, `snk/`, `capcom/`;
+  Capcom's renders were saved by hand, as its site refuses automated downloads), credited
+  with each publisher's notice. There is **no permission for these yet** (requests
+  pending); `PENDING_PERMISSION_ART = false` in `build/fan-art.js` removes them all at once.
+- Posts without art use original motifs: a trophy for results, an arcade stick for gear
   and settings, a "NEW!" burst for releases and the mascot otherwise (`thumb:` in the
   front matter, or guessed from the title).
 

@@ -105,7 +105,8 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
   same game. Guilty Gear -Strive-: `ggst-sol`, `ggst-ky`, `ggst-may`, `ggst-ramlethal`,
   `ggst-nagoriyuki`, `ggst-giovanna`, `ggst-i-no`, `ggst-bridget`, `ggst-asuka`. Tekken 8:
   `tekken-jin`, `tekken-kazuya`, `tekken-king`, `tekken-paul`, `tekken-roger-jr`. Fatal
-  Fury: `ff-terry`, `ff-rock`, `ff-mr-karate`, `ff-laocorn`. Street Fighter 6 has none.
+  Fury: `ff-terry`, `ff-rock`, `ff-mr-karate`, `ff-laocorn`. Street Fighter 6: `sf6-ryu`,
+  `sf6-ken`, `sf6-luke`, `sf6-chun-li`, `sf6-cammy`, `sf6-juri`, `sf6-akuma`, `sf6-m-bison`.
   Only claim a player used a character if a source says so. Never add art files or use
   art from any other source; the site owner adds new art.
 - Thumbnail motif, other games: optional `thumb:` = `results` (trophy: wins, results),

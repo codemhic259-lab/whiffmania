@@ -14,7 +14,8 @@
  * publishers' own websites WITHOUT permission yet (permission requests pending; the site
  * owner chose to use it meanwhile). It is credited with each publisher's notice, and
  * PENDING_PERMISSION_ART = false removes all of it in one change if a publisher objects.
- * Street Fighter 6 has none: Capcom's site refuses automated downloads.
+ * Street Fighter 6 (Capcom) renders were saved by the site owner from the official site
+ * (it refuses automated downloads), converted to WebP, also without permission yet.
  */
 
 /** Set to false to stop using every piece of art that has no permission yet. */
@@ -40,6 +41,13 @@ export const FAN_KITS = {
     name: 'FATAL FURY: City of the Wolves official site',
     url: 'https://www.snk-corp.co.jp/us/games/fatalfury-cotw/characters/',
     notice: '©SNK',
+    pendingPermission: true,
+  },
+  capcom: {
+    game: 'street-fighter-6',
+    name: 'STREET FIGHTER 6 official site',
+    url: 'https://www.streetfighter.com/6/character',
+    notice: '©CAPCOM',
     pendingPermission: true,
   },
 };
@@ -106,6 +114,15 @@ export const FAN_ART = {
     character: 'Laocorn Gaudeamus',
     fit: 'tall',
   },
+  // Street Fighter 6 full-body renders (with their official paint-splash backdrops).
+  'sf6-ryu': { kit: 'capcom', file: 'ryu.webp', character: 'Ryu', fit: 'tall' },
+  'sf6-ken': { kit: 'capcom', file: 'ken.webp', character: 'Ken', fit: 'tall' },
+  'sf6-luke': { kit: 'capcom', file: 'luke.webp', character: 'Luke', fit: 'tall' },
+  'sf6-chun-li': { kit: 'capcom', file: 'chun-li.webp', character: 'Chun-Li', fit: 'tall' },
+  'sf6-cammy': { kit: 'capcom', file: 'cammy.webp', character: 'Cammy', fit: 'tall' },
+  'sf6-juri': { kit: 'capcom', file: 'juri.webp', character: 'Juri' },
+  'sf6-akuma': { kit: 'capcom', file: 'akuma.webp', character: 'Akuma', fit: 'tall' },
+  'sf6-m-bison': { kit: 'capcom', file: 'm-bison.webp', character: 'M. Bison', fit: 'tall' },
 };
 
 /** Used when a post of this game names no `art`. */
@@ -153,6 +170,8 @@ const ALIASES = {
   'ff-terry': ['Terry'],
   'ff-rock': ['Rock Howard'],
   'ff-laocorn': ['Laocorn'],
+  'sf6-m-bison': ['Bison'],
+  'sf6-chun-li': ['Chun Li'],
 };
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -177,9 +196,9 @@ export function newsFanArt(item, monetization = {}) {
   if (!pool.length) return null;
   // Stable per story and spread out: rotate by the hour the story was published (stories
   // come out at different times), falling back to the id's characters.
+  // Many stories carry a date only (midnight), so the id is mixed in as well.
   const hour = Math.floor(Date.parse(item?.publishedAt) / 3_600_000);
-  const hash = Number.isFinite(hour)
-    ? hour
-    : [...String(item?.id ?? '')].reduce((n, c) => n + c.charCodeAt(0), 0);
+  const idSum = [...String(item?.id ?? '')].reduce((n, c) => n + c.charCodeAt(0), 0);
+  const hash = (Number.isFinite(hour) ? Math.floor(hour / 24) + hour : 0) + idSum;
   return resolveFanArt(pool[hash % pool.length], game, monetization);
 }
