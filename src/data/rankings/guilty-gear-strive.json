@@ -1,7 +1,7 @@
 {
   "game": "guilty-gear-strive",
   "title": "Arc World Tour 2026–2027 ranking",
-  "asOf": "2026-11-13T00:00:00Z",
+  "asOf": "2026-11-27T00:00:00Z",
   "source": {
     "name": "Arc System Works: AWT 2026–2027 ranking",
     "url": "https://www.arcsystemworks.jp/awt2026/ranking/ggst/"
@@ -29,87 +29,87 @@
     },
     {
       "rank": 3,
+      "player": "Resil",
+      "team": "YoKai",
+      "points": 495
+    },
+    {
+      "rank": 4,
       "player": "Andross_11",
       "team": "EDEN",
       "points": 490
     },
     {
-      "rank": 4,
+      "rank": 5,
       "player": "Tyurara",
       "team": "ZETA",
       "points": 473
     },
     {
-      "rank": 5,
+      "rank": 6,
       "player": "Jiro",
       "team": "E36",
       "points": 416
     },
     {
-      "rank": 6,
+      "rank": 7,
       "player": "Verix",
       "team": "BMS",
       "points": 400
     },
     {
-      "rank": 7,
+      "rank": 8,
       "player": "Peluna",
       "team": "ONi",
       "points": 363
     },
     {
-      "rank": 8,
+      "rank": 9,
       "player": "tatuma",
       "team": null,
-      "points": 300
+      "points": 330
     },
     {
-      "rank": 9,
+      "rank": 10,
+      "player": "御傍 GOBOU",
+      "team": "LAGLESS",
+      "points": 297
+    },
+    {
+      "rank": 11,
+      "player": "T Y",
+      "team": null,
+      "points": 292
+    },
+    {
+      "rank": 12,
       "player": "RedIAmNot",
       "team": "ONi",
       "points": 265
     },
     {
-      "rank": 10,
-      "player": "NAGE",
-      "team": "JIG",
-      "points": 258
-    },
-    {
-      "rank": 11,
+      "rank": 13,
       "player": "Daru_I-No",
       "team": "PAR",
-      "points": 252
-    },
-    {
-      "rank": 12,
-      "player": "Tiger_Pop",
-      "team": "ONi",
-      "points": 221
-    },
-    {
-      "rank": 13,
-      "player": "Resil",
-      "team": "YoKai",
-      "points": 195
+      "points": 264
     },
     {
       "rank": 14,
       "player": "Kshuewhatdamoo",
       "team": "EVX",
-      "points": 156
+      "points": 262
     },
     {
       "rank": 15,
-      "player": "Jack",
-      "team": "PAR",
-      "points": 150
+      "player": "NAGE",
+      "team": "JIG",
+      "points": 258
     },
     {
-      "rank": 15,
-      "player": "Setchi",
-      "team": "#FreeEddie",
-      "points": 150
+      "rank": 16,
+      "player": "Bodoque",
+      "team": "VAL",
+      "points": 250
     }
   ]
 }
