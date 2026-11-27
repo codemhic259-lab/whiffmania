@@ -21,6 +21,7 @@ How to use this list:
 - How do TEKKEN World Tour events award points (Master+, Master, Challenger, Dojo)?
 - Which Tekken 8 characters are DLC, and when was each released?
 - Who has won Tekken at Evo? Recent champions, from our brackets and official results.
+- How does the TEKKEN World Tour 2026 Global Finals format work (regional and global group stages, LCQ, finals bracket)? Source: bandainamcoent.com's Global Finals announcement.
 
 ## Street Fighter 6
 
@@ -45,6 +46,7 @@ How to use this list:
 - What are Wild Assault and Deflect Shield in Guilty Gear -Strive-?
 - Which characters are in Guilty Gear -Strive- Season Pass 5?
 - What is Roman Cancel in Guilty Gear -Strive-, and what do the colours mean?
+- What did Season Pass 4 add, and how did it differ from Season Pass 5 (find an official page for each character's release date first)?
 
 ## All games
 
