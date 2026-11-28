@@ -22,6 +22,8 @@ How to use this list:
 - Which Tekken 8 characters are DLC, and when was each released?
 - Who has won Tekken at Evo? Recent champions, from our brackets and official results.
 - How does the TEKKEN World Tour 2026 Global Finals format work (regional and global group stages, LCQ, finals bracket)? Source: bandainamcoent.com's Global Finals announcement.
+- What are Rage Art and Rage Drive in Tekken 8, and when does Rage activate? Source: Bandai Namco Entertainment Europe's starter guide (en.bandainamcoent.eu/node/8637), which also describes Rage reducing chip damage.
+- Player spotlight: Arslan Ash's Tekken 8 and Tekken 7 record, from our player page and start.gg.
 
 ## Street Fighter 6
 
@@ -47,6 +49,7 @@ How to use this list:
 - Which characters are in Guilty Gear -Strive- Season Pass 5?
 - What is Roman Cancel in Guilty Gear -Strive-, and what do the colours mean?
 - What did Season Pass 4 add, and how did it differ from Season Pass 5 (find an official page for each character's release date first)?
+- Player spotlight: RedDitto's Evo 2026 win and Potemkin record, from our player page, start.gg and Shacknews' Evo 2026 results.
 
 ## All games
 
