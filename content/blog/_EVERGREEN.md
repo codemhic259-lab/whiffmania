@@ -24,6 +24,7 @@ How to use this list:
 - How does the TEKKEN World Tour 2026 Global Finals format work (regional and global group stages, LCQ, finals bracket)? Source: bandainamcoent.com's Global Finals announcement.
 - What are Rage Art and Rage Drive in Tekken 8, and when does Rage activate? Source: Bandai Namco Entertainment Europe's starter guide (en.bandainamcoent.eu/node/8637), which also describes Rage reducing chip damage.
 - Player spotlight: Arslan Ash's Tekken 8 and Tekken 7 record, from our player page and start.gg.
+- Tekken 8 Care eSports CUP follow-up: results of the 6 December 2026 tournament and whether the Guinness World Record was recognised (source: the Care eSports Association's official channel and a Guinness page).
 
 ## Street Fighter 6
 
@@ -33,6 +34,7 @@ How to use this list:
 - Classic, Modern and Dynamic controls in Street Fighter 6: what's the difference, and
   are Modern controls allowed in tournaments?
 - Which Street Fighter 6 characters are DLC, and in which year pass?
+- What is Street Fighter League Pro-JP's format, and which teams reached the January 2027 playoffs (source: streetfighterleague.com and the Japan broadcast)?
 
 ## Fatal Fury: City of the Wolves
 
@@ -41,6 +43,7 @@ How to use this list:
 - Which characters are in Fatal Fury: City of the Wolves' season passes, and when did
   each arrive?
 - What are SPG (Selective Potential Gear) and Hyper Defense in City of the Wolves?
+- Who won the SNK World Championship 2026 Fatal Fury title, and how did the top 6 play out (source: SNK's official results and start.gg)?
 
 ## Guilty Gear -Strive-
 
@@ -49,7 +52,7 @@ How to use this list:
 - Which characters are in Guilty Gear -Strive- Season Pass 5?
 - What is Roman Cancel in Guilty Gear -Strive-, and what do the colours mean?
 - What did Season Pass 4 add, and how did it differ from Season Pass 5 (find an official page for each character's release date first)?
-- Player spotlight: RedDitto's Evo 2026 win and Potemkin record, from our player page, start.gg and Shacknews' Evo 2026 results.
+- Player spotlight: NitroNY's Evo 2026 third place and his record against the Arc World Tour top five (our player pages, start.gg and arcsystemworks.jp).
 
 ## All games
 
