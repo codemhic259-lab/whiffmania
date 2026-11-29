@@ -32,5 +32,26 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+
+      # Serve the build from a real Apache with dist/.htaccess, as Hostinger (LiteSpeed,
+      # which reads the same .htaccess) would, and check headers, redirects and the 404.
+      - name: Check the site on Apache
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq apache2 > /dev/null
+          sudo a2enmod -q headers rewrite deflate mime dir
+          sudo tee /etc/apache2/sites-available/000-default.conf > /dev/null <<EOF
+          Listen 8080
+          <VirtualHost *:8080>
+            DocumentRoot $PWD/dist
+            <Directory $PWD/dist>
+              AllowOverride All
+              Require all granted
+            </Directory>
+          </VirtualHost>
+          EOF
+          sudo chmod o+x "$HOME" "$(dirname "$PWD")" "$PWD"
+          sudo apache2ctl configtest
+          sudo systemctl restart apache2
+          node scripts/check-htaccess.mjs http://localhost:8080 || { sudo tail -n 30 /var/log/apache2/error.log; exit 1; }
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high

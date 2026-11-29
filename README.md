@@ -117,7 +117,33 @@ twice. It stays off until the `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD` (an ap
 password, not the account password) secrets are added.
 
 The site URL for canonical links, the sitemap and the feed comes from `homepage` in
-`package.json`; change it there when moving to a custom domain (or set `SITE_URL`).
+`package.json`; change it there when moving to a custom domain (or set the `SITE_URL`
+repository variable, which the deploy workflow passes to the build and to Bluesky).
+
+### Hostinger (or any Apache / LiteSpeed host)
+
+Apache and LiteSpeed ignore `_headers` and `_redirects`, so the build also writes
+`dist/.htaccess` (plus `dist/assets/.htaccess`) from those two files
+(`build/htaccess.js`): the same security headers and Content-Security-Policy, the
+redirects, `404.html` for unknown URLs, HTTPS only, `/page/index.html` → `/page/`,
+caching (hashed `/assets/` forever, pages revalidated every visit) and compression. Edit
+`_headers` / `_redirects`, never the generated files; a rule with no `.htaccess`
+equivalent fails the build. CI serves every build from a real Apache and runs
+`scripts/check-htaccess.mjs` against it.
+
+To deploy there, in the repository's _Settings → Secrets and variables → Actions_:
+
+1. Secrets `HOSTINGER_FTP_HOST`, `HOSTINGER_FTP_USER`, `HOSTINGER_FTP_PASSWORD` (hPanel →
+   _Files → FTP Accounts_).
+2. Variable `SITE_URL` = the domain, e.g. `https://whiffmania.com`.
+3. Variable `DEPLOY_TARGET` = `hostinger` (or `both` while moving; unset means
+   `cloudflare`). Optional: `HOSTINGER_FTP_DIR` (default `public_html`) and
+   `HOSTINGER_FTP_VERIFY_TLS` = `no` if the FTP host's certificate doesn't match its name.
+
+The upload is FTP over TLS with `lftp mirror --delete`, so the upload folder must hold
+only this site (Hostinger's placeholder files are removed; `.well-known/` is kept). New
+`/assets/` files go up before the pages that use them. Builds still run in GitHub
+Actions: Hostinger only receives the finished `dist/`.
 
 The repo also still works on **Cloudflare Pages** (the address comes from `CF_PAGES_URL`)
 and **Netlify** (`netlify.toml`; its free plan allows only about 20 production deploys a

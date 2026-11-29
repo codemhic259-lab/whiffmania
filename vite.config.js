@@ -9,6 +9,7 @@ import { resolveSiteUrl, siteFiles } from './build/site-files.js';
 import { shareCards } from './build/share-cards.js';
 import { searchIndex } from './build/search-index.js';
 import { calendar } from './build/calendar.js';
+import { htaccess } from './build/htaccess.js';
 
 const siteUrl = resolveSiteUrl();
 
@@ -31,6 +32,7 @@ export default defineConfig({
     shareCards(),
     searchIndex(),
     calendar({ siteUrl }),
+    htaccess(),
   ],
   build: {
     target: 'es2022',

@@ -96,7 +96,10 @@ async function main() {
     console.log('Bluesky secrets not set: nothing posted.');
     return;
   }
-  const site = JSON.parse(readFileSync('package.json', 'utf8')).homepage.replace(/\/$/, '');
+  // The deployed address (the SITE_URL repository variable), else package.json "homepage".
+  const site = (
+    process.env.SITE_URL || JSON.parse(readFileSync('package.json', 'utf8')).homepage
+  ).replace(/\/$/, '');
   const feed = await (await fetch(`${site}/feed.xml?v=${Date.now()}`)).text();
   const cutoff = Date.now() - MAX_AGE_DAYS * 86_400_000;
   const recent = blogItems(feed)

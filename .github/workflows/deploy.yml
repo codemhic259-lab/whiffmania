@@ -1,6 +1,6 @@
 name: Deploy
 
-# Builds the site and deploys it to Cloudflare. Runs on every push to main (merged pull
+# Builds the site and deploys it to Cloudflare, Hostinger (FTP), or both. Runs on every push to main (merged pull
 # requests included), by hand from the Actions tab, and from the hourly live-results
 # workflow during event weekends.
 #
@@ -9,9 +9,17 @@ name: Deploy
 # refresh brackets (about 2 minutes). Cloudflare's own Workers Builds took 20-45 minutes
 # and should be switched off so it can't overwrite a newer deploy with an older commit.
 #
-# Needs repository secrets: STARTGG_TOKEN, CLOUDFLARE_API_TOKEN (a token with "Edit
-# Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID. Optional: BLUESKY_HANDLE and
-# BLUESKY_APP_PASSWORD, to post new blog posts to Bluesky after each deploy.
+# Where it deploys is set by the DEPLOY_TARGET repository variable (Settings → Secrets and
+# variables → Actions → Variables): "cloudflare" (the default when unset), "hostinger" or
+# "both". SITE_URL (a variable too) is the public address used in canonical links, the
+# sitemap and the feed; unset, it's package.json "homepage".
+#
+# Secrets: STARTGG_TOKEN always. Cloudflare: CLOUDFLARE_API_TOKEN (a token with "Edit
+# Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID. Hostinger: HOSTINGER_FTP_HOST,
+# HOSTINGER_FTP_USER and HOSTINGER_FTP_PASSWORD (hPanel → Files → FTP Accounts); the
+# HOSTINGER_FTP_DIR variable is the folder to upload into (default "public_html").
+# Optional: BLUESKY_HANDLE and BLUESKY_APP_PASSWORD, to post new blog posts to Bluesky
+# after each deploy.
 on:
   push:
     branches: [main]
@@ -26,9 +34,15 @@ on:
       STARTGG_TOKEN:
         required: true
       CLOUDFLARE_API_TOKEN:
-        required: true
+        required: false
       CLOUDFLARE_ACCOUNT_ID:
-        required: true
+        required: false
+      HOSTINGER_FTP_HOST:
+        required: false
+      HOSTINGER_FTP_USER:
+        required: false
+      HOSTINGER_FTP_PASSWORD:
+        required: false
       BLUESKY_HANDLE:
         required: false
       BLUESKY_APP_PASSWORD:
@@ -46,16 +60,30 @@ jobs:
     concurrency:
       group: deploy-site
       cancel-in-progress: false
+    env:
+      TARGET: ${{ vars.DEPLOY_TARGET || 'cloudflare' }}
+      SITE_URL: ${{ vars.SITE_URL }}
     steps:
-      - name: Check the Cloudflare secrets are set
+      - name: Check the deploy secrets are set
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
         run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+          case "$TARGET" in cloudflare|hostinger|both) ;; *)
+            echo "::error::DEPLOY_TARGET must be cloudflare, hostinger or both (got '$TARGET')."; exit 1 ;;
+          esac
+          if [ "$TARGET" != hostinger ] && { [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; }; then
             echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."
             exit 1
           fi
+          if [ "$TARGET" != cloudflare ] && { [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; }; then
+            echo "::error::Add the HOSTINGER_FTP_HOST, HOSTINGER_FTP_USER and HOSTINGER_FTP_PASSWORD repository secrets."
+            exit 1
+          fi
+          echo "Deploying to: $TARGET${SITE_URL:+ as $SITE_URL}"
 
       - uses: actions/checkout@v7
         with:
@@ -108,10 +136,36 @@ jobs:
           key: startgg-players-${{ steps.day.outputs.date }}
 
       - name: Deploy to Cloudflare
+        if: env.TARGET != 'hostinger'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.154.0 deploy
+
+      # FTP over TLS. New hashed assets go up first, so pages never point at a file that
+      # isn't there yet; then everything else, deleting files the build no longer has.
+      # The upload folder must hold only this site (.well-known, used for SSL, is kept).
+      - name: Deploy to Hostinger
+        if: env.TARGET != 'cloudflare'
+        env:
+          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.HOSTINGER_FTP_DIR || 'public_html' }}
+          FTP_VERIFY_TLS: ${{ vars.HOSTINGER_FTP_VERIFY_TLS || 'yes' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate $FTP_VERIFY_TLS
+          set net:max-retries 3
+          set cmd:fail-exit true
+          mkdir -pf $FTP_DIR/assets
+          mirror --reverse --parallel=8 --no-perms dist/assets $FTP_DIR/assets
+          mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude '^\.well-known/' dist $FTP_DIR
+          bye
+          EOF
 
       # New blog posts go out as Bluesky link cards (scripts/post-bluesky.mjs). Skipped
       # until the BLUESKY_HANDLE and BLUESKY_APP_PASSWORD secrets exist; never fails the
