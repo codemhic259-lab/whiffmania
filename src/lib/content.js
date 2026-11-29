@@ -131,7 +131,7 @@ export function summaryFor(page, data, now = Date.now()) {
     case 'game': {
       const game = data.game;
       if (!game) return '';
-      const latest = brackets[0];
+      const latest = brackets.find((b) => b.champion); // newest finished event
       const next = nextEvent(showdowns, now);
       return [
         leaderSentence(game, data.rankings),
@@ -184,10 +184,18 @@ export function summaryFor(page, data, now = Date.now()) {
       return `Latest result: ${w.name} beat ${l.name} ${w.score}–${l.score} in the ${m.round} of ${m.event} on ${longDate(m.playedOn)}. Full brackets are on the Brackets page.`;
     }
     case 'brackets': {
-      const b = brackets[0];
-      return b
-        ? `Top 8 brackets and final standings for ${brackets.length} events across ${games.length} games. Most recent: ${b.event}, won by ${b.champion}.`
-        : '';
+      if (!brackets[0]) return '';
+      // The newest bracket may still be running (no champion yet): name the latest
+      // finished one, and say which event is in progress.
+      const done = brackets.find((x) => x.champion);
+      const live = brackets[0].champion ? null : brackets[0];
+      return [
+        `Top 8 brackets and final standings for ${brackets.length} events across ${games.length} games.`,
+        live ? `${live.event} is in progress.` : '',
+        done ? `Most recent winner: ${done.champion} at ${done.event}.` : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
     }
     case 'interviews': {
       const names = [...new Set((interviews ?? []).map((i) => i.player))];
@@ -256,7 +264,7 @@ export function faqFor(page, data, now = Date.now()) {
   if (page === 'game' && data.game) {
     const game = data.game;
     items.push(leaderFaq(game, data.rankings), finalsFaq(game, showdowns, now));
-    const latest = brackets[0];
+    const latest = brackets.find((b) => b.champion); // newest finished event
     if (latest?.champion) {
       items.push({
         id: `faq-latest-winner-${game.id}`,

@@ -13,7 +13,8 @@ sources:
   - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/
   - Saiga NAK: finals details and streams | https://saiganak.com/event/snk-world-championship-detail-information-nov2026/amp/
   - DreamHack: SNK World Championship 2026 | https://dreamhack.com/stockholm/snk/
-  - start.gg: SWC 2026 Last Chance Qualifier | https://www.start.gg/tournament/snk-world-championship-2026-1/event/lcq-fatal-fury-city-of-the-wolves
+  - start.gg: SWC 2026 Finals bracket | https://www.start.gg/tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves
+  - start.gg: SWC 2026 Last Chance Qualifier | https://www.start.gg/tournament/snk-world-championship-2026-2/event/lcq-fatal-fury-city-of-the-wolves
   - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
 ---
 
