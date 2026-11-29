@@ -1,5 +1,45 @@
 [
   {
+    "id": "n-ff-reina-date",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Reina arrives in Fatal Fury: City of the Wolves on December 17",
+    "summary": "SNK's second Reina trailer, released during the SNK World Championship finals, dates the Tekken 8 guest fighter, 'the Purple Lightning', for December 17.",
+    "category": "Game",
+    "source": {
+      "name": "SNK OFFICIAL on YouTube",
+      "url": "https://www.youtube.com/watch?v=yUfX76Br3I0"
+    },
+    "publishedAt": "2026-11-29T15:38:06Z",
+    "readMinutes": 2,
+    "featured": true
+  },
+  {
+    "id": "n-ff-season-4",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Fatal Fury: City of the Wolves Season 4 starts in January 2027",
+    "summary": "SNK announced Season 4 of City of the Wolves with a trailer, saying the new season begins in January 2027 and that more details will follow.",
+    "category": "Game",
+    "source": {
+      "name": "SNK OFFICIAL on YouTube",
+      "url": "https://www.youtube.com/watch?v=O_elBaGKwW4"
+    },
+    "publishedAt": "2026-11-29T15:38:10Z",
+    "readMinutes": 1
+  },
+  {
+    "id": "n-snk-creators-program",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "SNK opens applications for its SNK Creators Program",
+    "summary": "The programme for streamers, video makers, cosplayers and artists is planned to start in February 2027, with a creator community, an official asset pack, early access to new content and features on SNK's social channels. Applications are open on SNK's site.",
+    "category": "Community",
+    "source": {
+      "name": "SNK OFFICIAL on YouTube",
+      "url": "https://www.youtube.com/watch?v=2w2Tn1sXvzo"
+    },
+    "publishedAt": "2026-11-29T15:46:47Z",
+    "readMinutes": 2
+  },
+  {
     "id": "n-tgu-2026",
     "game": "tekken-8",
     "title": "Atif sweeps Meo-IL twice to win Thaiger Uppercut 2026",
