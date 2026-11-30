@@ -9,6 +9,7 @@
     "dev": "vite",
     "prebuild": "npm run fetch:startgg && npm run flags",
     "build": "vite build",
+    "postbuild": "node scripts/make-markdown.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -33,6 +34,7 @@
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",
     "sharp": "^0.35.5",
+    "turndown": "7.2.0",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
   },

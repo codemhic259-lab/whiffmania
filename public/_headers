@@ -7,6 +7,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Link: </llms.txt>; rel=describedby
 
 # Hashed build output never changes, so it can be cached forever.
 /assets/*

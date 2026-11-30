@@ -149,6 +149,14 @@ only this site (Hostinger's placeholder files are removed; `.well-known/` is kep
 `/assets/` files go up before the pages that use them. Builds still run in GitHub
 Actions: Hostinger only receives the finished `dist/`.
 
+**For AI agents and crawlers:** `robots.txt` declares a Content-Signal
+(`search=yes, ai-input=yes, ai-train=yes`; change `CONTENT_SIGNAL` in
+`build/site-files.js` to opt out of training). Every response carries
+`Link: </llms.txt>; rel=describedby`. After `vite build`, `npm run build` also writes a
+Markdown version of every sitemap page (`<page>/index.md`, `scripts/make-markdown.mjs`),
+linked from each page's `<head>`; `.htaccess` serves it when a request sends
+`Accept: text/markdown`.
+
 After each Hostinger deploy, **IndexNow** (`scripts/indexnow.mjs`) tells Bing, Yandex and
 other IndexNow search engines which pages changed, so they re-crawl them at once. Page
 hashes from the previous deploy live at `/indexnow-pages.json`; only pages whose content

@@ -115,6 +115,16 @@ const STATIC_PAGES = [
     type: 'AboutPage',
   },
   {
+    id: 'terms',
+    file: 'terms/index.html',
+    path: '/terms/',
+    footer: true,
+    title: `Terms of Use & Privacy | ${SITE_NAME}`,
+    description: `How you may use ${SITE_NAME}'s fighting game esports content, who owns the games and artwork shown, and what the site does (and doesn't) collect about visitors.`,
+    heading: 'Terms of use & privacy',
+    type: 'WebPage',
+  },
+  {
     id: 'players',
     file: 'players/index.html',
     path: '/players/',

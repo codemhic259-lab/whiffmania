@@ -15,8 +15,9 @@ const cspHeader = readFileSync('dist/_headers', 'utf8').match(/Content-Security-
 const asset = readdirSync('dist/assets').find((f) => f.endsWith('.js'));
 const failures = [];
 
-async function get(path, { https = true, gzip = false } = {}) {
+async function get(path, { https = true, gzip = false, accept } = {}) {
   const headers = {};
+  if (accept) headers.Accept = accept;
   if (https) headers['X-Forwarded-Proto'] = 'https';
   if (gzip) headers['Accept-Encoding'] = 'gzip';
   const res = await fetch(base + path, { headers, redirect: 'manual' });
@@ -161,6 +162,34 @@ expect(
   'plain HTTP redirects to HTTPS',
   plain.status === 301 && /^https:\/\/[^/]+\/players\/$/.test(plain.h.get('location') ?? ''),
   `${plain.status} ${plain.h.get('location')}`,
+);
+
+// Agent-friendly extras: Link header, Markdown versions of pages.
+expect(
+  'Link header points at llms.txt',
+  (home.h.get('link') ?? '').includes('</llms.txt>; rel=describedby'),
+  home.h.get('link'),
+);
+for (const path of ['/', '/about/']) {
+  const md = await get(path, { accept: 'text/markdown' });
+  expect(
+    `${path} serves Markdown for Accept: text/markdown`,
+    md.status === 200 &&
+      (md.h.get('content-type') ?? '').startsWith('text/markdown') &&
+      md.body.startsWith('---'),
+    `${md.status} ${md.h.get('content-type')}`,
+  );
+}
+const htmlAgain = await get('/about/');
+expect(
+  '/about/ is still HTML by default',
+  (htmlAgain.h.get('content-type') ?? '').startsWith('text/html'),
+  htmlAgain.h.get('content-type'),
+);
+expect(
+  'pages vary on Accept',
+  /accept/i.test(htmlAgain.h.get('vary') ?? ''),
+  htmlAgain.h.get('vary'),
 );
 
 if (failures.length) {

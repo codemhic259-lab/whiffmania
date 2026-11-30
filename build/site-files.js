@@ -31,6 +31,9 @@ import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Search and AI crawlers explicitly welcomed (all are also covered by "*").
+/** robots.txt Content-Signal (https://contentsignals.org). Change ai-train to "no" to opt out. */
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
+
 export const AI_CRAWLERS = [
   'GPTBot',
   'OAI-SearchBot',
@@ -149,7 +152,18 @@ ${urls}
 }
 
 export function buildRobots(siteUrl) {
-  const lines = ['User-agent: *', 'Allow: /', '', '# Search and AI answer engines are welcome.'];
+  const lines = [
+    // Content Signals (https://contentsignals.org): how crawlers may use the content.
+    // Matches the crawler list below, which already welcomes search, AI answer and
+    // AI training crawlers.
+    '# Content signals: search = indexing and links; ai-input = AI answers that cite us;',
+    '# ai-train = training AI models.',
+    'User-agent: *',
+    `Content-Signal: ${CONTENT_SIGNAL}`,
+    'Allow: /',
+    '',
+    '# Search and AI answer engines are welcome.',
+  ];
   for (const bot of AI_CRAWLERS) lines.push(`User-agent: ${bot}`);
   lines.push('Allow: /');
   if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);

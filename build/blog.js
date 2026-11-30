@@ -146,13 +146,22 @@ export function renderMarkdown(md, { affiliate = MONETIZATION } = {}) {
     .trim()
     .split(/\n\s*\n/);
   const headings = [];
+  // Ids must be unique on the page: a section heading and an FAQ question can share the
+  // same wording, so later repeats get -2, -3, ...
+  const usedIds = new Map();
+  const uniqueId = (text) => {
+    const base = headingId(text);
+    const n = (usedIds.get(base) ?? 0) + 1;
+    usedIds.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  };
   const html = blocks
     .map((block) => {
       const lines = block.split('\n').map((l) => l.trim());
       const h = lines[0].match(/^(#{2,3})\s+(.+)$/);
       if (h && lines.length === 1) {
         const level = h[1].length;
-        const id = headingId(h[2]);
+        const id = uniqueId(h[2]);
         if (level === 2) headings.push({ id, text: h[2] });
         return `<h${level} id="${id}">${inline(h[2])}</h${level}>`;
       }

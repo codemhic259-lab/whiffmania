@@ -86,6 +86,12 @@ describe('Markdown blocks', () => {
     expect(html).toContain('<p>Plain text.</p>');
     expect(headings).toEqual([{ id: 'the-format', text: 'The format' }]);
   });
+
+  it('keeps heading ids unique when a section and an FAQ share wording', () => {
+    const { html } = renderMarkdown('## What is Rage?\n\nText.\n\n### What is Rage?\n\nAnswer.');
+    expect(html).toContain('<h2 id="what-is-rage">');
+    expect(html).toContain('<h3 id="what-is-rage-2">');
+  });
 });
 
 describe('parsePost validation', () => {

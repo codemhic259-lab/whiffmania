@@ -60,6 +60,7 @@ const MIME_TYPES = [
   ['image/svg+xml', '.svg'],
   ['font/woff2', '.woff2'],
   ['application/xml', '.xml'],
+  ['text/markdown', '.md'],
 ];
 
 const COMPRESS =
@@ -102,7 +103,7 @@ AddDefaultCharset utf-8
 
 <IfModule mod_mime.c>
 ${MIME_TYPES.map(([type, ext]) => `  AddType ${type} ${ext}`).join('\n')}
-  AddCharset utf-8 .html .css .js .json .xml .txt .webmanifest .ics
+  AddCharset utf-8 .html .css .js .json .xml .txt .webmanifest .ics .md
 </IfModule>
 
 # Cloudflare's config files are not for visitors.
@@ -126,6 +127,13 @@ ${MIME_TYPES.map(([type, ext]) => `  AddType ${type} ${ext}`).join('\n')}
   RewriteCond %{THE_REQUEST} \\s/+((?:[^\\s?]*/)?)index\\.html[\\s?]
   RewriteRule ^ /%1 [R=301,L]
 
+  # Markdown version of a page for agents that ask for it (Accept: text/markdown); every
+  # indexable page has one at <page>/index.md (scripts/make-markdown.mjs).
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} /$
+  RewriteCond %{REQUEST_FILENAME}index.md -f
+  RewriteRule ^(.*)$ /$1index.md [L]
+
   # Redirects from public/_redirects.
 ${redirects.map((r) => `  RewriteRule ^${regexEscape(r.from.slice(1))}$ ${r.to} [R=${r.status},L]`).join('\n')}
 </IfModule>
@@ -135,8 +143,12 @@ ${headerLines(global)}
 
   # Pages and the service worker are revalidated on every visit, so live results and
   # updates show up straight away.
-  <FilesMatch "\\.(html|xml|ics|json|txt|webmanifest)$">
+  <FilesMatch "\\.(html|md|xml|ics|json|txt|webmanifest)$">
     Header always set Cache-Control "no-cache"
+  </FilesMatch>
+  # Pages come as HTML or Markdown depending on the Accept header.
+  <FilesMatch "\\.(html|md)$">
+    Header always merge Vary Accept
   </FilesMatch>
   # Images and fonts outside /assets/ keep their names between deploys: cache a day.
   <FilesMatch "\\.(webp|png|jpe?g|svg|ico|woff2?)$">
