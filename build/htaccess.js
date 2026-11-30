@@ -113,6 +113,10 @@ ${MIME_TYPES.map(([type, ext]) => `  AddType ${type} ${ext}`).join('\n')}
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # www.example.com → example.com, so every page has one address.
+  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
   # HTTPS only (X-Forwarded-Proto covers a CDN or proxy in front of the server).
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https

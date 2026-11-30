@@ -30,6 +30,7 @@ describe('.htaccess for Apache / LiteSpeed hosts', () => {
     expect(root).toContain('AddType application/manifest+json .webmanifest');
     expect(root).toContain('AddType text/calendar .ics');
     expect(root).toMatch(/RewriteRule \^ https:\/\/%\{HTTP_HOST\}/);
+    expect(root).toContain('RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]');
   });
 
   it('uses one header table, so Cache-Control is never sent twice', () => {

@@ -53,5 +53,8 @@ jobs:
           sudo apache2ctl configtest
           sudo systemctl restart apache2
           node scripts/check-htaccess.mjs http://localhost:8080 || { sudo tail -n 30 /var/log/apache2/error.log; exit 1; }
+          www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: www.example.com' http://localhost:8080/players/)
+          echo "www redirect: $www"
+          [ "$www" = "301 https://example.com/players/" ]
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
