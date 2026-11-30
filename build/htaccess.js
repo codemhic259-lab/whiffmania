@@ -129,9 +129,12 @@ ${MIME_TYPES.map(([type, ext]) => `  AddType ${type} ${ext}`).join('\n')}
 
   # Markdown version of a page for agents that ask for it (Accept: text/markdown); every
   # indexable page has one at <page>/index.md (scripts/make-markdown.mjs).
+  # (Two file checks: LiteSpeed fills %{REQUEST_FILENAME} differently from Apache for
+  # sub-folders, so the path is also built from the document root.)
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteCond %{REQUEST_URI} /$
-  RewriteCond %{REQUEST_FILENAME}index.md -f
+  RewriteCond %{REQUEST_FILENAME}index.md -f [OR]
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
   RewriteRule ^(.*)$ /$1index.md [L]
 
   # Redirects from public/_redirects.

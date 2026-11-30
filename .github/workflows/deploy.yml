@@ -194,6 +194,16 @@ jobs:
           # indexnow-pending.json is left alone here: the IndexNow step manages it.
           ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude '^\.well-known/' dist $dir"
 
+      # The same checks CI runs on Apache, against the live LiteSpeed server: headers,
+      # redirects, the 404 page, caching and Markdown pages. A failure is reported as a
+      # warning; the site is already uploaded.
+      - name: Check the live site
+        if: env.TARGET != 'cloudflare'
+        continue-on-error: true
+        run: |
+          node scripts/check-htaccess.mjs "${SITE_URL:-$(node -p 'require("./package.json").homepage')}" \
+            || { echo "::warning::Live site checks failed; see the log above."; exit 1; }
+
       # Tell Bing and other IndexNow search engines about the changed pages. The batch is
       # saved on the site as indexnow-pending.json first and cleared only once IndexNow
       # accepts it, so a failed batch is retried with the next deploy. Never fails the deploy.

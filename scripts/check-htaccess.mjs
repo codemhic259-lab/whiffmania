@@ -20,7 +20,9 @@ async function get(path, { https = true, gzip = false, accept } = {}) {
   if (accept) headers.Accept = accept;
   if (https) headers['X-Forwarded-Proto'] = 'https';
   if (gzip) headers['Accept-Encoding'] = 'gzip';
-  const res = await fetch(base + path, { headers, redirect: 'manual' });
+  // The plain-HTTP check must really use http:// when testing a live https site.
+  const origin = https ? base : base.replace(/^https:/, 'http:');
+  const res = await fetch(origin + path, { headers, redirect: 'manual' });
   const body = await res.text();
   return { status: res.status, h: res.headers, body };
 }
@@ -170,7 +172,7 @@ expect(
   (home.h.get('link') ?? '').includes('</llms.txt>; rel=describedby'),
   home.h.get('link'),
 );
-for (const path of ['/', '/about/']) {
+for (const path of ['/', '/about/', '/games/tekken-8/', '/players/']) {
   const md = await get(path, { accept: 'text/markdown' });
   expect(
     `${path} serves Markdown for Accept: text/markdown`,
