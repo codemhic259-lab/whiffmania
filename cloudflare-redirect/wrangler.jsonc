@@ -1,0 +1,7 @@
+// Replaces the old static-site Worker with a redirect to https://whiffmania.com (see
+// worker.js). Same Worker name, so it takes over whiffmania.codemhic259.workers.dev.
+{
+  "name": "whiffmania",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+}

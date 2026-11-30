@@ -96,9 +96,10 @@ npm run format
 ## Deploying
 
 The live site is <https://whiffmania.com> on **Hostinger** (see "Hostinger" below). Deploys go to Hostinger only (`DEPLOY_TARGET` = `hostinger`, since 30 November 2026). The
-old **Cloudflare Workers** copy at <https://whiffmania.codemhic259.workers.dev> is no
-longer updated; its pages point search engines at whiffmania.com. Setting
-`DEPLOY_TARGET` to `cloudflare` or `both` deploys there again. `wrangler.jsonc` serves `dist/`, returns
+old **Cloudflare Workers** address <https://whiffmania.codemhic259.workers.dev> now
+redirects every URL to the same path on whiffmania.com (`cloudflare-redirect/`, deployed
+by hand with the _Cloudflare redirect_ workflow). Setting `DEPLOY_TARGET` to `cloudflare`
+or `both` puts the site back there instead. `wrangler.jsonc` serves `dist/`, returns
 `404.html` with a real 404 for unknown URLs, and normalises trailing slashes.
 `npm run build` runs `prebuild` first, which fetches start.gg data (when `STARTGG_TOKEN`
 is set) and syncs flags.
