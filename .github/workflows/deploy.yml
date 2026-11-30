@@ -17,7 +17,7 @@ name: Deploy
 # Secrets: STARTGG_TOKEN always. Cloudflare: CLOUDFLARE_API_TOKEN (a token with "Edit
 # Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID. Hostinger: HOSTINGER_FTP_HOST,
 # HOSTINGER_FTP_USER and HOSTINGER_FTP_PASSWORD (hPanel → Files → FTP Accounts); the
-# HOSTINGER_FTP_DIR variable is the folder to upload into (default "public_html").
+# HOSTINGER_FTP_DIR variable overrides the upload folder (found automatically otherwise).
 # Optional: BLUESKY_HANDLE and BLUESKY_APP_PASSWORD, to post new blog posts to Bluesky
 # after each deploy.
 on:
@@ -151,21 +151,36 @@ jobs:
           FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
           FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          FTP_DIR: ${{ vars.HOSTINGER_FTP_DIR || 'public_html' }}
+          FTP_DIR: ${{ vars.HOSTINGER_FTP_DIR }}
           FTP_VERIFY_TLS: ${{ vars.HOSTINGER_FTP_VERIFY_TLS || 'yes' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
-          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<EOF
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate $FTP_VERIFY_TLS
-          set net:max-retries 3
-          set cmd:fail-exit true
-          mkdir -pf $FTP_DIR/assets
-          mirror --reverse --parallel=8 --no-perms dist/assets $FTP_DIR/assets
-          mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude '^\.well-known/' dist $FTP_DIR
-          bye
-          EOF
+          domain=$(node -p 'new URL(process.env.SITE_URL || require("./package.json").homepage).hostname')
+          # Hostinger's FTP certificate is for *.hstgr.io, so an IP address as the host
+          # can't match its name: the certificate chain is still verified.
+          check_host=yes
+          [[ "$FTP_HOST" =~ ^[0-9.]+$ ]] && check_host=no
+          settings="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_TLS; set ssl:check-hostname $check_host; set net:max-retries 3; set net:timeout 30; set cmd:fail-exit true"
+          ftp() { lftp --env-password -u "$FTP_USER" -e "$settings; $1; bye" "$FTP_HOST"; }
+
+          # Find the site's folder. The login may start in the account's home (with
+          # domains/<domain>/public_html) or in the site's own folder.
+          echo "FTP login folder:"; ftp "cls -1 -F" | tee /tmp/top.txt
+          dir=""
+          for d in $FTP_DIR "domains/$domain/public_html" public_html .; do
+            ftp "cd $d; cls -1 -F" > /tmp/list.txt 2>/dev/null || continue
+            # Never mirror --delete into a folder that holds other folders' sites.
+            grep -qE '^(domains|public_html)/$' /tmp/list.txt && continue
+            if [ "$d" = . ] && ! grep -qE '^(index\.html|default\.php|404\.html)$' /tmp/list.txt; then continue; fi
+            dir=$d; break
+          done
+          if [ -z "$dir" ]; then
+            echo "::error::Couldn't find the site folder over FTP; set the HOSTINGER_FTP_DIR variable."
+            exit 1
+          fi
+          echo "Uploading to: $dir"; cat /tmp/list.txt
+
+          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude '^\.well-known/' dist $dir"
 
       # New blog posts go out as Bluesky link cards (scripts/post-bluesky.mjs). Skipped
       # until the BLUESKY_HANDLE and BLUESKY_APP_PASSWORD secrets exist; never fails the

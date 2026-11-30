@@ -139,8 +139,9 @@ To deploy there, in the repository's _Settings → Secrets and variables → Act
    _Files → FTP Accounts_).
 2. Variable `SITE_URL` = the domain, e.g. `https://whiffmania.com`.
 3. Variable `DEPLOY_TARGET` = `hostinger` (or `both` while moving; unset means
-   `cloudflare`). Optional: `HOSTINGER_FTP_DIR` (default `public_html`) and
-   `HOSTINGER_FTP_VERIFY_TLS` = `no` if the FTP host's certificate doesn't match its name.
+   `cloudflare`). Optional: `HOSTINGER_FTP_DIR` (the upload folder; found automatically:
+   `domains/<domain>/public_html`, `public_html` or the login folder). An IP address as
+   the FTP host is fine: the certificate chain is still checked, only its name isn't.
 
 The upload is FTP over TLS with `lftp mirror --delete`, so the upload folder must hold
 only this site (Hostinger's placeholder files are removed; `.well-known/` is kept). New
