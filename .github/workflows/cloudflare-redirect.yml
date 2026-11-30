@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
-      group: deploy-site
+      group: cloudflare-redirect
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
