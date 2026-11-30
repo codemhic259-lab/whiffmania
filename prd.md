@@ -1,13 +1,13 @@
 # Product Requirements Document — Whiffmania (Fighting Game Esports News)
 
-| Field        | Value                                                                |
-| ------------ | -------------------------------------------------------------------- |
-| Status       | v3.0: live; player data, careers, blog, Cloudflare hosting           |
-| Last updated | 2026-11-19                                                           |
-| Owner        | Harris                                                               |
-| Platform     | Static multi-page website (HTML/CSS/JS), prerendered at build time   |
-| Live site    | <https://whiffmania.codemhic259.workers.dev> (custom domain planned) |
-| Repository   | <https://github.com/codemhic259-lab/whiffmania>                      |
+| Field        | Value                                                                                                 |
+| ------------ | ----------------------------------------------------------------------------------------------------- |
+| Status       | v3.0: live; player data, careers, blog, Cloudflare hosting                                            |
+| Last updated | 2026-11-19                                                                                            |
+| Owner        | Harris                                                                                                |
+| Platform     | Static multi-page website (HTML/CSS/JS), prerendered at build time                                    |
+| Live site    | <https://whiffmania.com> (Hostinger; Cloudflare copy at <https://whiffmania.codemhic259.workers.dev>) |
+| Repository   | <https://github.com/codemhic259-lab/whiffmania>                                                       |
 
 ---
 

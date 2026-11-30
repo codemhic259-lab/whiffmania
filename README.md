@@ -5,7 +5,7 @@ events, results, brackets and player interviews for **Tekken 8**, **Street Fight
 **Fatal Fury: City of the Wolves** and **Guilty Gear -Strive-**. See [prd.md](prd.md) for
 the product requirements.
 
-**Live site:** <https://whiffmania.codemhic259.workers.dev> · **Repo:**
+**Live site:** <https://whiffmania.com> · **Repo:**
 [codemhic259-lab/whiffmania](https://github.com/codemhic259-lab/whiffmania)
 
 > Content is **real and sourced** (2026 season, as of November 2026). Every story,
@@ -95,8 +95,10 @@ npm run format
 
 ## Deploying
 
-The live site runs on **Cloudflare Workers** (static assets, free plan) at
-<https://whiffmania.codemhic259.workers.dev>. `wrangler.jsonc` serves `dist/`, returns
+The live site is <https://whiffmania.com> on **Hostinger** (see "Hostinger" below). A copy
+also runs on **Cloudflare Workers** (static assets, free plan) at
+<https://whiffmania.codemhic259.workers.dev>, with canonical links pointing at
+whiffmania.com, while the `DEPLOY_TARGET` variable is `both`. `wrangler.jsonc` serves `dist/`, returns
 `404.html` with a real 404 for unknown URLs, and normalises trailing slashes.
 `npm run build` runs `prebuild` first, which fetches start.gg data (when `STARTGG_TOKEN`
 is set) and syncs flags.
