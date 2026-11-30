@@ -3,7 +3,7 @@ title: Fatal Fury Reina release date is 17 December: second trailer
 description: Tekken 8's Reina joins Fatal Fury: City of the Wolves on 17 December 2026, SNK confirmed in her second trailer, shown on the SNK World Championship's last day.
 publishedAt: 2026-11-29T18:30:00Z
 game: fatal-fury-city-of-the-wolves
-art: ff-geese
+art: tekken-reina
 thumb: release
 author: Whiffmania Staff
 sources:

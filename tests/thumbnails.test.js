@@ -29,6 +29,13 @@ describe('fan-kit art', () => {
     expect(() => resolveFanArt('ggst-sol', 'tekken-8')).toThrow(/not tekken-8/);
   });
 
+  it('lets a guest character use their home game art in the game they guest in', () => {
+    const art = resolveFanArt('tekken-reina', 'fatal-fury-city-of-the-wolves');
+    expect(art?.character).toBe('Reina');
+    expect(art?.kit.game).toBe('tekken-8');
+    expect(() => resolveFanArt('tekken-reina', GGST)).toThrow(/not guilty-gear-strive/);
+  });
+
   it('marks art without permission so one switch can remove it', () => {
     expect(resolveFanArt('tekken-jin', 'tekken-8')?.kit.pendingPermission).toBe(true);
     expect(resolveFanArt('ff-terry', 'fatal-fury-city-of-the-wolves')?.fit).toBe('tall');

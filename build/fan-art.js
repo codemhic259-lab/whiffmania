@@ -197,6 +197,15 @@ export const FAN_ART = Object.fromEntries(
 export const DEFAULT_ART = { 'guilty-gear-strive': 'ggst-sol' };
 
 /**
+ * Guest characters: art from their home game that posts about another game may use,
+ * because the character is in that game too (art key → the other games' ids).
+ */
+export const GUEST_ART = {
+  // Tekken 8's Reina, Fatal Fury: City of the Wolves Season 3 DLC (December 2026).
+  'tekken-reina': ['fatal-fury-city-of-the-wolves'],
+};
+
+/**
  * A post's art ({ key, character, file, kit: { name, url, notice } }) or null.
  * @param {string|undefined} key   the post's `art` front-matter value
  * @param {string} game            the post's game id
@@ -208,7 +217,9 @@ export function resolveFanArt(key, game, monetization = {}) {
   const art = FAN_ART[chosen];
   if (!art) throw new Error(`unknown art "${chosen}" (see build/fan-art.js)`);
   const kit = FAN_KITS[art.kit];
-  if (kit.game !== game) throw new Error(`art "${chosen}" is ${kit.game} art, not ${game}`);
+  if (kit.game !== game && !GUEST_ART[chosen]?.includes(game)) {
+    throw new Error(`art "${chosen}" is ${kit.game} art, not ${game}`);
+  }
   // Switched off: the post falls back to its original thumbnail motif.
   if (kit.pendingPermission && !PENDING_PERMISSION_ART) return null;
   if (kit.nonCommercial && (monetization.kofi || monetization.amazonTag)) {
