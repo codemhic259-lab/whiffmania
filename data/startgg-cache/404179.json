@@ -5,13 +5,13 @@
   "name": "Tachikawa",
   "complete": true,
   "picks": 1,
-  "cursor": 1795512456,
-  "updatedAt": "2026-11-24T09:27:36.000Z",
+  "cursor": 1796011208,
+  "updatedAt": "2026-11-30T04:00:08.000Z",
   "unmatched": {
     "2XKO": 18,
     "DRAGON BALL FighterZ": 339,
     "Mortal Kombat 11": 48,
-    "Marvel Tokon: Fighting Souls": 5
+    "Marvel Tokon: Fighting Souls": 6
   },
   "sets": [
     ["108925688","SF6",0,"レキ",2026],
@@ -706,6 +706,7 @@
     ["1609152","SF6",129,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"],
     ["1687943","SF6",129,503,"2026-08-19",1,"TTA","tournament/tta-3/event/tta-2"],
     ["1607678","SF6",1025,1587,"2026-08-29",1,"World Warrior 2026 - Japan 3","tournament/world-warrior-2026-japan-3/event/street-fighter-6"],
-    ["1607680","SF6",1025,1476,"2026-10-17",1,"World Warrior 2026 - Japan 4","tournament/world-warrior-2026-japan-4/event/street-fighter-6"]
+    ["1607680","SF6",1025,1476,"2026-10-17",1,"World Warrior 2026 - Japan 4","tournament/world-warrior-2026-japan-4/event/street-fighter-6"],
+    ["1607681","SF6",769,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

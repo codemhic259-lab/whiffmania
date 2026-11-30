@@ -5,8 +5,8 @@
   "name": "Wabiichi",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514375,
-  "updatedAt": "2026-11-24T09:59:35.000Z",
+  "cursor": 1796011415,
+  "updatedAt": "2026-11-30T04:03:35.000Z",
   "unmatched": {},
   "sets": [
     ["109107358","SF6",0,"あでりい",2026],
@@ -274,7 +274,18 @@
     ["66299579","SF6",1,"Daizou",2023],
     ["66299548","SF6",1,"1101",2023],
     ["66299242","SF6",0,"KEI.B",2023],
-    ["66299179","SF6",1,"Garu",2023]
+    ["66299179","SF6",1,"Garu",2023],
+    ["110691995","SF6",0,"Momochi",2026],
+    ["110691993","SF6",1,"Hibiki",2026],
+    ["110686662","SF6",1,"すさ",2026],
+    ["110686630","SF6",0,"inaba",2026],
+    ["110686552","SF6",1,"kazu",2026],
+    ["110686395","SF6",1,"テキーラ",2026],
+    ["110679986","SF6",1,"ゾス",2026],
+    ["110679983","SF6",1,"カゲキ",2026],
+    ["110679977","SF6",1,"なっとマン",2026],
+    ["110679965","SF6",1,"tomono",2026],
+    ["110679941","SF6",1,"トニー次郎",2026]
   ],
   "events": [
     ["952093","SF6",65,468,"2023-10-14",1,"Japan - World Warrior 2023 - Japan#4","tournament/japan-world-warrior-2023-japan-4/event/street-fighter-6"],
@@ -312,6 +323,7 @@
     ["1412312","SF6",97,1043,"2026-01-10",1,"World Warrior 2025 - Japan 5","tournament/world-warrior-2025-japan-5-1/event/street-fighter-6"],
     ["1607678","SF6",257,1587,"2026-08-29",1,"World Warrior 2026 - Japan 3","tournament/world-warrior-2026-japan-3/event/street-fighter-6"],
     ["1516510","SF6",385,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"],
-    ["1586230","SF6",385,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"]
+    ["1586230","SF6",385,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"],
+    ["1607681","SF6",5,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

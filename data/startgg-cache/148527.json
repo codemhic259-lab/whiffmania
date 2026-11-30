@@ -5,8 +5,8 @@
   "name": "Tokido",
   "complete": true,
   "picks": 1,
-  "cursor": 1795513506,
-  "updatedAt": "2026-11-24T09:45:06.000Z",
+  "cursor": 1796011220,
+  "updatedAt": "2026-11-30T04:00:20.000Z",
   "unmatched": {},
   "sets": [
     ["109100234","SF6",0,"よっさん",2026],
@@ -718,7 +718,16 @@
     ["17242939","SFV",0,"Problem X",2018],
     ["17242936","SFV",1,"RDEsports| AngryBird",2018],
     ["17242906","SFV",0,"Luffy",2018],
-    ["17242900","SFV",1,"POONGKO",2018]
+    ["17242900","SFV",1,"POONGKO",2018],
+    ["110686511","SF6",0,"Jr.",2026],
+    ["110686495","SF6",1,"ishiwara_sf6",2026],
+    ["110680875","SF6",1,"Shuto",2026],
+    ["110680871","SF6",1,"ナイト",2026],
+    ["110680860","SF6",1,"kuromame",2026],
+    ["110680425","SF6",0,"Karo",2026],
+    ["110680415","SF6",1,"ディーキ",2026],
+    ["110680396","SF6",1,"SHOZAN",2026],
+    ["110680350","SF6",1,"反作用ボム2",2026]
   ],
   "events": [
     ["11804","SFV",1,837,"2016-06-25",0,"CEO 2016","tournament/ceo-2016/event/street-fighter-v"],
@@ -829,6 +838,7 @@
     ["1607680","SF6",33,1476,"2026-10-17",1,"World Warrior 2026 - Japan 4","tournament/world-warrior-2026-japan-4/event/street-fighter-6"],
     ["1528962","SF6",33,1452,"2026-05-22",0,"COMBO BREAKER 2026","tournament/combo-breaker-2026/event/street-fighter-6"],
     ["1602221","CotW",129,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
-    ["1607665","SF6",257,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"]
+    ["1607665","SF6",257,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"],
+    ["1607681","SF6",33,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

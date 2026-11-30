@@ -5,8 +5,8 @@
   "name": "Kilzyou",
   "complete": true,
   "picks": 1,
-  "cursor": 1795510310,
-  "updatedAt": "2026-11-24T08:51:50.000Z",
+  "cursor": 1796011172,
+  "updatedAt": "2026-11-30T03:59:32.000Z",
   "unmatched": {},
   "sets": [
     ["110425277","SF6",0,"HeyyPepito",2026],
@@ -834,7 +834,21 @@
     ["14124296","SFV",0,"x3Terror",2018,[["Karin",1]]],
     ["14124292","SFV",1,"WolfieKun",2018,[["Karin",1]]],
     ["14124168","SFV",0,"Akainu",2018,[["Karin",1]]],
-    ["14124157","SFV",1,"hayabuza",2018,[["Karin",1]]]
+    ["14124157","SFV",1,"hayabuza",2018,[["Karin",1]]],
+    ["110695432","SF6",1,"Mister Crimson",2026],
+    ["110695431","SF6",1,"Mister Crimson",2026],
+    ["110695446","SF6",1,"Alphen",2026],
+    ["110695430","SF6",0,"Mister Crimson",2026],
+    ["110695428","SF6",1,"Beslem",2026],
+    ["110693260","SF6",1,"JuniorLeo",2026],
+    ["110692791","SF6",1,"Wassim",2026],
+    ["110692787","SF6",1,"Akuroi",2026],
+    ["110599580","CotW",1,"DefTat",2026],
+    ["110599579","CotW",1,"DefTat",2026],
+    ["110599610","CotW",1,"sedge75",2026],
+    ["110599578","CotW",0,"DefTat",2026],
+    ["110599577","CotW",1,"sedge75",2026],
+    ["110599575","CotW",1,"Eldariur",2026]
   ],
   "events": [
     ["120928","SFV",33,149,"2018-09-01",0,"Ultimate Fighting Arena 2018","tournament/ultimate-fighting-arena-2018/event/ufa-2018-street-fighter-v-arcade-edition-capcom-pro-tour"],
@@ -966,6 +980,8 @@
     ["1517773","CotW",193,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
     ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
     ["1745831","SF6",2,96,"2026-11-21",0,"BX Dojo #4","tournament/bx-dojo-4/event/street-fighter-6-bx-dojo"],
-    ["1745832","CotW",17,27,"2026-11-21",0,"BX Dojo #4","tournament/bx-dojo-4/event/fatal-fury-city-of-the-wolves-bx-dojo"]
+    ["1745832","CotW",17,27,"2026-11-21",0,"BX Dojo #4","tournament/bx-dojo-4/event/fatal-fury-city-of-the-wolves-bx-dojo"],
+    ["1637948","SF6",1,73,"2026-11-29",0,"MINDSET 2026","tournament/mindset-2026/event/pc-sf6-1v1"],
+    ["1733476","CotW",1,10,"2026-11-27",0,"MINDSET 2026","tournament/mindset-2026/event/ps5-fatal-fury-1v1"]
   ]
 }

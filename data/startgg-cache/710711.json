@@ -5,10 +5,10 @@
   "name": "RB",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514377,
-  "updatedAt": "2026-11-24T09:59:37.000Z",
+  "cursor": 1796011417,
+  "updatedAt": "2026-11-30T04:03:37.000Z",
   "unmatched": {
-    "SAMURAI SHODOWN": 41,
+    "SAMURAI SHODOWN": 49,
     "The King of Fighters '98": 8,
     "The King of Fighters XV": 46
   },
@@ -246,7 +246,13 @@
     ["15165938","SFV",1,"ROF",2018],
     ["15163880","SFV",1,"syo",2018],
     ["15163876","SFV",1,"carbuncle",2018],
-    ["15163868","SFV",1,"Snowpoint",2018]
+    ["15163868","SFV",1,"Snowpoint",2018],
+    ["110600262","CotW",0,"yunwu",2026],
+    ["110600255","CotW",1,"Layec",2026],
+    ["110598567","CotW",1,"ハヤシ hayashi",2026],
+    ["110598565","CotW",1,"Alex Smith",2026],
+    ["110598563","CotW",1,"Dracula",2026],
+    ["110598533","CotW",0,"arusu",2026]
   ],
   "events": [
     ["81264","SFV",5,128,"2018-05-19",0,"Battle Arena Melbourne 10","tournament/battle-arena-melbourne-10/event/street-fighter-v-singles"],

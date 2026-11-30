@@ -5,8 +5,8 @@
   "name": "NoahTheProdigy",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514249,
-  "updatedAt": "2026-11-24T09:57:29.000Z",
+  "cursor": 1796011281,
+  "updatedAt": "2026-11-30T04:01:21.000Z",
   "unmatched": {
     "Ultimate Marvel vs Capcom 3": 24
   },
@@ -2735,7 +2735,16 @@
     ["28649724","SFV",0,"Blarrlad",2020],
     ["28649712","SFV",1,"NAWSTY",2020],
     ["28649696","SFV",1,"FiveDollarPizza",2020],
-    ["28649574","SFV",0,"seveleii",2020]
+    ["28649574","SFV",0,"seveleii",2020],
+    ["110579209","SF6",1,"Shine",2026],
+    ["110579208","SF6",0,"Shine",2026],
+    ["110579207","SF6",1,"Shine",2026],
+    ["110579206","SF6",1,"Lazyboredom",2026,[["Luke",3]]],
+    ["110578327","SF6",1,"LeviHakai",2026],
+    ["110578321","SF6",1,"CHINGOE",2026],
+    ["110574416","SF6",1,"ESTGhosty",2026],
+    ["110574400","SF6",1,"WraithFGC",2026],
+    ["110574366","SF6",1,"FadedSensei",2026]
   ],
   "events": [
     ["495610","SFV",5,78,"2020-06-25",1,"WNF2020 Online Edition Episode 14","tournament/wnf2020-online-edition-episode-14/event/street-fighter-v-champion-edition"],
@@ -3065,6 +3074,7 @@
     ["1723679","SF6",3,179,"2026-10-08",1,"TNS Street Fighter 6 #167","tournament/tns-street-fighter-6-167/event/street-fighter-6"],
     ["1720245","SF6",17,111,"2026-10-01",1,"Funda Series #29","tournament/funda-series-29/event/funda-series"],
     ["1757771","SF6",33,58,"2026-11-18",1,"CAN OPENER SERIES VOL 223 Switch em down","tournament/can-opener-series-vol-223-switch-em-down/event/sf6"],
-    ["1752822","SF6",49,68,"2026-11-11",1,"CAN OPENER SERIES VOL 221 CURTAIN FALLS ON SFL US","tournament/can-opener-series-vol-221-curtain-falls-on-sfl-us/event/sf6"]
+    ["1752822","SF6",49,68,"2026-11-11",1,"CAN OPENER SERIES VOL 221 CURTAIN FALLS ON SFL US","tournament/can-opener-series-vol-221-curtain-falls-on-sfl-us/event/sf6"],
+    ["1759466","SF6",1,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
   ]
 }

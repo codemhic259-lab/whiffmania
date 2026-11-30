@@ -5,8 +5,8 @@
   "name": "Shigematsu",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514240,
-  "updatedAt": "2026-11-24T09:57:20.000Z",
+  "cursor": 1796011269,
+  "updatedAt": "2026-11-30T04:01:09.000Z",
   "unmatched": {
     "Iron Saga VS": 3
   },
@@ -305,7 +305,27 @@
     ["72084495","SF6",1,"セリカ",2024],
     ["72084493","SF6",1,"天国スーパーヒーロー大横浜",2024],
     ["72084421","SF6",0,"moke",2024],
-    ["72084406","SF6",1,"greg",2024]
+    ["72084406","SF6",1,"greg",2024],
+    ["110686659","SF6",0,"ひなお/Hinao",2026],
+    ["110686655","SF6",1,"kincho",2026],
+    ["110686615","SF6",1,"Akutagawa",2026],
+    ["110686607","SF6",1,"ACQUA",2026],
+    ["110686506","SF6",1,"HideCatCHB",2026],
+    ["110686406","SF6",0,"Momochi",2026],
+    ["110682092","SF6",1,"YHC-mochi",2026],
+    ["110682090","SF6",1,"HAL",2026],
+    ["110682085","SF6",1,"Kon",2026],
+    ["110682075","SF6",1,"Pong",2026],
+    ["110682055","SF6",1,"ニセザンギエフ",2026],
+    ["110584273","SF6",0,"Armperor",2026,[["Blanka",3]]],
+    ["110584288","SF6",1,"jojotaro",2026,[["Blanka",3]]],
+    ["110584287","SF6",1,"orarin",2026,[["Blanka",4]]],
+    ["110584286","SF6",1,"Vega007",2026,[["Blanka",3]]],
+    ["110584270","SF6",0,"Armperor",2026,[["Blanka",5]]],
+    ["110583833","SF6",1,"orarin",2026],
+    ["110583827","SF6",1,"Midori",2026],
+    ["110583814","SF6",1,"midofa",2026],
+    ["110583788","SF6",1,"Dang_o",2026]
   ],
   "events": [
     ["1097083","SF6",1,73,"2024-03-21",0,"Paradise Cup #35","tournament/paradise-cup-35/event/sf6-1vs1"],
@@ -346,6 +366,8 @@
     ["1607665","SF6",97,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"],
     ["1607680","SF6",129,1476,"2026-10-17",1,"World Warrior 2026 - Japan 4","tournament/world-warrior-2026-japan-4/event/street-fighter-6"],
     ["1497316","SF6",129,368,"2026-03-28",0,"VOLTAGECUP 2026","tournament/voltagecup-2026/event/sf6"],
-    ["1586230","SF6",193,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"]
+    ["1586230","SF6",193,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"],
+    ["1741069","SF6",2,65,"2026-11-26",0,"ONLINE WARRIOR 2026 (#130) - STREET FIGHTER 6","tournament/online-warrior-2026-130-street-fighter-6/event/street-fighter-6"],
+    ["1607681","SF6",9,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

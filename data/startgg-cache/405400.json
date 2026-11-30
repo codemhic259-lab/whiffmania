@@ -5,11 +5,11 @@
   "name": "ZJZ",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514286,
-  "updatedAt": "2026-11-24T09:58:06.000Z",
+  "cursor": 1796011323,
+  "updatedAt": "2026-11-30T04:02:03.000Z",
   "unmatched": {
-    "The King of Fighters XV": 224,
-    "SAMURAI SHODOWN": 36,
+    "The King of Fighters XV": 230,
+    "SAMURAI SHODOWN": 38,
     "ACA NEOGEO ART OF FIGHTING 3": 4,
     "Granblue Fantasy Versus: Rising": 7,
     "Granblue Fantasy: Versus": 10,
@@ -544,7 +544,10 @@
     ["8963130","SFV",0,"Squall",2017],
     ["8963128","SFV",1,"Roman",2017],
     ["8963124","SFV",1,"MacabreMonster",2017],
-    ["8963116","SFV",1,"Owek",2017]
+    ["8963116","SFV",1,"Owek",2017],
+    ["110605269","CotW",0,"DarkAngel",2026],
+    ["110605207","CotW",0,"xiaohai",2026],
+    ["110605193","CotW",1,"FREZZER",2026]
   ],
   "events": [
     ["21726","SFV",385,2625,"2017-07-14",0,"Evo 2017","tournament/evo-2017/event/street-fighter-v"],
@@ -647,6 +650,7 @@
     ["1602221","CotW",9,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
     ["1517773","CotW",33,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
     ["1516198","SF6",129,2416,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/street-fighter-6"],
-    ["1517778","SF6",769,1113,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/street-fighter-6"]
+    ["1517778","SF6",769,1113,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/street-fighter-6"],
+    ["1758031","CotW",17,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

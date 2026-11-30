@@ -5,10 +5,10 @@
   "name": "DarkAngel",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514397,
-  "updatedAt": "2026-11-24T09:59:57.000Z",
+  "cursor": 1796011438,
+  "updatedAt": "2026-11-30T04:03:58.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1241
+    "The King of Fighters XV": 1244
   },
   "sets": [
     ["107633852","CotW",0,"mok",2026],
@@ -333,7 +333,11 @@
     ["64938467","SF6",1,"_Nosferatu_",2023],
     ["63205312","SF6",0,"Onepit99",2023],
     ["63205306","SF6",1,"Conker",2023],
-    ["63205238","SF6",0,"Bennzon",2023]
+    ["63205238","SF6",0,"Bennzon",2023],
+    ["110605274","CotW",0,"SCORE",2026],
+    ["110605269","CotW",1,"ZJZ",2026],
+    ["110605261","CotW",1,"Dany \"El Maza\"",2026],
+    ["110605202","CotW",0,"Vxbao",2026]
   ],
   "events": [
     ["879069","SF6",49,121,"2023-07-28",0,"Smash Factor X","tournament/smash-factor-x/event/street-fighter-6-ps5"],
@@ -381,6 +385,7 @@
     ["1609163","CotW",13,70,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/fatal-fury-city-of-the-wolves-ps5"],
     ["1600987","CotW",17,80,"2026-05-15",0,"Road to EWC: DreamHack Atlanta","tournament/road-to-ewc-dreamhack-atlanta/event/fatal-fury-city-of-the-wolves-at-road-to-ewc-dh-atlanta"],
     ["1517773","CotW",25,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
-    ["1516506","CotW",257,433,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-fatal-fury-city-of-the-wolves"]
+    ["1516506","CotW",257,433,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-fatal-fury-city-of-the-wolves"],
+    ["1758031","CotW",13,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

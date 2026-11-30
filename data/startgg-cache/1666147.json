@@ -5,10 +5,10 @@
   "name": "Yagami",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514404,
-  "updatedAt": "2026-11-24T10:00:04.000Z",
+  "cursor": 1796011445,
+  "updatedAt": "2026-11-30T04:04:05.000Z",
   "unmatched": {
-    "Tekken Tag Tournament 2": 42,
+    "Tekken Tag Tournament 2": 43,
     "Rival Ultimate Steel Hand (RUSH)": 15,
     "Tekken 5: Dark Resurrection": 13,
     "Chess": 8
@@ -998,7 +998,15 @@
     ["32797935","T7",0,"AFriendlyTree",2020],
     ["32797927","T7",1,"Jaykn",2020],
     ["32797914","T7",1,"Harlem",2020],
-    ["32797774","T7",0,"PIPTAZ",2020]
+    ["32797774","T7",0,"PIPTAZ",2020],
+    ["110692029","T8",0,"Chand_NY",2026],
+    ["110692060","T8",1,"jojoscar63",2026],
+    ["110692028","T8",0,"Chand_NY",2026],
+    ["110692026","T8",1,"xtramint",2026],
+    ["110692022","T8",1,"x_Brvno",2026],
+    ["110689154","T8",1,"Cygnus",2026],
+    ["110689146","T8",1,"LittleJoe",2026],
+    ["110689130","T8",1,"LimeFlurry",2026]
   ],
   "events": [
     ["504474","T7",17,57,"2020-10-17",1,"TEKKEN ONLINE CHALLENGE OPEN TOURNAMENT Australia","tournament/tekken-online-challenge-open-tournament-australia/event/tekken-7"],
@@ -1146,6 +1154,7 @@
     ["1685390","T8",3,69,"2026-09-10",0,"Trouble in Parradise: Red Bull Edition","tournament/trouble-in-parradise-red-bull-edition/event/tekken-8-twt-2026-dojo-event"],
     ["1646958","T8",3,48,"2026-06-15",1,"Flightless Arah's Tekken 8 Weekly - Year 3 Week 21 [OCE]","tournament/flightless-arah-s-tekken-8-weekly-year-3-week-21-oce/event/tekken-8-bracket"],
     ["1591654","T8",9,187,"2026-11-14",0,"TGU 2026","tournament/tgu-2026/event/tekken-8-twt-master"],
-    ["1594552","T8",17,672,"2026-09-04",0,"TAKEDOWN 2026","tournament/takedown-2026/event/tekken-8-twt-2026-challenger"]
+    ["1594552","T8",17,672,"2026-09-04",0,"TAKEDOWN 2026","tournament/takedown-2026/event/tekken-8-twt-2026-challenger"],
+    ["1725698","T8",2,68,"2026-11-29",0,"Pixel Tekken #250","tournament/pixel-tekken-250/event/singles"]
   ]
 }

@@ -5,10 +5,10 @@
   "name": "Dany \"El Maza\"",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514282,
-  "updatedAt": "2026-11-24T09:58:02.000Z",
+  "cursor": 1796011319,
+  "updatedAt": "2026-11-30T04:01:59.000Z",
   "unmatched": {
-    "Marvel Tokon: Fighting Souls": 47,
+    "Marvel Tokon: Fighting Souls": 50,
     "SNK vs. Capcom: SVC Chaos": 2,
     "2XKO": 9,
     "The King of Fighters XV": 36,
@@ -5763,7 +5763,9 @@
     ["38258699","GGST",1,"Chanklatomica22",2021],
     ["38258696","GGST",1,"Kaos",2021],
     ["38258691","GGST",1,"Boyka_OSC",2021],
-    ["38258681","GGST",1,"Milo Scorpius",2021]
+    ["38258681","GGST",1,"Milo Scorpius",2021],
+    ["110605261","CotW",0,"DarkAngel",2026],
+    ["110605203","CotW",0,"小路KOG",2026]
   ],
   "events": [
     ["586089","GGST",5,64,"2021-06-20",1,"QB Strive #1","tournament/qb-strive-1/event/qb-strive-1"],
@@ -6532,6 +6534,7 @@
     ["1700253","CotW",1,24,"2026-10-24",0,"The Ziegge #9: Jalogüinazo","tournament/the-ziegge-9-jalog-inazo/event/fatal-fury-city-of-the-wolves-ps5"],
     ["1612504","GGST",2,40,"2026-11-14",0,"Astral Finish 2026","tournament/astral-finish-2026/event/guilty-gear-strive"],
     ["1685576","CotW",5,153,"2026-10-03",1,"SWC 2026 FATAL FURY: City of the Wolves | MX & CA Online Qualifier","tournament/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier"],
-    ["1519641","CotW",5,70,"2026-09-26",0,"JUST FRAME 2026","tournament/just-frame-2026/event/fatal-fury-city-of-the-wolves"]
+    ["1519641","CotW",5,70,"2026-09-26",0,"JUST FRAME 2026","tournament/just-frame-2026/event/fatal-fury-city-of-the-wolves"],
+    ["1758031","CotW",25,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

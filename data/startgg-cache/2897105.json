@@ -5,8 +5,8 @@
   "name": "AbuOmar",
   "complete": true,
   "picks": 1,
-  "cursor": 1795512000,
-  "updatedAt": "2026-11-24T09:20:00.000Z",
+  "cursor": 1796011204,
+  "updatedAt": "2026-11-30T04:00:04.000Z",
   "unmatched": {},
   "sets": [
     ["108697652","CotW",0,"Kindevu",2026,[["Kim",2],["Dong Hwan",1]]],
@@ -484,7 +484,11 @@
     ["49550786","SFV",1,"Beamthegamer",2022,[["Seth",1]]],
     ["49550755","SFV",0,"Big Bird",2022],
     ["49550752","SFV",1,"Masterfm",2022],
-    ["49550746","SFV",1,"Beamthegamer",2022,[["Seth",2]]]
+    ["49550746","SFV",1,"Beamthegamer",2022,[["Seth",2]]],
+    ["110600254","CotW",0,"abao",2026],
+    ["110598708","CotW",1,"Basher",2026],
+    ["110598707","CotW",1,"White-AshX",2026],
+    ["110598676","CotW",0,"Mikelou",2026]
   ],
   "events": [
     ["740144","SFV",5,39,"2022-08-13",1,"Slash & Dash - World Warrior - Middle East - August","tournament/slash-dash-world-warrior-middle-east-august/event/street-fighter-v-champion-edition"],

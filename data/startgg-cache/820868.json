@@ -5,11 +5,12 @@
   "name": "Pangma",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514339,
-  "updatedAt": "2026-11-24T09:58:59.000Z",
+  "cursor": 1796011380,
+  "updatedAt": "2026-11-30T04:03:00.000Z",
   "unmatched": {
-    "The King of Fighters XV": 187,
-    "The King of Fighters XIII": 5
+    "The King of Fighters XV": 193,
+    "The King of Fighters XIII": 5,
+    "The King of Fighters '98": 4
   },
   "sets": [
     ["108953824","CotW",0,"mi2ha4",2026],
@@ -123,7 +124,13 @@
     ["90191935","CotW",0,"yunwu",2025],
     ["90191921","CotW",1,"Lacid",2025],
     ["90191893","CotW",1,"BackToThe90s",2025],
-    ["90191837","CotW",1,"HISTORYPETER",2025]
+    ["90191837","CotW",1,"HISTORYPETER",2025],
+    ["110600272","CotW",0,"ALEX",2026],
+    ["110600208","CotW",0,"Hazz",2026],
+    ["110600205","CotW",1,"arusu",2026],
+    ["110598630","CotW",1,"Lancer",2026],
+    ["110598628","CotW",1,"RaT3x",2026],
+    ["110598624","CotW",1,"Tenebro",2026]
   ],
   "events": [
     ["1379171","CotW",2,65,"2025-07-25",1,"2025 SNK冠军系列赛 《SNK CHAMPIONSHIP SERIES 2025》","tournament/2025-snk-snk-championship-series-2025/event/week8-cotw"],

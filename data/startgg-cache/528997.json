@@ -5,8 +5,8 @@
   "name": "Laggia",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514258,
-  "updatedAt": "2026-11-24T09:57:38.000Z",
+  "cursor": 1796011290,
+  "updatedAt": "2026-11-30T04:01:30.000Z",
   "unmatched": {
     "The King of Fighters XV": 98,
     "The King of Fighters XIV": 56,
@@ -171,7 +171,14 @@
     ["63561669","SF6",0,"Arthlethal",2023],
     ["63507997","SF6",0,"Pokchop",2023],
     ["63507995","SF6",1,"Alphonso",2023],
-    ["63507990","SF6",1,"Reem",2023]
+    ["63507990","SF6",1,"Reem",2023],
+    ["110696098","CotW",0,"H-DOPE",2026],
+    ["110696096","CotW",1,"NaiWang",2026],
+    ["110605279","CotW",1,"K-TOP",2026],
+    ["110605276","CotW",1,"Kindevu",2026],
+    ["110605214","CotW",0,"xiaohai",2026],
+    ["110605206","CotW",1,"SCORE",2026],
+    ["110605190","CotW",1,"Pida",2026]
   ],
   "events": [
     ["952093","SF6",65,468,"2023-10-14",1,"Japan - World Warrior 2023 - Japan#4","tournament/japan-world-warrior-2023-japan-4/event/street-fighter-6"],
@@ -208,6 +215,7 @@
     ["1570695","CotW",65,85,"2026-04-10",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week3-cotw"],
     ["1570694","CotW",65,75,"2026-04-03",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week2-cotw"],
     ["1602225","SF6",257,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
-    ["1516510","SF6",1025,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"]
+    ["1516510","SF6",1025,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"],
+    ["1758031","CotW",4,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

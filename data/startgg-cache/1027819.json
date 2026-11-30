@@ -5,15 +5,15 @@
   "name": "Abbysairaf",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514388,
-  "updatedAt": "2026-11-24T09:59:48.000Z",
+  "cursor": 1796011429,
+  "updatedAt": "2026-11-30T04:03:49.000Z",
   "unmatched": {
-    "Iron Saga VS": 4,
-    "Mystery Game": 29,
-    "Avatar Legends: The Fighting Game": 16,
-    "Catherine: Full Body": 12,
-    "Umineko: Golden Fantasia": 31,
-    "Granblue Fantasy Versus: Rising": 192,
+    "Iron Saga VS": 5,
+    "Mystery Game": 30,
+    "Avatar Legends: The Fighting Game": 18,
+    "Catherine: Full Body": 13,
+    "Umineko: Golden Fantasia": 32,
+    "Granblue Fantasy Versus: Rising": 193,
     "Under Night In-Birth II Sys:Celes": 26,
     "2XKO": 12,
     "Tetris Attack": 9,
@@ -911,6 +911,7 @@
     ["1710397","GGST",5,57,"2026-09-19",1,"The Midnight Carnival #17","tournament/the-midnight-carnival-17/event/bracket-america-del-sur"],
     ["1733124","GGST",5,42,"2026-10-17",1,"The Midnight Carnival #21","tournament/the-midnight-carnival-21/event/bracket-america-del-sur"],
     ["1722553","GGST",5,41,"2026-10-03",1,"The Midnight Carnival #19","tournament/the-midnight-carnival-19/event/bracket-america-del-sur"],
-    ["1715287","GGST",33,53,"2026-09-27",1,"La Fonda de los Gears","tournament/la-fonda-de-los-gears/event/la-fonda-de-los-gears-bracket"]
+    ["1715287","GGST",33,53,"2026-09-27",1,"La Fonda de los Gears","tournament/la-fonda-de-los-gears/event/la-fonda-de-los-gears-bracket"],
+    ["1753236","GGST",17,23,"2026-11-29",1,"NO SEAS EL PERDEDOR DEL TORNEO","tournament/no-seas-el-perdedor-del-torneo/event/torneo-de-perdedores"]
   ]
 }
