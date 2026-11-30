@@ -153,8 +153,11 @@ After each Hostinger deploy, **IndexNow** (`scripts/indexnow.mjs`) tells Bing, Y
 other IndexNow search engines which pages changed, so they re-crawl them at once. Page
 hashes from the previous deploy live at `/indexnow-pages.json`; only pages whose content
 changed are sent (renamed `/assets/` files don't count). The key file is
-`public/<key>.txt`, public by design. Search Console (Google) and Bing Webmaster Tools are
-verified for whiffmania.com; Google's DNS TXT record must stay in place.
+`public/<key>.txt`, public by design.
+
+Google Search Console is verified for whiffmania.com through a DNS TXT record
+(`google-site-verification=…`), which must stay in place; the sitemap is submitted there.
+Bing Webmaster Tools can import the site from Search Console.
 
 The repo also still works on **Cloudflare Pages** (the address comes from `CF_PAGES_URL`)
 and **Netlify** (`netlify.toml`; its free plan allows only about 20 production deploys a
