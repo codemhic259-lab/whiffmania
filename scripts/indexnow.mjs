@@ -8,10 +8,15 @@
  *
  * "prepare" hashes every page in dist/sitemap.xml, writes the hashes to
  * dist/indexnow-pages.json (uploaded with the site) and compares them with the copy the
- * live site has from the previous deploy; the changed URLs go to dist/../.indexnow-changed.json.
- * "submit" sends those URLs. Only real content changes count: references to hashed /assets/
- * files are ignored, so a code-only deploy doesn't resubmit every page. The first deploy
- * (no previous hashes online) submits every page once.
+ * live site has from the previous deploy; the URLs to send go to .indexnow-changed.json.
+ * "submit" sends those URLs and exits 1 if IndexNow doesn't accept them. Only real content
+ * changes count: references to hashed /assets/ files are ignored, so a code-only deploy
+ * doesn't resubmit every page. The first deploy (no previous hashes online) submits every
+ * page once.
+ *
+ * Retries: dist/indexnow-pending.json is the batch still to send. The deploy uploads it
+ * before submitting and replaces it with [] once IndexNow accepts the batch, so a rejected
+ * or interrupted submission is merged into the next deploy's batch.
  *
  * The key is public by design: search engines check it at /<key>.txt (public/).
  */
@@ -22,6 +27,7 @@ import { join } from 'node:path';
 export const KEY = 'ead9492662c8904ff983f3b6365eb3b0';
 export const ENDPOINT = 'https://api.indexnow.org/indexnow';
 export const MANIFEST = 'indexnow-pages.json';
+export const PENDING = 'indexnow-pending.json';
 const MAX_URLS = 10_000;
 const CHANGED_FILE = '.indexnow-changed.json';
 
@@ -38,6 +44,13 @@ export const pageHash = (html) =>
 /** URLs whose hash is new or different from the previous deploy's. */
 export const changedUrls = (current, previous) =>
   Object.keys(current).filter((url) => !previous || previous[url] !== current[url]);
+
+/** This deploy's batch: changed pages first, then earlier unsent pages that still exist. */
+export function toSubmit(current, previous, pending = []) {
+  const changed = changedUrls(current, previous);
+  const retry = (Array.isArray(pending) ? pending : []).filter((u) => u in current);
+  return [...new Set([...changed, ...retry])];
+}
 
 /** The JSON body IndexNow expects. */
 export function submission(urls, siteUrl, key = KEY) {
@@ -60,43 +73,52 @@ async function prepare(dist, siteUrl) {
   }
   writeFileSync(join(dist, MANIFEST), JSON.stringify(current));
 
-  let previous = null;
-  try {
-    const res = await fetch(`${siteUrl}/${MANIFEST}?v=${Date.now()}`);
-    if (res.ok) previous = await res.json();
-    else console.log(`No previous page hashes online (${res.status}): every page counts as new.`);
-  } catch (e) {
-    console.log(`Couldn't read the previous page hashes (${e.message}): every page counts as new.`);
-  }
-  const changed = changedUrls(current, previous);
-  writeFileSync(CHANGED_FILE, JSON.stringify(changed));
-  console.log(`${Object.keys(current).length} pages, ${changed.length} new or changed.`);
-  for (const url of changed.slice(0, 20)) console.log(`  ${url}`);
+  const online = async (file) => {
+    try {
+      const res = await fetch(`${siteUrl}/${file}?v=${Date.now()}`);
+      return res.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const previous = await online(MANIFEST);
+  if (!previous) console.log('No previous page hashes online: every page counts as new.');
+  const pending = (await online(PENDING)) ?? [];
+  const batch = toSubmit(current, previous, pending);
+  writeFileSync(CHANGED_FILE, JSON.stringify(batch));
+  writeFileSync(join(dist, PENDING), JSON.stringify(batch));
+  const retried = batch.length - changedUrls(current, previous).length;
+  console.log(
+    `${Object.keys(current).length} pages: ${batch.length} to submit${retried ? ` (${retried} retried from an earlier deploy)` : ''}.`,
+  );
+  for (const url of batch.slice(0, 20)) console.log(`  ${url}`);
 }
 
+/** Returns true when there was nothing to send or IndexNow accepted the batch. */
 async function submit(siteUrl) {
   const changed = existsSync(CHANGED_FILE) ? JSON.parse(readFileSync(CHANGED_FILE, 'utf8')) : [];
   if (!changed.length) {
     console.log('IndexNow: no changed pages to submit.');
-    return;
+    return true;
   }
   const key = await fetch(`${siteUrl}/${KEY}.txt?v=${Date.now()}`).then((r) =>
     r.ok ? r.text() : '',
   );
   if (key.trim() !== KEY) {
     console.log(`IndexNow: ${siteUrl}/${KEY}.txt isn't live yet; not submitting.`);
-    return;
+    return false;
   }
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(submission(changed, siteUrl)),
   });
-  // 200 OK and 202 Accepted are both success; anything else is logged, never fatal.
+  // 200 OK and 202 Accepted are both success; anything else is logged and retried later.
   console.log(
     `IndexNow: submitted ${Math.min(changed.length, MAX_URLS)} URLs → ${res.status} ${res.statusText}`,
   );
   if (!res.ok) console.log(await res.text());
+  return res.ok;
 }
 
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'));
@@ -106,7 +128,7 @@ if (isMain) {
   ).replace(/\/$/, '');
   const command = process.argv[2];
   if (command === 'prepare') await prepare('dist', siteUrl);
-  else if (command === 'submit') await submit(siteUrl);
+  else if (command === 'submit') process.exit((await submit(siteUrl)) ? 0 : 1);
   else {
     console.error('Usage: node scripts/indexnow.mjs prepare|submit');
     process.exit(2);

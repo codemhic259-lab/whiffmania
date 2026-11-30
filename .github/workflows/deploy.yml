@@ -188,15 +188,35 @@ jobs:
             exit 1
           fi
           echo "Uploading to: $dir"; cat /tmp/list.txt
+          # For the IndexNow step, which updates its retry list on the server.
+          { echo "FTP_SITE_DIR=$dir"; echo "FTP_HOST_CLEAN=$FTP_HOST"; echo "FTP_SETTINGS=$settings"; } >> "$GITHUB_ENV"
 
-          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude '^\.well-known/' dist $dir"
+          # indexnow-pending.json is left alone here: the IndexNow step manages it.
+          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude '^\.well-known/' dist $dir"
 
-      # Tell Bing and other IndexNow search engines about the changed pages. Never fails
-      # the deploy.
+      # Tell Bing and other IndexNow search engines about the changed pages. The batch is
+      # saved on the site as indexnow-pending.json first and cleared only once IndexNow
+      # accepts it, so a failed batch is retried with the next deploy. Never fails the deploy.
       - name: Submit changed pages to IndexNow
-        if: env.TARGET != 'cloudflare'
+        if: env.TARGET != 'cloudflare' && env.FTP_SITE_DIR != ''
         continue-on-error: true
-        run: node scripts/indexnow.mjs submit
+        env:
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          if [ ! -f .indexnow-changed.json ] || [ ! -f dist/indexnow-pending.json ]; then
+            echo "No IndexNow batch was prepared; the retry list is left as it was."
+            exit 0
+          fi
+          put() { lftp --env-password -u "$FTP_USER" -e "$FTP_SETTINGS; put $1 -o $FTP_SITE_DIR/indexnow-pending.json; bye" "$FTP_HOST_CLEAN"; }
+          put dist/indexnow-pending.json
+          if node scripts/indexnow.mjs submit; then
+            echo '[]' > /tmp/indexnow-pending.json
+            put /tmp/indexnow-pending.json
+          else
+            echo "::warning::IndexNow didn't accept this batch; it will be retried with the next deploy."
+            exit 1
+          fi
 
       # New blog posts go out as Bluesky link cards (scripts/post-bluesky.mjs). Skipped
       # until the BLUESKY_HANDLE and BLUESKY_APP_PASSWORD secrets exist; never fails the

@@ -152,7 +152,9 @@ Actions: Hostinger only receives the finished `dist/`.
 After each Hostinger deploy, **IndexNow** (`scripts/indexnow.mjs`) tells Bing, Yandex and
 other IndexNow search engines which pages changed, so they re-crawl them at once. Page
 hashes from the previous deploy live at `/indexnow-pages.json`; only pages whose content
-changed are sent (renamed `/assets/` files don't count). The key file is
+changed are sent (renamed `/assets/` files don't count). Each batch is saved as
+`/indexnow-pending.json` and cleared only once IndexNow accepts it, so a rejected batch is
+retried with the next deploy. The key file is
 `public/<key>.txt`, public by design.
 
 Google Search Console is verified for whiffmania.com through a DNS TXT record

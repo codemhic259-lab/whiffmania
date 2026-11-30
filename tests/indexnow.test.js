@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { KEY, changedUrls, pageHash, sitemapUrls, submission } from '../scripts/indexnow.mjs';
+import {
+  KEY,
+  changedUrls,
+  pageHash,
+  sitemapUrls,
+  submission,
+  toSubmit,
+} from '../scripts/indexnow.mjs';
 
 describe('IndexNow', () => {
   it('serves the key at /<key>.txt', () => {
@@ -34,5 +41,21 @@ describe('IndexNow', () => {
       keyLocation: `https://whiffmania.com/${KEY}.txt`,
       urlList: ['https://whiffmania.com/news/'],
     });
+  });
+
+  it('retries an earlier unsent batch, minus pages that no longer exist', () => {
+    const prev = { 'https://a.com/': '1', 'https://a.com/b/': '2' };
+    const now = { 'https://a.com/': '1', 'https://a.com/b/': '3', 'https://a.com/c/': '4' };
+    const pending = ['https://a.com/', 'https://a.com/b/', 'https://a.com/gone/'];
+    expect(toSubmit(now, prev, pending)).toEqual([
+      'https://a.com/b/',
+      'https://a.com/c/',
+      'https://a.com/',
+    ]);
+    expect(toSubmit(now, prev, [])).toEqual(['https://a.com/b/', 'https://a.com/c/']);
+    expect(toSubmit(now, prev, { not: 'a list' })).toEqual([
+      'https://a.com/b/',
+      'https://a.com/c/',
+    ]);
   });
 });
