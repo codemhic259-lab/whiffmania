@@ -19,6 +19,8 @@ import { characterSummary } from './character-html.js';
 const loadSiteData = () => loadBuildData();
 
 export const SITE_NAME = 'Whiffmania';
+/** Public contact address (an alias of the site owner's Hostinger mailbox). */
+export const CONTACT_EMAIL = 'contact@whiffmania.com';
 export const SITE_TAGLINE = 'We whiffed so you don’t have to';
 export const SITE_DESCRIPTION =
   'Independent, fan-run fighting game esports coverage: Tekken 8, Street Fighter 6, Fatal Fury: City of the Wolves and Guilty Gear -Strive- news, rankings, results, brackets and events, with every fact linked to its source.';
@@ -113,6 +115,16 @@ const STATIC_PAGES = [
     description: `Who runs ${SITE_NAME}, how fighting game esports news is sourced and verified, and how to report a correction.`,
     heading: `About ${SITE_NAME}`,
     type: 'AboutPage',
+  },
+  {
+    id: 'contact',
+    file: 'contact/index.html',
+    path: '/contact/',
+    footer: true,
+    title: `Contact ${SITE_NAME}: Corrections, Players & Permissions`,
+    description: `How to contact ${SITE_NAME}: report a correction, update a player profile, or reach us about game artwork and permissions. Email contact@whiffmania.com.`,
+    heading: `Contact ${SITE_NAME}`,
+    type: 'ContactPage',
   },
   {
     id: 'terms',
