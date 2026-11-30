@@ -5,14 +5,15 @@
   "name": "POONGKO",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514310,
-  "updatedAt": "2026-11-24T09:58:30.000Z",
+  "cursor": 1796011347,
+  "updatedAt": "2026-11-30T04:02:27.000Z",
   "unmatched": {
     "Street Fighter X Tekken": 5,
-    "The King of Fighters XV": 88,
+    "The King of Fighters XV": 92,
     "The King of Fighters XI": 3,
     "SAMURAI SHODOWN": 14,
-    "Capcom vs. SNK 2": 6
+    "Capcom vs. SNK 2": 6,
+    "ACA NEOGEO ART OF FIGHTING 3": 5
   },
   "sets": [
     ["108685522","USF4",1,"Linkexelo",2026],
@@ -347,7 +348,15 @@
     ["8717879","SFV",1,"Tokido",2017],
     ["8717878","SFV",1,"Machabo",2017],
     ["8717877","SFV",1,"Chris Wong",2017,[["Kolin",1]]],
-    ["8717841","SFV",0,"Tokido",2017]
+    ["8717841","SFV",0,"Tokido",2017],
+    ["110600274","CotW",0,"NaiWang",2026],
+    ["110600273","CotW",1,"ALEX",2026],
+    ["110600271","CotW",1,"yunwu",2026],
+    ["110600209","CotW",0,"NaiWang",2026],
+    ["110600206","CotW",1,"ALEX",2026],
+    ["110598395","CotW",1,"Wero Asamiya",2026],
+    ["110598393","CotW",1,"Pedro",2026],
+    ["110598389","CotW",1,"XiaoCai",2026]
   ],
   "events": [
     ["31979","SFV",7,171,"2017-06-24",1,"Capcom Pro Tour Online 2017 Asia Event 2","tournament/capcom-pro-tour-online-2017-asia-event-2/event/street-fighter-v-singles"],

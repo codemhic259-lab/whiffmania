@@ -5,13 +5,13 @@
   "name": "NaiWang",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514293,
-  "updatedAt": "2026-11-24T09:58:13.000Z",
+  "cursor": 1796011331,
+  "updatedAt": "2026-11-30T04:02:11.000Z",
   "unmatched": {
     "The King of Fighters XV": 14,
     "Dengeki Bunko: Fighting Climax Ignition": 7,
     "Granblue Fantasy Versus: Rising": 30,
-    "Marvel Tokon: Fighting Souls": 3
+    "Marvel Tokon: Fighting Souls": 4
   },
   "sets": [
     ["108953828","CotW",0,"Vxbao",2026],
@@ -145,7 +145,19 @@
     ["88800480","CotW",0,"Fenritti",2025],
     ["88790681","CotW",1,"スガヒコ",2025],
     ["88790680","CotW",1,"ハヤシ hayashi",2025],
-    ["88790677","CotW",1,"partyme",2025]
+    ["88790677","CotW",1,"partyme",2025],
+    ["110696096","CotW",0,"Laggia",2026],
+    ["110605219","CotW",0,"GO1",2026],
+    ["110605217","CotW",1,"Vxbao",2026],
+    ["110605213","CotW",1,"K-TOP",2026],
+    ["110605205","CotW",1,"SHADOW X",2026],
+    ["110600274","CotW",1,"POONGKO",2026],
+    ["110600210","CotW",0,"Hazz",2026],
+    ["110600209","CotW",1,"POONGKO",2026],
+    ["110600207","CotW",1,"kubo",2026],
+    ["110598442","CotW",1,"abao",2026],
+    ["110598440","CotW",1,"ViolentKainTxC",2026],
+    ["110598436","CotW",1,"CoreValues",2026]
   ],
   "events": [
     ["1379171","CotW",3,65,"2025-07-25",1,"2025 SNK冠军系列赛 《SNK CHAMPIONSHIP SERIES 2025》","tournament/2025-snk-snk-championship-series-2025/event/week8-cotw"],
@@ -177,6 +189,7 @@
     ["1570700","CotW",33,68,"2026-06-19",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week8-cotw"],
     ["1570698","CotW",33,63,"2026-06-05",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week6-cotw"],
     ["1602221","CotW",4,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
-    ["1609163","CotW",13,70,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/fatal-fury-city-of-the-wolves-ps5"]
+    ["1609163","CotW",13,70,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/fatal-fury-city-of-the-wolves-ps5"],
+    ["1758031","CotW",5,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

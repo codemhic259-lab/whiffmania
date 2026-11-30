@@ -5,8 +5,8 @@
   "name": "Vxbao",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514386,
-  "updatedAt": "2026-11-24T09:59:46.000Z",
+  "cursor": 1796011426,
+  "updatedAt": "2026-11-30T04:03:46.000Z",
   "unmatched": {
     "DRAGON BALL FighterZ": 6,
     "Samurai Shodown V Special": 1
@@ -395,7 +395,11 @@
     ["20395634","SFV",0,"Shuto",2019],
     ["20395633","SFV",1,"HotDog29",2019],
     ["20395631","SFV",1,"Deleted user",2019],
-    ["20395598","SFV",0,"Shuto",2019]
+    ["20395598","SFV",0,"Shuto",2019],
+    ["110605277","CotW",0,"H-DOPE",2026],
+    ["110605217","CotW",0,"NaiWang",2026],
+    ["110605212","CotW",1,"小路KOG",2026],
+    ["110605202","CotW",1,"DarkAngel",2026]
   ],
   "events": [
     ["332951","SFV",17,151,"2019-06-16",0,"FIGHTERS SPIRIT 2019","tournament/fighters-spirit-2019/event/street-fighter-v-arcade-edition-singles"],
@@ -470,6 +474,7 @@
     ["1559893","SF6",97,129,"2026-05-09",0,"Brussels Challenge Major Edition 2026","tournament/brussels-challenge-major-edition-2026/event/street-fighter-6-pc"],
     ["1640093","SF6",9,269,"2026-07-24",0,"Esports World Cup 2026: Street Fighter 6 - LCQ","tournament/esports-world-cup-2026-street-fighter-6-lcq/event/street-fighter-6-lcq"],
     ["1516188","CotW",257,444,"2026-06-27",0,"Evo 2026","tournament/evo-2026/event/fatal-fury-city-of-the-wolves"],
-    ["1516198","SF6",1537,2416,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/street-fighter-6"]
+    ["1516198","SF6",1537,2416,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/street-fighter-6"],
+    ["1758031","CotW",9,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

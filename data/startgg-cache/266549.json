@@ -5,8 +5,8 @@
   "name": "GO1",
   "complete": true,
   "picks": 1,
-  "cursor": 1795513357,
-  "updatedAt": "2026-11-24T09:42:37.000Z",
+  "cursor": 1796011216,
+  "updatedAt": "2026-11-30T04:00:16.000Z",
   "unmatched": {
     "ACA NEOGEO ART OF FIGHTING 3": 19,
     "Under Night In-Birth II Sys:Celes": 11,
@@ -22,7 +22,7 @@
     "Dengeki Bunko: Fighting Climax Ignition": 6,
     "Melty Blood Actress Again Current Code": 7,
     "Other": 27,
-    "Marvel Tokon: Fighting Souls": 5
+    "Marvel Tokon: Fighting Souls": 6
   },
   "sets": [
     ["108953799","CotW",0,"xiaohai",2026],
@@ -631,7 +631,13 @@
     ["11748827","SFV",1,"Deleted user",2018],
     ["11409488","SFV",0,"Problem X",2017,[["Chun-Li",5]]],
     ["11409480","SFV",1,"Ricki Ortiz",2017,[["Menat",4]]],
-    ["11409420","SFV",0,"gachikun",2017,[["Ibuki",3],["Menat",1]]]
+    ["11409420","SFV",0,"gachikun",2017,[["Ibuki",3],["Menat",1]]],
+    ["110696084","CotW",1,"xiaohai",2026],
+    ["110696083","CotW",1,"xiaohai",2026],
+    ["110605219","CotW",1,"NaiWang",2026],
+    ["110605216","CotW",1,"mi2ha4",2026],
+    ["110605211","CotW",1,"Kindevu",2026],
+    ["110605201","CotW",1,"H-DOPE",2026]
   ],
   "events": [
     ["25762","Xrd",2,74,"2017-05-13",0,"Battle Arena Melbourne 9","tournament/battle-arena-melbourne-9/event/guilty-gear-xrd-singles-2"],

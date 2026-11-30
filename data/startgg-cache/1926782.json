@@ -5,14 +5,15 @@
   "name": "Supergrenas",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514270,
-  "updatedAt": "2026-11-24T09:57:50.000Z",
+  "cursor": 1796011302,
+  "updatedAt": "2026-11-30T04:01:42.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1107,
+    "The King of Fighters XV": 1110,
     "The King of Fighters 2002": 6,
     "2XKO": 2,
-    "The King of Fighters '98": 2,
-    "Mystery Game": 1
+    "The King of Fighters '98": 3,
+    "Mystery Game": 1,
+    "ACA NEOGEO ART OF FIGHTING 3": 1
   },
   "sets": [
     ["110505496","CotW",1,"BlckSpider88",2026],
@@ -3550,7 +3551,22 @@
     ["110532233","CotW",1,"ARMENTA",2026],
     ["110532229","CotW",1,"Hokuto",2026],
     ["110532221","CotW",1,"bufon669",2026],
-    ["110532205","CotW",1,"EsAldito",2026]
+    ["110532205","CotW",1,"EsAldito",2026],
+    ["110591845","SF6",0,"IWILLKEEELYOU",2026],
+    ["110591701","SF6",0,"Bryan-D",2026],
+    ["110577648","SF6",0,"MJ_Gama",2026],
+    ["110577645","SF6",1,"Uriel Velorio",2026],
+    ["110577617","SF6",0,"-ISI-",2026],
+    ["110574647","SF6",0,"WraithFGC",2026],
+    ["110575308","SF6",1,"MrOdacir",2026],
+    ["110574631","SF6",1,"Altair",2026],
+    ["110575301","SF6",1,"Juniper",2026],
+    ["110574386","SF6",0,"Soul",2026],
+    ["110555451","CotW",0,"Hokuto",2026,[["Preecha",4]]],
+    ["110555435","CotW",0,"PerroSᵢₙˡᵃᵍ",2026,[["Preecha",5]]],
+    ["110553708","CotW",1,"Neku",2026],
+    ["110548740","CotW",1,"Psycho-Soldier",2026],
+    ["110548732","CotW",1,"LUIZ_GRIZ",2026]
   ],
   "events": [
     ["500253","SFV",65,92,"2020-07-25",1,"Tales of Revolution: Street Fighter V: Champion Edition","tournament/tales-of-revolution-street-fighter-v-champion-edition/event/torneo-sfv-ce"],
@@ -4130,6 +4146,12 @@
     ["1758476","CotW",5,24,"2026-11-21",1,"South Town Circuit - Boss Only Tournament","tournament/south-town-circuit-boss-only-tournament/event/fatal-fury-cotw-singles-double-elimination"],
     ["1748319","CotW",33,56,"2026-11-10",1,"City of the Cream 89 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-89-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
     ["1754686","CotW",33,47,"2026-11-19",1,"FATAL FRAME #76 - JFR Fatal Fury: City of the Wolves NA Weekly","tournament/fatal-frame-76-jfr-fatal-fury-city-of-the-wolves-na-weekly/event/fatal-fury-city-of-the-wolves"],
-    ["1757987","CotW",1,58,"2026-11-24",1,"City of the Cream 91 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-91-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"]
+    ["1757987","CotW",1,58,"2026-11-24",1,"City of the Cream 91 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-91-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
+    ["1760536","CotW",5,34,"2026-11-25",1,"Gop - Fatal Fury City Of The Friends 59","tournament/gop-fatal-fury-city-of-the-friends-59/event/city-of-the-friends-59"],
+    ["1739856","SF6",7,50,"2026-11-26",1,"Mexican Mash Series - #46 - Street Fighter 6","tournament/mexican-mash-series-46-street-fighter-6/event/street-fighter-6"],
+    ["1761403","CotW",13,21,"2026-11-27",1,"Torneo del Bienresztar FATAL FURY #38","tournament/torneo-del-bienresztar-fatal-fury-38/event/torneo-del-bienresztar-cotw"],
+    ["1763642","CotW",13,17,"2026-11-28",1,"CUNA DE LOBOS #89 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-89-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
+    ["1761829","SF6",33,72,"2026-11-27",1,"Funda Series #37","tournament/funda-series-37/event/funda-series"],
+    ["1759466","SF6",65,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
   ]
 }

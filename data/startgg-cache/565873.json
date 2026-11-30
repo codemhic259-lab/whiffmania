@@ -5,8 +5,8 @@
   "name": "Fuudo",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514346,
-  "updatedAt": "2026-11-24T09:59:06.000Z",
+  "cursor": 1796011387,
+  "updatedAt": "2026-11-30T04:03:07.000Z",
   "unmatched": {
     "Virtua Fighter 5 R.E.V.O.": 10
   },
@@ -553,7 +553,15 @@
     ["19120923","SFV",1,"SlavicGold",2019],
     ["17560969","SFV",0,"Punk",2018],
     ["17560961","SFV",1,"CJ Truth",2018],
-    ["17560898","SFV",0,"ChrisT",2018]
+    ["17560898","SFV",0,"ChrisT",2018],
+    ["110686496","SF6",0,"Bonchan",2026],
+    ["110685793","SF6",1,"くえ",2026],
+    ["110685791","SF6",1,"fumi",2026],
+    ["110685787","SF6",1,"amane_souma",2026],
+    ["110685534","SF6",0,"山田太郎",2026],
+    ["110685526","SF6",1,"DensetsuSP",2026],
+    ["110685510","SF6",1,"ルーーード",2026],
+    ["110685478","SF6",1,"ぶた",2026]
   ],
   "events": [
     ["77554","SFV",2,179,"2018-04-13",0,"FIGHTER'S SPIRIT 2018","tournament/fighter-s-spirit-2018-1/event/street-fighter-v-arcade-edition-singles"],
@@ -637,6 +645,7 @@
     ["1602225","SF6",33,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
     ["1516198","SF6",49,2416,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/street-fighter-6"],
     ["1516510","SF6",65,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"],
-    ["1607665","SF6",129,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"]
+    ["1607665","SF6",129,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"],
+    ["1607681","SF6",49,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

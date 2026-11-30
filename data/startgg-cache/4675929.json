@@ -5,8 +5,8 @@
   "name": "mi2ha4",
   "complete": true,
   "picks": 1,
-  "cursor": 1795511884,
-  "updatedAt": "2026-11-24T09:18:04.000Z",
+  "cursor": 1796011199,
+  "updatedAt": "2026-11-30T03:59:59.000Z",
   "unmatched": {},
   "sets": [
     ["108953826","CotW",0,"Vxbao",2026],
@@ -176,7 +176,11 @@
     ["88785391","CotW",1,"Killing",2025],
     ["88785375","CotW",0,"Kindevu",2025],
     ["88785374","CotW",1,"SinJul",2025],
-    ["88785372","CotW",1,"Killing",2025]
+    ["88785372","CotW",1,"Killing",2025],
+    ["110605278","CotW",0,"SCORE",2026],
+    ["110605216","CotW",0,"GO1",2026],
+    ["110605210","CotW",1,"Fenritti",2026],
+    ["110605199","CotW",1,"Gummy",2026]
   ],
   "events": [
     ["1377617","CotW",1,91,"2025-06-06",1,"2025 SNK冠军系列赛 《SNK CHAMPIONSHIP SERIES 2025》","tournament/2025-snk-snk-championship-series-2025/event/week2-cotw"],
@@ -211,6 +215,7 @@
     ["1600987","CotW",17,80,"2026-05-15",0,"Road to EWC: DreamHack Atlanta","tournament/road-to-ewc-dreamhack-atlanta/event/fatal-fury-city-of-the-wolves-at-road-to-ewc-dh-atlanta"],
     ["1570700","CotW",33,68,"2026-06-19",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week8-cotw"],
     ["1570701","CotW",33,65,"2026-06-26",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week9-cotw"],
-    ["1570702","CotW",33,63,"2026-07-03",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week10-cotw"]
+    ["1570702","CotW",33,63,"2026-07-03",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week10-cotw"],
+    ["1758031","CotW",9,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

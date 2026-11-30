@@ -5,8 +5,8 @@
   "name": "Jr.",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514277,
-  "updatedAt": "2026-11-24T09:57:57.000Z",
+  "cursor": 1796011314,
+  "updatedAt": "2026-11-30T04:01:54.000Z",
   "unmatched": {},
   "sets": [
     ["109100237","SF6",0,"Shark",2026],
@@ -582,7 +582,15 @@
     ["36739768","SFV",1,"Oh-Takeshi",2021],
     ["36739758","SFV",1,"とんとん",2021],
     ["36739742","SFV",1,"hayabow",2021],
-    ["36739626","SFV",0,"yoshi",2021]
+    ["36739626","SFV",0,"yoshi",2021],
+    ["110686604","SF6",0,"Bonchan",2026],
+    ["110686511","SF6",1,"Tokido",2026],
+    ["110686401","SF6",0,"Hikaru",2026],
+    ["110684390","SF6",1,"りきたく",2026],
+    ["110684387","SF6",1,"Rajasu",2026],
+    ["110684381","SF6",1,"akochi",2026],
+    ["110684369","SF6",1,"kanata",2026],
+    ["110684345","SF6",1,"めたる",2026]
   ],
   "events": [
     ["561834","SFV",65,511,"2021-04-17",1,"Capcom Pro Tour 2021 - Japan 1","tournament/capcom-pro-tour-2021-japan-1-1/event/street-fighter-v-champion-edition"],
@@ -676,6 +684,7 @@
     ["1640093","SF6",33,269,"2026-07-24",0,"Esports World Cup 2026: Street Fighter 6 - LCQ","tournament/esports-world-cup-2026-street-fighter-6-lcq/event/street-fighter-6-lcq"],
     ["1516510","SF6",49,7683,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-street-fighter-6"],
     ["1586230","SF6",49,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"],
-    ["1707284","SF6",65,363,"2026-09-15",1,"TTA","tournament/tta-3/event/tta-3"]
+    ["1707284","SF6",65,363,"2026-09-15",1,"TTA","tournament/tta-3/event/tta-3"],
+    ["1607681","SF6",25,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

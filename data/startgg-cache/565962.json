@@ -5,10 +5,10 @@
   "name": "Fenritti",
   "complete": true,
   "picks": 1,
-  "cursor": 1795511903,
-  "updatedAt": "2026-11-24T09:18:23.000Z",
+  "cursor": 1796011202,
+  "updatedAt": "2026-11-30T04:00:02.000Z",
   "unmatched": {
-    "Marvel Tokon: Fighting Souls": 55,
+    "Marvel Tokon: Fighting Souls": 56,
     "BlazBlue: Central Fiction": 305,
     "DRAGON BALL FighterZ": 429,
     "BlazBlue: Cross Tag Battle": 162,
@@ -434,7 +434,10 @@
     ["39610770","GGST",1,"Seo (2XKO PLAYER)",2021],
     ["39610766","GGST",1,"ROW1",2021],
     ["39610762","GGST",1,"tegre",2021],
-    ["39610574","GGST",0,"yumura",2021]
+    ["39610574","GGST",0,"yumura",2021],
+    ["110605266","CotW",0,"Kula",2026],
+    ["110605210","CotW",0,"mi2ha4",2026],
+    ["110605198","CotW",1,"Sai",2026]
   ],
   "events": [
     ["580640","GGST",25,359,"2021-08-13",1,"EVO 2021 ONLINE - Asia","tournament/evo-2021-online-asia-1/event/guilty-gear-strive-asia"],
@@ -504,6 +507,7 @@
     ["1623698","CotW",9,25,"2026-07-01",1,"Road to ENC 26: FATAL FURY: CotW - ASIA EAST","tournament/road-to-enc-26-fatal-fury-cotw-asia-east/event/road-to-enc-26-fatal-fury-cotw-asia-east"],
     ["1517773","CotW",33,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
     ["1516198","SF6",129,2416,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/street-fighter-6"],
-    ["1517778","SF6",129,1113,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/street-fighter-6"]
+    ["1517778","SF6",129,1113,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/street-fighter-6"],
+    ["1758031","CotW",17,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

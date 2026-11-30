@@ -5,11 +5,11 @@
   "name": "JoeCrush",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514457,
-  "updatedAt": "2026-11-24T10:00:57.000Z",
+  "cursor": 1796011496,
+  "updatedAt": "2026-11-30T04:04:56.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 7,
-    "Tekken 6": 6
+    "Tekken 6": 7
   },
   "sets": [
     ["110339063","T8",1,"HorseSquad88",2026],
@@ -4974,7 +4974,16 @@
     ["19627199","T7",1,"Elsa",2019],
     ["19627195","T7",1,"Draven",2019],
     ["19627187","T7",1,"Doune2",2019],
-    ["19627172","T7",1,"LeoMan",2019]
+    ["19627172","T7",1,"LeoMan",2019],
+    ["110555367","T8",1,"Reborn",2026],
+    ["110555366","T8",0,"Reborn",2026],
+    ["110555365","T8",1,"jaboikyran",2026],
+    ["110555363","T8",1,"Joonya 20z",2026,[["Jack-8",2]]],
+    ["110553873","T8",1,"Sergei Strokinov",2026],
+    ["110553865","T8",1,"Hidden_Main",2026],
+    ["110550466","T8",1,"+Ultra?",2026],
+    ["110550458","T8",1,"The TEA Drinker",2026],
+    ["110550442","T8",1,"Crilp",2026]
   ],
   "events": [
     ["361989","T7",1,35,"2019-06-29",0,"River City Rushdown: June 2019","tournament/river-city-rushdown-june-2019/event/tekken-7"],
@@ -5650,6 +5659,7 @@
     ["1720730","T8",17,20,"2026-10-31",0,"River City Rushdown October 2026","tournament/river-city-rushdown-october-2026/event/tekken-8"],
     ["1591654","T8",25,187,"2026-11-14",0,"TGU 2026","tournament/tgu-2026/event/tekken-8-twt-master"],
     ["1741877","T8",33,48,"2026-10-29",1,"BREAKOUT Rivals Fall 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-fall-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"],
-    ["1751079","T8",4,12,"2026-11-19",1,"BREAKOUT Rivals Fall 2026 | Fall Final","tournament/breakout-rivals-fall-2026-fall-final/event/rivals-tekken-8-fall-final"]
+    ["1751079","T8",4,12,"2026-11-19",1,"BREAKOUT Rivals Fall 2026 | Fall Final","tournament/breakout-rivals-fall-2026-fall-final/event/rivals-tekken-8-fall-final"],
+    ["1758619","T8",1,154,"2026-11-25",1,"TNS TEKKEN 8 #143","tournament/tns-tekken-8-143/event/tekken-8"]
   ]
 }

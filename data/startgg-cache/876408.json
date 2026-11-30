@@ -5,8 +5,8 @@
   "name": "Kindevu",
   "complete": true,
   "picks": 1,
-  "cursor": 1795513466,
-  "updatedAt": "2026-11-24T09:44:26.000Z",
+  "cursor": 1796011218,
+  "updatedAt": "2026-11-30T04:00:18.000Z",
   "unmatched": {
     "ACA NEOGEO ART OF FIGHTING 3": 7,
     "The King of Fighters XV": 10,
@@ -288,7 +288,12 @@
     ["16627178","SFV",1,"SuddenBlackout",2018],
     ["16627174","SFV",1,"seveleii",2018],
     ["16627114","SFV",0,"PRBalrog",2018],
-    ["16627108","SFV",1,"RICK",2018]
+    ["16627108","SFV",1,"RICK",2018],
+    ["110605276","CotW",0,"Laggia",2026],
+    ["110605272","CotW",1,"Kula",2026],
+    ["110605265","CotW",1,"Xian",2026],
+    ["110605211","CotW",0,"GO1",2026],
+    ["110605200","CotW",1,"TheGio",2026]
   ],
   "events": [
     ["235891","SFV",3,17,"2018-12-14",0,"CouchWarriors Crossup: Dragon Ball Fighter Z World Tour | Smash Ultimate Launch","tournament/couchwarriors-crossup-dragon-ball-fighter-z-world-tour-smash-ultimate-2/event/street-fighter-v"],
@@ -339,6 +344,7 @@
     ["1600987","CotW",25,80,"2026-05-15",0,"Road to EWC: DreamHack Atlanta","tournament/road-to-ewc-dreamhack-atlanta/event/fatal-fury-city-of-the-wolves-at-road-to-ewc-dh-atlanta"],
     ["1516188","CotW",33,444,"2026-06-27",0,"Evo 2026","tournament/evo-2026/event/fatal-fury-city-of-the-wolves"],
     ["1570695","CotW",33,85,"2026-04-10",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week3-cotw"],
-    ["1570696","CotW",33,82,"2026-04-17",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week4-cotw"]
+    ["1570696","CotW",33,82,"2026-04-17",1,"2026 SNK冠军系列赛《SNK CHAMPIONSHIP SERIES 2026》","tournament/2026-snk-snk-championship-series-2026/event/week4-cotw"],
+    ["1758031","CotW",9,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
   ]
 }

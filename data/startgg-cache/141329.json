@@ -5,8 +5,8 @@
   "name": "Dual Kevin",
   "complete": true,
   "picks": 1,
-  "cursor": 1795512063,
-  "updatedAt": "2026-11-24T09:21:03.000Z",
+  "cursor": 1796011206,
+  "updatedAt": "2026-11-30T04:00:06.000Z",
   "unmatched": {
     "Ultimate Marvel vs Capcom 3": 593,
     "Marvel vs. Capcom: Infinite": 360,
@@ -3329,6 +3329,7 @@
     ["1517778","SF6",17,1113,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/street-fighter-6"],
     ["1609152","SF6",17,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"],
     ["1540814","SF6",17,230,"2026-07-11",0,"BAM 16: Battle Arena Melbourne 16","tournament/bam-16-battle-arena-melbourne-16/event/street-fighter-6-bam-2026-capcom-pro-tour-premier-event-cpt2026"],
-    ["1542424","SF6",65,113,"2026-09-05",0,"Cream City Convergence 2026","tournament/cream-city-convergence-2026/event/street-fighter-6"]
+    ["1542424","SF6",65,113,"2026-09-05",0,"Cream City Convergence 2026","tournament/cream-city-convergence-2026/event/street-fighter-6"],
+    ["1759466","SF6",97,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
   ]
 }

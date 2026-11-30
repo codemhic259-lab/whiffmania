@@ -5,8 +5,8 @@
   "name": "kingsvega",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514373,
-  "updatedAt": "2026-11-24T09:59:33.000Z",
+  "cursor": 1796011413,
+  "updatedAt": "2026-11-30T04:03:33.000Z",
   "unmatched": {},
   "sets": [
     ["109099628","SF6",0,"Yashi846",2026],
@@ -333,7 +333,15 @@
     ["68481013","SF6",1,"isoniku",2023],
     ["68481009","SF6",1,"ベースマン52",2023],
     ["68481000","SF6",1,"Shinki",2023],
-    ["68480982","SF6",1,"ちゃんマキ",2023]
+    ["68480982","SF6",1,"ちゃんマキ",2023],
+    ["110680241","SF6",0,"enigma",2026],
+    ["110680239","SF6",1,"モンテス",2026],
+    ["110680237","SF6",1,"Machabo",2026],
+    ["110680233","SF6",1,"さなぎ",2026],
+    ["110680228","SF6",1,"puttin",2026],
+    ["110679975","SF6",0,"mofu",2026],
+    ["110679961","SF6",1,"ばうあー",2026],
+    ["110679933","SF6",1,"みなぎ",2026]
   ],
   "events": [
     ["1027738","SF6",3,490,"2023-12-10",1,"BeastCup -IMPACT- 無差別帯","tournament/beastcup-impact/event/street-fighter-6-beastcup-impact"],
@@ -377,6 +385,7 @@
     ["1607665","SF6",65,1476,"2026-07-04",1,"World Warrior 2026 - Japan 2","tournament/world-warrior-2026-japan-2/event/street-fighter-6"],
     ["1586230","SF6",97,1985,"2026-05-09",1,"World Warrior 2026 - Japan 1","tournament/world-warrior-2026-japan-1/event/street-fighter-6"],
     ["1607678","SF6",97,1587,"2026-08-29",1,"World Warrior 2026 - Japan 3","tournament/world-warrior-2026-japan-3/event/street-fighter-6"],
-    ["1412312","SF6",257,1043,"2026-01-10",1,"World Warrior 2025 - Japan 5","tournament/world-warrior-2025-japan-5-1/event/street-fighter-6"]
+    ["1412312","SF6",257,1043,"2026-01-10",1,"World Warrior 2025 - Japan 5","tournament/world-warrior-2025-japan-5-1/event/street-fighter-6"],
+    ["1607681","SF6",65,1355,"2026-11-28",1,"World Warrior 2026 - Japan 5","tournament/world-warrior-2026-japan-5/event/street-fighter-6"]
   ]
 }

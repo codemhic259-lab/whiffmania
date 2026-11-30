@@ -5,8 +5,8 @@
   "name": "Caba",
   "complete": true,
   "picks": 1,
-  "cursor": 1795514251,
-  "updatedAt": "2026-11-24T09:57:31.000Z",
+  "cursor": 1796011283,
+  "updatedAt": "2026-11-30T04:01:23.000Z",
   "unmatched": {},
   "sets": [
     ["110314620","SF6",0,"CrimsonJaeger",2026],
@@ -2771,7 +2771,15 @@
     ["7424278","SFV",0,"SMUG",2017],
     ["7397849","SFV",1,"Deleted user",2017],
     ["7390229","SFV",1,"Raid",2017],
-    ["7390225","SFV",1,"LCH",2017]
+    ["7390225","SFV",1,"LCH",2017],
+    ["110591341","SF6",0,"Flappy",2026],
+    ["110591309","SF6",0,"Star Platinum",2026],
+    ["110591759","SF6",1,"DestroyGodz",2026],
+    ["110578444","SF6",0,"Young_matt_teen",2026],
+    ["110578322","SF6",0,"LeviHakai",2026],
+    ["110574422","SF6",1,"NeoJudai.EX",2026],
+    ["110574412","SF6",1,"LuckyD",2026],
+    ["110574391","SF6",1,"MadVeteran",2026]
   ],
   "events": [
     ["21049","SFV",116,147,"2016-11-12",1,"Battle on the Strip","tournament/battle-on-the-strip/event/street-fighter-v-singles"],
@@ -3168,6 +3176,8 @@
     ["1755768","SF6",9,174,"2026-11-19",1,"TNS Street Fighter 6 #173","tournament/tns-street-fighter-6-173/event/street-fighter-6"],
     ["1718754","SF6",13,185,"2026-10-01",1,"TNS Street Fighter 6 #166","tournament/tns-street-fighter-6-166/event/street-fighter-6"],
     ["1700745","SF6",17,62,"2026-09-27",1,"Snow League Vol. 11","tournament/snow-league-vol-11/event/snow-league"],
-    ["1755942","SF6",25,56,"2026-11-20",1,"Funda Series #36","tournament/funda-series-36/event/funda-series"]
+    ["1755942","SF6",25,56,"2026-11-20",1,"Funda Series #36","tournament/funda-series-36/event/funda-series"],
+    ["1761829","SF6",9,72,"2026-11-27",1,"Funda Series #37","tournament/funda-series-37/event/funda-series"],
+    ["1759466","SF6",17,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
   ]
 }
