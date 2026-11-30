@@ -1,5 +1,19 @@
 [
   {
+    "id": "n-swc-2026-go1",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Go1 wins the SNK World Championship 2026 Fatal Fury title",
+    "summary": "DFM's Go1 beat Falcons' Xiaohai 3-2 in the grand final at DreamHack Stockholm, after also beating him 3-2 in winners finals. VIT's H-Dope placed third and Reject's Laggia fourth.",
+    "category": "Esports",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/"
+    },
+    "publishedAt": "2026-11-29T17:02:00Z",
+    "readMinutes": 3,
+    "featured": true
+  },
+  {
     "id": "n-ff-reina-date",
     "game": "fatal-fury-city-of-the-wolves",
     "title": "Reina arrives in Fatal Fury: City of the Wolves on December 17",
@@ -10,8 +24,7 @@
       "url": "https://www.youtube.com/watch?v=yUfX76Br3I0"
     },
     "publishedAt": "2026-11-29T15:38:06Z",
-    "readMinutes": 2,
-    "featured": true
+    "readMinutes": 2
   },
   {
     "id": "n-ff-season-4",
@@ -50,8 +63,7 @@
       "url": "https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/"
     },
     "publishedAt": "2026-11-15T13:42:00Z",
-    "readMinutes": 3,
-    "featured": true
+    "readMinutes": 3
   },
   {
     "id": "n-roger-jr",

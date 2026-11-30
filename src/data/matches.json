@@ -1,5 +1,25 @@
 [
   {
+    "id": "m-swc-2026-gf",
+    "game": "fatal-fury-city-of-the-wolves",
+    "event": "SNK World Championship 2026 Finals",
+    "round": "Grand Final",
+    "playedOn": "2026-11-29",
+    "p1": {
+      "name": "Go1",
+      "team": "DFM",
+      "characters": ["Marco"],
+      "score": 3
+    },
+    "p2": {
+      "name": "Xiaohai",
+      "team": "Falcons",
+      "characters": ["Mr. Karate"],
+      "score": 2
+    },
+    "source": "https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/"
+  },
+  {
     "id": "m-tgu-gf2",
     "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",
