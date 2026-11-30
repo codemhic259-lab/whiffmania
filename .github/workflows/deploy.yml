@@ -145,6 +145,13 @@ jobs:
       # FTP over TLS. New hashed assets go up first, so pages never point at a file that
       # isn't there yet; then everything else, deleting files the build no longer has.
       # The upload folder must hold only this site (.well-known, used for SSL, is kept).
+      # IndexNow (scripts/indexnow.mjs): hash the pages and work out which changed since the
+      # last deploy, before the upload replaces the previous hashes on the site.
+      - name: Find pages changed since the last deploy (IndexNow)
+        if: env.TARGET != 'cloudflare'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs prepare
+
       - name: Deploy to Hostinger
         if: env.TARGET != 'cloudflare'
         env:
@@ -183,6 +190,13 @@ jobs:
           echo "Uploading to: $dir"; cat /tmp/list.txt
 
           ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude '^\.well-known/' dist $dir"
+
+      # Tell Bing and other IndexNow search engines about the changed pages. Never fails
+      # the deploy.
+      - name: Submit changed pages to IndexNow
+        if: env.TARGET != 'cloudflare'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit
 
       # New blog posts go out as Bluesky link cards (scripts/post-bluesky.mjs). Skipped
       # until the BLUESKY_HANDLE and BLUESKY_APP_PASSWORD secrets exist; never fails the

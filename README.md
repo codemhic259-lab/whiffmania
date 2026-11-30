@@ -149,6 +149,13 @@ only this site (Hostinger's placeholder files are removed; `.well-known/` is kep
 `/assets/` files go up before the pages that use them. Builds still run in GitHub
 Actions: Hostinger only receives the finished `dist/`.
 
+After each Hostinger deploy, **IndexNow** (`scripts/indexnow.mjs`) tells Bing, Yandex and
+other IndexNow search engines which pages changed, so they re-crawl them at once. Page
+hashes from the previous deploy live at `/indexnow-pages.json`; only pages whose content
+changed are sent (renamed `/assets/` files don't count). The key file is
+`public/<key>.txt`, public by design. Search Console (Google) and Bing Webmaster Tools are
+verified for whiffmania.com; Google's DNS TXT record must stay in place.
+
 The repo also still works on **Cloudflare Pages** (the address comes from `CF_PAGES_URL`)
 and **Netlify** (`netlify.toml`; its free plan allows only about 20 production deploys a
 month, which is why the site moved). All of them apply `public/_headers`, and the Node
