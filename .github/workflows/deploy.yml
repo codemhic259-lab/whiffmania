@@ -158,8 +158,10 @@ jobs:
           domain=$(node -p 'new URL(process.env.SITE_URL || require("./package.json").homepage).hostname')
           # Hostinger's FTP certificate is for *.hstgr.io, so an IP address as the host
           # can't match its name: the certificate chain is still verified.
+          FTP_HOST=$(printf '%s' "$FTP_HOST" | tr -d '[:space:]' | sed -E 's#^s?ftps?://##; s#/.*$##')
           check_host=yes
-          [[ "$FTP_HOST" =~ ^[0-9.]+$ ]] && check_host=no
+          [[ "$FTP_HOST" =~ ^[0-9.]+(:[0-9]+)?$ ]] && check_host=no
+          echo "Certificate name check: $check_host"
           settings="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_TLS; set ssl:check-hostname $check_host; set net:max-retries 3; set net:timeout 30; set cmd:fail-exit true"
           ftp() { lftp --env-password -u "$FTP_USER" -e "$settings; $1; bye" "$FTP_HOST"; }
 
