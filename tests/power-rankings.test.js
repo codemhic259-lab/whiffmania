@@ -185,3 +185,33 @@ describe('power ranking pages', () => {
     expect(go1?.best).toMatchObject({ name: 'SNK World Championship 2026', place: 1 });
   });
 });
+
+describe('home form guide', () => {
+  it('shows each game’s power top 3 and S tier, linking to both pages', async () => {
+    const { homeFormHtml } = await import('../build/home-form-html.js');
+    const game = { id: 'tekken-8', short: 'T8', name: 'Tekken 8' };
+    const pr = {
+      rows: [
+        { rank: 1, name: 'A', playerId: '1' },
+        { rank: 2, name: 'B', playerId: '2' },
+        { rank: 3, name: 'C', playerId: '3' },
+        { rank: 4, name: 'D', playerId: '4' },
+      ],
+    };
+    const list = {
+      rows: [
+        { name: 'Dragunov', tier: 'S' },
+        { name: 'Zafina', tier: 'A' },
+      ],
+    };
+    const html = homeFormHtml([{ game, pr }], [{ game, list }], (id) =>
+      id === '1' ? { name: 'Alpha', path: '/players/alpha/' } : null,
+    );
+    expect(html).toContain('href="/players/alpha/"');
+    expect(html).toContain('href="/power-rankings/tekken-8/"');
+    expect(html).toContain('href="/tier-list/tekken-8/"');
+    expect(html).toContain('Dragunov');
+    expect(html).not.toContain('Zafina');
+    expect(html).not.toMatch(/>D</);
+  });
+});

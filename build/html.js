@@ -15,6 +15,7 @@ import {
   playerByStartggId,
 } from './pages.js';
 import { powerBodyHtml, powerIndexHtml, powerSummary } from './power-rankings-html.js';
+import { homeFormHtml } from './home-form-html.js';
 import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
@@ -333,7 +334,9 @@ export function transformPage(html, page, siteUrl) {
         }),
       );
   }
-  out = out.replace('<!-- POWER_INDEX -->', powerIndexHtml(POWER_RANKINGS, rankedName));
+  out = out
+    .replace('<!-- POWER_INDEX -->', powerIndexHtml(POWER_RANKINGS, rankedName))
+    .replace('<!-- HOME_FORM -->', homeFormHtml(POWER_RANKINGS, TIER_LISTS, rankedPlayer));
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(
