@@ -884,9 +884,10 @@ a.stat:hover {
   border-radius: var(--radius);
 }
 
-/* Initials avatar: solid colour per player */
+/* Initials avatar: solid colour per player. Every colour keeps white initials at 4.5:1
+   contrast or better (WCAG AA). */
 .avatar {
-  --av: #e5333d;
+  --av: #d42a34;
   flex: none;
   display: inline-grid;
   place-items: center;
@@ -902,7 +903,7 @@ a.stat:hover {
   --av: #6b5cf0;
 }
 .avatar[data-hue='2'] {
-  --av: #0e9488;
+  --av: #0b7a70;
 }
 .avatar[data-hue='3'] {
   --av: #2563c9;
@@ -911,7 +912,7 @@ a.stat:hover {
   --av: #c0266d;
 }
 .avatar[data-hue='5'] {
-  --av: #c2620a;
+  --av: #a8540a;
 }
 
 .avatar-sm {
@@ -1611,6 +1612,11 @@ a.stat:hover {
    ========================================================================== */
 .bracket-card {
   padding: 22px;
+  /* /brackets/ prerenders every bracket (thousands of elements) in one section, so the
+     section-level rule below never applies there: skip layout per card instead. 'auto'
+     remembers each card's real height once it has been on screen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
 }
 
 .bracket-card + .bracket-card {
