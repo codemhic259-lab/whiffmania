@@ -10,12 +10,15 @@
  * while Ko-fi or Amazon affiliate links are switched on (src/data/monetization.json).
  * Lucy's art is excluded (it falls under CD PROJEKT RED's own guideline).
  *
- * Tekken 8 (Bandai Namco) and Fatal Fury (SNK) art is taken unmodified from the
- * publishers' own websites WITHOUT permission yet (permission requests pending; the site
- * owner chose to use it meanwhile). It is credited with each publisher's notice, and
- * PENDING_PERMISSION_ART = false removes all of it in one change if a publisher objects.
+ * Tekken 8 (Bandai Namco) art is taken unmodified from the publisher's own website
+ * WITHOUT permission yet (permission request pending; the site owner chose to use it
+ * meanwhile). It is credited with the publisher's notice, and PENDING_PERMISSION_ART =
+ * false removes all such art in one change if a publisher objects.
  * Street Fighter 6 (Capcom) renders were saved by the site owner from the official site
  * (it refuses automated downloads), converted to WebP, also without permission yet.
+ *
+ * Fatal Fury (SNK): SNK declined to grant permission (1 Dec 2026), so the site uses no
+ * SNK art at all. Do not add any back without SNK's express written permission.
  */
 
 /** Set to false to stop using every piece of art that has no permission yet. */
@@ -34,13 +37,6 @@ export const FAN_KITS = {
     name: 'TEKKEN 8 official site',
     url: 'https://tekken.com/fighters',
     notice: 'TEKKEN™8 & ©Bandai Namco Entertainment Inc.',
-    pendingPermission: true,
-  },
-  snk: {
-    game: 'fatal-fury-city-of-the-wolves',
-    name: 'FATAL FURY: City of the Wolves official site',
-    url: 'https://www.snk-corp.co.jp/us/games/fatalfury-cotw/characters/',
-    notice: '©SNK',
     pendingPermission: true,
   },
   capcom: {
@@ -133,42 +129,6 @@ const KIT_ENTRIES = {
     ['tekken-bob', 'tk-bob.webp', 'Bob'],
     ['tekken-roger-jr', 'tk-roger-jr.webp', 'Roger Jr.'],
   ],
-  // Fatal Fury: City of the Wolves full-body renders, named as SNK's site names them.
-  snk: [
-    ['ff-terry', 'ff-terry.webp', 'Terry Bogard'],
-    ['ff-rock', 'ff-rock.webp', 'Rock Howard'],
-    ['ff-mr-karate', 'ff-mrkarate.webp', 'Mr. Karate'],
-    ['ff-laocorn', 'ff-laocorn.webp', 'Laocorn Gaudeamus'],
-    ['ff-andy', 'ff-andy.webp', 'Andy Bogard'],
-    ['ff-billy', 'ff-billy.webp', 'Billy Kane'],
-    ['ff-blue-mary', 'ff-bluemary.webp', 'Blue Mary'],
-    ['ff-chun-li', 'ff-chun-li.webp', 'Chun-Li'],
-    ['ff-cristiano', 'ff-cr7.webp', 'Cristiano Ronaldo'],
-    ['ff-kim-dong-hwan', 'ff-donghwan.webp', 'Kim Dong Hwan'],
-    ['ff-ken-ryuguji', 'ff-draken.webp', 'Ken Ryuguji'],
-    ['ff-duck-king', 'ff-duck.webp', 'Duck King'],
-    ['ff-ganacci', 'ff-ganacci.webp', 'Salvatore Ganacci'],
-    ['ff-gato', 'ff-gato.webp', 'Gato'],
-    ['ff-geese', 'ff-geese.webp', 'Nightmare Geese'],
-    ['ff-hokutomaru', 'ff-hokutomaru.webp', 'Hokutomaru'],
-    ['ff-hotaru', 'ff-hotaru.webp', 'Hotaru Futaba'],
-    ['ff-kim-jae-hoon', 'ff-jaehoon.webp', 'Kim Jae Hoon'],
-    ['ff-b-jenet', 'ff-jenet.webp', 'B. Jenet'],
-    ['ff-joe', 'ff-joe.webp', 'Joe Higashi'],
-    ['ff-kain', 'ff-kain.webp', 'Kain R. Heinlein'],
-    ['ff-kim-kaphwan', 'ff-kaphwan.webp', 'Kim Kaphwan'],
-    ['ff-ken', 'ff-ken.webp', 'Ken'],
-    ['ff-kenshiro', 'ff-kenshiro.webp', 'Kenshiro'],
-    ['ff-kevin', 'ff-kevin.webp', 'Kevin Rian'],
-    ['ff-krauser', 'ff-krauser.webp', 'Wolfgang Krauser'],
-    ['ff-marco', 'ff-marco.webp', 'Marco Rodrigues'],
-    ['ff-manjiro', 'ff-mikey.webp', 'Manjiro Sano'],
-    ['ff-mr-big', 'ff-mrbig.webp', 'Mr. Big'],
-    ['ff-preecha', 'ff-preecha.webp', 'Preecha'],
-    ['ff-rick', 'ff-rick.webp', 'Rick Strowd'],
-    ['ff-tizoc', 'ff-tizoc.webp', 'Tizoc'],
-    ['ff-vox', 'ff-vox.webp', 'Vox Reaper'],
-  ],
   // Street Fighter 6 renders saved by the site owner from streetfighter.com.
   capcom: [
     ['sf6-ryu', 'ryu.webp', 'Ryu'],
@@ -181,7 +141,7 @@ const KIT_ENTRIES = {
     ['sf6-m-bison', 'm-bison.webp', 'M. Bison'],
   ],
 };
-const KIT_FIT = { ggst: 'full', bandai: 'bust', snk: 'tall', capcom: 'tall' };
+const KIT_FIT = { ggst: 'full', bandai: 'bust', capcom: 'tall' };
 
 /** Characters available as `art:` in a post's front matter, by key. */
 export const FAN_ART = Object.fromEntries(
@@ -246,9 +206,6 @@ const ALIASES = {
   'tekken-kazuya': ['Kazuya'],
   'tekken-paul': ['Paul'],
   'tekken-roger-jr': ['Roger Jr'],
-  'ff-terry': ['Terry'],
-  'ff-rock': ['Rock Howard'],
-  'ff-laocorn': ['Laocorn'],
   'sf6-m-bison': ['Bison'],
   'sf6-chun-li': ['Chun Li'],
 };

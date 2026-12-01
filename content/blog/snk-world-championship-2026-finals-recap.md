@@ -3,7 +3,6 @@ title: Go1 wins the SNK World Championship 2026 in Stockholm
 description: DFM's Go1 beat Falcons' Xiaohai 3-2 in the Fatal Fury: City of the Wolves grand final at DreamHack Stockholm. Top 8, the Last Chance Qualifier runs and SNK's final-day news.
 publishedAt: 2026-11-30T10:15:00Z
 game: fatal-fury-city-of-the-wolves
-art: ff-terry
 author: Whiffmania Staff
 sources:
   - EventHubs: SNK World Championship 2026 Finals results | https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/

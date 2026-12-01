@@ -3,7 +3,6 @@ title: Fatal Fury: Arslan Ash wins Thaiger Uppercut 2026 with Mr. Karate
 description: Arslan Ash won his first Fatal Fury: City of the Wolves tournament at Thaiger Uppercut 2026 using Mr. Karate, ahead of NYChrisG. See the full top 8.
 publishedAt: 2026-11-20T15:05:00Z
 game: fatal-fury-city-of-the-wolves
-art: ff-mr-karate
 author: Whiffmania Staff
 sources:
   - EventHubs: Thaiger Uppercut 2026 results | https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/

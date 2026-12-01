@@ -3,7 +3,6 @@ title: Fatal Fury SWC 2026 day 1 results: Laggia and Score advance
 description: SNK World Championship 2026 day 1 results for Fatal Fury: City of the Wolves, with all 14 round-1 matches, five 3-2 finishes and who plays next in Stockholm.
 publishedAt: 2026-11-28T06:43:00Z
 game: fatal-fury-city-of-the-wolves
-art: ff-mr-karate
 author: Whiffmania Staff
 sources:
   - EventHubs: SNK World Championship 2026 Finals stream, early results | https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/

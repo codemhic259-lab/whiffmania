@@ -459,8 +459,8 @@ game's other characters. A character gets a page when it is one of the game's te
 characters or at least two profiled players play it regularly, in a game with at least
 four players to compare, so the set grows by itself
 as data comes in. Each page shows the character's official render beside the stats,
-matched by name from `build/fan-art.js` (Guilty Gear fan kit, tekken.com, SNK's site and
-Capcom renders saved by hand), trimmed and credited. A character with no render shows no
+matched by name from `build/fan-art.js` (Guilty Gear fan kit, tekken.com and Capcom
+renders saved by hand), trimmed and credited. Fatal Fury has no art: SNK declined permission. A character with no render shows no
 image, never a stand-in. The share card uses the same art, or the mascot when there is none. `/characters/` lists
 them all, and the "Most-picked characters" table on each game hub links to them.
 
@@ -565,11 +565,13 @@ added after the last build), the card falls back to its drawn cover.
   with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for
   non-commercial use only, so the build fails if Ko-fi or Amazon affiliate links are
   switched on while it is used. See `build/fankit/ggst/README.md` for the terms.
-- **Tekken 8, Fatal Fury and Street Fighter 6** posts can show official character art from
-  Bandai Namco's, SNK's and Capcom's own sites (`build/fankit/bandai/`, `snk/`, `capcom/`;
-  Capcom's renders were saved by hand, as its site refuses automated downloads), credited
-  with each publisher's notice. There is **no permission for these yet** (requests
-  pending); `PENDING_PERMISSION_ART = false` in `build/fan-art.js` removes them all at once.
+- **Tekken 8 and Street Fighter 6** posts can show official character art from Bandai
+  Namco's and Capcom's own sites (`build/fankit/bandai/`, `capcom/`; Capcom's renders were
+  saved by hand, as its site refuses automated downloads), credited with each publisher's
+  notice. There is **no permission for these yet** (requests pending);
+  `PENDING_PERMISSION_ART = false` in `build/fan-art.js` removes them all at once.
+- **Fatal Fury:** no SNK art at all. SNK declined permission (1 Dec 2026); posts use the
+  original motifs below, or Tekken 8's Reina where a post is about her in Fatal Fury.
 - Posts without art use original motifs: a trophy for results, an arcade stick for gear
   and settings, a "NEW!" burst for releases and the mascot otherwise (`thumb:` in the
   front matter, or guessed from the title).

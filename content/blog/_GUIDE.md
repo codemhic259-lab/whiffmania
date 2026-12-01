@@ -125,7 +125,9 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
   same game. Guilty Gear -Strive-: `ggst-sol`, `ggst-ky`, `ggst-may`, `ggst-ramlethal`,
   `ggst-nagoriyuki`, `ggst-giovanna`, `ggst-i-no`, `ggst-bridget`, `ggst-asuka`. Tekken 8:
   `tekken-jin`, `tekken-kazuya`, `tekken-king`, `tekken-paul`, `tekken-roger-jr`. Fatal
-  Fury: `ff-terry`, `ff-rock`, `ff-mr-karate`, `ff-laocorn`, and guest `tekken-reina` (Reina; guests are listed in `GUEST_ART`). Street Fighter 6: `sf6-ryu`,
+  Fury: NO SNK art exists or may be used (SNK declined permission); use guest
+  `tekken-reina` only for posts about Reina in Fatal Fury (guests are listed in
+  `GUEST_ART`), otherwise leave `art` out and pick a `thumb:`. Street Fighter 6: `sf6-ryu`,
   `sf6-ken`, `sf6-luke`, `sf6-chun-li`, `sf6-cammy`, `sf6-juri`, `sf6-akuma`, `sf6-m-bison`.
   Only claim a player used a character if a source says so. Never add art files or use
   art from any other source; the site owner adds new art.

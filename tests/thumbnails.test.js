@@ -38,8 +38,13 @@ describe('fan-kit art', () => {
 
   it('marks art without permission so one switch can remove it', () => {
     expect(resolveFanArt('tekken-jin', 'tekken-8')?.kit.pendingPermission).toBe(true);
-    expect(resolveFanArt('ff-terry', 'fatal-fury-city-of-the-wolves')?.fit).toBe('tall');
     expect(FAN_KITS.ggst.pendingPermission).toBeUndefined();
+  });
+
+  it('has no SNK art at all (SNK declined permission)', () => {
+    expect(FAN_KITS.snk).toBeUndefined();
+    expect(Object.values(FAN_ART).some((a) => a.kit === 'snk')).toBe(false);
+    expect(() => resolveFanArt('ff-terry', 'fatal-fury-city-of-the-wolves')).toThrow(/unknown art/);
   });
 
   it('refuses the non-commercial fan kit once Ko-fi or affiliate links are on', () => {
@@ -64,9 +69,10 @@ describe('news thumbnails', () => {
   it('shows a character the story names, else a stable pick from its own game', () => {
     // A character from another game never crosses over.
     expect(newsFanArt(story({ title: 'Laocorn is out' }))?.kit.game).toBe('tekken-8');
+    // Fatal Fury has no art (SNK declined permission), so its stories get none.
     expect(
-      newsFanArt(story({ game: 'fatal-fury-city-of-the-wolves', title: 'Laocorn is out' }))?.key,
-    ).toBe('ff-laocorn');
+      newsFanArt(story({ game: 'fatal-fury-city-of-the-wolves', title: 'Laocorn is out' })),
+    ).toBe(null);
     const pick = newsFanArt(story());
     expect(pick?.kit.game).toBe('tekken-8');
     expect(newsFanArt(story())?.key).toBe(pick.key);

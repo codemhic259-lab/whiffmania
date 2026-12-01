@@ -97,8 +97,9 @@ describe('character pages', () => {
     expect(art('tekken-8', 'King')).toBe('King'); // not Armor King
     expect(art('tekken-8', 'Law')).toBe('Marshall Law');
     expect(art('tekken-8', 'Dragunov')).toBe('Sergei Dragunov');
-    expect(art('fatal-fury-city-of-the-wolves', 'Ken')).toBe('Ken'); // not Ken Ryuguji
-    expect(art('fatal-fury-city-of-the-wolves', 'Cristiano')).toBe('Cristiano Ronaldo');
+    // No Fatal Fury art: SNK declined permission.
+    expect(art('fatal-fury-city-of-the-wolves', 'Ken')).toBeNull();
+    expect(art('fatal-fury-city-of-the-wolves', 'Cristiano')).toBeNull();
     expect(art('street-fighter-6', 'Ken')).toBe('Ken');
     expect(art('street-fighter-6', 'Mai')).toBeNull();
   });
