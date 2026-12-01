@@ -4256,3 +4256,57 @@ main > article ~ section {
     font-weight: 600;
   }
 }
+
+/* ==========================================================================
+   Power rankings (/power-rankings/<game>/): weekly movement arrows
+   ========================================================================== */
+.pr-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.pr-move.is-up {
+  color: var(--success);
+}
+
+.pr-move.is-down {
+  color: var(--accent);
+}
+
+.pr-move.is-new {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.72rem;
+}
+
+/* Phones: rank, movement and player on one line, then labelled details. */
+@media (max-width: 700px) {
+  .pr-table td[data-label='Rank'],
+  .pr-table td[data-label='Move'],
+  .pr-table td[data-label='Player'] {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .pr-table td[data-label='Rank']::after {
+    content: '.';
+  }
+
+  .pr-table td[data-label='Main']::before,
+  .pr-table td[data-label='Points']::before,
+  .pr-table td[data-label='Events']::before,
+  .pr-table td[data-label='Best result']::before {
+    content: attr(data-label) ': ';
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}

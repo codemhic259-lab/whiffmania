@@ -4,11 +4,13 @@ import { faqFor } from '../src/lib/content.js';
 import { h2hFaq } from './h2h-html.js';
 import { characterFaq } from './character-html.js';
 import { tierFaq } from './tier-list-html.js';
+import { powerFaq } from './power-rankings-html.js';
+import { playerByStartggId } from './pages.js';
 import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
 export const pageKey = (page) =>
-  ['game', 'player', 'post', 'event', 'h2h', 'character', 'tier'].includes(page.kind)
+  ['game', 'player', 'post', 'event', 'h2h', 'character', 'tier', 'power'].includes(page.kind)
     ? page.kind
     : page.id;
 import { loadBuildData } from './data.js';
@@ -94,9 +96,15 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
               ? characterFaq(page.character, data.games ?? [])
               : page.kind === 'tier'
                 ? tierFaq(page.tier, page.game)
-                : hasFaq
-                  ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
-                  : [];
+                : page.kind === 'power'
+                  ? powerFaq(
+                      page.pr,
+                      page.game,
+                      (r) => playerByStartggId(r.playerId)?.name ?? r.name,
+                    )
+                  : hasFaq
+                    ? faqFor(pageKey(page), scopeToGame(data, page.game?.id))
+                    : [];
     const jsonLd = jsonLdScript(structuredData(page, data, siteUrl, faqItems));
 
     return html

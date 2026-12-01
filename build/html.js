@@ -11,7 +11,10 @@ import {
   POSTS,
   SITE_NAME,
   TIER_LISTS,
+  POWER_RANKINGS,
+  playerByStartggId,
 } from './pages.js';
+import { powerBodyHtml, powerIndexHtml, powerSummary } from './power-rankings-html.js';
 import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
@@ -190,7 +193,16 @@ const navId = (page) =>
             ? 'characters'
             : page.kind === 'tier'
               ? 'tier-list'
-              : page.id;
+              : page.kind === 'power' || page.id === 'power-rankings'
+                ? 'rankings'
+                : page.id;
+
+/** Ranked player's name, profile link and team (power rankings). */
+const rankedPlayer = (id) => {
+  const p = playerByStartggId(id);
+  return p ? { name: p.name, path: `/players/${p.slug}/`, team: p.team ?? null } : null;
+};
+const rankedName = (r) => rankedPlayer(r.playerId)?.name ?? r.name;
 
 /** Links from a tier list to player profiles (by start.gg id) and character pages. */
 const tierLinks = (game) => {
@@ -308,6 +320,20 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- TIER_BODY -->', tierListBodyHtml(page.tier, page.game, tierLinks(page.game)));
   }
   out = out.replace('<!-- TIER_INDEX -->', tierIndexHtml(TIER_LISTS));
+  if (page.kind === 'power') {
+    const links = tierLinks(page.game);
+    out = out
+      .replace('<!-- POWER_LEDE -->', text(powerSummary(page.pr, page.game, rankedName)))
+      .replace(
+        '<!-- POWER_BODY -->',
+        powerBodyHtml(page.pr, page.game, {
+          player: rankedPlayer,
+          characterPath: links.characterPath,
+          others: POWER_RANKINGS.filter((x) => x.game.id !== page.game.id && x.pr.rows.length),
+        }),
+      );
+  }
+  out = out.replace('<!-- POWER_INDEX -->', powerIndexHtml(POWER_RANKINGS, rankedName));
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(

@@ -12,6 +12,7 @@ const TEMPLATES = {
   'head-to-head/_pair/index.html': 'h2h',
   'characters/_character/index.html': 'character',
   'tier-list/_game/index.html': 'tier',
+  'power-rankings/_game/index.html': 'power',
 };
 
 /**

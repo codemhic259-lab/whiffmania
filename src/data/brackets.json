@@ -1,5 +1,181 @@
 [
   {
+    "id": "b-swc-2026",
+    "game": "fatal-fury-city-of-the-wolves",
+    "event": "SNK World Championship 2026",
+    "tier": "World Championship",
+    "location": "DreamHack Stockholm, Sweden",
+    "dateLabel": "27–29 Nov 2026",
+    "sortDate": "2026-11-29",
+    "entrants": 32,
+    "champion": "Go1",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/"
+    },
+    "sections": [
+      {
+        "name": "Winners side",
+        "rounds": [
+          {
+            "name": "Winners Semi-finals",
+            "sets": [
+              {
+                "p1": "Go1",
+                "p2": "NaiWang",
+                "s1": 3,
+                "s2": 2
+              },
+              {
+                "p1": "Xiaohai",
+                "p2": "Hazz",
+                "s1": 3,
+                "s2": 1
+              }
+            ]
+          },
+          {
+            "name": "Winners Final",
+            "sets": [
+              {
+                "p1": "Go1",
+                "p2": "Xiaohai",
+                "s1": 3,
+                "s2": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Losers side",
+        "rounds": [
+          {
+            "name": "Losers Top 8",
+            "sets": [
+              {
+                "p1": "H-Dope",
+                "p2": "Score",
+                "s1": 3,
+                "s2": 1
+              },
+              {
+                "p1": "Laggia",
+                "p2": "K-Top",
+                "s1": 3,
+                "s2": 0
+              }
+            ]
+          },
+          {
+            "name": "Losers Top 6",
+            "sets": [
+              {
+                "p1": "Laggia",
+                "p2": "NaiWang",
+                "s1": 3,
+                "s2": 1
+              },
+              {
+                "p1": "H-Dope",
+                "p2": "Hazz",
+                "s1": 3,
+                "s2": 0
+              }
+            ]
+          },
+          {
+            "name": "Losers Semi-final",
+            "sets": [
+              {
+                "p1": "H-Dope",
+                "p2": "Laggia",
+                "s1": 3,
+                "s2": 1
+              }
+            ]
+          },
+          {
+            "name": "Losers Final",
+            "sets": [
+              {
+                "p1": "Xiaohai",
+                "p2": "H-Dope",
+                "s1": 3,
+                "s2": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Grand Final",
+        "rounds": [
+          {
+            "name": "Set 1",
+            "sets": [
+              {
+                "p1": "Go1",
+                "p2": "Xiaohai",
+                "s1": 3,
+                "s2": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "placements": [
+      {
+        "place": "1",
+        "player": "Go1",
+        "team": "DFM",
+        "characters": ["Marco", "Mai"]
+      },
+      {
+        "place": "2",
+        "player": "Xiaohai",
+        "team": "Falcons",
+        "characters": ["Mr. Karate"]
+      },
+      {
+        "place": "3",
+        "player": "H-Dope",
+        "team": "VIT",
+        "characters": ["Mr. Big"]
+      },
+      {
+        "place": "4",
+        "player": "Laggia",
+        "team": "Reject",
+        "characters": ["Gato"]
+      },
+      {
+        "place": "5",
+        "player": "NaiWang",
+        "characters": ["Ronaldo"]
+      },
+      {
+        "place": "5",
+        "player": "Hazz",
+        "team": "Fate",
+        "characters": ["Ronaldo"]
+      },
+      {
+        "place": "7",
+        "player": "K-Top",
+        "team": "VIT",
+        "characters": ["Mr. Karate"]
+      },
+      {
+        "place": "7",
+        "player": "Score",
+        "team": "ATG",
+        "characters": ["Duck King"]
+      }
+    ]
+  },
+  {
     "id": "b-tgu-2026",
     "game": "tekken-8",
     "event": "Thaiger Uppercut 2026",

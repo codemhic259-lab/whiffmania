@@ -51,7 +51,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 /** The character a player used most in `title` in `year` (or the year before), or null. */
-function mainCharacter(cache, title, year) {
+export function mainCharacter(cache, title, year) {
   const totals = new Map();
   for (const want of [year, year - 1]) {
     for (const s of cache.sets ?? []) {

@@ -389,7 +389,10 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     },
     breadcrumb: page.id === 'home' ? undefined : { '@id': `${pageUrl}#breadcrumb` },
     about:
-      page.kind === 'game' || page.kind === 'character' || page.kind === 'tier'
+      page.kind === 'game' ||
+      page.kind === 'character' ||
+      page.kind === 'tier' ||
+      page.kind === 'power'
         ? videoGame(page.game)
         : page.kind === 'h2h'
           ? // The two players, pointing at the Person entities on their profile pages.

@@ -16,6 +16,8 @@ import { characterPages } from '../src/lib/characters.js';
 import { characterSummary } from './character-html.js';
 import { currentTitle, readCaches, tierList } from './tier-list.js';
 import { tierSummary } from './tier-list-html.js';
+import { powerRankings } from './power-rankings.js';
+import { powerSummary } from './power-rankings-html.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -217,6 +219,28 @@ const STATIC_PAGES = [
       'Tier lists for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive- built from real results: top-8 finishes at major offline events in the last 12 months.',
     heading: 'Tier lists',
     type: 'CollectionPage',
+  },
+  {
+    id: 'power-rankings',
+    file: 'power-rankings/index.html',
+    path: '/power-rankings/',
+    title: `Fighting Game Power Rankings: Best Players Right Now | ${SITE_NAME}`,
+    description:
+      'Who is in the best form in Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-: power rankings from offline results in the last 90 days, updated daily.',
+    heading: 'Power rankings',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /power-rankings/<game>/ pages; one per game.
+    id: 'power-template',
+    kind: 'power-template',
+    file: 'power-rankings/_game/index.html',
+    path: '/power-rankings/_game/',
+    title: SITE_NAME,
+    description: 'Power rankings template.',
+    heading: 'Power rankings',
+    type: 'WebPage',
+    noindex: true,
   },
   {
     // Template for /tier-list/<game>/ pages; one per game.
@@ -472,15 +496,64 @@ export const tierPage = ({ game, list }) => ({
   lastmod: list.until,
 });
 
+/** One power rankings page per game: /power-rankings/<game>/. */
+const powerPage = ({ game, pr }) => ({
+  id: `power-${game.id}`,
+  kind: 'power',
+  virtual: true,
+  game,
+  pr,
+  nav: `${game.short} power rankings`,
+  file: `power-rankings/${game.id}/index.html`,
+  path: `/power-rankings/${game.id}/`,
+  parent: { name: 'Power rankings', path: '/power-rankings/' },
+  title: seoTitle(
+    `${game.name} Power Rankings: Best Players Right Now`,
+    `${game.name} Power Rankings`,
+    `${game.short} Power Rankings`,
+  ),
+  description: clip(powerSummary(pr, game, rankedName), 170),
+  heading: `${game.name} power rankings`,
+  type: 'WebPage',
+  lastmod: pr.until,
+});
+
 export const GAMES = loadGames();
 const PLAYER_INDEX = buildPlayerIndex(loadSiteData());
 export const PLAYERS = notablePlayers(PLAYER_INDEX);
 export const H2H_PAIRS = h2hPairs(PLAYER_INDEX);
-// Tournament tier lists, from the committed start.gg history of every profiled player.
-export const TIER_LISTS = (() => {
-  const caches = readCaches();
-  return GAMES.map((game) => ({ game, list: tierList(caches, currentTitle(game)) }));
+// Tournament tier lists and power rankings, from the committed start.gg history of every
+// profiled player (plus the hand-checked brackets for the rankings).
+const CAREER_CACHES = readCaches();
+export const TIER_LISTS = GAMES.map((game) => ({
+  game,
+  list: tierList(CAREER_CACHES, currentTitle(game)),
+}));
+/** Profiled player for a start.gg player id (power rankings link and name players). */
+export const playerByStartggId = (() => {
+  const map = new Map(
+    PLAYERS.filter((p) => p.career?.startggPlayerId).map((p) => [
+      String(p.career.startggPlayerId),
+      p,
+    ]),
+  );
+  return (id) => map.get(String(id)) ?? null;
 })();
+export const POWER_RANKINGS = (() => {
+  const brackets = loadSiteData().brackets ?? [];
+  const idForName = (name) => {
+    const id = PLAYER_INDEX.find(name)?.career?.startggPlayerId;
+    return id ? String(id) : null;
+  };
+  return GAMES.map((game) => ({
+    game,
+    pr: powerRankings(CAREER_CACHES, currentTitle(game), {
+      curated: brackets.filter((b) => [].concat(b.game).includes(game.id)),
+      idForName,
+    }),
+  }));
+})();
+const rankedName = (r) => playerByStartggId(r.playerId)?.name ?? r.name;
 export const CHARACTER_PAGES = characterPages(
   PLAYER_INDEX,
   GAMES.map((g) => g.id),
@@ -507,6 +580,7 @@ export const PAGES = [
   ...H2H_PAIRS.map(h2hPage),
   ...CHARACTER_PAGES.map(characterPage),
   ...TIER_LISTS.map(tierPage),
+  ...POWER_RANKINGS.map(powerPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);
