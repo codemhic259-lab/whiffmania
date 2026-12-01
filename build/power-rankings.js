@@ -55,15 +55,23 @@ export const isPremier = (name) => PREMIER.some((re) => re.test(String(name ?? '
 export const eventWeight = (entrants, premier) =>
   premier ? PREMIER_WEIGHT : Math.min(MAX_WEIGHT, Math.sqrt((entrants ?? 0) / 64));
 
+const daysApart = (a, b) => Math.abs(Date.parse(a.date) - Date.parse(b.date)) / DAY_MS;
+const sameName = (a, b) =>
+  norm(a.name).includes(norm(b.name)) || norm(b.name).includes(norm(a.name));
+
 /**
- * Same event? Names that contain one another within 4 days, or the same placement within
- * 2 days (start.gg's "TGU 2026" is the curated "Thaiger Uppercut 2026").
+ * The one start.gg finish a hand-checked result stands for, or null: a name match within
+ * 4 days first, else the biggest event with the same placement within 2 days (start.gg's
+ * "TGU 2026" is the curated "Thaiger Uppercut 2026"). Only ever one, so a side event the
+ * same weekend (a pre-Evo tournament) is never swallowed by the main one.
  */
-const sameEvent = (a, b) => {
-  const days = Math.abs(Date.parse(a.date) - Date.parse(b.date)) / DAY_MS;
-  const named = norm(a.name).includes(norm(b.name)) || norm(b.name).includes(norm(a.name));
-  return (named && days <= 4) || (a.place === b.place && days <= 2);
-};
+function matchingFinish(list, f) {
+  const named = list.filter((x) => sameName(x, f) && daysApart(x, f) <= 4);
+  const pool = named.length
+    ? named
+    : list.filter((x) => x.place === f.place && daysApart(x, f) <= 2);
+  return pool.sort((a, b) => (b.entrants ?? 0) - (a.entrants ?? 0))[0] ?? null;
+}
 
 /** Every counted finish per player id, as of `now`. */
 function finishes(caches, title, curated, idForName, now, windowDays) {
@@ -103,11 +111,11 @@ function finishes(caches, title, curated, idForName, now, windowDays) {
         url: `/brackets/#${b.id}`,
       };
       if (!Number.isInteger(f.place)) continue;
-      const replaced = byPlayer.get(id).filter((x) => sameEvent(x, f));
+      const replaced = matchingFinish(byPlayer.get(id), f);
       // A curated bracket without an entrant count keeps start.gg's; failing that it
       // counts as the smallest field we rank.
-      f.entrants ??= replaced.find((x) => x.entrants)?.entrants ?? MIN_ENTRANTS;
-      const list = byPlayer.get(id).filter((x) => !replaced.includes(x));
+      f.entrants ??= replaced?.entrants ?? MIN_ENTRANTS;
+      const list = byPlayer.get(id).filter((x) => x !== replaced);
       list.push(f);
       byPlayer.set(id, list);
     }

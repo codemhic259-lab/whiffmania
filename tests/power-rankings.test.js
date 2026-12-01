@@ -137,6 +137,36 @@ describe('power rankings', () => {
   });
 });
 
+describe('matching hand-checked results to start.gg', () => {
+  it('never swallows a side event won the same weekend as the main event', () => {
+    // JeonDDing, Evo France 2026: won the 64-player pre-event on 8 Oct and Evo France on
+    // 9 Oct. The Evo France bracket must replace only Evo France.
+    const caches = [
+      {
+        playerId: 9,
+        name: 'Winner',
+        sets: [],
+        events: [
+          ev(1, 'Pre-EVO FRANCE tournament', { entrants: 64, date: '2026-10-08' }),
+          ev(1, 'EVO FRANCE 2026', { entrants: 975, date: '2026-10-09' }),
+        ],
+      },
+    ];
+    const curated = [
+      {
+        id: 'b-evo-france',
+        event: 'Evo France 2026',
+        sortDate: '2026-10-09',
+        placements: [{ place: '1', player: 'Winner' }],
+      },
+    ];
+    const pr = powerRankings(caches, 'T8', { now: NOW, curated, idForName: () => '9' });
+    // Pre-event 100 × 1 + Evo France 100 × √(975/64) ≈ 390 (entrants kept from start.gg).
+    expect(pr.rows[0]).toMatchObject({ points: Math.round(100 + 100 * Math.sqrt(975 / 64)) });
+    expect(pr.rows[0].events).toBe(2);
+  });
+});
+
 describe('power ranking pages', () => {
   it('has one page per game plus the index', () => {
     expect(POWER_RANKINGS).toHaveLength(GAMES.length);
