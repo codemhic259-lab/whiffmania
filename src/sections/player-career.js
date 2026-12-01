@@ -12,13 +12,43 @@ import { playerName } from './player-link.js';
 import { link } from './player-startgg.js';
 import { h2hPairs, pairPath } from '../lib/h2h.js';
 
-// Which rivalries have a head-to-head page (computed once per player index).
+// Rivalries with a head-to-head page (computed once per player index).
 const pairsFor = new WeakMap();
-const pairSlugs = (players) => {
-  if (!players?.list) return new Set();
-  if (!pairsFor.has(players)) pairsFor.set(players, new Set(h2hPairs(players).map((x) => x.slug)));
+const allPairs = (players) => {
+  if (!players?.list) return [];
+  if (!pairsFor.has(players)) pairsFor.set(players, h2hPairs(players));
   return pairsFor.get(players);
 };
+const slugsFor = new WeakMap();
+const pairSlugs = (players) => {
+  if (!players?.list) return new Set();
+  if (!slugsFor.has(players)) slugsFor.set(players, new Set(allPairs(players).map((x) => x.slug)));
+  return slugsFor.get(players);
+};
+
+/**
+ * Head-to-head pages for this player that the career table doesn't already link. The
+ * table only lists a player's most-played opponents, so a rivalry recorded from the other
+ * player's side (Arslan Ash vs AK) would otherwise have no link from this profile.
+ */
+function otherRivalries(p, listed, players) {
+  const seen = new Set(listed.map((name) => players?.find?.(name)?.slug).filter(Boolean));
+  const rows = allPairs(players)
+    .filter((x) => x.a.slug === p.slug || x.b.slug === p.slug)
+    .map((x) => (x.a.slug === p.slug ? { x, o: x.b } : { x, o: x.a }))
+    .filter(({ o }) => !seen.has(o.slug));
+  if (!rows.length) return null;
+  return h(
+    'p',
+    { class: 'more-h2h small' },
+    'More head-to-heads: ',
+    rows.flatMap(({ x, o }, i) => [
+      i > 0 && ', ',
+      h('a', { class: 'text-link', href: pairPath(x.a.slug, x.b.slug) }, `vs ${o.name}`),
+      ` (${x.sets} sets)`,
+    ]),
+  );
+}
 
 const MIN_SETS_PER_YEAR = 10;
 
@@ -168,6 +198,11 @@ export function renderPlayerCareer(container, p, { players } = {}) {
             ),
           ),
         ),
+    ),
+    otherRivalries(
+      p,
+      (c.h2h ?? []).map((r) => r.opponent),
+      players,
     ),
     h(
       'p',

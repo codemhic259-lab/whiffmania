@@ -4,11 +4,15 @@
  *
  * Kept deliberately cautious so it never links the wrong thing:
  *   - only players with a profile page who play the article's game
- *   - names must match exactly (case-sensitive), as whole words, and be 4+ characters
+ *   - names must match exactly (case-sensitive), as whole words, and be 4+ characters,
+ *     or exactly 3 capitals/digits (GO1, ZJZ, CBM), which can't be an ordinary word
  *   - headings, existing links and inline code are never touched
  *   - a player already linked anywhere in the text is not linked again
  */
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Long enough to be unambiguous: 4+ characters, or 3 capitals/digits with a letter. */
+export const linkableName = (n) => n.length >= 4 || (/^[A-Z0-9]{3}$/.test(n) && /[A-Z]/.test(n));
 
 const LINK = /\[[^\]]*\]\([^)\s]+\)/g;
 const CODE = /`[^`]*`/g;
@@ -36,7 +40,7 @@ export function linkPlayerMentions(md, players = [], { game } = {}) {
   const bySpelling = new Map();
   for (const p of candidates) {
     for (const n of [p.name, ...(p.aliases ?? [])]) {
-      if (n && n.length >= 4 && !bySpelling.has(n)) bySpelling.set(n, p);
+      if (n && linkableName(n) && !bySpelling.has(n)) bySpelling.set(n, p);
     }
   }
   if (!bySpelling.size) return md;

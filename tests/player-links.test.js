@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { linkPlayerMentions } from '../build/player-links.js';
-import { POSTS, EVENTS } from '../build/pages.js';
+import { linkPlayerMentions, linkableName } from '../build/player-links.js';
+import { POSTS, EVENTS, PLAYERS as PLAYERS_ALL } from '../build/pages.js';
+import { postsLinkingTo, relatedPostsSection } from '../build/blog-html.js';
+import { eventPostsHtml } from '../build/event-html.js';
 
 const PLAYERS = [
   { name: 'Atif', aliases: [], slug: 'atif', games: ['tekken-8'] },
@@ -24,6 +26,16 @@ describe('automatic player links', () => {
 
   it('matches whole words, exact case, and names of 4+ characters', () => {
     expect(link('Atifs and atif and AKA and AK.')).toBe('Atifs and atif and AKA and AK.');
+  });
+
+  it('also links distinctive 3-character names (capitals and digits only)', () => {
+    expect(linkableName('GO1')).toBe(true);
+    expect(linkableName('ZJZ')).toBe(true);
+    for (const n of ['mok', 'Jr.', 'AK', '123', 'Go1']) expect(linkableName(n), n).toBe(false);
+    const players = [{ name: 'GO1', aliases: [], slug: 'go1', games: ['fatal-fury'] }];
+    expect(linkPlayerMentions('GO1 won. GO1s and go1 stay.', players, { game: 'fatal-fury' })).toBe(
+      '[GO1](/players/go1/) won. GO1s and go1 stay.',
+    );
   });
 
   it('prefers the longest name and leaves headings, links and code alone', () => {
@@ -56,5 +68,46 @@ describe('automatic player links', () => {
     for (const doc of [...POSTS, ...EVENTS]) {
       expect(/<h[23][^>]*>[^<]*<a /.test(doc.html), doc.slug).toBe(false);
     }
+  });
+});
+
+describe('links from pages back to blog posts', () => {
+  // Real posts (so cards render) with the slug, game and body swapped for the test.
+  const fake = (slug, game, html) => ({ ...POSTS[0], slug, game, html });
+  const posts = [
+    fake('a', 'tekken-8', '<a href="/players/atif/">Atif</a> beat <a href="/players/ak/">AK</a>'),
+    fake('b', 'tekken-8', '<a href="/players/atif/">Atif</a> at <a href="/events/evo/">Evo</a>'),
+    fake('c', 'tekken-8', 'No links. Atif is mentioned in text only.'),
+    fake('d', 'street-fighter-6', '<a href="/events/evo/">Evo</a>'),
+  ];
+
+  it('finds posts that link to a page, or to every one of several pages', () => {
+    expect(postsLinkingTo(posts, '/players/atif/').map((p) => p.slug)).toEqual(['a', 'b']);
+    expect(postsLinkingTo(posts, '/players/atif/', '/players/ak/').map((p) => p.slug)).toEqual([
+      'a',
+    ]);
+    // A prefix must not match a longer slug.
+    expect(postsLinkingTo(posts, '/players/at/')).toEqual([]);
+  });
+
+  it('renders nothing rather than an empty section', () => {
+    expect(relatedPostsSection([], [], { id: 'x', title: 'X' })).toBe('');
+  });
+
+  it('puts posts about an event before other posts for the game', () => {
+    // b and d link to the guide (d is another game, but still about this event); a and c are
+    // only same-game filler, so they come after, and the limit cuts c.
+    const html = eventPostsHtml({ slug: 'evo', game: 'tekken-8' }, posts, [], 3);
+    const at = (slug) => html.indexOf(`/blog/${slug}/`);
+    expect(at('b')).toBeGreaterThan(-1);
+    expect(at('d')).toBeGreaterThan(-1);
+    expect(at('b')).toBeLessThan(at('a'));
+    expect(at('d')).toBeLessThan(at('a'));
+    expect(at('c')).toBe(-1);
+  });
+
+  it('finds real posts covering real players', () => {
+    const covered = PLAYERS_ALL.filter((p) => postsLinkingTo(POSTS, `/players/${p.slug}/`).length);
+    expect(covered.length).toBeGreaterThan(0);
   });
 });

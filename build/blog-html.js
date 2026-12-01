@@ -124,6 +124,31 @@ export function postListHtml(posts, games) {
   return `<div class="post-grid">${posts.map((p) => postCardHtml(p, games)).join('\n')}</div>`;
 }
 
+/**
+ * Posts whose body links to every one of `paths` (e.g. "/players/go1/"), newest first.
+ * Uses the rendered HTML, so it counts both hand-written links and the automatic
+ * first-mention player links: a post appears only where it really covers the page.
+ */
+export const postsLinkingTo = (posts, ...paths) =>
+  posts.filter((p) => paths.every((path) => p.html.includes(`href="${path}"`)));
+
+/**
+ * A "From the blog"-style section, or nothing when there are no posts (so pages never show
+ * an empty heading).
+ */
+export function relatedPostsSection(posts, games, { id, title, alt = false, limit = 3 }) {
+  if (!posts.length) return '';
+  return `<section class="section${alt ? ' section-alt' : ''}" aria-labelledby="${id}">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="${id}">${esc(title)}</h2>
+            <a class="section-link" href="/blog/">All posts <span aria-hidden="true">→</span></a>
+          </header>
+          ${postListHtml(posts.slice(0, limit), games)}
+        </div>
+      </section>`;
+}
+
 /** Other posts, same game first. */
 export function morePostsHtml(post, posts, games, limit = 3) {
   const others = posts.filter((p) => p.slug !== post.slug);

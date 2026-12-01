@@ -29,6 +29,8 @@ import {
   postListHtml,
   postMetaHtml,
   postSourcesHtml,
+  postsLinkingTo,
+  relatedPostsSection,
 } from './blog-html.js';
 import { careerFinishesSection } from './career-html.js';
 import {
@@ -218,7 +220,15 @@ export function transformPage(html, page, siteUrl) {
     const photo = page.game.photo;
     out = out
       .replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '')
-      .replace('<!-- LEAGUE -->', leagueHtml(page.game.id, loadLeagues(), PLAYERS));
+      .replace('<!-- LEAGUE -->', leagueHtml(page.game.id, loadLeagues(), PLAYERS))
+      .replace(
+        '<!-- GAME_POSTS -->',
+        relatedPostsSection(
+          POSTS.filter((p) => p.game === page.game.id),
+          GAMES,
+          { id: 'game-blog-title', title: `${page.game.short} on the blog` },
+        ),
+      );
   }
   if (page.kind === 'event') {
     const { event } = page;
@@ -233,7 +243,15 @@ export function transformPage(html, page, siteUrl) {
   if (page.kind === 'h2h') {
     out = out
       .replace('<!-- H2H_LEDE -->', text(h2hSummary(page.pair, GAMES)))
-      .replace('<!-- H2H_BODY -->', h2hBodyHtml(page.pair, GAMES, H2H_PAIRS));
+      .replace(
+        '<!-- H2H_BODY -->',
+        h2hBodyHtml(page.pair, GAMES, H2H_PAIRS) +
+          relatedPostsSection(
+            postsLinkingTo(POSTS, `/players/${page.pair.a.slug}/`, `/players/${page.pair.b.slug}/`),
+            GAMES,
+            { id: 'h2h-blog-title', title: 'Both players on the blog' },
+          ),
+      );
   }
   out = out.replace('<!-- H2H_LIST -->', h2hListHtml(H2H_PAIRS));
   if (page.kind === 'character') {
@@ -259,6 +277,14 @@ export function transformPage(html, page, siteUrl) {
   );
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
+    out = out.replace(
+      '<!-- PLAYER_POSTS -->',
+      relatedPostsSection(postsLinkingTo(POSTS, `/players/${page.player.slug}/`), GAMES, {
+        id: 'player-blog-title',
+        title: `${page.player.name} on the blog`,
+        alt: true,
+      }),
+    );
     out = out.replace(
       'data-page="player"',
       `data-page="player" data-player="${attr(page.player.slug)}"`,

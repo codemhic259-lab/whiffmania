@@ -4,7 +4,7 @@
  * so the guide and the events calendar can never disagree. Every value is escaped.
  */
 import { escapeHtml as esc } from './blog.js';
-import { postListHtml } from './blog-html.js';
+import { postListHtml, postsLinkingTo } from './blog-html.js';
 import { formatDate } from '../src/lib/format.js';
 
 const toTime = (v) => new Date(v).getTime();
@@ -74,8 +74,11 @@ export function eventSourcesHtml(event) {
 }
 
 /** Blog posts about the same game, newest first. */
+/** Posts about this event first (they link to its guide), then other posts for the game. */
 export function eventPostsHtml(event, posts, games, limit = 3) {
-  return postListHtml(posts.filter((p) => p.game === event.game).slice(0, limit), games);
+  const about = postsLinkingTo(posts, `/events/${event.slug}/`);
+  const sameGame = posts.filter((p) => p.game === event.game && !about.includes(p));
+  return postListHtml([...about, ...sameGame].slice(0, limit), games);
 }
 
 /** "Event guides" section on /events/: one card per guide, soonest first. */
