@@ -434,8 +434,9 @@ export const CHARACTER_PAGES = characterPages(
   PLAYER_INDEX,
   GAMES.map((g) => g.id),
 );
-// Blog posts and event guides link the first mention of each player with a profile page.
-const linkable = { players: PLAYERS };
+// Blog posts and event guides link the first mention of each player and character that has
+// a page.
+const linkable = { players: PLAYERS, characters: CHARACTER_PAGES };
 export const POSTS = loadPosts(
   GAMES.map((g) => g.id),
   undefined,

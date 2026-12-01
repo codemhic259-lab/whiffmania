@@ -36,7 +36,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { affiliateLink, MONETIZATION } from './monetization.js';
-import { linkPlayerMentions } from './player-links.js';
+import { linkCharacterMentions, linkPlayerMentions } from './player-links.js';
 import { resolveFanArt } from './fan-art.js';
 
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
@@ -268,7 +268,7 @@ export function parsePost(
   slug,
   text,
   gameIds = [],
-  { affiliate = MONETIZATION, players = [] } = {},
+  { affiliate = MONETIZATION, players = [], characters = [] } = {},
 ) {
   const where = `content/blog/${slug}.md`;
   try {
@@ -299,7 +299,11 @@ export function parsePost(
     if (meta.thumb !== undefined && !THUMBS.includes(meta.thumb)) {
       throw new Error(`thumb must be one of ${THUMBS.join(', ')}`);
     }
-    const linkedBody = linkPlayerMentions(body, players, { game: meta.game });
+    const linkedBody = linkCharacterMentions(
+      linkPlayerMentions(body, players, { game: meta.game }),
+      characters,
+      { game: meta.game, players },
+    );
     const { html, headings, sponsored } = renderMarkdown(linkedBody, { affiliate });
     const words = body.split(/\s+/).filter(Boolean).length;
     return {
@@ -326,7 +330,7 @@ export function parsePost(
 }
 
 /** Every post, newest first. */
-export function loadPosts(gameIds = [], dir = BLOG_DIR, { players = [] } = {}) {
+export function loadPosts(gameIds = [], dir = BLOG_DIR, { players = [], characters = [] } = {}) {
   let files;
   try {
     files = readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
@@ -335,7 +339,10 @@ export function loadPosts(gameIds = [], dir = BLOG_DIR, { players = [] } = {}) {
   }
   return files
     .map((f) =>
-      parsePost(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds, { players }),
+      parsePost(f.replace(/\.md$/, ''), readFileSync(join(dir, f), 'utf8'), gameIds, {
+        players,
+        characters,
+      }),
     )
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }

@@ -266,7 +266,11 @@ export function transformPage(html, page, siteUrl) {
           GAMES,
           CHARACTER_PAGES,
           characterFanArt(c.gameId, c.name, MONETIZATION),
-        ),
+        ) +
+          relatedPostsSection(postsLinkingTo(POSTS, c.path), GAMES, {
+            id: 'char-blog-title',
+            title: `${c.name} on the blog`,
+          }),
       );
   }
   out = out.replace(

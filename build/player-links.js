@@ -31,27 +31,22 @@ function segments(line) {
 }
 
 /**
- * @param {string} md  Markdown body
- * @param {Array<{ name: string, aliases?: string[], slug: string, games?: string[] }>} players
- * @param {{ game?: string }} [opts]  only link players of this game
+ * Link the first mention of each entity. `entities` are { spellings, href }; `notBefore`
+ * is a pattern that must not follow a match (so "King of Iron Fist" stays plain).
  */
-export function linkPlayerMentions(md, players = [], { game } = {}) {
-  const candidates = players.filter((p) => !game || !p.games || p.games.includes(game));
+function linkMentions(md, entities, { notBefore } = {}) {
   const bySpelling = new Map();
-  for (const p of candidates) {
-    for (const n of [p.name, ...(p.aliases ?? [])]) {
-      if (n && linkableName(n) && !bySpelling.has(n)) bySpelling.set(n, p);
-    }
+  for (const e of entities) {
+    for (const n of e.spellings) if (n && !bySpelling.has(n)) bySpelling.set(n, e);
   }
   if (!bySpelling.size) return md;
 
   const text = String(md);
-  // Players the author already linked by hand.
-  const linked = new Set(
-    candidates.filter((p) => text.includes(`(/players/${p.slug}/)`)).map((p) => p.slug),
-  );
+  // Pages the author already linked by hand.
+  const linked = new Set(entities.filter((e) => text.includes(`(${e.href})`)).map((e) => e.href));
   const names = [...bySpelling.keys()].sort((a, b) => b.length - a.length).map(escapeRe);
-  const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${names.join('|')})(?=$|[^\\p{L}\\p{N}])`, 'gu');
+  const after = `(?=$|[^\\p{L}\\p{N}])${notBefore ? `(?!${notBefore.source})` : ''}`;
+  const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${names.join('|')})${after}`, 'gu');
 
   return text
     .split('\n')
@@ -61,13 +56,46 @@ export function linkPlayerMentions(md, players = [], { game } = {}) {
         .map((seg) => {
           if (seg.keep) return seg.keep;
           return seg.text.replace(re, (whole, before, name) => {
-            const p = bySpelling.get(name);
-            if (linked.has(p.slug)) return whole;
-            linked.add(p.slug);
-            return `${before}[${name}](/players/${p.slug}/)`;
+            const e = bySpelling.get(name);
+            if (linked.has(e.href)) return whole;
+            linked.add(e.href);
+            return `${before}[${name}](${e.href})`;
           });
         })
         .join('');
     })
     .join('\n');
+}
+
+/**
+ * @param {string} md  Markdown body
+ * @param {Array<{ name: string, aliases?: string[], slug: string, games?: string[] }>} players
+ * @param {{ game?: string }} [opts]  only link players of this game
+ */
+export function linkPlayerMentions(md, players = [], { game } = {}) {
+  const entities = players
+    .filter((p) => !game || !p.games || p.games.includes(game))
+    .map((p) => ({
+      href: `/players/${p.slug}/`,
+      spellings: [p.name, ...(p.aliases ?? [])].filter((n) => n && linkableName(n)),
+    }));
+  return linkMentions(md, entities);
+}
+
+/**
+ * Link the first mention of each character that has a page, in an article for that
+ * character's game. Same safeguards as players (exact case, whole words, never headings,
+ * links or code), plus: names of 3+ characters only (no "Ky", "Ed"), a name a player also
+ * uses is left to the player link, and "<Name> of …" stays plain ("King of Iron Fist").
+ * @param {Array<{ name: string, gameId: string, path: string }>} characters
+ * @param {{ game?: string, players?: Array<{ name: string, aliases?: string[] }> }} [opts]
+ */
+export function linkCharacterMentions(md, characters = [], { game, players = [] } = {}) {
+  const taken = new Set(
+    players.flatMap((p) => [p.name, ...(p.aliases ?? [])]).map((n) => String(n).toLowerCase()),
+  );
+  const entities = characters
+    .filter((c) => c.gameId === game && c.name.length >= 3 && !taken.has(c.name.toLowerCase()))
+    .map((c) => ({ href: c.path, spellings: [c.name] }));
+  return linkMentions(md, entities, { notBefore: /\s+of\s/ });
 }

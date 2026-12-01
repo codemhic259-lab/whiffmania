@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { linkPlayerMentions, linkableName } from '../build/player-links.js';
+import { linkCharacterMentions, linkPlayerMentions, linkableName } from '../build/player-links.js';
 import { POSTS, EVENTS, PLAYERS as PLAYERS_ALL } from '../build/pages.js';
 import { postsLinkingTo, relatedPostsSection } from '../build/blog-html.js';
 import { eventPostsHtml } from '../build/event-html.js';
@@ -109,5 +109,39 @@ describe('links from pages back to blog posts', () => {
   it('finds real posts covering real players', () => {
     const covered = PLAYERS_ALL.filter((p) => postsLinkingTo(POSTS, `/players/${p.slug}/`).length);
     expect(covered.length).toBeGreaterThan(0);
+  });
+});
+
+describe('automatic character links', () => {
+  const CHARS = [
+    { name: 'King', gameId: 'tekken-8', path: '/characters/tekken-8/king/' },
+    { name: 'Reina', gameId: 'tekken-8', path: '/characters/tekken-8/reina/' },
+    { name: 'Ky', gameId: 'guilty-gear-strive', path: '/characters/guilty-gear-strive/ky/' },
+    { name: 'Ken', gameId: 'street-fighter-6', path: '/characters/street-fighter-6/ken/' },
+  ];
+  const link = (md, game = 'tekken-8', players = []) =>
+    linkCharacterMentions(md, CHARS, { game, players });
+
+  it('links the first mention, in articles for that character’s game only', () => {
+    expect(link('Reina and Reina.')).toBe('[Reina](/characters/tekken-8/reina/) and Reina.');
+    expect(link('Ken and Reina.', 'street-fighter-6')).toBe(
+      '[Ken](/characters/street-fighter-6/ken/) and Reina.',
+    );
+  });
+
+  it('leaves “King of Iron Fist”, two-letter names and player names alone', () => {
+    expect(link('The King of Iron Fist Tournament. King won.')).toBe(
+      'The King of Iron Fist Tournament. [King](/characters/tekken-8/king/) won.',
+    );
+    expect(link('Ky wins.', 'guilty-gear-strive')).toBe('Ky wins.');
+    expect(link('Reina played.', 'tekken-8', [{ name: 'Reina' }])).toBe('Reina played.');
+  });
+
+  it('works alongside player links without double-linking', () => {
+    const players = [{ name: 'Arslan Ash', aliases: [], slug: 'arslan-ash', games: ['tekken-8'] }];
+    const md = linkPlayerMentions('Arslan Ash picked King.', players, { game: 'tekken-8' });
+    expect(link(md, 'tekken-8', players)).toBe(
+      '[Arslan Ash](/players/arslan-ash/) picked [King](/characters/tekken-8/king/).',
+    );
   });
 });
