@@ -246,5 +246,33 @@
     "slug": "tournament/texas-showdown-2026/event/fatal-fury-city-of-the-wolves",
     "tier": "Major",
     "name": "Texas Showdown 2026"
+  },
+  {
+    "id": "b-ptl-2026-stage-1",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-stage-1/event/tekken-8",
+    "tier": "League stage",
+    "name": "Pakistan Tekken League 2026 – Stage 1"
+  },
+  {
+    "id": "b-ptl-2026-stage-2",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-stage-2/event/tekken-8",
+    "tier": "League stage",
+    "name": "Pakistan Tekken League 2026 – Stage 2"
+  },
+  {
+    "id": "b-ptl-2026-stage-3",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-stage-3/event/tekken-8",
+    "tier": "League stage",
+    "name": "Pakistan Tekken League 2026 – Stage 3"
+  },
+  {
+    "id": "b-ptl-2026-stage-4",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-stage-4/event/tekken-8",
+    "tier": "League stage",
+    "name": "Pakistan Tekken League 2026 – Stage 4"
   }
 ]
