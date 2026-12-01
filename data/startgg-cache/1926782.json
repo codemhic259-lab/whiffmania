@@ -5,15 +5,15 @@
   "name": "Supergrenas",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011302,
-  "updatedAt": "2026-11-30T04:01:42.000Z",
+  "cursor": 1796152200,
+  "updatedAt": "2026-12-01T19:10:00.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1110,
+    "The King of Fighters XV": 1113,
     "The King of Fighters 2002": 6,
     "2XKO": 2,
-    "The King of Fighters '98": 3,
+    "The King of Fighters '98": 4,
     "Mystery Game": 1,
-    "ACA NEOGEO ART OF FIGHTING 3": 1
+    "ACA NEOGEO ART OF FIGHTING 3": 2
   },
   "sets": [
     ["110505496","CotW",1,"BlckSpider88",2026],
@@ -3566,7 +3566,17 @@
     ["110555435","CotW",0,"PerroSᵢₙˡᵃᵍ",2026,[["Preecha",5]]],
     ["110553708","CotW",1,"Neku",2026],
     ["110548740","CotW",1,"Psycho-Soldier",2026],
-    ["110548732","CotW",1,"LUIZ_GRIZ",2026]
+    ["110548732","CotW",1,"LUIZ_GRIZ",2026],
+    ["110743018","CotW",1,"EL Dogor",2026],
+    ["110743017","CotW",1,"EL Dogor",2026],
+    ["110743144","CotW",1,"Zerge",2026],
+    ["110743143","CotW",1,"PerroSᵢₙˡᵃᵍ",2026],
+    ["110743142","CotW",1,"BlckSpider88",2026],
+    ["110743140","CotW",1,"Charlykof",2026],
+    ["110743137","CotW",1,"PsicRogelio",2026],
+    ["110743010","CotW",0,"PerroSᵢₙˡᵃᵍ",2026],
+    ["110743002","CotW",1,"Rankger",2026],
+    ["110742986","CotW",1,"TUBBY1313",2026]
   ],
   "events": [
     ["500253","SFV",65,92,"2020-07-25",1,"Tales of Revolution: Street Fighter V: Champion Edition","tournament/tales-of-revolution-street-fighter-v-champion-edition/event/torneo-sfv-ce"],
@@ -4152,6 +4162,7 @@
     ["1761403","CotW",13,21,"2026-11-27",1,"Torneo del Bienresztar FATAL FURY #38","tournament/torneo-del-bienresztar-fatal-fury-38/event/torneo-del-bienresztar-cotw"],
     ["1763642","CotW",13,17,"2026-11-28",1,"CUNA DE LOBOS #89 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-89-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
     ["1761829","SF6",33,72,"2026-11-27",1,"Funda Series #37","tournament/funda-series-37/event/funda-series"],
-    ["1759466","SF6",65,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
+    ["1759466","SF6",65,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"],
+    ["1762401","CotW",1,46,"2026-12-01",1,"City of the Cream 92 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-92-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"]
   ]
 }

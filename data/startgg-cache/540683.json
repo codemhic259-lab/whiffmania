@@ -5,14 +5,14 @@
   "name": "CientifiKOF",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011256,
-  "updatedAt": "2026-11-30T04:00:56.000Z",
+  "cursor": 1796152174,
+  "updatedAt": "2026-12-01T19:09:34.000Z",
   "unmatched": {
     "2XKO": 13,
-    "The King of Fighters XV": 312,
-    "Marvel Tokon: Fighting Souls": 94,
-    "The King of Fighters '98": 10,
-    "ACA NEOGEO ART OF FIGHTING 3": 5,
+    "The King of Fighters XV": 313,
+    "Marvel Tokon: Fighting Souls": 96,
+    "The King of Fighters '98": 11,
+    "ACA NEOGEO ART OF FIGHTING 3": 6,
     "DRAGON BALL FighterZ": 850,
     "The King of Fighters 2002: Unlimited Match": 9,
     "The King of Fighters 2002": 3,
@@ -20,7 +20,7 @@
     "Double Dragon": 3,
     "Skullgirls: 2nd Encore": 4,
     "The King of Fighters XIII": 18,
-    "Super Street Fighter II Turbo / X": 3
+    "Super Street Fighter II Turbo / X": 4
   },
   "sets": [
     ["110310331","CotW",0,"BlckSpider88",2026,[["Cristiano",2],["Gato",1]]],
