@@ -448,5 +448,19 @@
     "game": "guilty-gear-strive",
     "slug": "tournament/the-mixup-2026-round-8/event/guilty-gear-strive",
     "tier": "Major"
+  },
+  {
+    "id": "b-evo-sg-2027-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/evo-singapore-2027/event/street-fighter-6-ps5",
+    "tier": "Evo",
+    "name": "Evo Singapore 2027"
+  },
+  {
+    "id": "b-evo-sg-2027-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/evo-singapore-2027/event/guilty-gear-strive-ps5",
+    "tier": "Evo",
+    "name": "Evo Singapore 2027"
   }
 ]

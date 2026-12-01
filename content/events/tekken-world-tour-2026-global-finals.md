@@ -9,6 +9,8 @@ showdowns:
   - s-finals-global
   - s-finals-lcq
   - s-finals-bracket
+brackets:
+  - b-evo-sg-lcq
 sources:
   - TEKKEN World Tour: Global Finals | https://tekkenworldtour.com/finals
   - Bandai Namco: TEKKEN World Tour 2026 official rules | https://www.bandainamcoent.com/legal/community-events/official-rules-twt
