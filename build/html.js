@@ -10,7 +10,10 @@ import {
   PLAYERS,
   POSTS,
   SITE_NAME,
+  TIER_LISTS,
 } from './pages.js';
+import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
+import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
 import { loadBuildData, loadLeagues } from './data.js';
@@ -185,7 +188,27 @@ const navId = (page) =>
           ? 'players'
           : page.kind === 'character'
             ? 'characters'
-            : page.id;
+            : page.kind === 'tier'
+              ? 'tier-list'
+              : page.id;
+
+/** Links from a tier list to player profiles (by start.gg id) and character pages. */
+const tierLinks = (game) => {
+  const bySgId = new Map(
+    PLAYERS.filter((p) => p.career?.startggPlayerId).map((p) => [
+      String(p.career.startggPlayerId),
+      `/players/${p.slug}/`,
+    ]),
+  );
+  const chars = new Map(
+    CHARACTER_PAGES.filter((c) => c.gameId === game.id).map((c) => [c.slug, c.path]),
+  );
+  return {
+    playerPath: (id) => bySgId.get(String(id)) ?? null,
+    characterPath: (name) => chars.get(characterSlug(name)) ?? null,
+    others: TIER_LISTS.filter((t) => t.game.id !== game.id && t.list.rows.length),
+  };
+};
 
 export function transformPage(html, page, siteUrl) {
   let out = html
@@ -279,6 +302,12 @@ export function transformPage(html, page, siteUrl) {
       characterFanArt(c.gameId, c.name, MONETIZATION),
     ),
   );
+  if (page.kind === 'tier') {
+    out = out
+      .replace('<!-- TIER_LEDE -->', text(tierSummary(page.tier, page.game)))
+      .replace('<!-- TIER_BODY -->', tierListBodyHtml(page.tier, page.game, tierLinks(page.game)));
+  }
+  out = out.replace('<!-- TIER_INDEX -->', tierIndexHtml(TIER_LISTS));
   if (page.kind === 'player') {
     out = out.replace('<!-- PLAYER_CAREER_FINISHES -->', careerFinishesSection(page.player, GAMES));
     out = out.replace(

@@ -11,6 +11,7 @@ const TEMPLATES = {
   'events/_event/index.html': 'event',
   'head-to-head/_pair/index.html': 'h2h',
   'characters/_character/index.html': 'character',
+  'tier-list/_game/index.html': 'tier',
 };
 
 /**

@@ -14,6 +14,8 @@ import { h2hPairs } from '../src/lib/h2h.js';
 import { h2hSummary } from './h2h-html.js';
 import { characterPages } from '../src/lib/characters.js';
 import { characterSummary } from './character-html.js';
+import { currentTitle, readCaches, tierList } from './tier-list.js';
+import { tierSummary } from './tier-list-html.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -204,6 +206,28 @@ const STATIC_PAGES = [
       'Search fighting game news, blog posts, event guides, player profiles and game hubs for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-.',
     heading: 'Search',
     type: 'SearchResultsPage',
+    noindex: true,
+  },
+  {
+    id: 'tier-list',
+    file: 'tier-list/index.html',
+    path: '/tier-list/',
+    title: `Fighting Game Tier Lists from Tournament Results | ${SITE_NAME}`,
+    description:
+      'Tier lists for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive- built from real results: top-8 finishes at major offline events in the last 12 months.',
+    heading: 'Tier lists',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /tier-list/<game>/ pages; one per game.
+    id: 'tier-template',
+    kind: 'tier-template',
+    file: 'tier-list/_game/index.html',
+    path: '/tier-list/_game/',
+    title: SITE_NAME,
+    description: 'Tier list template.',
+    heading: 'Tier list',
+    type: 'WebPage',
     noindex: true,
   },
   {
@@ -426,10 +450,37 @@ export const characterPage = (c) => {
   };
 };
 
+/** One tournament tier list page per game: /tier-list/<game>/. */
+export const tierPage = ({ game, list }) => ({
+  id: `tier-${game.id}`,
+  kind: 'tier',
+  virtual: true,
+  game,
+  tier: list,
+  nav: `${game.short} tier list`,
+  file: `tier-list/${game.id}/index.html`,
+  path: `/tier-list/${game.id}/`,
+  parent: { name: 'Tier lists', path: '/tier-list/' },
+  title: seoTitle(
+    `${game.name} Tier List: Best Characters by Tournament Results`,
+    `${game.name} Tier List from Tournament Results`,
+    `${game.short} Tier List: Tournament Results`,
+  ),
+  description: clip(tierSummary(list, game), 170),
+  heading: `${game.name} tier list`,
+  type: 'WebPage',
+  lastmod: list.until,
+});
+
 export const GAMES = loadGames();
 const PLAYER_INDEX = buildPlayerIndex(loadSiteData());
 export const PLAYERS = notablePlayers(PLAYER_INDEX);
 export const H2H_PAIRS = h2hPairs(PLAYER_INDEX);
+// Tournament tier lists, from the committed start.gg history of every profiled player.
+export const TIER_LISTS = (() => {
+  const caches = readCaches();
+  return GAMES.map((game) => ({ game, list: tierList(caches, currentTitle(game)) }));
+})();
 export const CHARACTER_PAGES = characterPages(
   PLAYER_INDEX,
   GAMES.map((g) => g.id),
@@ -455,6 +506,7 @@ export const PAGES = [
   ...EVENTS.map(eventPage),
   ...H2H_PAIRS.map(h2hPage),
   ...CHARACTER_PAGES.map(characterPage),
+  ...TIER_LISTS.map(tierPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import { tierList, currentTitle, TIERS } from '../build/tier-list.js';
+import { tierFaq, tierSummary, tierListBodyHtml } from '../build/tier-list-html.js';
+import { PAGES, TIER_LISTS, GAMES } from '../build/pages.js';
+
+const NOW = Date.parse('2026-12-01T12:00:00Z');
+// [eventId, title, placement, entrants, date, online, name, slug]
+const ev = (id, place, { entrants = 128, date = '2026-06-01', online = 0, title = 'T8' } = {}) => [
+  id,
+  title,
+  place,
+  entrants,
+  date,
+  online,
+  `Event ${id}`,
+  `tournament/e${id}`,
+];
+// [setId, title, won, opponent, year, picks]
+const set = (year, picks, title = 'T8') => ['s', title, 1, 'x', year, picks];
+
+const caches = [
+  {
+    playerId: 1,
+    name: 'Alpha',
+    sets: [
+      set(2026, [['Dragunov', 3]]),
+      set(2026, [
+        ['Dragunov', 2],
+        ['Bob', 1],
+      ]),
+    ],
+    events: [
+      ev('a1', 1),
+      ev('a2', 3),
+      ev('online', 1, { online: 1 }),
+      ev('small', 1, { entrants: 40 }),
+      ev('ninth', 9),
+      ev('old', 1, { date: '2025-11-01' }),
+      ev('sf6', 1, { title: 'SF6' }),
+    ],
+  },
+  {
+    playerId: 2,
+    name: 'Bravo',
+    // Only 2025 picks: a 2026 finish falls back to the year before.
+    sets: [set(2025, [['Zafina', 5]])],
+    events: [ev('b1', 2)],
+  },
+  { playerId: 3, name: 'Charlie', sets: [set(2026, [['Dragunov', 4]])], events: [ev('c1', 5)] },
+  { playerId: 4, name: 'Delta', sets: [], events: [ev('d1', 2)] },
+];
+
+describe('tournament tier list', () => {
+  const list = tierList(caches, 'T8', { now: NOW });
+
+  it('counts only offline top 8s at 64+ entrant events in the last 12 months', () => {
+    // a1, a2, b1, c1 count; online, small, 9th, too old and other-game finishes don't.
+    expect(list.total).toBe(4);
+    expect(list.events).toBe(4);
+    expect(list.since).toBe('2025-12-01');
+  });
+
+  it("credits each finish to the player's most-used character that year", () => {
+    const drag = list.rows.find((r) => r.name === 'Dragunov');
+    expect(drag).toMatchObject({ top8: 3, wins: 1 });
+    expect(drag.players.map((p) => [p.name, p.top8])).toEqual([
+      ['Alpha', 2],
+      ['Charlie', 1],
+    ]);
+    expect(list.rows.find((r) => r.name === 'Zafina').top8).toBe(1);
+  });
+
+  it('skips finishes with no character data rather than guessing', () => {
+    expect(list.uncredited).toBe(1);
+    expect(list.players).toBe(3);
+  });
+
+  it('ranks by top 8s and tiers by share of all top 8s', () => {
+    expect(list.rows.map((r) => r.name)).toEqual(['Dragunov', 'Zafina']);
+    // 3/4 and 1/4 are both above the S threshold.
+    expect(list.rows.every((r) => r.tier === 'S')).toBe(true);
+    expect(TIERS.map(([t]) => t)).toEqual(['S', 'A', 'B', 'C']);
+  });
+
+  it('describes the method and the leader in plain words', () => {
+    const game = { id: 'tekken-8', name: 'Tekken 8', short: 'T8' };
+    expect(tierSummary(list, game)).toContain('4 top-8 finishes');
+    const faq = tierFaq(list, game);
+    expect(faq[0].answer).toContain('Dragunov has the most top-8 finishes (3, 75.0%');
+    const html = tierListBodyHtml(list, game, {
+      characterPath: (n) => (n === 'Dragunov' ? '/characters/tekken-8/dragunov/' : null),
+      playerPath: (id) => (id === '1' ? '/players/alpha/' : null),
+    });
+    expect(html).toContain('href="/characters/tekken-8/dragunov/"');
+    expect(html).toContain('href="/players/alpha/"');
+    // Zafina's finishes all come from one player, and the page says so.
+    expect(html).toMatch(/Zafina[\s\S]*?1 player/);
+  });
+
+  it('has an empty state instead of an empty table', () => {
+    const empty = tierList([], 'T8', { now: NOW });
+    expect(empty.rows).toEqual([]);
+    expect(tierListBodyHtml(empty, { name: 'Tekken 8' }, {})).toContain('Not enough recent');
+  });
+});
+
+describe('tier list pages', () => {
+  it('has one page per game plus the index, using each game’s current title', () => {
+    expect(GAMES.map(currentTitle)).toEqual(['T8', 'SF6', 'CotW', 'GGST']);
+    expect(TIER_LISTS).toHaveLength(GAMES.length);
+    for (const g of GAMES) {
+      expect(PAGES.some((p) => p.path === `/tier-list/${g.id}/` && p.kind === 'tier')).toBe(true);
+    }
+    expect(PAGES.some((p) => p.path === '/tier-list/')).toBe(true);
+  });
+});

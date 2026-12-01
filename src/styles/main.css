@@ -4130,3 +4130,129 @@ main > article ~ section {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ==========================================================================
+   Tier lists (/tier-list/<game>/): S/A/B/C rows of character chips
+   ========================================================================== */
+.tier-board {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tier-row {
+  --tier: var(--silver);
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* White letters on every tier colour stay above 4.5:1 contrast. */
+.tier-row[data-tier='S'],
+.tier-badge[data-tier='S'] {
+  --tier: var(--accent);
+}
+.tier-row[data-tier='A'],
+.tier-badge[data-tier='A'] {
+  --tier: var(--amber);
+}
+.tier-row[data-tier='B'],
+.tier-badge[data-tier='B'] {
+  --tier: var(--blue);
+}
+.tier-row[data-tier='C'],
+.tier-badge[data-tier='C'] {
+  --tier: var(--silver);
+}
+
+.tier-label {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: var(--tier);
+  color: #ffffff;
+  font-family: var(--font-brand);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
+
+.tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.tier-chip-count {
+  min-width: 1.6em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.tier-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: var(--radius-sm);
+  background: var(--tier);
+  color: #ffffff;
+  font-family: var(--font-brand);
+}
+
+.tier-note {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Phones: rank, character and tier on one line, then labelled numbers. */
+@media (max-width: 700px) {
+  .tier-table td[data-label='Rank'],
+  .tier-table td[data-label='Character'],
+  .tier-table td[data-label='Tier'] {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .tier-table td[data-label='Rank']::after {
+    content: '.';
+  }
+
+  .tier-table td[data-label='Top 8s']::before,
+  .tier-table td[data-label='Wins']::before,
+  .tier-table td[data-label='Players']::before {
+    content: attr(data-label) ': ';
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
