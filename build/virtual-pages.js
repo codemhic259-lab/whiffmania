@@ -13,6 +13,7 @@ const TEMPLATES = {
   'characters/_character/index.html': 'character',
   'tier-list/_game/index.html': 'tier',
   'power-rankings/_game/index.html': 'power',
+  'authors/_author/index.html': 'author',
 };
 
 /**

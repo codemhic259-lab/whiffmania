@@ -3,6 +3,9 @@
  * Every value is escaped; post bodies come pre-rendered from build/blog.js.
  */
 import { escapeHtml as esc } from './blog.js';
+import { authorLink, loadAuthors } from './authors.js';
+
+const AUTHORS = loadAuthors();
 import { AFFILIATE_DISCLOSURE } from './monetization.js';
 import { postThumbPaths } from './thumb-paths.js';
 
@@ -74,7 +77,7 @@ const gameTag = (games, id) => {
 };
 
 const byline = (post) =>
-  `<span>By ${esc(post.author)}</span> · <time datetime="${esc(post.publishedAt)}">${dateLabel(post.publishedAt)}</time> · <span>${post.readMinutes} min read</span>`;
+  `<span>By ${authorLink(AUTHORS, post.author)}</span> · <time datetime="${esc(post.publishedAt)}">${dateLabel(post.publishedAt)}</time> · <span>${post.readMinutes} min read</span>`;
 
 /** Byline, date, reading time and game under a post's title. */
 export function postMetaHtml(post, games) {

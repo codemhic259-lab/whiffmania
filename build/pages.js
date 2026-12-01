@@ -18,6 +18,7 @@ import { currentTitle, readCaches, tierList } from './tier-list.js';
 import { tierSummary } from './tier-list-html.js';
 import { powerRankings } from './power-rankings.js';
 import { powerSummary } from './power-rankings-html.js';
+import { authorPath, loadAuthors } from './authors.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -219,6 +220,18 @@ const STATIC_PAGES = [
       'Tier lists for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive- built from real results: top-8 finishes at major offline events in the last 12 months.',
     heading: 'Tier lists',
     type: 'CollectionPage',
+  },
+  {
+    // Template for /authors/<slug>/ pages; one per author in src/data/authors.json.
+    id: 'author-template',
+    kind: 'author-template',
+    file: 'authors/_author/index.html',
+    path: '/authors/_author/',
+    title: SITE_NAME,
+    description: 'Author template.',
+    heading: 'Author',
+    type: 'WebPage',
+    noindex: true,
   },
   {
     id: 'power-rankings',
@@ -496,6 +509,22 @@ export const tierPage = ({ game, list }) => ({
   lastmod: list.until,
 });
 
+/** One page per author: /authors/<slug>/. */
+export const AUTHORS = loadAuthors();
+const authorPage = (author) => ({
+  id: `author-${author.slug}`,
+  kind: 'author',
+  virtual: true,
+  author,
+  file: `${authorPath(author).slice(1)}index.html`,
+  path: authorPath(author),
+  parent: { name: 'About', path: '/about/' },
+  title: `${author.name}: Fighting Game Esports News | ${SITE_NAME}`,
+  description: clip(author.bio, 170),
+  heading: author.name,
+  type: 'ProfilePage',
+});
+
 /** One power rankings page per game: /power-rankings/<game>/. */
 const powerPage = ({ game, pr }) => ({
   id: `power-${game.id}`,
@@ -581,6 +610,7 @@ export const PAGES = [
   ...CHARACTER_PAGES.map(characterPage),
   ...TIER_LISTS.map(tierPage),
   ...POWER_RANKINGS.map(powerPage),
+  ...AUTHORS.map(authorPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

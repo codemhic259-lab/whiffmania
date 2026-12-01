@@ -10,7 +10,9 @@ import { scopeToGame } from '../src/services/prepare.js';
 
 /** Section page key: game hubs share the 'game' layout; others use their id. */
 export const pageKey = (page) =>
-  ['game', 'player', 'post', 'event', 'h2h', 'character', 'tier', 'power'].includes(page.kind)
+  ['game', 'player', 'post', 'event', 'h2h', 'character', 'tier', 'power', 'author'].includes(
+    page.kind,
+  )
     ? page.kind
     : page.id;
 import { loadBuildData } from './data.js';

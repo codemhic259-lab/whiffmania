@@ -3,6 +3,8 @@
  * for answer/generative engines). Built from the same data and FAQ text that is visible
  * on the page.
  */
+import { authorNode, loadAuthors } from './authors.js';
+
 import { CONTACT_EMAIL, GAMES, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
 import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
@@ -10,6 +12,8 @@ import { countryName } from '../src/sections/player-link.js';
 import { eventSchedule } from './event-html.js';
 import { cardPath, needsCard } from './share-cards.js';
 import { postThumbPaths } from './thumb-paths.js';
+
+const AUTHORS = loadAuthors();
 
 const toDay = (iso, timeZone = 'UTC') => {
   const d = new Date(iso);
@@ -131,7 +135,7 @@ export function blogPostingNode(post, base = '', games = GAMES) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: post.author, url: `${base}/about/` },
+    author: authorNode(AUTHORS, post.author, base),
     publisher: { '@id': `${base}/#organization` },
     mainEntityOfPage: { '@id': `${url}#webpage` },
     image: post.image

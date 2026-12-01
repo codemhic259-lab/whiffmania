@@ -326,6 +326,17 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- TIER_BODY -->', tierListBodyHtml(page.tier, page.game, tierLinks(page.game)));
   }
   out = out.replace('<!-- TIER_INDEX -->', tierIndexHtml(TIER_LISTS));
+  if (page.kind === 'author') {
+    const a = page.author;
+    const posts = POSTS.filter((p) => p.author === a.name);
+    out = out
+      .replace('<!-- AUTHOR_ROLE -->', text(a.role ?? 'Author'))
+      .replace('<!-- AUTHOR_BIO -->', text(a.bio))
+      .replace(
+        '<!-- AUTHOR_BODY -->',
+        `<section class="section section-tight" aria-labelledby="author-posts-title"><div class="container"><header class="section-head"><h2 id="author-posts-title">${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</h2><a class="section-link" href="/blog/">All posts <span aria-hidden="true">→</span></a></header>${postListHtml(posts, GAMES)}</div></section><section class="section section-alt" aria-labelledby="author-standards-title"><div class="container container-narrow"><header class="section-head"><h2 id="author-standards-title">Editorial standards</h2></header><div class="prose"><p>Every post names its sources at the end, and results come from start.gg and official announcements. Read how we work on our <a class="text-link" href="/about/">About page</a>, report a mistake through <a class="text-link" href="/about/#corrections">corrections</a>, or <a class="text-link" href="/contact/">contact us</a>.</p></div></div></section>`,
+      );
+  }
   if (page.kind === 'power') {
     const links = tierLinks(page.game);
     out = out
