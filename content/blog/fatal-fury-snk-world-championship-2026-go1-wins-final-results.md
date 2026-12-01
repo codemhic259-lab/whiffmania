@@ -2,6 +2,7 @@
 title: Fatal Fury SWC 2026 results: Go1 wins $1.5M title over Xiaohai
 description: Go1 of DFM beat Falcons' Xiaohai 3-2 in the SNK World Championship 2026 Fatal Fury grand final in Stockholm; H-Dope took 3rd and Laggia 4th. Full top 8 inside.
 publishedAt: 2026-11-30T06:50:00Z
+updatedAt: 2026-12-01T09:30:00Z
 game: fatal-fury-city-of-the-wolves
 art: ff-mr-karate
 author: Whiffmania Staff
@@ -11,7 +12,7 @@ sources:
   - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/
 ---
 
-**DFM's Go1** is the **Fatal Fury: City of the Wolves** world champion after beating **Falcons' Xiaohai 3-2** in the grand final of the **SNK World Championship 2026** at DreamHack Stockholm. The final day was **29 November 2026**, and the champion's prize was **$1,500,000**, according to SNK's announcement. EventHubs lists Go1's characters as Marco and Mai and Xiaohai's as Mr. Karate.
+**DFM's Go1** is the **Fatal Fury: City of the Wolves** world champion after beating **Falcons' Xiaohai 3-2** in the grand final of the **SNK World Championship 2026** at DreamHack Stockholm. The final day was **29 November 2026**, and the champion's prize was **$1,500,000**, according to SNK's finals schedule release. EventHubs lists Go1's characters as Marco and Mai and Xiaohai's as Mr. Karate.
 
 ## Key facts
 
@@ -62,7 +63,7 @@ Go1 of DFM won, beating Xiaohai of Falcons 3-2 in the grand final in Stockholm o
 
 ### How much did the Fatal Fury champion win?
 
-SNK's announcement lists $1,500,000 for the Fatal Fury: City of the Wolves champion. EventHubs gives no payout table for the lower places, so we do not list one.
+SNK's finals schedule release lists $1,500,000 for the Fatal Fury: City of the Wolves champion; SNK's June announcement gives the game's total prize pool, across qualifiers and finals, as $2,500,000. EventHubs gives no payout table for the lower places, so we do not list one.
 
 ### Did Xiaohai have to win twice in the grand final?
 

@@ -2,6 +2,7 @@
 title: Fatal Fury SWC 2026 day 2: Xiaohai, Go1 and four more in top 6
 description: SNK World Championship 2026 Fatal Fury top 6 is set: Xiaohai and Go1 lead the winners side, with NaiWang, Laggia, Hazz and H-Dope in the losers bracket.
 publishedAt: 2026-11-29T06:45:00Z
+updatedAt: 2026-12-01T09:30:00Z
 game: fatal-fury-city-of-the-wolves
 art: ff-rock
 author: Whiffmania Staff
@@ -74,7 +75,7 @@ SNK's schedule puts the Fatal Fury top 6 on 29 November 2026, the last day of th
 
 ### How much does the SWC 2026 Fatal Fury winner get?
 
-The winner of Fatal Fury: City of the Wolves takes home $1,500,000, according to SNK's announcement. The announcement gives the Fatal Fury prize pool as $2,500,000.
+The winner of Fatal Fury: City of the Wolves takes home $1,500,000, according to SNK's finals schedule release. SNK's June announcement gives the Fatal Fury prize pool, across qualifiers and finals, as $2,500,000.
 
 ### Who finished 7th at SWC 2026?
 
