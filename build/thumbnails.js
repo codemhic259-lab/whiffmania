@@ -88,7 +88,13 @@ function speedLines(color) {
 }
 
 /** Thumbnail motifs for posts without fan-kit art. */
-export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release'];
+export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release', 'wolf'];
+
+/**
+ * Fatal Fury has no publisher art (SNK declined permission), so its posts default to an
+ * original howling-wolf motif ("City of the Wolves") instead of the mascot.
+ */
+const DEFAULT_KIND = { 'fatal-fury-city-of-the-wolves': 'wolf' };
 
 /** The motif a post gets: its `thumb` front matter, else a guess from the title. */
 export function thumbKind(post) {
@@ -97,7 +103,7 @@ export function thumbKind(post) {
   if (/\b(results?|wins?|beats|champion|crowned|top 8)\b/.test(t)) return 'results';
   if (/\b(sticks?|controllers?|leverless|settings|pad|hitbox)\b/.test(t)) return 'gear';
   if (/\b(release|dlc|launch|out now|is out|early access|season)\b/.test(t)) return 'release';
-  return 'mascot';
+  return DEFAULT_KIND[post.game] ?? 'mascot';
 }
 
 /** A jagged burst polygon around (cx, cy). */
@@ -151,6 +157,21 @@ const MOTIFS = {
     <polygon points="${burstPoints(0, 0, 230, 160, 16)}" fill="#ffc53d" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
     <polygon points="${burstPoints(0, 0, 150, 112, 16)}" fill="${t.accent}"/>
     <text x="0" y="48" text-anchor="middle" font-family="Anton" font-size="150" letter-spacing="2" fill="#ffffff" stroke="${INK}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">NEW!</text>
+  </g>`,
+  // An original low-poly wolf howling at a full moon (no publisher art).
+  wolf: (t) => `<g transform="translate(935 330)">
+    <circle cx="40" cy="-70" r="215" fill="${t.glow}" opacity="0.9"/>
+    <circle cx="40" cy="-70" r="215" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35"/>
+    <circle cx="-30" cy="-140" r="34" fill="#ffffff" opacity="0.14"/>
+    <circle cx="110" cy="10" r="22" fill="#ffffff" opacity="0.12"/>
+    <polygon points="-150,300 -168,160 -152,40 -118,-40 -104,-82 -122,-205 -58,-124 -34,-222 -8,-132 22,-150 112,-226 144,-240 138,-214 84,-186 72,-172 118,-166 62,-134 36,-114 18,-72 42,-62 16,-24 48,-4 20,38 54,70 42,150 60,300" fill="${INK}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="-104,-82 -122,-205 -58,-124" fill="${t.accent}" opacity="0.55"/>
+    <polygon points="-58,-124 -34,-222 -8,-132" fill="${t.accent}" opacity="0.7"/>
+    <polygon points="-8,-132 22,-150 112,-226 144,-240 138,-214 84,-186 36,-114" fill="${t.accent}" opacity="0.3"/>
+    <polygon points="-152,40 -118,-40 -104,-82 -58,-124 36,-114 18,-72" fill="#ffffff" opacity="0.07"/>
+    <polygon points="-168,160 -152,40 18,-72 42,-62 16,-24 48,-4 20,38" fill="${t.accent}" opacity="0.16"/>
+    <polygon points="4,-150 34,-160 18,-140" fill="#ffffff"/>
+    <g fill="#ffffff" opacity="0.8"><rect x="-230" y="-160" width="10" height="10" transform="rotate(45 -225 -155)"/><rect x="210" y="-230" width="8" height="8" transform="rotate(45 214 -226)"/><rect x="230" y="70" width="7" height="7" transform="rotate(45 233 73)"/></g>
   </g>`,
 };
 

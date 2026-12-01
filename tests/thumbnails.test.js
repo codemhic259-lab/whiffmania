@@ -114,6 +114,14 @@ describe('thumbnail motifs', () => {
     expect(thumbKind({ title: 'Road to the Global Finals' })).toBe('mascot');
     expect(thumbKind({ title: 'Road to the Global Finals', thumb: 'results' })).toBe('results');
   });
+
+  it('gives Fatal Fury posts an original wolf motif instead of the mascot', () => {
+    const ff = 'fatal-fury-city-of-the-wolves';
+    expect(thumbKind({ title: 'REV system explained', game: ff })).toBe('wolf');
+    // Results, gear and release posts keep their own motifs.
+    expect(thumbKind({ title: 'Go1 wins the title', game: ff })).toBe('results');
+    expect(thumbnailSvg({ title: 'REV system explained', game: ff })).not.toContain('<image');
+  });
 });
 
 describe('thumbnails', () => {

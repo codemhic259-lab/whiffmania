@@ -134,3 +134,5 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
 - Thumbnail motif, other games: optional `thumb:` = `results` (trophy: wins, results),
   `gear` (arcade stick: controllers, settings), `release` ("NEW!" burst: launches, DLC)
   or `mascot` (everything else). Leave it out to let the build pick from the title.
+  Fatal Fury posts default to `wolf` (an original howling wolf at a full moon) instead of
+  `mascot`; results, gear and release posts still get their own motifs.
