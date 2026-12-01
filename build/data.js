@@ -44,6 +44,7 @@ export function loadBuildData() {
 
 /** Team leagues shown on game hubs (build time only). */
 export const loadLeagues = () => read('leagues.json');
+export const loadSeries = () => read('series.json');
 
 /** Game list for build-time code that runs before data loading (page registry). */
 export const loadGames = () => read('games.json');

@@ -20,7 +20,8 @@ import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.j
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
-import { loadBuildData, loadLeagues } from './data.js';
+import { loadBuildData, loadLeagues, loadSeries } from './data.js';
+import { seriesHtml } from './series-html.js';
 import { leagueHtml } from './league-html.js';
 import {
   eventBodyHtml,
@@ -257,6 +258,10 @@ export function transformPage(html, page, siteUrl) {
     out = out
       .replace('<!-- GAME_PHOTO -->', photo ? photoFigureHtml(photo, 'game-photo') : '')
       .replace('<!-- LEAGUE -->', leagueHtml(page.game.id, loadLeagues(), PLAYERS))
+      .replace(
+        '<!-- SERIES -->',
+        seriesHtml(page.game.id, loadSeries(), loadBuildData().brackets ?? [], PLAYERS),
+      )
       .replace(
         '<!-- GAME_POSTS -->',
         relatedPostsSection(

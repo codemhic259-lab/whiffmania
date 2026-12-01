@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ptl-2026",
+    "game": "tekken-8",
+    "name": "Pakistan Tekken League 2026",
+    "brackets": [
+      "b-ptl-2026-stage-1",
+      "b-ptl-2026-stage-2",
+      "b-ptl-2026-stage-3",
+      "b-ptl-2026-stage-4"
+    ]
+  }
+]
