@@ -274,5 +274,179 @@
     "slug": "tournament/pakistan-tekken-league-stage-4/event/tekken-8",
     "tier": "League stage",
     "name": "Pakistan Tekken League 2026 – Stage 4"
+  },
+  {
+    "id": "b-combo-breaker-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/combo-breaker-2026/event/tekken-8",
+    "tier": "Major"
+  },
+  {
+    "id": "b-evo-japan-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-tekken-8",
+    "tier": "Evo"
+  },
+  {
+    "id": "b-takedown-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/takedown-2026/event/tekken-8-twt-2026-challenger",
+    "tier": "Challenger"
+  },
+  {
+    "id": "b-tekken-world-tour-2025-global-finals-t8",
+    "game": "tekken-8",
+    "slug": "tournament/tekken-world-tour-2025-global-finals/event/tekken-world-tour-2025-last-chance-qualifier",
+    "tier": "LCQ"
+  },
+  {
+    "id": "b-esports-world-cup-2026-tekken-8-lcq-t8",
+    "game": "tekken-8",
+    "slug": "tournament/esports-world-cup-2026-tekken-8-lcq/event/tekken-8-lcq",
+    "tier": "LCQ"
+  },
+  {
+    "id": "b-frosty-faustings-xviii-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/frosty-faustings-xviii-2026/event/tekken-8",
+    "tier": "Major"
+  },
+  {
+    "id": "b-manila-madness-5-t8",
+    "game": "tekken-8",
+    "slug": "tournament/manila-madness-5/event/tekken-8-singles",
+    "tier": "Major"
+  },
+  {
+    "id": "b-vsfighting-xiv-t8",
+    "game": "tekken-8",
+    "slug": "tournament/vsfighting-xiv/event/tekken-8-tekken-world-tour-2026-master-event",
+    "tier": "Master"
+  },
+  {
+    "id": "b-the-mixup-2026-round-8-t8",
+    "game": "tekken-8",
+    "slug": "tournament/the-mixup-2026-round-8/event/tekken-8-twt-master-event",
+    "tier": "Master"
+  },
+  {
+    "id": "b-big-bang-fist-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/big-bang-fist-2026/event/tekken-8-singles-twt-2026-challenger-event",
+    "tier": "Challenger"
+  },
+  {
+    "id": "b-saudi-eleague-fighting-2026-t8",
+    "game": "tekken-8",
+    "slug": "tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event",
+    "tier": "Challenger"
+  },
+  {
+    "id": "b-ultimate-fighting-arena-2026-2-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc",
+    "tier": "Major"
+  },
+  {
+    "id": "b-voltagecup-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/voltagecup-2026/event/sf6",
+    "tier": "Major"
+  },
+  {
+    "id": "b-texas-showdown-2026-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/texas-showdown-2026/event/street-fighter-6-ps5",
+    "tier": "Major"
+  },
+  {
+    "id": "b-esports-world-cup-2026-street-fighter-6--sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/esports-world-cup-2026-street-fighter-6-lcq/event/street-fighter-6-lcq",
+    "tier": "LCQ"
+  },
+  {
+    "id": "b-s-factor-x3-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/s-factor-x3/event/fatal-fury-city-of-the-wolves-ps5",
+    "tier": "Major"
+  },
+  {
+    "id": "b-gema-live-torneo-presencial-kof-xv-fatal-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/gema-live-torneo-presencial-kof-xv-fatal-fury-cotw-mexico-city/event/city-of-the-cream-ff-cotw",
+    "tier": "Regional"
+  },
+  {
+    "id": "b-blink-respawn-m-xico-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/blink-respawn-m-xico-2026/event/fatal-fury-city-of-the-wolves",
+    "tier": "Regional"
+  },
+  {
+    "id": "b-komit-arena-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/komit-arena-2026/event/fatal-fury-cotw-snk-world-championship-pc",
+    "tier": "SWC Qualifier"
+  },
+  {
+    "id": "b-takedown-2026-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/takedown-2026/event/fatal-fury-city-of-the-wolves-swc-2026-master-2",
+    "tier": "SWC Qualifier"
+  },
+  {
+    "id": "b-vsfighting-xiv-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/vsfighting-xiv/event/guilty-gear-strive-arc-world-tour-2026-platinum-event",
+    "tier": "AWT Platinum"
+  },
+  {
+    "id": "b-7-fightclub-championship-7-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/7-fightclub-championship-7/event/guilty-gear-strive-awt-platinum",
+    "tier": "AWT Platinum"
+  },
+  {
+    "id": "b-ultimate-fighting-arena-2026-2-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/ultimate-fighting-arena-2026-2/event/guilty-gear-strive-ps5",
+    "tier": "Major"
+  },
+  {
+    "id": "b-boston-blue-beat-beach-episode-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/boston-blue-beat-beach-episode-2026/event/guilty-gear-strive-1v1-ps4-on-ps5-awt-gold-qualifier",
+    "tier": "AWT Gold"
+  },
+  {
+    "id": "b-sqxl-the-promised-day-2-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/sqxl-the-promised-day-2/event/guilty-gear-strive",
+    "tier": "Major"
+  },
+  {
+    "id": "b-arc-world-tour-2025-2026-finals-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/arc-world-tour-2025-2026-finals/event/lcq-guilty-gear-strive",
+    "tier": "LCQ"
+  },
+  {
+    "id": "b-slashback-vol-4-niche-syndrome-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/slashback-vol-4-niche-syndrome/event/guilty-gear-strive-saturday",
+    "tier": "Regional"
+  },
+  {
+    "id": "b-headstomper-2026-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/headstomper-2026/event/main-event-guilty-gear-strive-awt-26-27-gold-event",
+    "tier": "AWT Gold"
+  },
+  {
+    "id": "b-the-mixup-2026-round-8-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/the-mixup-2026-round-8/event/guilty-gear-strive",
+    "tier": "Major"
   }
 ]
