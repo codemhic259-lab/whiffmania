@@ -23,14 +23,28 @@ const clean = (obj) => JSON.parse(JSON.stringify(obj)); // drops undefined field
 // Generic sport label; the specific game is on each page's VideoGame node.
 const SPORT = 'Fighting game esports';
 
-function eventNode(s) {
+/**
+ * Who runs an event, when we know: a circuit's world finals ("Finals") and a team league's
+ * championship ("Team finals") are run by the game's publisher. Other events are run by
+ * independent organisers we don't record, so they get none.
+ */
+export function eventOrganizer(s, games = GAMES) {
+  if (s.tier !== 'Finals' && s.tier !== 'Team finals') return undefined;
+  const g = games.find((x) => x.id === [].concat(s.game ?? [])[0]);
+  return g?.publisher ? { '@type': 'Organization', name: g.publisher } : undefined;
+}
+
+function eventNode(s, base = '') {
   const online = /online/i.test(s.city);
+  const day = (v) => (v && s.allDay ? toDay(v, s.timeZone) : v);
   return clean({
     '@type': 'SportsEvent',
     name: s.name,
     sport: SPORT,
     url: s.url,
-    startDate: s.allDay ? toDay(s.startsAt, s.timeZone) : s.startsAt,
+    image: base ? `${base}/og/events.png` : undefined,
+    startDate: day(s.startsAt),
+    endDate: day(s.endsAt),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: online
       ? 'https://schema.org/OnlineEventAttendanceMode'
@@ -47,14 +61,7 @@ function eventNode(s) {
           },
         },
     description: s.detail,
-    organizer:
-      s.tier === 'Finals'
-        ? {
-            '@type': 'Organization',
-            name: 'Bandai Namco Entertainment',
-            url: 'https://www.bandainamcoent.com/',
-          }
-        : undefined,
+    organizer: eventOrganizer(s),
   });
 }
 
@@ -75,12 +82,12 @@ const standingsList = (r) => ({
   })),
 });
 
-const upcomingEvents = (showdowns, name) => ({
+const upcomingEvents = (showdowns, name, base = '') => ({
   '@type': 'ItemList',
   name,
   itemListElement: showdowns
     .filter((s) => s.tier !== 'Deadline' && new Date(s.endsAt ?? s.startsAt) > new Date())
-    .map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: eventNode(s) })),
+    .map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: eventNode(s, base) })),
 });
 
 /** schema.org VideoGame for a game hub. */
@@ -158,21 +165,24 @@ export function sportsEventNode(event, base = '', data = {}) {
     url,
     name: event.title,
     description: event.description,
+    image: base ? `${base}/og/event-${event.slug}.png` : undefined,
     startDate: s?.startsAt,
     endDate: s?.endsAt,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
-    location: s?.venue
-      ? {
-          '@type': 'Place',
-          name: s.venue,
-          address: clean({
-            '@type': 'PostalAddress',
-            addressLocality: s.city ?? undefined,
-            addressCountry: s.country ?? undefined,
-          }),
-        }
-      : undefined,
+    location:
+      s?.venue || s?.city
+        ? {
+            '@type': 'Place',
+            name: s.venue ?? s.city,
+            address: clean({
+              '@type': 'PostalAddress',
+              addressLocality: s.city ?? undefined,
+              addressCountry: s.country ?? undefined,
+            }),
+          }
+        : undefined,
+    organizer: s ? eventOrganizer(s, data.games ?? GAMES) : undefined,
     about: game ? videoGame(game) : undefined,
     mainEntityOfPage: { '@id': `${url}#webpage` },
   });
@@ -215,6 +225,7 @@ function mainEntityFor(page, data, base = '') {
       : upcomingEvents(
           data.showdowns.filter((s) => [].concat(s.game).includes(page.game.id)),
           `Upcoming ${page.game.name} events`,
+          base,
         );
   }
   switch (page.id) {
@@ -238,46 +249,58 @@ function mainEntityFor(page, data, base = '') {
           .map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: standingsList(r) })),
       };
     case 'events':
-      return upcomingEvents(data.showdowns, 'Upcoming fighting game events');
+      return upcomingEvents(data.showdowns, 'Upcoming fighting game events', base);
     case 'results':
       return {
         '@type': 'ItemList',
         name: 'Recent fighting game results',
         itemListElement: data.matches.map((m, i) => {
           const [w, l] = m.p1.score > m.p2.score ? [m.p1, m.p2] : [m.p2, m.p1];
-          return {
+          // A single set isn't an event in Google's sense (no venue of its own), so each
+          // result is a plain list entry rather than a SportsEvent.
+          return clean({
             '@type': 'ListItem',
             position: i + 1,
-            item: clean({
-              '@type': 'SportsEvent',
-              name: `${m.event} ${m.round}: ${m.p1.name} vs ${m.p2.name}`,
-              sport: SPORT,
-              startDate: m.playedOn,
-              superEvent: { '@type': 'SportsEvent', name: m.event },
-              competitor: [person(m.p1.name), person(m.p2.name)],
-              description: `${w.name} won ${w.score}–${l.score}.`,
-              url: m.source,
-            }),
-          };
+            name: `${m.event} ${m.round}: ${m.p1.name} vs ${m.p2.name}`,
+            description: `${w.name} won ${w.score}–${l.score} on ${m.playedOn}.`,
+            url: m.source,
+          });
         }),
       };
     case 'brackets':
       return {
         '@type': 'ItemList',
         name: 'Fighting game top 8 brackets',
-        itemListElement: data.brackets.map((b, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          item: clean({
-            '@type': 'SportsEvent',
-            name: b.event,
-            sport: SPORT,
-            startDate: b.sortDate,
-            location: b.location ? { '@type': 'Place', name: b.location } : undefined,
-            description: b.champion ? `Champion: ${b.champion}` : undefined,
-            url: b.source?.url,
-          }),
-        })),
+        itemListElement: data.brackets.map((b, i) => {
+          // Only a bracket with a date and a place (or an online event) is described as a
+          // SportsEvent; anything else is a plain list entry, so no event lacks a location.
+          const online = !b.location && /online/i.test(b.event);
+          const isEvent = b.sortDate && (b.location || (online && b.source?.url));
+          const description = b.champion ? `Champion: ${b.champion}` : undefined;
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            ...(isEvent
+              ? {
+                  item: clean({
+                    '@type': 'SportsEvent',
+                    name: b.event,
+                    sport: SPORT,
+                    startDate: b.sortDate,
+                    eventStatus: 'https://schema.org/EventScheduled',
+                    eventAttendanceMode: online
+                      ? 'https://schema.org/OnlineEventAttendanceMode'
+                      : 'https://schema.org/OfflineEventAttendanceMode',
+                    location: online
+                      ? { '@type': 'VirtualLocation', url: b.source.url }
+                      : { '@type': 'Place', name: b.location },
+                    description,
+                    url: b.source?.url,
+                  }),
+                }
+              : clean({ name: b.event, description, url: b.source?.url })),
+          };
+        }),
       };
     case 'interviews':
       return {

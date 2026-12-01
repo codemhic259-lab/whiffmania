@@ -166,6 +166,47 @@ describe('structured data', () => {
     }
   });
 
+  it('gives every event Google could show a date and a location, on every page', () => {
+    // Google's Event rich results reject events without startDate or location.
+    const events = [];
+    const visit = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(visit);
+      if ([].concat(o['@type'] ?? []).some((t) => /Event$/.test(t))) events.push(o);
+      Object.values(o).forEach(visit);
+    };
+    for (const page of indexablePages()) visit(structuredData(page, data, SITE));
+    expect(events.length).toBeGreaterThan(0);
+    for (const e of events) {
+      expect(e.startDate, e.name).toBeTruthy();
+      expect(e.location, e.name).toBeTruthy();
+    }
+  });
+
+  it('lists match results without marking each set up as an event', () => {
+    const ld = structuredData(pageById('results'), data, SITE);
+    const list = ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity;
+    expect(list.itemListElement.length).toBeGreaterThan(0);
+    for (const entry of list.itemListElement) {
+      expect(entry.item).toBeUndefined();
+      expect(entry.name).toBeTruthy();
+    }
+  });
+
+  it("names each world finals' publisher as its organiser", () => {
+    const ld = structuredData(pageById('events'), data, SITE);
+    const list = ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity;
+    const publisherOf = Object.fromEntries(data.games.map((g) => [g.id, g.publisher]));
+    for (const { item } of list.itemListElement) {
+      const s = data.showdowns.find((x) => x.name === item.name);
+      if (s?.tier === 'Finals' || s?.tier === 'Team finals') {
+        expect(item.organizer?.name, item.name).toBe(publisherOf[[].concat(s.game)[0]]);
+      } else {
+        expect(item.organizer, item.name).toBeUndefined();
+      }
+    }
+  });
+
   it('cannot break out of its script tag', () => {
     const script = jsonLdScript({ text: '</script><script>alert(1)</script>' });
     expect(script.match(/<\/script>/g)).toHaveLength(1);
