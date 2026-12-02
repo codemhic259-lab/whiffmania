@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { indexablePages, seoTitle, TITLE_MAX } from '../build/pages.js';
-import { buildLlmsTxt } from '../build/site-files.js';
+import { indexablePages, POSTS, seoTitle, TITLE_MAX } from '../build/pages.js';
+import { buildLlmsTxt, LLMS_LATEST } from '../build/site-files.js';
 import { loadBuildData } from '../build/data.js';
 
 describe('search result snippets', () => {
@@ -39,6 +39,15 @@ describe('llms.txt', () => {
     expect((text.match(/\/head-to-head\//g) ?? []).length).toBeLessThanOrEqual(20);
     expect(text).toContain('https://s.test/events/capcom-cup-13/');
     expect(text.length).toBeLessThan(30_000);
+  });
+
+  it('lists only the newest posts and champions, so it doesn’t grow every day', () => {
+    const section = (name) => text.split(`## ${name}\n`)[1]?.split('\n## ')[0] ?? '';
+    const blog = section('Blog').match(/^- \[/gm) ?? [];
+    const champs = section('Recent champions').match(/^- /gm) ?? [];
+    expect(blog.length).toBeLessThanOrEqual(LLMS_LATEST);
+    expect(champs.length).toBeLessThanOrEqual(LLMS_LATEST);
+    if (POSTS.length > LLMS_LATEST) expect(section('Blog')).toContain('https://s.test/blog/');
   });
 
   it('formats points with separators', () => {

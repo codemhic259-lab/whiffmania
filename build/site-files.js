@@ -170,6 +170,9 @@ export function buildRobots(siteUrl) {
   return `${lines.join('\n')}\n`;
 }
 
+/** How many blog posts and recent champions llms.txt lists (the rest are linked). */
+export const LLMS_LATEST = 20;
+
 /** llms.txt (https://llmstxt.org): what the site is, its pages, and today's key facts. */
 export function buildLlmsTxt(siteUrl, data) {
   const link = (p) => `${siteUrl}${p.path}`;
@@ -179,6 +182,10 @@ export function buildLlmsTxt(siteUrl, data) {
     (p) => p.id !== 'home' && !['player', 'h2h', 'post', 'character'].includes(p.kind),
   );
   const pts = (n) => Number(n).toLocaleString('en-US');
+  // Newest first; both lists grow daily, so llms.txt lists the latest and links the rest.
+  const champions = data.brackets
+    .filter((b) => b.champion)
+    .sort((a, b) => String(b.sortDate ?? '').localeCompare(String(a.sortDate ?? '')));
   const gameName = (item) =>
     data.games.find((g) => g.id === [].concat(item.game ?? [])[0])?.name ?? 'Multiple games';
   const leaderboards = data.games
@@ -256,17 +263,25 @@ Pick rates among profiled players (share of games, who plays each character regu
 
 ## Blog
 
-${POSTS.map((p) => `- [${p.title}](${siteUrl}/blog/${p.slug}/) (${p.publishedAt.slice(0, 10)}): ${p.description}`).join('\n') || 'No posts yet.'}
-
+${
+  POSTS.slice(0, LLMS_LATEST)
+    .map(
+      (p) =>
+        `- [${p.title}](${siteUrl}/blog/${p.slug}/) (${p.publishedAt.slice(0, 10)}): ${p.description}`,
+    )
+    .join('\n') || 'No posts yet.'
+}
+${POSTS.length > LLMS_LATEST ? `\nThe ${LLMS_LATEST} newest of ${POSTS.length} posts. All posts: ${siteUrl}/blog/ (RSS: ${siteUrl}/feed.xml)\n` : ''}
 ## Recent champions
 
-${data.brackets
-  .filter((b) => b.champion)
+${champions
+  .slice(0, LLMS_LATEST)
   .map(
     (b) =>
       `- ${b.event} (${gameName(b)})${b.dateLabel ? `, ${b.dateLabel}` : ''}: ${b.champion}. Source: ${b.source?.url ?? 'n/a'}`,
   )
   .join('\n')}
+${champions.length > LLMS_LATEST ? `\nThe ${LLMS_LATEST} most recent of ${champions.length} events with a champion. Every bracket: ${siteUrl}/brackets/\n` : ''}
 
 ## FAQ
 
