@@ -5,8 +5,8 @@
   "name": "Craime",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011174,
-  "updatedAt": "2026-11-30T03:59:34.000Z",
+  "cursor": 1796152108,
+  "updatedAt": "2026-12-01T19:08:28.000Z",
   "unmatched": {},
   "sets": [
     ["110522788","SF6",0,"Adriansote",2026],
@@ -1509,7 +1509,14 @@
     ["110592115","SF6",1,"DARK817",2026],
     ["110590641","SF6",1,"Bekitos",2026],
     ["110590637","SF6",1,"Smokii",2026],
-    ["110590629","SF6",1,"Mr_Master166",2026]
+    ["110590629","SF6",1,"Mr_Master166",2026],
+    ["110732155","SF6",1,"Agxxs",2026],
+    ["110732154","SF6",1,"McLovin",2026],
+    ["110732152","SF6",1,"Tobalito",2026],
+    ["110732113","SF6",1,"Benja Calder0n",2026],
+    ["110731787","SF6",1,"JacintoGod420",2026],
+    ["110731779","SF6",1,"He-Man",2026],
+    ["110731763","SF6",1,"Kuro",2026]
   ],
   "events": [
     ["989023","SF6",1,35,"2023-09-24",1,"Wake up Drive Impact #2","tournament/wake-up-drive-impact-2/event/torneo-de-sf6-crossplay"],
@@ -1688,6 +1695,7 @@
     ["1742433","SF6",7,73,"2026-11-23",1,"Titanomaquia: Torneo semanal noviembre 2026","tournament/titanomaquia-torneo-semanal-noviembre-2026/event/titanomaquia-semana-iii"],
     ["1763103","SF6",1,47,"2026-11-26",1,"2Game Presenta Sushi de Delfín Tournament #35","tournament/2game-presenta-sushi-de-delf-n-tournament-35/event/sushi-de-delfin-tournament-35"],
     ["1758069","SF6",1,31,"2026-11-27",0,"Sushi de Delfín Tournament Presencial #21 Powered by Score","tournament/sushi-de-delf-n-tournament-presencial-21-powered-by-score/event/sushi-de-delf-n-tournament-presencial-21-powered-by-score"],
-    ["1723540","SF6",1,13,"2026-11-14",0,"Torneo Regional 2° Semestre 2026, Street Fighter 6.","tournament/torneo-regional-2-semestre-2026-street-fighter-6/event/regional-sf6-2-semestre-2026"]
+    ["1723540","SF6",1,13,"2026-11-14",0,"Torneo Regional 2° Semestre 2026, Street Fighter 6.","tournament/torneo-regional-2-semestre-2026-street-fighter-6/event/regional-sf6-2-semestre-2026"],
+    ["1742434","SF6",1,87,"2026-11-30",1,"Titanomaquia: Torneo semanal noviembre 2026","tournament/titanomaquia-torneo-semanal-noviembre-2026/event/titanomaquia-semana-iv"]
   ]
 }

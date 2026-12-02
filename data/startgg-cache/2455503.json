@@ -5,8 +5,8 @@
   "name": "RedIAmNot",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011275,
-  "updatedAt": "2026-11-30T04:01:15.000Z",
+  "cursor": 1796152183,
+  "updatedAt": "2026-12-01T19:09:43.000Z",
   "unmatched": {
     "Duck Game": 7,
     "Ultimate": 2,
@@ -4737,7 +4737,15 @@
     ["110576517","GGST",1,"Kreator",2026],
     ["110576486","GGST",0,"MFCR",2026],
     ["110576483","GGST",1,"Darián",2026],
-    ["110576477","GGST",1,"Greenborino",2026]
+    ["110576477","GGST",1,"Greenborino",2026],
+    ["110744961","GGST",0,"UMISHO",2026],
+    ["110744959","GGST",1,"NoLs",2026,[["Goldlewis",3]]],
+    ["110743748","GGST",1,"JazzPanther",2026],
+    ["110743686","GGST",0,"FubukiVr",2026],
+    ["110738586","GGST",1,"Domi",2026],
+    ["110738582","GGST",1,"rin",2026],
+    ["110738574","GGST",1,"nyoravim",2026],
+    ["110722117","GGST",1,"totsubunger",2026,[["Goldlewis",4]]]
   ],
   "events": [
     ["865904","GGST",9,27,"2023-02-24",1,"Fightsticks & Flashkicks Weekly #24","tournament/fightsticks-flashkicks-weekly-24/event/open-bracket-guilty-gear-strive"],
@@ -5459,6 +5467,8 @@
     ["1758825","GGST",4,105,"2026-11-24",1,"TNS Guilty Gear Strive #232","tournament/tns-guilty-gear-strive-232/event/guilty-gear-strive-crossplay"],
     ["1748048","GGST",1,39,"2026-11-29",1,"BracketXBracket #23","tournament/bracketxbracket-23/event/guilty-gear-strive-battle-olympia-open"],
     ["1761555","GGST",1,20,"2026-11-29",1,"Mr. Badguy's Wild Ride 90","tournament/mr-badguy-s-wild-ride-90/event/mr-badguy-s-wild-ride"],
-    ["1759692","GGST",1,16,"2026-11-26",0,"Juicy Game Night #189","tournament/juicy-game-night-189/event/guilty-gear-strive-ps4-ver-on-ps5"]
+    ["1759692","GGST",1,16,"2026-11-26",0,"Juicy Game Night #189","tournament/juicy-game-night-189/event/guilty-gear-strive-ps4-ver-on-ps5"],
+    ["1762014","GGST",1,24,"2026-11-30",1,"EXTRAS Miss Charlotte Special – S5E11","tournament/extras-miss-charlotte-special-s5e11/event/miss-charlotte-special-s5e11"],
+    ["1763062","GGST",5,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"]
   ]
 }

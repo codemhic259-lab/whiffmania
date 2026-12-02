@@ -5,18 +5,18 @@
   "name": "Kula",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011245,
-  "updatedAt": "2026-11-30T04:00:45.000Z",
+  "cursor": 1796152166,
+  "updatedAt": "2026-12-01T19:09:26.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1674,
-    "The King of Fighters '98": 12,
+    "The King of Fighters XV": 1680,
+    "The King of Fighters '98": 13,
     "The King of Fighters 2002": 29,
     "The King of Fighters 2002: Unlimited Match": 17,
     "The King of Fighters XIII": 13,
     "DRAGON BALL FighterZ": 13,
     "The King of Fighters XIV": 14,
     "THE KING OF FIGHTERS '98": 9,
-    "ACA NEOGEO ART OF FIGHTING 3": 1
+    "ACA NEOGEO ART OF FIGHTING 3": 2
   },
   "sets": [
     ["110290918","CotW",0,"Johny",2026,[["Kenshiro",5]]],
