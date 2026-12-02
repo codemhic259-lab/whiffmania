@@ -5,7 +5,14 @@
  */
 import { authorNode, loadAuthors } from './authors.js';
 
-import { CONTACT_EMAIL, GAMES, POSTS, SITE_DESCRIPTION, SITE_NAME } from './pages.js';
+import {
+  CONTACT_EMAIL,
+  SOCIAL_PROFILES,
+  GAMES,
+  POSTS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+} from './pages.js';
 import { crumbTrail } from './html.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { countryName } from '../src/sections/player-link.js';
@@ -344,6 +351,7 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     logo: { '@type': 'ImageObject', url: `${base}/icons/icon-512.png`, width: 512, height: 512 },
     description: SITE_DESCRIPTION,
     email: CONTACT_EMAIL,
+    ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'editorial',

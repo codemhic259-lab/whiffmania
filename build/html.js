@@ -10,6 +10,7 @@ import {
   PLAYERS,
   POSTS,
   SITE_NAME,
+  SOCIAL_PROFILES,
   TIER_LISTS,
   POWER_RANKINGS,
   playerByStartggId,
@@ -77,7 +78,14 @@ const partial = (name) => {
   if (!/^[a-z-]+$/.test(name)) throw new Error(`Invalid partial name: ${name}`);
   return readFileSync(join(PARTIALS_DIR, `${name}.html`), 'utf8')
     .replace('<!-- BRAND_MARK -->', headerMark())
-    .replaceAll('<!-- BRAND_TAGLINE -->', text(TAGLINE));
+    .replaceAll('<!-- BRAND_TAGLINE -->', text(TAGLINE))
+    .replace(
+      '<!-- SOCIAL_LINKS -->',
+      SOCIAL_PROFILES.map(
+        (p) =>
+          `<li><a href="${attr(p.url)}" rel="me noopener">${text(p.name)} <span class="muted">${text(p.handle)}</span></a></li>`,
+      ).join(''),
+    );
 };
 
 /** Page config for a Vite HTML request path such as "/news/index.html". */
