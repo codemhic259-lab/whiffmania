@@ -350,5 +350,18 @@
     },
     "publishedAt": "2026-11-18T00:00:00Z",
     "readMinutes": 2
+  },
+  {
+    "id": "n-wwj-5-2026",
+    "game": "street-fighter-6",
+    "title": "Inaba beats Hikaru 3–2 to win World Warrior Japan Round 5",
+    "summary": "Inaba took the last regular Japan World Warrior event on 29 November, while runner-up Hikaru topped the five-event points total and booked a direct Capcom Cup 13 place. The second Japan spot is decided at the Regional Final on 13 December.",
+    "category": "Esports",
+    "source": {
+      "name": "Esports World: World Warrior Japan #5 results",
+      "url": "https://esports-world.jp/report/68586"
+    },
+    "publishedAt": "2026-11-29T12:00:00Z",
+    "readMinutes": 2
   }
 ]
