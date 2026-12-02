@@ -9,6 +9,7 @@ import { isLiveSection, renderSections } from './sections/index.js';
 import { initNavigation } from './sections/chrome.js';
 import { applyGameFilter } from './sections/games.js';
 import { wireBracketJump } from './sections/brackets.js';
+import { registerWebMcpTools } from './lib/webmcp.js';
 
 /**
  * Every page ships fully rendered HTML from the build (for crawlers, answer engines and
@@ -21,6 +22,7 @@ import { wireBracketJump } from './sections/brackets.js';
  */
 async function bootstrap() {
   initNavigation();
+  registerWebMcpTools(); // tools for in-browser AI agents (WebMCP), where supported
   for (const select of document.querySelectorAll('[data-bracket-select]')) {
     wireBracketJump(select, document.querySelector('[data-section="brackets"]'));
   }
