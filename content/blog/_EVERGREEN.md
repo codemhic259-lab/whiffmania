@@ -27,6 +27,7 @@ How to use this list:
 - Tekken 8 Care eSports CUP follow-up: results of the 6 December 2026 tournament and whether the Guinness World Record was recognised (source: the Care eSports Association's official channel and a Guinness page).
 - What is the recoverable gauge in Tekken 8, and which attacks create it? Source: Bandai Namco Entertainment Europe's starter guide (en.bandainamcoent.eu/node/8637) and its Recoverable Gauge section.
 - How does the TWT 2026 Global Finals seeding use points, and who has qualified directly? Source: bandainamcoent.com TWT 2026 rules update and Global Finals announcement.
+- Player spotlight: Atif's 2026 TWT season (Thaiger Uppercut and CEO wins), from our player page, brackets and start.gg.
 
 ## Street Fighter 6
 
