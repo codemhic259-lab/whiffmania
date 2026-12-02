@@ -430,17 +430,20 @@ textarea {
 
   .site-nav ul {
     display: flex;
+    align-items: center;
   }
 
+  /* Labels never wrap: a two-line item knocks the whole menu out of line. */
   .site-nav a {
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-size: 0.98rem;
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 1240px) and (max-width: 1399px) {
   .site-nav a {
-    padding: 8px 10px;
+    padding: 8px 9px;
   }
 }
 
