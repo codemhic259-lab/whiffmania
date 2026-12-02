@@ -230,5 +230,17 @@
     "detail": "Open entry on start.gg",
     "url": "https://www.start.gg/tournament/arc-world-tour-finals-2026-2027/event/lcq-guilty-gear-strive",
     "guide": "/events/arc-world-tour-2026-2027-finals/"
+  },
+  {
+    "id": "s-cpt-wwj-regional-final-2026",
+    "game": "street-fighter-6",
+    "name": "CPT 2026 World Warrior Japan Regional Final",
+    "tier": "Regional",
+    "country": "Japan",
+    "startsAt": "2026-12-13T00:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": true,
+    "detail": "Winner takes Japan's second Capcom Cup 13 spot",
+    "url": "https://esports-world.jp/report/68586"
   }
 ]
