@@ -45,12 +45,13 @@ const clipWords = (s, max) =>
         .replace(/\s+\S*$/, '')
         .replace(/[,:;]$/, '')}…`;
 
-/** Player name as markdown, linked to the profile when there is one. */
-const who = (r) => {
-  const p = playerByStartggId(r.playerId);
-  return p ? `[${p.name}](/players/${p.slug}/)` : r.name;
-};
+/**
+ * Player names stay plain: the blog's auto-linker links each first mention at build time,
+ * only when the profile exists in that build. (A hand-written link to a profile that exists
+ * with fresh start.gg data but not in the repo's saved data would fail CI.)
+ */
 const plainName = (r) => playerByStartggId(r.playerId)?.name ?? r.name;
+const who = plainName;
 const best = (r) => `${r.best.place === 1 ? 'won' : `${ordinal(r.best.place)} at`} ${r.best.name}`;
 
 export function weeklyPost(game, pr, day = date) {

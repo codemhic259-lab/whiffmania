@@ -45,6 +45,10 @@ describe('weekly power rankings post', () => {
     expect(post.md).toContain('1. **P1** (Jin): 990 points, won Big Open 2026 (no change)');
   });
 
+  it('leaves player links to the auto-linker (no hand-written /players/ links)', () => {
+    expect(post.md).not.toMatch(/\]\(\/players\//);
+  });
+
   it('skips a game with too few ranked players', () => {
     expect(weeklyPost(game, { ...pr, rows: pr.rows.slice(0, 5) })).toBe(null);
   });
