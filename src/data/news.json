@@ -363,5 +363,18 @@
     },
     "publishedAt": "2026-11-29T12:00:00Z",
     "readMinutes": 2
+  },
+  {
+    "id": "n-sf6-ed-lily-outfit-4",
+    "game": "street-fighter-6",
+    "title": "Ed and Lily get Outfit 4 beach costumes on 17 December",
+    "summary": "Street Fighter 6 adds Outfit 4 for both Ed and Lily on 17 December 2026, according to EventHubs. Capcom's own announcement page could not be reached, so the date rests on that report.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/nov/30/ed-and-lilys-outfit-4-street-fighter-6-revealed/"
+    },
+    "publishedAt": "2026-11-30T23:44:00Z",
+    "readMinutes": 2
   }
 ]
