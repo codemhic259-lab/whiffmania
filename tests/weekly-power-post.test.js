@@ -33,7 +33,7 @@ describe('weekly power rankings post', () => {
       GAMES.map((g) => g.id),
     );
     expect(p.slug).toBe('tekken-8-power-rankings-2026-12-07');
-    expect(p.title).toBe('Tekken 8 power rankings, 7 December 2026: P1 on top');
+    expect(p.title).toBe('Tekken 8 power rankings, 7 Dec 2026: P1 on top');
     expect(p.description.length).toBeLessThanOrEqual(170);
     expect(p.faq.length).toBe(2);
     expect(p.html).not.toContain('|---|');
@@ -51,5 +51,22 @@ describe('weekly power rankings post', () => {
 
   it('skips a game with too few ranked players', () => {
     expect(weeklyPost(game, { ...pr, rows: pr.rows.slice(0, 5) })).toBe(null);
+  });
+});
+
+describe('weekly post titles', () => {
+  it('name the game in full where it fits, so search and Bluesky hashtags match', () => {
+    const titles = Object.fromEntries(
+      GAMES.map((g) => [
+        g.id,
+        weeklyPost(g, { ...pr }, '2026-12-03').md.match(/^title: (.*)$/m)[1],
+      ]),
+    );
+    expect(titles['tekken-8']).toMatch(/^Tekken 8 power rankings, 3 Dec 2026/);
+    expect(titles['street-fighter-6']).toMatch(/^Street Fighter 6 power rankings/);
+    expect(titles['guilty-gear-strive']).toMatch(/^Guilty Gear -Strive- power rankings/);
+    // Too long in full, so the name before the colon.
+    expect(titles['fatal-fury-city-of-the-wolves']).toMatch(/^Fatal Fury power rankings/);
+    for (const t of Object.values(titles)) expect(t.length).toBeLessThanOrEqual(65);
   });
 });

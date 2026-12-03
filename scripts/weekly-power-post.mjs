@@ -70,8 +70,18 @@ export function weeklyPost(game, pr, day = date) {
     .slice(0, 3);
   const slug = `${game.id}-power-rankings-${day}`;
   // The full game name when it fits (titles get " | Whiffmania" added, 65 characters in all).
-  const titleFor = (name) => `${name} power rankings, ${fmt(day)}: ${plainName(leader)} on top`;
-  const title = titleFor(game.name).length <= 52 ? titleFor(game.name) : titleFor(game.short);
+  // The game's full name (what people search for, and what the Bluesky hashtags match),
+  // shortened only if the title would pass 65 characters ("Fatal Fury", then the code).
+  const shortDay = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`));
+  const titleFor = (name) => `${name} power rankings, ${shortDay}: ${plainName(leader)} on top`;
+  const title =
+    [game.name, game.name.split(':')[0], game.short].map(titleFor).find((t) => t.length <= 65) ??
+    titleFor(game.short);
   const changed =
     leader.previous === null
       ? 'is new at number one'
