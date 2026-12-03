@@ -13,7 +13,7 @@ import { renderMatches } from './matches.js';
 import { renderInterviews } from './interviews.js';
 import { renderBrackets } from './brackets.js';
 import { renderFaq } from './faq.js';
-import { renderHeroStats, renderUpdated } from './chrome.js';
+import { refreshHeroStats, renderHeroStats, renderUpdated } from './chrome.js';
 import { renderCircuits, renderGameCards, renderGameFilter } from './games.js';
 import {
   renderPlayerProfile,
@@ -69,7 +69,7 @@ export const SECTIONS = {
   },
   faq: { needs: contentNeeds, render: (el, data, o) => renderFaq(el, faqFor(o.page, data)) },
   'hero-stats': {
-    live: true,
+    live: refreshHeroStats, // updates countdowns in place; re-renders only if an event has started
     players: false, // never links player names
     needs: () => ['meta', 'games', 'rankings', 'showdowns', 'brackets'],
     render: (el, data) => renderHeroStats(el, data),

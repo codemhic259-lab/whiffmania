@@ -10,6 +10,7 @@ import { shareCards } from './build/share-cards.js';
 import { searchIndex } from './build/search-index.js';
 import { calendar } from './build/calendar.js';
 import { htaccess } from './build/htaccess.js';
+import { fontPreload } from './build/font-preload.js';
 
 const siteUrl = resolveSiteUrl();
 
@@ -33,6 +34,7 @@ export default defineConfig({
     searchIndex(),
     calendar({ siteUrl }),
     htaccess(),
+    fontPreload(),
   ],
   build: {
     target: 'es2022',

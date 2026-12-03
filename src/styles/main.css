@@ -3,13 +3,48 @@
    White background, solid colours only (no gradients). 15px radius throughout.
    The site uses this light theme for every visitor, regardless of system dark mode.
    ========================================================================== */
+
+/* Fallback fonts scaled to the web fonts' widths (measured on the same text), so text set in
+   the fallback while the web fonts load takes the same space, and the swap doesn't reflow the
+   page. "A" is Arial (Windows, macOS), "R" is Roboto (Android). */
+@font-face {
+  font-family: 'Inter Fallback A';
+  src: local('Arial');
+  size-adjust: 104.7%;
+  ascent-override: 92.5%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback R';
+  src: local('Roboto');
+  size-adjust: 113.8%;
+  ascent-override: 85%;
+  descent-override: 21.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Rajdhani Fallback A';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 84.2%;
+}
+@font-face {
+  font-family: 'Rajdhani Fallback R';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 700;
+  size-adjust: 90.9%;
+}
+
 :root {
   --radius: 15px;
   --radius-sm: 10px;
 
-  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Rajdhani Fallback A', 'Rajdhani Fallback R', system-ui, sans-serif;
   --font-brand: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:
+    'Inter Variable', 'Inter Fallback A', 'Inter Fallback R', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
 
   --bg: #ffffff;
   --bg-alt: #f5f6f9;

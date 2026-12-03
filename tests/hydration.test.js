@@ -90,3 +90,53 @@ describe('bracket jump menu', () => {
     expect(window.location.hash).toBe('#b-test');
   });
 });
+
+describe('hero stats on prerendered pages', () => {
+  const day = 86400000;
+  const emptyStats = () => {
+    const el = document.createElement('div');
+    el.dataset.section = 'hero-stats';
+    document.body.replaceChildren(el);
+    return el;
+  };
+  const build = async (startsAt) => {
+    const { renderHeroStats } = await import('../src/sections/chrome.js');
+    const el = emptyStats();
+    renderHeroStats(el, {
+      games: [{ id: 'tekken-8', short: 'T8' }],
+      showdowns: [
+        { tier: 'Finals', name: 'World Final', city: 'Tokyo', startsAt, game: 'tekken-8' },
+      ],
+    });
+    return el;
+  };
+
+  it('are not re-rendered while their countdowns are current', async () => {
+    const { refreshHeroStats } = await import('../src/sections/chrome.js');
+    const el = await build(new Date(Date.now() + 10 * day + 3600000).toISOString());
+    const first = el.firstElementChild;
+    const before = el.textContent;
+    expect(refreshHeroStats(document)).toBe(false);
+    expect(el.firstElementChild).toBe(first); // the same nodes, not re-rendered
+    expect(el.textContent).toBe(before);
+  });
+
+  it('update a countdown that has moved on in place', async () => {
+    const { refreshHeroStats } = await import('../src/sections/chrome.js');
+    const el = await build(new Date(Date.now() + 10 * day + 3600000).toISOString());
+    expect(el.textContent).toContain('10 days');
+    el.querySelector('[data-until]').dataset.days = '12'; // as if built two days ago
+    el.querySelector('.stat-value').textContent = '12 days';
+    expect(refreshHeroStats(document)).toBe(false);
+    expect(el.querySelector('.stat-value').textContent).toBe('10 days');
+  });
+
+  it('are re-rendered once a counted-down event has started, or when empty', async () => {
+    const { refreshHeroStats } = await import('../src/sections/chrome.js');
+    const el = await build(new Date(Date.now() + day).toISOString());
+    el.querySelector('[data-until]').dataset.until = new Date(Date.now() - 1000).toISOString();
+    expect(refreshHeroStats(document)).toBe(true);
+    emptyStats();
+    expect(refreshHeroStats(document)).toBe(true);
+  });
+});

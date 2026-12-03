@@ -48,10 +48,13 @@ export function renderHeroStats(container, { games = [], rankings, showdowns = [
     .map((g) => [g, rankings?.[g.id]?.standings?.[0]])
     .filter(([, lead]) => lead);
 
-  const stat = (label, value, hint, href) =>
+  // Countdown stats carry their date and the day count shown, so the browser can tell
+  // whether the prerendered numbers are still right (heroStatsStale) without loading data.
+  const countdown = (s) => ({ until: s.startsAt, days: String(daysTo(s)) });
+  const stat = (label, value, hint, href, dataset) =>
     h(
       href ? 'a' : 'div',
-      { class: 'stat', href },
+      { class: 'stat', href, dataset },
       h('span', { class: 'stat-label' }, label),
       h('strong', { class: 'stat-value' }, value),
       hint && h('span', { class: 'stat-hint' }, hint),
@@ -65,6 +68,7 @@ export function renderHeroStats(container, { games = [], rankings, showdowns = [
         `${daysTo(nextFinal)} days`,
         `${nextFinal.name} · ${nextFinal.city}`,
         '/events/',
+        countdown(nextFinal),
       ),
     nextAny &&
       nextAny !== nextFinal &&
@@ -73,6 +77,7 @@ export function renderHeroStats(container, { games = [], rankings, showdowns = [
         nextAny.name,
         `In ${daysTo(nextAny)} days · ${nextAny.city}`,
         '/events/',
+        countdown(nextAny),
       ),
     champion?.champion &&
       stat(
@@ -89,6 +94,32 @@ export function renderHeroStats(container, { games = [], rankings, showdowns = [
         '/rankings/',
       ),
   );
+}
+
+/**
+ * Brings the prerendered hero stats up to date without re-rendering them, and says whether
+ * they still need a full re-render. A countdown whose day count has moved on gets its numbers
+ * changed in place; a countdown whose event has started (so a different event is next) needs
+ * the full re-render. Everything else in the stats only changes with new data, which means a
+ * new build. Re-rendering on every visit cost a full style and layout pass at the top of the
+ * page (and loading the brackets data), which slowed the first paint on phones.
+ */
+export function refreshHeroStats(root = document) {
+  const section = root.querySelector?.('[data-section="hero-stats"]');
+  if (!section?.children.length) return true;
+  const now = Date.now();
+  const stats = [...section.querySelectorAll('[data-until]')];
+  const ats = stats.map((el) => toDate(el.dataset.until)?.getTime());
+  if (ats.some((at) => !at || at <= now)) return true;
+  stats.forEach((el, i) => {
+    const days = String(countdownParts(ats[i] - now).days);
+    if (days === el.dataset.days) return;
+    for (const part of el.querySelectorAll('.stat-value, .stat-hint')) {
+      part.textContent = part.textContent.replace(`${el.dataset.days} days`, `${days} days`);
+    }
+    el.dataset.days = days;
+  });
+  return false;
 }
 
 export function renderUpdated(container, { meta }) {
