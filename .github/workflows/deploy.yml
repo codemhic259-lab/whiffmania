@@ -192,7 +192,10 @@ jobs:
           { echo "FTP_SITE_DIR=$dir"; echo "FTP_HOST_CLEAN=$FTP_HOST"; echo "FTP_SETTINGS=$settings"; } >> "$GITHUB_ENV"
 
           # indexnow-pending.json is left alone here: the IndexNow step manages it.
-          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude '^\.well-known/' dist $dir"
+          # .well-known/ is never mirrored with --delete (the host keeps its own files there,
+          # e.g. for SSL); only our own .well-known/mcp/ (the MCP server card) is uploaded,
+          # without delete.
+          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude '^\.well-known/' dist $dir; mkdir -pf $dir/.well-known/mcp; mirror --reverse --no-perms dist/.well-known/mcp $dir/.well-known/mcp"
 
       # The same checks CI runs on Apache, against the live LiteSpeed server: headers,
       # redirects, the 404 page, caching and Markdown pages. A failure is reported as a
