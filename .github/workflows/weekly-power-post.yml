@@ -1,0 +1,53 @@
+name: Weekly power rankings posts
+
+# Every Monday: one blog post per game from the power rankings (top 10, climbers, new
+# entries), written by scripts/weekly-power-post.mjs straight from the data, then opened
+# as a pull request for the editor to review and merge. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC (11:00 PKT)
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-power-post
+  cancel-in-progress: false
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Fetch fresh start.gg results
+        env:
+          STARTGG_TOKEN: ${{ secrets.STARTGG_TOKEN }}
+        run: npm run fetch:startgg
+      - name: Write the posts
+        run: node scripts/weekly-power-post.mjs
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%F)
+          files=$(git ls-files --others --exclude-standard content/blog | grep -- '-power-rankings-' || true)
+          if [ -z "$files" ]; then echo "No new posts this week."; exit 0; fi
+          npx prettier --write $files
+          branch="blog/power-rankings-$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add $files
+          git commit -m "blog: weekly power rankings $day"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Blog: weekly power rankings, $day" \
+            --body "One post per game, generated from the power rankings data by scripts/weekly-power-post.mjs (top 10, biggest climbers, new entries; every number is the data's own). Check the names and results look right, then merge to publish; Bluesky posts them after the deploy."
