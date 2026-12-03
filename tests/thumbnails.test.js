@@ -104,6 +104,16 @@ describe('news thumbnails', () => {
     expect(el.querySelectorAll('.news-thumb')).toHaveLength(1);
     expect(el.querySelector('.story-cover')).toBeTruthy();
   });
+
+  it('loads the lead image straight away only on the full News list', () => {
+    const lead = (opts) => {
+      const el = document.createElement('div');
+      renderNews(el, [story({ featured: true }), story({ id: 'n-two' })], { root: el, ...opts });
+      return el.querySelector('.news-thumb img').getAttribute('loading');
+    };
+    expect(lead({})).toBe('eager'); // News page: the lead story is at the top
+    expect(lead({ limit: 4 })).toBe('lazy'); // home page: far down the page
+  });
 });
 
 describe('thumbnail motifs', () => {

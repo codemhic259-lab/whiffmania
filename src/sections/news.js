@@ -9,7 +9,7 @@ import { newsThumbPaths } from '../lib/thumbs.js';
  * The story's generated thumbnail (build/thumbnails.js). If the image is missing (dev
  * server, or a story added after the last build), the drawn cover takes its place.
  */
-function newsThumb(article, games, featured) {
+function newsThumb(article, games, featured, eager) {
   const p = newsThumbPaths(article);
   const wrap = h(
     'div',
@@ -21,7 +21,7 @@ function newsThumb(article, games, featured) {
       width: 1200,
       height: 630,
       alt: '',
-      loading: featured ? 'eager' : 'lazy',
+      loading: eager ? 'eager' : 'lazy',
       decoding: 'async',
       on: { error: () => wrap.replaceWith(storyCover(article, games, { featured })) },
     }),
@@ -106,7 +106,9 @@ export function renderNews(container, articles, { limit, root = document, games 
       h(
         'div',
         { class: 'news-layout' },
-        lead && articleCard(lead, games, true),
+        // Only the News page has the lead story near the top; elsewhere (the home page)
+        // it is far down, so its image waits until the reader scrolls close.
+        lead && articleCard(lead, games, true, !limit),
         rest.length > 0 &&
           h(
             'div',
@@ -121,7 +123,7 @@ export function renderNews(container, articles, { limit, root = document, games 
   update();
 }
 
-function articleCard(article, games, featured = false) {
+function articleCard(article, games, featured = false, eager = false) {
   return h(
     'article',
     {
@@ -129,7 +131,7 @@ function articleCard(article, games, featured = false) {
       id: article.id,
       dataset: gameData(article),
     },
-    newsThumb(article, games, featured),
+    newsThumb(article, games, featured, eager),
     h(
       'div',
       { class: 'news-meta' },
