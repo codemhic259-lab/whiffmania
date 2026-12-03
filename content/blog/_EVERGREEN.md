@@ -28,6 +28,7 @@ How to use this list:
 - What is the recoverable gauge in Tekken 8, and which attacks create it? Source: Bandai Namco Entertainment Europe's starter guide (en.bandainamcoent.eu/node/8637) and its Recoverable Gauge section.
 - How does the TWT 2026 Global Finals seeding use points, and who has qualified directly? Source: bandainamcoent.com TWT 2026 rules update and Global Finals announcement.
 - Player spotlight: Atif's 2026 TWT season (Thaiger Uppercut and CEO wins), from our player page, brackets and start.gg.
+- What are Tekken 8's Special Style and Arcade Quest modes, and how do they differ? Source: Bandai Namco's official guide.
 
 ## Street Fighter 6
 
@@ -40,6 +41,7 @@ How to use this list:
 - What is Street Fighter League Pro-JP's format, and which teams reached the January 2027 playoffs (source: streetfighterleague.com and the Japan broadcast)?
 - What happens after Capcom Pro Tour 2026 World Warrior Japan: the 13 December 2026 Regional Final and the other regional finals (source: Capcom's CPT 2026 site and Saiga NAK).
 - What are the Esports World Cup 2026 Street Fighter 6 group stage and playoff formats (phases, seeding, how players pick opponents)? Source: the EWC 2026 Street Fighter 6 rulebook on cdn.esportsworldcup.com.
+- What happened at Esports World Cup 2026 Street Fighter 6 (winner and top 8)? Source: Esports World Cup's official results page or Liquipedia.
 
 ## Fatal Fury: City of the Wolves
 
@@ -51,6 +53,7 @@ How to use this list:
 - Who won the SNK World Championship 2026 Fatal Fury title, and how did the top 6 play out (source: SNK's official results and start.gg)?
 - SNK World Championship 2026 Fatal Fury top 16 character picks: which characters reached the top 8 (source: EventHubs results and start.gg).
 - What do Braking, Feint and Just Defense add to Fatal Fury: City of the Wolves defence and offence beyond the supers? Follow-up on the web manual (snk-corp.co.jp/webmanual/fatalfury-cotw/), once its Basics section is read.
+- What are the three S.P.G. types (Accel Ratio, Flux Ratio, Final Ratio) in City of the Wolves? Source: SNK's web manual Battle Mechanics > S.P.G. page, once its text is read.
 
 ## Guilty Gear -Strive-
 
@@ -62,6 +65,7 @@ How to use this list:
 - Player spotlight: NitroNY's Evo 2026 third place and his record against the Arc World Tour top five (our player pages, start.gg and arcsystemworks.jp).
 - How do Counter Blitz and Psych Burst differ in Guilty Gear -Strive-, and when is each used? Source: guiltygear.com/ggst/en/system/.
 - What did Developer's Backyard Vol. 22 and the Season 5 guest character reveal say (check guiltygear.com/ggst/en/news/ after the winter 2026 announcement)?
+- What did Season Pass 3 add, and when was each character released? Find an official page for each date first.
 
 ## All games
 
