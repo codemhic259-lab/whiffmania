@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBuildData } from './data.js';
+import { gamesJson, powerRankingsJson, tierListsJson } from './api-data.js';
+import { SERVER_CARD } from '../cloudflare-mcp/server-card.js';
 import {
   CHARACTER_PAGES,
   H2H_PAIRS,
@@ -298,6 +300,16 @@ export function siteFiles({ siteUrl }) {
       const lastmod = new Date(data.meta.updatedAt).toISOString().slice(0, 10);
 
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(siteUrl) });
+      // Data for agents and the MCP server (absolute URLs need the site address).
+      const base = siteUrl || 'https://whiffmania.com';
+      for (const [fileName, data] of [
+        ['api/power-rankings.json', powerRankingsJson(base)],
+        ['api/tier-lists.json', tierListsJson(base)],
+        ['api/games.json', gamesJson(base)],
+        ['.well-known/mcp/server-card.json', SERVER_CARD],
+      ]) {
+        this.emitFile({ type: 'asset', fileName, source: JSON.stringify(data) });
+      }
 
       if (!siteUrl) {
         this.warn('No SITE_URL/URL/CF_PAGES_URL set: skipping feed.xml, sitemap.xml, llms.txt.');

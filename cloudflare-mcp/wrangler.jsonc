@@ -1,0 +1,6 @@
+// Whiffmania MCP server (see worker.js): https://whiffmania-mcp.codemhic259.workers.dev/mcp
+{
+  "name": "whiffmania-mcp",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+}
