@@ -1,7 +1,8 @@
 ---
-title: T8 power rankings, 3 December 2026: JeonDDing on top
+title: Tekken 8 power rankings, 3 Dec 2026: JeonDDing on top
 description: JeonDDing stays number one in our Tekken 8 power rankings for the week of 3 December 2026: the top 10, biggest climbers and new entries, from offline results.
 publishedAt: 2026-12-03T08:00:00Z
+updatedAt: 2026-12-03T12:40:00Z
 game: tekken-8
 author: Whiffmania Staff
 thumb: results

@@ -1,7 +1,8 @@
 ---
-title: GGST power rankings, 3 December 2026: Resil on top
+title: Guilty Gear -Strive- power rankings, 3 Dec 2026: Resil on top
 description: Resil stays number one in our Guilty Gear -Strive- power rankings for the week of 3 December 2026: the top 10, biggest climbers and new entries, from offline…
 publishedAt: 2026-12-03T08:00:00Z
+updatedAt: 2026-12-03T12:40:00Z
 game: guilty-gear-strive
 author: Whiffmania Staff
 thumb: results

@@ -1,7 +1,8 @@
 ---
-title: FF CotW power rankings, 3 December 2026: GO1 on top
+title: Fatal Fury power rankings, 3 Dec 2026: GO1 on top
 description: GO1 climbs to number one from 6th in our Fatal Fury: City of the Wolves power rankings for the week of 3 December 2026: the top 10, biggest climbers and new…
 publishedAt: 2026-12-03T08:00:00Z
+updatedAt: 2026-12-03T12:40:00Z
 game: fatal-fury-city-of-the-wolves
 author: Whiffmania Staff
 thumb: results

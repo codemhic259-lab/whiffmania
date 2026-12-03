@@ -1,7 +1,8 @@
 ---
-title: SF6 power rankings, 3 December 2026: Dual Kevin on top
+title: Street Fighter 6 power rankings, 3 Dec 2026: Dual Kevin on top
 description: Dual Kevin stays number one in our Street Fighter 6 power rankings for the week of 3 December 2026: the top 10, biggest climbers and new entries, from offline…
 publishedAt: 2026-12-03T08:00:00Z
+updatedAt: 2026-12-03T12:40:00Z
 game: street-fighter-6
 author: Whiffmania Staff
 thumb: results
