@@ -4381,3 +4381,11 @@ main > article ~ section {
 .form-card .section-link {
   align-self: flex-start;
 }
+
+/* Quick links under a page's intro (e.g. /players/ → countries, power rankings). */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}

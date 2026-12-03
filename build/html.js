@@ -13,10 +13,12 @@ import {
   SOCIAL_PROFILES,
   TIER_LISTS,
   POWER_RANKINGS,
+  COUNTRIES,
   playerByStartggId,
 } from './pages.js';
 import { powerBodyHtml, powerIndexHtml, powerSummary } from './power-rankings-html.js';
 import { homeFormHtml } from './home-form-html.js';
+import { countryBodyHtml, countryIndexHtml, countrySummary } from './countries.js';
 import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
@@ -203,9 +205,11 @@ const navId = (page) =>
             ? 'characters'
             : page.kind === 'tier'
               ? 'tier-list'
-              : page.kind === 'power' || page.id === 'power-rankings'
-                ? 'rankings'
-                : page.id;
+              : page.kind === 'country' || page.id === 'countries'
+                ? 'players'
+                : page.kind === 'power' || page.id === 'power-rankings'
+                  ? 'rankings'
+                  : page.id;
 
 /** Ranked player's name, profile link and team (power rankings). */
 const rankedPlayer = (id) => {
@@ -334,6 +338,14 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- TIER_BODY -->', tierListBodyHtml(page.tier, page.game, tierLinks(page.game)));
   }
   out = out.replace('<!-- TIER_INDEX -->', tierIndexHtml(TIER_LISTS));
+  if (page.kind === 'country') {
+    const c = page.country;
+    out = out
+      .replace('<!-- COUNTRY_EYEBROW -->', text(`Players · ${c.name}`))
+      .replace('<!-- COUNTRY_LEDE -->', text(countrySummary(c)))
+      .replace('<!-- COUNTRY_BODY -->', countryBodyHtml(c));
+  }
+  out = out.replace('<!-- COUNTRY_INDEX -->', countryIndexHtml(COUNTRIES));
   if (page.kind === 'author') {
     const a = page.author;
     const posts = POSTS.filter((p) => p.author === a.name);

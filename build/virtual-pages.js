@@ -14,6 +14,7 @@ const TEMPLATES = {
   'tier-list/_game/index.html': 'tier',
   'power-rankings/_game/index.html': 'power',
   'authors/_author/index.html': 'author',
+  'countries/_country/index.html': 'country',
 };
 
 /**

@@ -19,6 +19,7 @@ import { tierSummary } from './tier-list-html.js';
 import { powerRankings } from './power-rankings.js';
 import { powerSummary } from './power-rankings-html.js';
 import { authorPath, loadAuthors } from './authors.js';
+import { countryGroups, countrySummary } from './countries.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -238,6 +239,30 @@ const STATIC_PAGES = [
     title: SITE_NAME,
     description: 'Author template.',
     heading: 'Author',
+    type: 'WebPage',
+    noindex: true,
+  },
+  {
+    id: 'countries',
+    file: 'countries/index.html',
+    path: '/countries/',
+    title: `Best Fighting Game Players by Country | ${SITE_NAME}`,
+    description:
+      'The top Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive- players from each country, ranked by current form, titles and top-8 finishes from start.gg.',
+    heading: 'Players by country',
+    nav: 'Countries',
+    parent: { name: 'Players', path: '/players/' },
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /countries/<country>/ pages; one per country with enough players.
+    id: 'country-template',
+    kind: 'country-template',
+    file: 'countries/_country/index.html',
+    path: '/countries/_country/',
+    title: SITE_NAME,
+    description: 'Country template.',
+    heading: 'Country',
     type: 'WebPage',
     noindex: true,
   },
@@ -591,6 +616,24 @@ export const POWER_RANKINGS = (() => {
   }));
 })();
 const rankedName = (r) => playerByStartggId(r.playerId)?.name ?? r.name;
+export const COUNTRIES = countryGroups(PLAYERS, GAMES, POWER_RANKINGS);
+const countryPage = (c) => ({
+  id: `country-${c.slug}`,
+  kind: 'country',
+  virtual: true,
+  country: c,
+  file: `${c.path.slice(1)}index.html`,
+  path: c.path,
+  parent: { name: 'Countries', path: '/countries/' },
+  title: seoTitle(
+    `Best ${c.name} Fighting Game Players: Tekken, SF6 & More`,
+    `Best Fighting Game Players from ${c.name}`,
+    `${c.name} Fighting Game Players`,
+  ),
+  description: clip(countrySummary(c), 170),
+  heading: `${c.name}'s best fighting game players`,
+  type: 'CollectionPage',
+});
 export const CHARACTER_PAGES = characterPages(
   PLAYER_INDEX,
   GAMES.map((g) => g.id),
@@ -619,6 +662,7 @@ export const PAGES = [
   ...TIER_LISTS.map(tierPage),
   ...POWER_RANKINGS.map(powerPage),
   ...AUTHORS.map(authorPage),
+  ...COUNTRIES.map(countryPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);
