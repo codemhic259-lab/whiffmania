@@ -53,4 +53,12 @@ jobs:
           call=$(curl -s -X POST "$url" -H 'content-type: application/json' \
             -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_games","arguments":{}}}')
           echo "$call" | head -c 400
-          echo "$call" | grep -q 'tekken-8'
+          echo
+          # The tools read whiffmania.com/api/*.json, which ship with the site deploy (20+
+          # minutes, started by the same push). A 404 there means the site hasn't caught up
+          # yet, not that the Worker is broken, so it warns instead of failing the run.
+          if echo "$call" | grep -q 'HTTP 404'; then
+            echo "::warning::Worker is up, but the site's /api data isn't live yet (site deploy still running?)"
+          else
+            echo "$call" | grep -q 'tekken-8'
+          fi
