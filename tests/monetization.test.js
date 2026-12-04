@@ -40,8 +40,10 @@ describe('revenue features are off until configured', () => {
     );
   });
 
-  it('ships with every feature switched off', () => {
-    expect(Object.values(MONETIZATION).every((v) => v === null)).toBe(true);
+  it('ships with only Cloudflare Web Analytics switched on', () => {
+    const { cloudflareToken, ...rest } = MONETIZATION;
+    expect(cloudflareToken).toMatch(/^[a-f0-9]{32}$/);
+    expect(Object.values(rest).every((v) => v === null)).toBe(true);
   });
 });
 
