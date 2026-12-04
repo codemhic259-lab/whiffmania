@@ -1,7 +1,7 @@
 {
   "game": "guilty-gear-strive",
   "title": "Arc World Tour 2026–2027 ranking",
-  "asOf": "2026-11-27T00:00:00Z",
+  "asOf": "2026-12-04T00:00:00Z",
   "source": {
     "name": "Arc System Works: AWT 2026–2027 ranking",
     "url": "https://www.arcsystemworks.jp/awt2026/ranking/ggst/"
@@ -66,7 +66,6 @@
     {
       "rank": 9,
       "player": "tatuma",
-      "team": null,
       "points": 330
     },
     {
@@ -78,7 +77,6 @@
     {
       "rank": 11,
       "player": "T Y",
-      "team": null,
       "points": 292
     },
     {
@@ -95,15 +93,15 @@
     },
     {
       "rank": 14,
-      "player": "Kshuewhatdamoo",
-      "team": "EVX",
-      "points": 262
-    },
-    {
-      "rank": 15,
       "player": "NAGE",
       "team": "JIG",
       "points": 258
+    },
+    {
+      "rank": 15,
+      "player": "Kshuewhatdamoo",
+      "team": "EVX",
+      "points": 256
     },
     {
       "rank": 16,
