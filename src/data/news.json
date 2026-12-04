@@ -1,5 +1,18 @@
 [
   {
+    "id": "n-ggst-tga-guest",
+    "game": "guilty-gear-strive",
+    "title": "Guilty Gear -Strive- Season 5 guest fighter to be revealed at The Game Awards",
+    "summary": "Arc System Works says the third Season 5 character will be unveiled at The Game Awards on 10 December, with a further character due in Spring 2027 to finish the season.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs (citing the official Guilty Gear post)",
+      "url": "https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/"
+    },
+    "publishedAt": "2026-12-03T00:00:00Z",
+    "readMinutes": 1
+  },
+  {
     "id": "n-swc-2026-go1",
     "game": "fatal-fury-city-of-the-wolves",
     "title": "Go1 wins the SNK World Championship 2026 Fatal Fury title",
@@ -131,71 +144,6 @@
     "readMinutes": 3
   },
   {
-    "id": "n-arslan-ff",
-    "game": "tekken-8",
-    "title": "Arslan Ash skipped Evo France, citing personal commitments",
-    "summary": "The Evo Las Vegas 2026 champion announced on X that he would miss Evo France. He has also been competing in Fatal Fury: City of the Wolves.",
-    "category": "Esports",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/oct/10/evo-france-arslan-fatal-fury/"
-    },
-    "publishedAt": "2026-10-10T13:14:00Z",
-    "readMinutes": 4
-  },
-  {
-    "id": "n-finals-reg",
-    "game": "tekken-8",
-    "title": "Global Finals at Evo Singapore: passes and LCQ registration open",
-    "summary": "The TWT 2026 Global Finals run January 14–17, 2027 at Marina Bay Sands. Last Chance Qualifier entry needs a venue pass plus a separate start.gg registration, which closes December 15.",
-    "category": "Esports",
-    "source": {
-      "name": "Bandai Namco",
-      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-global-finals-registration-open"
-    },
-    "publishedAt": "2026-09-16T16:00:00Z",
-    "readMinutes": 3
-  },
-  {
-    "id": "n-ewc-2026",
-    "game": "tekken-8",
-    "title": "M. Zubair goes from Last Chance Qualifier to EWC 2026 champion",
-    "summary": "AG.AL's M. Zubair came through a 444-player LCQ, beat Arslan Ash twice, and defeated LowHigh in the grand final in Paris to win $250,000.",
-    "category": "Esports",
-    "source": {
-      "name": "Esports World Cup",
-      "url": "https://esportsworldcup.com/en/press-releases/mzubair-claims-tekken8-at-ewc26-trophy"
-    },
-    "publishedAt": "2026-08-08T20:00:00Z",
-    "readMinutes": 4
-  },
-  {
-    "id": "n-ceo-2026",
-    "game": "tekken-8",
-    "title": "Atif wins CEO 2026 in Orlando",
-    "summary": "Falcons' Atif topped the Master-tier event ahead of JoeCrush, REST and Shadow 20z, according to the official August TWT results recap.",
-    "category": "Esports",
-    "source": {
-      "name": "Bandai Namco",
-      "url": "https://www.bandainamcoent.com/news/tekken-world-tour-2026-event-results-august-2026"
-    },
-    "publishedAt": "2026-09-03T16:00:00Z",
-    "readMinutes": 2
-  },
-  {
-    "id": "n-swc-2026-schedule",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "SNK World Championship 2026 Finals schedule set for Stockholm",
-    "summary": "The Fatal Fury: City of the Wolves finals run 27–29 November at DreamHack Stockholm, where 32 players (30 invitees plus two Last Chance Qualifier winners) chase a $1.5 million first prize.",
-    "category": "Esports",
-    "source": {
-      "name": "SNK / TriplePoint",
-      "url": "https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/"
-    },
-    "publishedAt": "2026-11-17T00:00:00Z",
-    "readMinutes": 3
-  },
-  {
     "id": "n-ff-reina",
     "game": "fatal-fury-city-of-the-wolves",
     "title": "Tekken 8’s Reina joins Fatal Fury: City of the Wolves in December",
@@ -207,32 +155,6 @@
     },
     "publishedAt": "2026-11-19T18:19:00Z",
     "readMinutes": 2
-  },
-  {
-    "id": "n-ff-laocorn",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "Laocorn Gaudeamus joins Fatal Fury: City of the Wolves on November 19",
-    "summary": "The antagonist of the 1994 Fatal Fury animated film arrives as the fifth DLC fighter of Season Pass 3, with his own Arcade Mode and Episodes of South Town story.",
-    "category": "Game",
-    "source": {
-      "name": "esports.gg",
-      "url": "https://esports.gg/news/fgc/laocorn-gaudeamus-enters-fatal-fury-city-of-the-wolves/"
-    },
-    "publishedAt": "2026-11-12T00:00:00Z",
-    "readMinutes": 2
-  },
-  {
-    "id": "n-arslan-ff-tgu-2026",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "Arslan Ash wins his first Fatal Fury tournament at Thaiger Uppercut",
-    "summary": "The eight-time Evo champion, who skipped Evo France to focus on City of the Wolves, picked up his first Fatal Fury title in Thailand.",
-    "category": "Esports",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/"
-    },
-    "publishedAt": "2026-11-15T22:30:00Z",
-    "readMinutes": 4
   },
   {
     "id": "n-ggst-backyard-21",
@@ -298,32 +220,6 @@
     },
     "publishedAt": "2026-08-12T00:00:00Z",
     "readMinutes": 2
-  },
-  {
-    "id": "n-evo-2026-sf6",
-    "game": "street-fighter-6",
-    "title": "MenaRD wins Street Fighter 6 at Evo 2026",
-    "summary": "The Dominican star took the Evo Las Vegas title. Kilzyou finished third and Esports World Cup champion Craime fourth.",
-    "category": "Esports",
-    "source": {
-      "name": "Shacknews",
-      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
-    },
-    "publishedAt": "2026-06-29T07:00:00Z",
-    "readMinutes": 3
-  },
-  {
-    "id": "n-evo-2026-ff",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "Xiaohai wins Fatal Fury at Evo 2026 for his seventh Evo title",
-    "summary": "The Chinese veteran won City of the Wolves in Las Vegas, with mi2ha4 second and Fenritti third.",
-    "category": "Esports",
-    "source": {
-      "name": "Shacknews",
-      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
-    },
-    "publishedAt": "2026-06-29T07:00:00Z",
-    "readMinutes": 3
   },
   {
     "id": "n-evo-2026-ggst",
