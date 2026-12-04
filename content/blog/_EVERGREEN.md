@@ -29,6 +29,7 @@ How to use this list:
 - How does the TWT 2026 Global Finals seeding use points, and who has qualified directly? Source: bandainamcoent.com TWT 2026 rules update and Global Finals announcement.
 - Player spotlight: Atif's 2026 TWT season (Thaiger Uppercut and CEO wins), from our player page, brackets and start.gg.
 - What are Tekken 8's Special Style and Arcade Quest modes, and how do they differ? Source: Bandai Namco's official guide.
+- Player spotlight: Farzeen's 2026 TWT season as leader of the official leaderboard, from our player page, brackets and start.gg.
 
 ## Street Fighter 6
 
@@ -42,6 +43,7 @@ How to use this list:
 - What happens after Capcom Pro Tour 2026 World Warrior Japan: the 13 December 2026 Regional Final and the other regional finals (source: Capcom's CPT 2026 site and Saiga NAK).
 - What are the Esports World Cup 2026 Street Fighter 6 group stage and playoff formats (phases, seeding, how players pick opponents)? Source: the EWC 2026 Street Fighter 6 rulebook on cdn.esportsworldcup.com.
 - What happened at Esports World Cup 2026 Street Fighter 6 (winner and top 8)? Source: Esports World Cup's official results page or Liquipedia.
+- Player spotlight: Higuchi (second in the CPT 2026 Premier standings), from our player page, start.gg and Saiga NAK. Also: the Drive system, once an official Capcom page can be fetched (game.capcom.com manual and streetfighter.com returned 403 to our tools).
 
 ## Fatal Fury: City of the Wolves
 
@@ -54,6 +56,7 @@ How to use this list:
 - SNK World Championship 2026 Fatal Fury top 16 character picks: which characters reached the top 8 (source: EventHubs results and start.gg).
 - What do Braking, Feint and Just Defense add to Fatal Fury: City of the Wolves defence and offence beyond the supers? Follow-up on the web manual (snk-corp.co.jp/webmanual/fatalfury-cotw/), once its Basics section is read.
 - What are the three S.P.G. types (Accel Ratio, Flux Ratio, Final Ratio) in City of the Wolves? Source: SNK's web manual Battle Mechanics > S.P.G. page, once its text is read.
+- How does the Fatal Fury: City of the Wolves REV Meter heat up and cool down? Source: SNK's web manual Battle page, once its REV Meter text is read.
 
 ## Guilty Gear -Strive-
 
@@ -66,6 +69,7 @@ How to use this list:
 - How do Counter Blitz and Psych Burst differ in Guilty Gear -Strive-, and when is each used? Source: guiltygear.com/ggst/en/system/.
 - What did Developer's Backyard Vol. 22 and the Season 5 guest character reveal say (check guiltygear.com/ggst/en/news/ after the winter 2026 announcement)?
 - What did Season Pass 3 add, and when was each character released? Find an official page for each date first.
+- How do NEXUS and CLASSIC controls differ in practice once it launches on 10 December 2026? Source: guiltygear.com notice post-5364 and the patch notes.
 
 ## All games
 
