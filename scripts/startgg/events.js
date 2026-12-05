@@ -36,6 +36,7 @@ query EventInfo($slug: String!) {
   event(slug: $slug) {
     id
     name
+    state
     startAt
     numEntrants
     videogame { id }
@@ -108,7 +109,9 @@ async function fetchEvent(token, slug) {
   if (!event) return event;
 
   const phaseId = finalPhaseId(event.phases);
-  if (!phaseId || !event.standings?.nodes?.length) return { ...event, sets: { nodes: [] } };
+  // Sets are fetched once anyone has a standing, or while the event is being played.
+  const started = event.standings?.nodes?.length || event.state === 'ACTIVE';
+  if (!phaseId || !started) return { ...event, sets: { nodes: [] } };
 
   await sleep(DELAY_BETWEEN_REQUESTS_MS);
   const data = await gql(token, SETS_QUERY, { slug, phaseId, perPage: SETS_PER_PAGE });
@@ -150,13 +153,13 @@ export async function fetchBrackets(token, config, display = siteDisplayNames())
       }
       entrants.push(...(await eventIdentities(token, event, entry)));
       const bracket = toBracket(event, entry, display);
-      if (!bracket.placements.length) {
+      if (!bracket.placements.length && !(bracket.inProgress && bracket.sections.length)) {
         // Not started yet (e.g. a future qualifier): don't show an empty card.
         console.log(`[start.gg] – ${entry.slug}: no standings yet, skipped`);
         continue;
       }
       brackets.push(bracket);
-      console.log(`[start.gg] ✓ ${entry.slug}`);
+      console.log(`[start.gg] ✓ ${entry.slug}${bracket.inProgress ? ' (in progress)' : ''}`);
     } catch (err) {
       console.warn(`[start.gg] ✗ ${entry.slug}: ${err.message}`);
     }

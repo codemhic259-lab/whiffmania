@@ -96,6 +96,13 @@ function bracketCard(b, games, players) {
           h('span', { class: 'champion-label' }, 'Champion'),
           h('strong', {}, playerName(b.champion, players)),
         ),
+      b.inProgress &&
+        h(
+          'p',
+          { class: 'champion' },
+          h('span', { class: 'champion-label' }, 'In progress'),
+          h('strong', {}, 'Latest sets'),
+        ),
     ),
     b.sections?.map(sectionView),
     b.placements?.length > 0 && placementsView(b.placements, players),

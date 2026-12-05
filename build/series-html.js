@@ -39,7 +39,12 @@ export function seriesHtml(gameId, series, brackets, players = []) {
       const cities = [
         ...new Set(stages.map((b) => String(b.location ?? '').split(',')[0]).filter(Boolean)),
       ];
-      const entrants = stages.reduce(
+      // League stages ("Stage 1") are counted and summed; anything else (a finale's LCQ
+      // and top 8) gets its own card but doesn't add to the stage count or entrant total.
+      const legs = stages.filter((b) => /^Stage\b/.test(stageName(b.event, s)));
+      const counted = legs.length ? legs : stages;
+      const extra = stages.length - counted.length;
+      const entrants = counted.reduce(
         (n, b) => n + (Number.isInteger(b.entrants) ? b.entrants : 0),
         0,
       );
@@ -54,7 +59,7 @@ export function seriesHtml(gameId, series, brackets, players = []) {
           return `<li class="card league-card" data-status="${b.champion ? 'champion' : 'in-progress'}">
   <p class="league-region"><span>${esc(stageName(b.event, s))}</span><span class="muted small">${esc(b.dateLabel ?? '')}</span></p>
   <h3 class="league-team">${champ}</h3>
-  <p class="league-result muted small">Champion${Number.isInteger(b.entrants) ? ` · ${fmt(b.entrants)} entrants` : ''}</p>
+  <p class="league-result muted small">${b.inProgress ? 'In progress' : 'Champion'}${Number.isInteger(b.entrants) ? ` · ${fmt(b.entrants)} entrants` : ''}</p>
   <p class="league-source small"><a class="text-link" href="/brackets/#${esc(b.id)}">Top 8 and bracket</a></p>
 </li>`;
         })
@@ -66,7 +71,7 @@ export function seriesHtml(gameId, series, brackets, players = []) {
       <h2 id="series-${esc(s.id)}-title">${esc(s.name)}</h2>
       <a class="section-link" href="/brackets/">All brackets <span aria-hidden="true">→</span></a>
     </header>
-    <p class="league-intro">${plural(stages.length, 'offline stage')}${where}${entrants ? `, ${fmt(entrants)} entrants in total` : ''}. Results from <a class="text-link" href="https://www.start.gg/" rel="noopener">start.gg</a>.</p>
+    <p class="league-intro">${plural(counted.length, 'offline stage')}${where}${entrants ? `, ${fmt(entrants)} entrants in total` : ''}${extra ? ', then the finale' : ''}. Results from <a class="text-link" href="https://www.start.gg/" rel="noopener">start.gg</a>.</p>
     <ul class="league-grid">${cards}</ul>
   </div>
 </section>`;

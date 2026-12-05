@@ -44,6 +44,23 @@ describe('tournament series panel', () => {
     expect(html).toContain('2 offline stages in Lahore, 249 entrants in total');
   });
 
+  it('keeps a finale out of the stage count and shows it in progress', () => {
+    const finale = {
+      ...bracket('b-3', 3, undefined, 124),
+      event: 'Pakistan Tekken League 2026 – Finale LCQ',
+      inProgress: true,
+    };
+    const out = seriesHtml(
+      'tekken-8',
+      SERIES,
+      [bracket('b-1', 1, 'Esharib', 117), bracket('b-2', 2, 'M. Zubair', 132), finale],
+      [],
+    );
+    expect(out).toContain('2 offline stages in Lahore, 249 entrants in total, then the finale');
+    expect(out).toContain('<span>Finale LCQ</span>');
+    expect(out).toContain('In progress · 124 entrants');
+  });
+
   it('renders nothing for other games or when no stage is loaded', () => {
     expect(seriesHtml('street-fighter-6', SERIES, [bracket('b-1', 1, 'X', 10)])).toBe('');
     expect(seriesHtml('tekken-8', SERIES, [])).toBe('');

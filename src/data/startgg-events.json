@@ -276,6 +276,20 @@
     "name": "Pakistan Tekken League 2026 – Stage 4"
   },
   {
+    "id": "b-ptl-2026-finale-lcq",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-2026-finale/event/last-chance-qualifier-player-cap-128",
+    "tier": "LCQ",
+    "name": "Pakistan Tekken League 2026 – Finale LCQ"
+  },
+  {
+    "id": "b-ptl-2026-finale-top-8",
+    "game": "tekken-8",
+    "slug": "tournament/pakistan-tekken-league-2026-finale/event/ptl-finale-top-8",
+    "tier": "Finals",
+    "name": "Pakistan Tekken League 2026 – Finale Top 8"
+  },
+  {
     "id": "b-combo-breaker-2026-t8",
     "game": "tekken-8",
     "slug": "tournament/combo-breaker-2026/event/tekken-8",

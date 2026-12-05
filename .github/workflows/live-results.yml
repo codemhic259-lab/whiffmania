@@ -21,6 +21,8 @@ on:
         required: false
         default: ''
   schedule:
+    # Pakistan Tekken League 2026 Finale, Lahore: LCQ 5 Dec, Top 8 6 Dec (08:15–23:15 UTC)
+    - cron: '15 8-23 5-6 12 *'
     # SNK World Championship 2026 Finals, Stockholm, 27–29 Nov (07:15–23:15 UTC)
     - cron: '15 7-23 27-29 11 *'
     # TEKKEN World Tour 2026 Global Finals, Singapore, 14–17 Jan (00:15–16:15 UTC)

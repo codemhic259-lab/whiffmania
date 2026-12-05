@@ -67,7 +67,8 @@ function sectionOf(set) {
 
 /**
  * Builds bracket sections from the sets of the event's final phase, keeping only sets
- * where both players finished in the top cut (i.e. the top-cut bracket itself).
+ * where both players finished in the top cut (i.e. the top-cut bracket itself). With no
+ * top cut yet (`topCutNames` null, an event still being played), every finished set counts.
  */
 export function buildSections(sets, topCutNames, display = (n) => n) {
   const valid = sets.filter((set) => {
@@ -75,7 +76,7 @@ export function buildSections(sets, topCutNames, display = (n) => n) {
     const names = [str(a?.entrant?.name), str(b?.entrant?.name)];
     const scores = [scoreOf(a), scoreOf(b)];
     return (
-      names.every((n) => n && topCutNames.has(n)) &&
+      names.every((n) => n && (!topCutNames || topCutNames.has(n))) &&
       scores.every((s) => Number.isInteger(s) && s >= 0) &&
       scores[0] !== scores[1]
     );
@@ -122,7 +123,10 @@ export function buildSections(sets, topCutNames, display = (n) => n) {
 export function toBracket(event, config, display = (n) => n) {
   if (!event || typeof event !== 'object') throw new Error(`No event data for ${config.slug}`);
 
-  const standings = (event.standings?.nodes ?? [])
+  // While an event is being played, start.gg's standings are provisional, so no champion
+  // or placings are shown until it is completed: only the sets played so far.
+  const inProgress = Boolean(event.state) && event.state !== 'COMPLETED';
+  const standings = (inProgress ? [] : (event.standings?.nodes ?? []))
     .filter((n) => Number.isInteger(n?.placement) && str(n?.entrant?.name))
     .sort((a, b) => a.placement - b.placement);
   const placements = standings.map((n) => {
@@ -130,7 +134,7 @@ export function toBracket(event, config, display = (n) => n) {
     return { place: String(n.placement), player: display(player), team };
   });
   // Sets are matched on the full start.gg names, then displayed without team tags.
-  const topCutNames = new Set(standings.map((n) => str(n.entrant.name)));
+  const topCutNames = inProgress ? null : new Set(standings.map((n) => str(n.entrant.name)));
 
   // Only use sets from the last phase (the top cut), not pools.
   const sets = event.sets?.nodes ?? [];
@@ -153,6 +157,7 @@ export function toBracket(event, config, display = (n) => n) {
       : undefined,
     entrants: Number.isInteger(event.numEntrants) ? event.numEntrants : undefined,
     champion: placements.find((p) => p.place === '1')?.player,
+    ...(inProgress && { inProgress: true }),
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
     sections: buildSections(finalPhaseSets, topCutNames, display),
     placements,

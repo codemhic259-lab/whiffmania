@@ -139,6 +139,20 @@ describe('toBracket', () => {
   it('throws on missing event data', () => {
     expect(() => toBracket(null, { id: 'x', slug: 'tournament/a/event/b' })).toThrow();
   });
+
+  it('names no champion or placings while the event is still being played', () => {
+    const live = toBracket(
+      { ...event, state: 'ACTIVE' },
+      { id: 'x', slug: 'tournament/a/event/b' },
+    );
+    expect(live.inProgress).toBe(true);
+    expect(live.champion).toBeUndefined();
+    expect(live.placements).toEqual([]);
+    // Every finished set so far counts, including ones against players outside the top 8.
+    const sets = live.sections.flatMap((s) => s.rounds.flatMap((r) => r.sets));
+    expect(sets.some((s) => s.p2 === 'Z')).toBe(true);
+    expect(toBracket({ ...event, state: 'COMPLETED' }, { id: 'x', slug: 'a' }).champion).toBe('A');
+  });
 });
 
 describe('buildSections', () => {
