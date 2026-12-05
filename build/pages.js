@@ -16,7 +16,7 @@ import { characterPages } from '../src/lib/characters.js';
 import { characterSummary } from './character-html.js';
 import { currentTitle, readCaches, tierList } from './tier-list.js';
 import { tierSummary } from './tier-list-html.js';
-import { powerRankings } from './power-rankings.js';
+import { powerRankings, SHOWN } from './power-rankings.js';
 import { powerSummary } from './power-rankings-html.js';
 import { authorPath, loadAuthors } from './authors.js';
 import { countryGroups, countrySummary } from './countries.js';
@@ -618,6 +618,12 @@ export const POWER_RANKINGS = (() => {
   }));
 })();
 const rankedName = (r) => playerByStartggId(r.playerId)?.name ?? r.name;
+/** A player's place in a game's power rankings (top SHOWN only, as on the site), or null. */
+export function powerRankOf(gameId, name) {
+  const rows = POWER_RANKINGS.find((x) => x.game.id === gameId)?.pr.rows ?? [];
+  const k = String(name ?? '').toLowerCase();
+  return rows.find((r) => r.rank <= SHOWN && rankedName(r).toLowerCase() === k)?.rank ?? null;
+}
 export const COUNTRIES = countryGroups(PLAYERS, GAMES, POWER_RANKINGS);
 const countryPage = (c) => ({
   id: `country-${c.slug}`,

@@ -172,7 +172,7 @@ describe('toBracket', () => {
         state: 'ACTIVE',
         standings: { nodes: [] },
         sets: { nodes: [] },
-        recentSets: pools,
+        doneSets: pools,
       },
       { id: 'x', slug: 'a' },
     );

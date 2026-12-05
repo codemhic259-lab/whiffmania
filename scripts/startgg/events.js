@@ -98,22 +98,40 @@ query FinalPhaseSets($slug: String!, $phaseId: ID!, $perPage: Int!) {
   }
 }`;
 
-// While an event is being played: its latest finished sets from every phase (pools
-// included), for the live blog and the "in progress" bracket card.
-const RECENT_SETS_QUERY = `
-query RecentSets($slug: String!, $perPage: Int!) {
+// Every finished set of an event being played (or played in the last few days), pools
+// included, newest first: the live blog's latest results and its streamed matches.
+const DONE_SETS_QUERY = `
+query DoneSets($slug: String!, $page: Int!, $perPage: Int!) {
   event(slug: $slug) {
-    sets(page: 1, perPage: $perPage, sortType: RECENT) {
+    sets(page: $page, perPage: $perPage, sortType: RECENT, filters: { state: [3] }) {
       nodes {
         id
         round
         fullRoundText
         winnerId
-        slots { entrant { name } standing { stats { score { value } } } }
+        stream { streamName }
+        phaseGroup { displayIdentifier phase { name } }
+        slots { entrant { name initialSeedNum } standing { stats { score { value } } } }
       }
     }
   }
 }`;
+const DONE_SETS_PER_PAGE = 50;
+const DONE_SETS_MAX_PAGES = 8;
+// Events that started this recently keep their streamed matches on the live blog.
+const LIVE_WINDOW_S = 4 * 24 * 60 * 60;
+
+async function doneSets(token, slug) {
+  const all = [];
+  for (let page = 1; page <= DONE_SETS_MAX_PAGES; page++) {
+    await sleep(DELAY_BETWEEN_REQUESTS_MS);
+    const data = await gql(token, DONE_SETS_QUERY, { slug, page, perPage: DONE_SETS_PER_PAGE });
+    const nodes = data.event?.sets?.nodes ?? [];
+    all.push(...nodes);
+    if (nodes.length < DONE_SETS_PER_PAGE) break;
+  }
+  return all;
+}
 
 /** The top cut is the last non-exhibition phase of the event. */
 function finalPhaseId(phases) {
@@ -126,18 +144,20 @@ async function fetchEvent(token, slug) {
   const { event } = await gql(token, EVENT_QUERY, { slug });
   if (!event) return event;
 
-  if (event.state === 'ACTIVE') {
-    await sleep(DELAY_BETWEEN_REQUESTS_MS);
-    const data = await gql(token, RECENT_SETS_QUERY, { slug, perPage: SETS_PER_PAGE });
-    return { ...event, sets: { nodes: [] }, recentSets: data.event?.sets ?? { nodes: [] } };
-  }
+  const live =
+    event.state === 'ACTIVE' ||
+    (Number.isFinite(event.startAt) && Date.now() / 1000 - event.startAt < LIVE_WINDOW_S);
+  const done = live ? { nodes: await doneSets(token, slug) } : undefined;
+  if (event.state === 'ACTIVE') return { ...event, sets: { nodes: [] }, doneSets: done };
 
   const phaseId = finalPhaseId(event.phases);
-  if (!phaseId || !event.standings?.nodes?.length) return { ...event, sets: { nodes: [] } };
+  if (!phaseId || !event.standings?.nodes?.length) {
+    return { ...event, sets: { nodes: [] }, doneSets: done };
+  }
 
   await sleep(DELAY_BETWEEN_REQUESTS_MS);
   const data = await gql(token, SETS_QUERY, { slug, phaseId, perPage: SETS_PER_PAGE });
-  return { ...event, sets: data.event?.sets ?? { nodes: [] } };
+  return { ...event, sets: data.event?.sets ?? { nodes: [] }, doneSets: done };
 }
 
 /** Identities from an event's top IDENTITY_PLACES (falls back to its top 8). */

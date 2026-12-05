@@ -4476,3 +4476,23 @@ main > article ~ section {
   min-width: 2ch;
   font-weight: 700;
 }
+
+.live-block h4 {
+  margin: 8px 0 0;
+}
+
+.live-matches {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-match p {
+  margin: 0;
+}
+
+.live-match p + p {
+  margin-top: 4px;
+}

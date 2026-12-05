@@ -13,6 +13,7 @@ import {
   SOCIAL_PROFILES,
   TIER_LISTS,
   POWER_RANKINGS,
+  powerRankOf,
   COUNTRIES,
   playerByStartggId,
 } from './pages.js';
@@ -24,7 +25,7 @@ import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
 import { loadBuildData, loadLeagues, loadSeries } from './data.js';
-import { liveBlogHtml } from './live-blog.js';
+import { liveBlogHtml, liveContext } from './live-blog.js';
 import { seriesHtml } from './series-html.js';
 import { leagueHtml } from './league-html.js';
 import {
@@ -269,7 +270,17 @@ export function transformPage(html, page, siteUrl) {
         '<!-- POST_BODY -->',
         postBodyHtml(
           post,
-          post.live ? liveBlogHtml(post, loadBuildData().brackets ?? [], PLAYERS) : '',
+          post.live
+            ? liveBlogHtml(
+                post,
+                loadBuildData().brackets ?? [],
+                PLAYERS,
+                new Date(),
+                liveContext(post, loadBuildData().brackets ?? [], loadSeries(), (name) =>
+                  powerRankOf(post.game, name),
+                ),
+              )
+            : '',
         ),
       )
       .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))

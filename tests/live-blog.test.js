@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { liveBlogHtml } from '../build/live-blog.js';
-import { recentSets } from '../scripts/startgg/transform.js';
+import { liveBlogHtml, liveContext, writeUp } from '../build/live-blog.js';
+import { recentSets, streamedSets } from '../scripts/startgg/transform.js';
 import { blogPostingNode } from '../build/structured-data.js';
 import { parsePost } from '../build/blog.js';
 
@@ -94,5 +94,125 @@ describe('live blog posts', () => {
 
   it('rejects anything but bracket ids', () => {
     expect(() => parsePost('p', front('live: <script>\n'))).toThrow(/live/);
+  });
+});
+
+describe('streamed match write-ups', () => {
+  const who = (n) => n;
+  const m = (over) => ({
+    pool: 'Bracket A1',
+    round: 'Winners Quarter-Final',
+    losersSide: false,
+    p1: 'Atif',
+    p2: 'Kashi',
+    s1: 2,
+    s2: 0,
+    seed1: 1,
+    seed2: 32,
+    ...over,
+  });
+
+  it('says where, the score, a clean sweep and what the loser faces next', () => {
+    const html = writeUp(m(), who);
+    expect(html).toContain('Bracket A1, Winners Quarter-Final');
+    expect(html).toContain('<strong>Atif 2-0 Kashi</strong>');
+    expect(html).toContain("Atif didn't drop a game.");
+    expect(html).toContain('Kashi drops to the losers side of the bracket.');
+    expect(html).not.toContain('upset');
+  });
+
+  it('calls upsets on seeding, deciding games and eliminations', () => {
+    const html = writeUp(m({ s1: 1, s2: 2, losersSide: true }), who);
+    expect(html).toContain('Kashi, seeded 32nd, beat the top seed.');
+    expect(html).toContain('It went to a deciding game.');
+    expect(html).toContain('Atif is out.');
+    const big = writeUp(m({ seed1: 9, seed2: 25 }), who);
+    expect(big).not.toContain('upset');
+    const upset = writeUp(m({ seed1: 9, seed2: 25, s1: 0, s2: 2 }), who);
+    expect(upset).toContain('An upset on seeding: Kashi was seeded 25th, Atif 9th.');
+  });
+
+  it("doesn't guess what a grand final means", () => {
+    const html = writeUp(m({ round: 'Grand Final' }), who);
+    expect(html).not.toMatch(/is out|drops to/);
+  });
+
+  it('adds what the site knows: earlier stage finishes and power ranking', () => {
+    const stage = (n, placements) => ({
+      id: `b-s${n}`,
+      event: `Pakistan Tekken League 2026 – Stage ${n}`,
+      placements,
+    });
+    const ctx = liveContext(
+      { live: ['b-lcq'] },
+      [
+        stage(3, [{ place: '1', player: 'usama abbasi' }]),
+        stage(4, [
+          { place: '3', player: 'Atif' },
+          { place: '5', player: 'usama abbasi' },
+        ]),
+      ],
+      [{ brackets: ['b-s3', 'b-s4', 'b-lcq'] }],
+      (n) => (n === 'Atif' ? 12 : null),
+    );
+    expect(ctx('Atif')).toBe('was 3rd at Stage 4 this season, and is #12 in our power rankings');
+    expect(ctx('Usama Abbasi')).toBe('won Stage 3 and was 5th at Stage 4 this season');
+    expect(ctx('Nobody')).toBeNull();
+    expect(writeUp(m(), who, ctx)).toContain('Atif was 3rd at Stage 4 this season');
+  });
+
+  it('appear under the bracket in the live box', () => {
+    const html = liveBlogHtml(post, [{ ...lcq, streamed: [m()] }], [], now);
+    expect(html).toContain('<h4>On stream</h4>');
+  });
+});
+
+describe('streamed sets from start.gg', () => {
+  it('keeps finished sets that were on stream, with pool, side and seeds', () => {
+    const slot = (name, score, seed) => ({
+      entrant: { name, initialSeedNum: seed },
+      standing: { stats: { score: { value: score } } },
+    });
+    const pg = { displayIdentifier: 'A1', phase: { name: 'Bracket' } };
+    const sets = [
+      {
+        round: -4,
+        fullRoundText: 'Losers Round 4',
+        winnerId: 1,
+        stream: { streamName: 'baaz_gg' },
+        phaseGroup: pg,
+        slots: [slot('Falcons | ATIF', 2, 1), slot('Kashi', 1, 32)],
+      },
+      {
+        round: 3,
+        fullRoundText: 'Winners Round 3',
+        winnerId: 1,
+        stream: null,
+        phaseGroup: pg,
+        slots: [slot('A', 2, 2), slot('B', 0, 3)],
+      },
+      {
+        round: 3,
+        fullRoundText: 'Winners Round 3',
+        winnerId: null,
+        stream: { streamName: 'baaz_gg' },
+        phaseGroup: pg,
+        slots: [slot('C', 0, 2), slot('D', 0, 3)],
+      },
+    ];
+    expect(streamedSets(sets)).toEqual([
+      {
+        pool: 'Bracket A1',
+        round: 'Losers Round 4',
+        losersSide: true,
+        stream: 'baaz_gg',
+        p1: 'ATIF',
+        p2: 'Kashi',
+        s1: 2,
+        s2: 1,
+        seed1: 1,
+        seed2: 32,
+      },
+    ]);
   });
 });

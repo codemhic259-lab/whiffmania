@@ -114,24 +114,27 @@ export function buildSections(sets, topCutNames, display = (n) => n) {
     .filter((section) => section.rounds.length > 0);
 }
 
+/** A set with a winner, two players and a real score (no DQs or unreported sets). */
+function isFinished(set) {
+  const [a, b] = set?.slots ?? [];
+  const scores = [scoreOf(a), scoreOf(b)];
+  return Boolean(
+    set.winnerId !== null &&
+    set.winnerId !== undefined &&
+    str(a?.entrant?.name) &&
+    str(b?.entrant?.name) &&
+    scores.every((s) => Number.isInteger(s) && s >= 0) &&
+    scores[0] !== scores[1],
+  );
+}
+
 /**
  * The latest finished sets of an event still being played, newest first (start.gg returns
  * them most recent first): the live blog's "latest results".
  */
 export function recentSets(sets, display = (n) => n, limit = 12) {
   return sets
-    .filter((set) => {
-      const [a, b] = set.slots ?? [];
-      const scores = [scoreOf(a), scoreOf(b)];
-      return (
-        set.winnerId !== null &&
-        set.winnerId !== undefined &&
-        str(a?.entrant?.name) &&
-        str(b?.entrant?.name) &&
-        scores.every((s) => Number.isInteger(s) && s >= 0) &&
-        scores[0] !== scores[1]
-      );
-    })
+    .filter(isFinished)
     .slice(0, limit)
     .map((set) => {
       const [a, b] = set.slots;
@@ -141,6 +144,39 @@ export function recentSets(sets, display = (n) => n, limit = 12) {
         p2: display(playerOf(b.entrant.name)),
         s1: scoreOf(a),
         s2: scoreOf(b),
+      };
+    });
+}
+
+/** "Bracket" + "A1" → "Bracket A1"; a phase with a single group is just its name. */
+function poolOf(set) {
+  const phase = str(set.phaseGroup?.phase?.name);
+  const group = str(set.phaseGroup?.displayIdentifier);
+  return [phase, group && group !== '1' ? group : ''].filter(Boolean).join(' ') || undefined;
+}
+
+/**
+ * Finished sets that were played on stream, newest first, with what start.gg records about
+ * them: the pool and round, the score, which side of the bracket, and both seeds. The live
+ * blog writes each one up.
+ */
+export function streamedSets(sets, display = (n) => n) {
+  return sets
+    .filter((set) => set?.stream?.streamName && isFinished(set))
+    .map((set) => {
+      const [a, b] = set.slots;
+      const seed = (slot) => slot.entrant?.initialSeedNum;
+      return {
+        pool: poolOf(set),
+        round: str(set.fullRoundText) || `Round ${set.round}`,
+        losersSide: Number(set.round) < 0,
+        stream: str(set.stream.streamName),
+        p1: display(playerOf(a.entrant.name)),
+        p2: display(playerOf(b.entrant.name)),
+        s1: scoreOf(a),
+        s2: scoreOf(b),
+        ...(Number.isInteger(seed(a)) && { seed1: seed(a) }),
+        ...(Number.isInteger(seed(b)) && { seed2: seed(b) }),
       };
     });
 }
@@ -190,7 +226,10 @@ export function toBracket(event, config, display = (n) => n) {
     champion: placements.find((p) => p.place === '1')?.player,
     ...(inProgress && {
       inProgress: true,
-      recent: recentSets(event.recentSets?.nodes ?? [], display),
+      recent: recentSets(event.doneSets?.nodes ?? [], display),
+    }),
+    ...(event.doneSets?.nodes?.some((x) => x?.stream) && {
+      streamed: streamedSets(event.doneSets.nodes, display),
     }),
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
     sections: buildSections(finalPhaseSets, topCutNames, display),
