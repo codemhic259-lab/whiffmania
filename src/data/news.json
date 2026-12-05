@@ -1,5 +1,18 @@
 [
   {
+    "id": "n-ggst-nexus-controls",
+    "game": "guilty-gear-strive",
+    "title": "Guilty Gear -Strive- adds NEXUS simplified controls on 10 December",
+    "summary": "Arc System Works says a new NEXUS control type arrives on 10 December (PT) alongside the existing CLASSIC scheme. Special moves use a dedicated SP button with directions, and combos come from repeating one attack button.",
+    "category": "Game",
+    "source": {
+      "name": "Guilty Gear -Strive- official site",
+      "url": "https://www.guiltygear.com/ggst/en/news/post-5364/"
+    },
+    "publishedAt": "2026-12-04T00:00:00Z",
+    "readMinutes": 1
+  },
+  {
     "id": "n-ggst-tga-guest",
     "game": "guilty-gear-strive",
     "title": "Guilty Gear -Strive- Season 5 guest fighter to be revealed at The Game Awards",
