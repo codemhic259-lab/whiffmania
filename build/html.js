@@ -143,6 +143,9 @@ export function headTags(page, siteUrl) {
     `<meta property="og:title" content="${attr(page.title)}" />`,
     `<meta property="og:description" content="${attr(page.description)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
+    ...SOCIAL_PROFILES.filter((p) => p.name === 'X').map(
+      (p) => `<meta name="twitter:site" content="${attr(p.handle)}" />`,
+    ),
     `<meta name="twitter:title" content="${attr(page.title)}" />`,
     `<meta name="twitter:description" content="${attr(page.description)}" />`,
   ];

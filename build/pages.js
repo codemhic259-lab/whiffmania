@@ -35,6 +35,7 @@ export const CONTACT_EMAIL = 'contact@whiffmania.com';
 export const SOCIAL_PROFILES = [
   { name: 'Bluesky', handle: '@whiffmania.com', url: 'https://bsky.app/profile/whiffmania.com' },
   { name: 'YouTube', handle: '@whiffmania', url: 'https://www.youtube.com/@whiffmania' },
+  { name: 'X', handle: '@Whiffmania', url: 'https://x.com/Whiffmania' },
 ];
 export const SITE_TAGLINE = 'We whiffed so you don’t have to';
 export const SITE_DESCRIPTION =

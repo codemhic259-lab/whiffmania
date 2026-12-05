@@ -26,3 +26,13 @@ describe('official social profiles', () => {
     for (const p of SOCIAL_PROFILES) expect(html).toContain(`href="${p.url}" rel="me noopener"`);
   });
 });
+
+describe('X card credit', () => {
+  it('names the X account as twitter:site on every page', async () => {
+    const { readFileSync } = await import('node:fs');
+    const x = SOCIAL_PROFILES.find((p) => p.name === 'X');
+    const home = PAGES.find((p) => p.id === 'home');
+    const html = transformPage(readFileSync('index.html', 'utf8'), home, 'https://whiffmania.com');
+    expect(html).toContain(`<meta name="twitter:site" content="${x.handle}" />`);
+  });
+});
