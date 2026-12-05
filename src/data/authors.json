@@ -4,13 +4,13 @@
     "name": "C0de",
     "type": "Person",
     "role": "Founder and editor",
-    "bio": "Been playing games since the day I gained consciousness. Grew up playing Tekken 3 and Street Fighter Alpha 3, and now I'm trying to cover the thing I grew up loving. C0de runs Whiffmania and approves every post. Posts are researched and drafted with the help of AI (Anthropic's Claude) from the sources named at the end of each article."
+    "bio": "Been playing games since the day I gained consciousness. Grew up playing Tekken 3 and Street Fighter Alpha 3, and now I'm trying to cover the thing I grew up loving. C0de runs Whiffmania and approves every post. Posts are researched and drafted with the help of AI from the sources named at the end of each article."
   },
   {
     "slug": "whiffmania-staff",
     "name": "Whiffmania Staff",
     "type": "Organization",
     "role": "Newsroom",
-    "bio": "Whiffmania's newsroom covers Tekken 8, Street Fighter 6, Fatal Fury: City of the Wolves and Guilty Gear -Strive-: tournament results, rankings, patches and releases. Posts are researched and drafted with the help of AI (Anthropic's Claude) from the sources named at the end of each article, and a human editor approves them before publication. Results are checked against start.gg and official announcements, and mistakes are corrected openly, with the update date shown on the post."
+    "bio": "Whiffmania's newsroom covers Tekken 8, Street Fighter 6, Fatal Fury: City of the Wolves and Guilty Gear -Strive-: tournament results, rankings, patches and releases. Posts are researched and drafted with the help of AI from the sources named at the end of each article, and a human editor approves them before publication. Results are checked against start.gg and official announcements, and mistakes are corrected openly, with the update date shown on the post."
   }
 ]
