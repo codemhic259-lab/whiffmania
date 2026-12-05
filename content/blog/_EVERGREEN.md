@@ -16,6 +16,8 @@ How to use this list:
 
 ## Tekken 8
 
+- What is Arcade Quest in Tekken 8, and what does it teach? Source: Bandai Namco Entertainment Europe articles linked from en.bandainamcoent.eu/tekken/tekken-8/tekken-8-wiki (Avatar and Player customization is also unwritten).
+
 - What is the Heat system in Tekken 8, and how do Heat Burst and Heat Smash work?
 - How do Tekken 8 ranked ranks work (rank names, promotion and demotion)?
 - How do TEKKEN World Tour events award points (Master+, Master, Challenger, Dojo)?
@@ -33,6 +35,8 @@ How to use this list:
 
 ## Street Fighter 6
 
+- What are the Battle Hub, World Tour and Fighting Ground modes in Street Fighter 6? Source: an official Capcom page, once one can be fetched.
+
 - How does Capcom Pro Tour 2026 qualification for Capcom Cup 13 work?
 - What is Street Fighter League, and how do the regions feed the World Championship?
 - What is the Drive system in Street Fighter 6 (Drive Impact, Parry, Rush, Reversal)?
@@ -47,6 +51,8 @@ How to use this list:
 
 ## Fatal Fury: City of the Wolves
 
+- What do the Menu Hub features (Clone, Fighter's Hub, Leaderboard, Replay) do in City of the Wolves? Source: SNK web manual pages hub/, clone/, leaderboard/, replay/.
+
 - What is the REV system in Fatal Fury: City of the Wolves (REV Arts, REV Blow, REV Guard)?
 - How does SNK World Championship 2026 qualification work?
 - Which characters are in Fatal Fury: City of the Wolves' season passes, and when did
@@ -59,6 +65,8 @@ How to use this list:
 - How does the Fatal Fury: City of the Wolves REV Meter heat up and cool down? Source: SNK's web manual Battle page, once its REV Meter text is read.
 
 ## Guilty Gear -Strive-
+
+- Who is the Season 5 guest character revealed at The Game Awards on 10 December 2026? Follow-up once Arc System Works names them (guiltygear.com notice).
 
 - How does the Arc World Tour 2026–2027 ranking work, and who qualifies for the finals?
 - What are Wild Assault and Deflect Shield in Guilty Gear -Strive-?
