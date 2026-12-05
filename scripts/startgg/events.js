@@ -116,8 +116,8 @@ query DoneSets($slug: String!, $page: Int!, $perPage: Int!) {
     }
   }
 }`;
-const DONE_SETS_PER_PAGE = 50;
-const DONE_SETS_MAX_PAGES = 8;
+const DONE_SETS_PER_PAGE = 30; // ~20 objects a set: 50 came to 1,001, over the cap
+const DONE_SETS_MAX_PAGES = 12;
 // Events that started this recently keep their streamed matches on the live blog.
 const LIVE_WINDOW_S = 4 * 24 * 60 * 60;
 
