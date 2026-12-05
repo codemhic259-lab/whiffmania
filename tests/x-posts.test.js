@@ -26,3 +26,26 @@ describe('X posts', () => {
     expect(post).toMatch(/#SF6 #FGC$/);
   });
 });
+
+describe('finding posts already made', () => {
+  it('sees post folders sorted into day, posted or skip folders', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const { tmpdir } = await import('node:os');
+    const { madeSlugs } = await import('../scripts/x-posts.mjs');
+    const dir = mkdtempSync(join(tmpdir(), 'xposts-'));
+    for (const f of [
+      '2026-12-05 tekken-8-new-post',
+      'Day 1 - Sat 5 Dec/1 - snk-world-championship-2026-finals-recap',
+      'posted/2026-12-01 street-fighter-6-old-post',
+    ]) {
+      mkdirSync(join(dir, f), { recursive: true });
+      writeFileSync(join(dir, f, 'post.txt'), 'x');
+    }
+    expect([...madeSlugs(dir)].sort()).toEqual([
+      'snk-world-championship-2026-finals-recap',
+      'street-fighter-6-old-post',
+      'tekken-8-new-post',
+    ]);
+  });
+});

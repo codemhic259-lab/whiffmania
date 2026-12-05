@@ -11,10 +11,11 @@
  *     post.txt   the text to paste (fits X's 280 characters; links count as 23)
  *     image.jpg  the post's share image, if you'd rather attach it than use the link card
  *
- * Folders that already exist are left alone, so moving posted ones into "posted" (or
- * deleting them) is safe, and running it again only adds new posts. Nothing is posted.
+ * A post that already has a folder anywhere in there (sorted into day folders, "posted" or
+ * "skip") is never made again, so running it again only adds new posts. Deleting a folder
+ * makes it come back next time. Nothing is posted.
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,6 +61,22 @@ export function xPost(item) {
   return `${head}${line ? `\n\n${line}` : ''}${tail}`;
 }
 
+/**
+ * Slugs that already have a folder anywhere under `dir` (new, sorted into day folders,
+ * "posted" or "skip"): a post folder's name ends with its slug.
+ */
+export function madeSlugs(dir) {
+  const slugs = new Set();
+  for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
+    if (entry.isFile() && entry.name === 'post.txt') {
+      const folder = (entry.parentPath ?? entry.path).split(/[\\/]/).pop();
+      const slug = folder.match(/([a-z0-9]+(?:-[a-z0-9]+)+)$/)?.[1];
+      if (slug) slugs.add(slug);
+    }
+  }
+  return slugs;
+}
+
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : fallback;
@@ -76,15 +93,12 @@ async function main() {
     .sort((a, b) => a.date - b.date);
 
   mkdirSync(out, { recursive: true });
+  const done = madeSlugs(out);
   let made = 0;
   for (const item of items) {
     const slug = item.link.match(/\/blog\/([a-z0-9-]+)\/$/)[1];
     const dir = join(out, `${item.date.toISOString().slice(0, 10)} ${slug}`);
-    if (
-      existsSync(dir) ||
-      existsSync(join(out, 'posted', `${item.date.toISOString().slice(0, 10)} ${slug}`))
-    )
-      continue;
+    if (done.has(slug)) continue;
     mkdirSync(dir);
     const text = xPost(item);
     writeFileSync(join(dir, 'post.txt'), `${text}\n`);
