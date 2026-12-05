@@ -4,7 +4,7 @@ description: JeonDDing stays number one in our Tekken 8 power rankings for the w
 publishedAt: 2026-12-03T08:00:00Z
 updatedAt: 2026-12-03T12:40:00Z
 game: tekken-8
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - Whiffmania: Tekken 8 power rankings | https://whiffmania.com/power-rankings/tekken-8/

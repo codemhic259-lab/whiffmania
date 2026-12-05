@@ -4,7 +4,7 @@ description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 Novem
 publishedAt: 2026-11-21T07:00:00Z
 updatedAt: 2026-11-21T10:00:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - Saiga NAK: Laocorn Gaudeamus release announcement | https://saiganak.com/news/fatalfury-cotw-laocorn-release-date-announcement/
   - Saiga NAK: Laocorn Gaudeamus now available | https://saiganak.com/news/fatalfury-cotw-laocorn-dlc-available/

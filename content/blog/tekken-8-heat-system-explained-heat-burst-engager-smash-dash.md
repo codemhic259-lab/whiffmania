@@ -4,7 +4,7 @@ description: How Heat works in Tekken 8: Heat Burst lasts 10 seconds, a Heat Eng
 publishedAt: 2026-11-28T06:49:00Z
 game: tekken-8
 art: tekken-jin
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Entertainment Europe: TEKKEN 8 - The Guide to start playing | https://en.bandainamcoent.eu/node/8637
 ---

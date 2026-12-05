@@ -4,7 +4,7 @@ description: Arslan Ash is 394-83 in Tekken 8 sets with 20 titles on start.gg, w
 publishedAt: 2026-12-02T06:40:00Z
 game: tekken-8
 art: tekken-jin
-author: Whiffmania Staff
+author: C0de
 sources:
   - start.gg: Arslan Ash records (compiled on our player page) | https://www.start.gg/
   - Bandai Namco Entertainment: TEKKEN World Tour 2026 Event Results, June 2026 | https://www.bandainamcoent.com/news/tekken-world-tour-event-results-june-2026

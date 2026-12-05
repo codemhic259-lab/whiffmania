@@ -4,7 +4,7 @@ description: Atif won Thaiger Uppercut 2026 in Thailand, beating Meo-IL 3-0 in t
 publishedAt: 2026-11-20T15:00:00Z
 game: tekken-8
 art: tekken-jin
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: Thaiger Uppercut 2026 results | https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/
   - EventHubs: Thaiger Uppercut 2026 highlights | https://www.eventhubs.com/news/2026/nov/15/thaiger-uppercut-2026-highlights/

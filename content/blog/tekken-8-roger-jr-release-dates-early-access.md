@@ -4,7 +4,7 @@ description: Roger Jr. reached Tekken 8 early access on 11 November 2026 and wen
 publishedAt: 2026-11-20T15:00:00Z
 game: tekken-8
 art: tekken-roger-jr
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco: Roger Jr. DLC and Nike x TEKKEN items | https://www.bandainamcoent.com/news/tekken-8-dlc-adds-kicking-powerhouse-roger-jr-features-new-nike-x-tekken-in-game-items
   - Bandai Namco: TEKKEN 8 Patch Notes Ver. 3.03.01 | https://www.bandainamcoent.com/news/tekken-8-patch-notes-v3-03-01

@@ -4,7 +4,7 @@ description: Tekken 8's recoverable gauge is health you can win back: air hits, 
 publishedAt: 2026-12-03T06:42:00Z
 game: tekken-8
 art: tekken-king
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Entertainment Europe: TEKKEN 8 - The Guide to start playing | https://en.bandainamcoent.eu/node/8637
 ---

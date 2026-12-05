@@ -4,7 +4,7 @@ description: The Capcom Cup 13 ticket lottery is open until 7 December 2026, Jap
 publishedAt: 2026-11-27T06:30:00Z
 game: street-fighter-6
 art: sf6-luke
-author: Whiffmania Staff
+author: C0de
 sources:
   - Saiga NAK: Capcom Cup 13 and SFL tickets | https://saiganak.com/event/capcomcup13-sfl2026-final-ticket-announcement/amp/
   - Saiga NAK: Street Fighter League Americas 2026 final | https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/

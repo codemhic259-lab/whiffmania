@@ -4,7 +4,7 @@ description: Arc System Works will unveil Guilty Gear -Strive-'s next playable g
 publishedAt: 2026-12-05T06:50:00Z
 game: guilty-gear-strive
 art: ggst-ky
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: The next guest character for Guilty Gear Strive will be revealed at The Game Awards 2026 | https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/
   - Guilty Gear official X post of 3 December 2026 | https://x.com/GUILTYGEAR_PR/status/2128504781950111892

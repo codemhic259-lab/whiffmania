@@ -3,7 +3,7 @@ title: Fatal Fury: City of the Wolves modes: Arcade, EOST and more
 description: Fatal Fury: City of the Wolves has Arcade (seven CPU fights), EOST and Wolves' Destiny story modes plus Ranked, Casual, Room and Practice, per SNK's web manual.
 publishedAt: 2026-12-05T06:54:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves web manual, Mode Select | https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/mainmenu/?lang=en-US
   - SNK: web manual, Arcade | https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/arcade/?lang=en-US

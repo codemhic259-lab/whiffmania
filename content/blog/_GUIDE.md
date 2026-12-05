@@ -114,7 +114,7 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
 - File name = slug: lowercase-words-with-dashes, includes the game and topic
   (e.g. `tekken-8-roger-jr-release-season-3.md`). Never reuse an existing slug.
 - `title`, `description`, `publishedAt` (current UTC time), `game` (a games.json id),
-  `author: Whiffmania Staff`, `sources:` (every source used, `Name | https://…`).
+  `author: C0de`, `sources:` (every source used, `Name | https://…`).
 - Optional `updatedAt` when revising an existing post.
 - Photos only if openly licensed or official press-kit material with permission, saved
   as WebP (see the README). Otherwise leave the image fields out; the post gets a

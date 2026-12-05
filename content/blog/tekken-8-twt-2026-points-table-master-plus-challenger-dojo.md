@@ -4,7 +4,7 @@ description: A Master+ win is worth 800 TEKKEN World Tour 2026 points, a Master 
 publishedAt: 2026-12-01T06:44:00Z
 game: tekken-8
 art: tekken-king
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Entertainment: TEKKEN World Tour 2026 Official Rules | https://www.bandainamcoent.com/legal/community-events/official-rules-twt
   - Bandai Namco Entertainment: TEKKEN World Tour 2026 Rules Update, April 23, 2026 | https://www.bandainamcoent.com/news/tekken-world-tour-rules-update-2026-04-23

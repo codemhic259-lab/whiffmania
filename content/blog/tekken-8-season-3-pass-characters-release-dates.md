@@ -4,7 +4,7 @@ description: Tekken 8's Season 3 Pass has four characters: Kunimitsu, Bob, Roger
 publishedAt: 2026-11-27T06:25:00Z
 game: tekken-8
 art: tekken-paul
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Europe: Kunimitsu, Bob and Roger Jr. return to Tekken 8 | https://en.bandainamcoent.eu/tekken/news/kunimitsu-bob-and-roger-jr-return-tekkentm-8
   - Bandai Namco Europe: Bob showcased during Evo 2026 | https://en.bandainamcoent.eu/tekken/news/tekken-8-upcoming-addition-bob-showcased-during-evo-2026

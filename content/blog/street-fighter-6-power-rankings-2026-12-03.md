@@ -4,7 +4,7 @@ description: Dual Kevin stays number one in our Street Fighter 6 power rankings 
 publishedAt: 2026-12-03T08:00:00Z
 updatedAt: 2026-12-03T12:40:00Z
 game: street-fighter-6
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - Whiffmania: Street Fighter 6 power rankings | https://whiffmania.com/power-rankings/street-fighter-6/

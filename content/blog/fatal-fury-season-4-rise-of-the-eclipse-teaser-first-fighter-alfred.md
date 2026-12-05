@@ -4,7 +4,7 @@ description: SNK's Season 4 teaser for Fatal Fury: City of the Wolves shows a go
 publishedAt: 2026-12-02T06:44:00Z
 game: fatal-fury-city-of-the-wolves
 thumb: release
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: Teaser for Season 4 of Fatal Fury: City of the Wolves seemingly reveals its first DLC fighter | https://www.eventhubs.com/news/2026/nov/30/teaser-season-4-ffcotw-alfred/
   - EventHubs: Season 4 starts in January, Reina gameplay trailer | https://www.eventhubs.com/news/2026/nov/29/season-4-ffcotw-january-reveal/

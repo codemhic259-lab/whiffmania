@@ -4,7 +4,7 @@ description: Guilty Gear -Strive- Season Pass 4 added Dizzy, Venom, Unika and Lu
 publishedAt: 2026-12-03T06:54:00Z
 game: guilty-gear-strive
 art: ggst-bridget
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works press release via Mynewsdesk (22 July 2024) | https://mynewsdesk.com/uk/bastion-uk/pressreleases/season-pass-4-and-a-new-mode-in-beta-test-coming-for-guilty-gear-strive-3335256
   - Nintendo Life: Unika release (May 2025) | https://www.nintendolife.com/news/2025/05/guilty-gear-strive-adds-another-dlc-character-to-the-roster-later-this-month

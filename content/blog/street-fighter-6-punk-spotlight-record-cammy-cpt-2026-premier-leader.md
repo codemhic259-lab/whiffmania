@@ -4,7 +4,7 @@ description: Punk is 3,072-514 in Street Fighter 6 sets with 124 titles on start
 publishedAt: 2026-12-04T06:50:00Z
 game: street-fighter-6
 art: sf6-cammy
-author: Whiffmania Staff
+author: C0de
 sources:
   - start.gg: Punk records (compiled on our player page) | https://www.start.gg/
   - Saiga NAK: Capcom Pro Tour 2026 Premier points standings | https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/

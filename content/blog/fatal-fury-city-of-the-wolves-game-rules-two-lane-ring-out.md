@@ -3,7 +3,7 @@ title: Fatal Fury: City of the Wolves rules: Two-Lane and Ring Out
 description: Fatal Fury: City of the Wolves rounds are won by KO or more health at time-out; Two-Lane and Ring Out special rules exist in Room Match, VS and Training.
 publishedAt: 2026-12-03T06:50:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves web manual, Game Rules | https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/rule/?lang=en-US
 ---

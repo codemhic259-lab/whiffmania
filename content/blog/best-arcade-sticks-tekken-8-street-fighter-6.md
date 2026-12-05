@@ -3,7 +3,7 @@ title: Best arcade sticks for Tekken 8 and Street Fighter 6
 description: Four arcade sticks for Tekken 8 and Street Fighter 6 compared from makers' specs: platforms, lever and button parts, mod options and tournament rules.
 publishedAt: 2026-11-21T13:40:00Z
 game: street-fighter-6
-author: Whiffmania Staff
+author: C0de
 sources:
   - Turtle Beach: Victrix PRO FS Arcade Fight Stick | https://www.turtlebeach.com/products/victrix-pro-fs-arcade-fight-stick
   - HORI: Fighting Stick α | https://stores.horiusa.com/fighting-stick-for-playstation-5-playstation-4-and-windows-11-10/

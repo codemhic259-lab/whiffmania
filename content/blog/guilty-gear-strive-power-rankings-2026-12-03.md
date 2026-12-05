@@ -4,7 +4,7 @@ description: Resil stays number one in our Guilty Gear -Strive- power rankings f
 publishedAt: 2026-12-03T08:00:00Z
 updatedAt: 2026-12-03T12:40:00Z
 game: guilty-gear-strive
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - Whiffmania: Guilty Gear -Strive- power rankings | https://whiffmania.com/power-rankings/guilty-gear-strive/

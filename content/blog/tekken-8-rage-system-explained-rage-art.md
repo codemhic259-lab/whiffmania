@@ -4,7 +4,7 @@ description: How Rage works in Tekken 8: it triggers automatically at low health
 publishedAt: 2026-11-30T06:55:00Z
 game: tekken-8
 art: tekken-kazuya
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Entertainment Europe: TEKKEN 8 - The Guide to start playing | https://en.bandainamcoent.eu/node/8637
 ---

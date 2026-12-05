@@ -4,7 +4,7 @@ description: Guilty Gear -Strive- has two meters: the Burst Gauge pays for Psych
 publishedAt: 2026-11-25T09:00:00Z
 game: guilty-gear-strive
 art: ggst-ky
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: Guilty Gear -Strive- System | https://www.guiltygear.com/ggst/en/system/
   - Gematsu: Guilty Gear -Strive- Developer's Backyard Volume Two | https://www.gematsu.com/2020/07/guilty-gear-strive-developers-backyard-volume-two

@@ -4,7 +4,7 @@ description: A 103-year-old Tekken 8 player, Toshiko Morishita, enters the 14th 
 publishedAt: 2026-11-29T06:48:00Z
 game: tekken-8
 art: tekken-paul
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: 103-year-old to compete in Tekken 8 | https://www.eventhubs.com/news/2026/nov/27/tekken-8-103-yrs-competitor/
 ---

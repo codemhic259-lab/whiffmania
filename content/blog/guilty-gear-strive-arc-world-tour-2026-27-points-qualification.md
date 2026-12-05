@@ -4,7 +4,7 @@ description: How Arc World Tour 2026-2027 qualification works for Guilty Gear -S
 publishedAt: 2026-11-24T12:00:00Z
 game: guilty-gear-strive
 art: ggst-sol
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: ARC WORLD TOUR 2026-2027 Official Rules, Guilty Gear -Strive- (May 1, 2026 release) | https://www.arcsystemworks.jp/awt2026/assets/pdf/AWT26_27OfficialRules_EN.pdf
   - Arc System Works: ARC WORLD TOUR 2026-2027 | https://www.arcsystemworks.jp/awt2026/

@@ -3,7 +3,7 @@ title: SNK World Championship 2026 schedule: Fatal Fury 2v2 and more
 description: What is on each day of the SNK World Championship 2026 at DreamHack Stockholm, 27–29 November: the Fatal Fury 2v2 league finals, five games and a $4.2 million total prize pool.
 publishedAt: 2026-11-27T06:20:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/
   - Saiga NAK: finals details and streams | https://saiganak.com/event/snk-world-championship-detail-information-nov2026/amp/

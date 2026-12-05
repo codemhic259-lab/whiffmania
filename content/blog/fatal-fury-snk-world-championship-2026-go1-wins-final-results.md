@@ -4,7 +4,7 @@ description: Go1 of DFM beat Falcons' Xiaohai 3-2 in the SNK World Championship 
 publishedAt: 2026-11-30T06:50:00Z
 updatedAt: 2026-12-01T09:30:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: SNK World Championship 2026 Finals stream and results | https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/
   - SNK: SWC 2026 Finals announcement | https://www.snk-corp.co.jp/us/press/2026/4-2-million-prize-pool-snk-world-championship-2026-finals-will-take-place-in-stockholm-sweden-from-november-27-29-city-of-the-wolves-regional-league-also-coming-soon/

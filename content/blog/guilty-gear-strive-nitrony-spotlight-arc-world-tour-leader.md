@@ -4,7 +4,7 @@ description: NitroNY leads the Arc World Tour 2026–2027 Guilty Gear -Strive- r
 publishedAt: 2026-11-28T06:52:00Z
 game: guilty-gear-strive
 art: ggst-sol
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: AWT 2026–2027 ranking (Guilty Gear -Strive-) | https://www.arcsystemworks.jp/awt2026/ranking/ggst/
   - Arc System Works: ARC WORLD TOUR 2026-2027 | https://www.arcsystemworks.jp/awt2026/

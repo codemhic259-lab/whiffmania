@@ -42,7 +42,7 @@ describe('authors', () => {
     });
     // An unknown name stays plain text.
     expect(authorLink(authors, 'Nobody')).toBe('Nobody');
-    expect(postMetaHtml(POSTS[0], [])).toContain(`href="/authors/whiffmania-staff/"`);
+    expect(postMetaHtml(POSTS[0], [])).toContain(`href="/authors/c0de/"`);
   });
 
   it('has one page per author', () => {

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "c0de",
+    "name": "C0de",
+    "type": "Person",
+    "role": "Founder and editor",
+    "bio": "Been playing games since the day I gained consciousness. Grew up playing Tekken 3 and Street Fighter Alpha 3, and now I'm trying to cover the thing I grew up loving. C0de runs Whiffmania and approves every post. Posts are researched and drafted with the help of AI (Anthropic's Claude) from the sources named at the end of each article."
+  },
+  {
     "slug": "whiffmania-staff",
     "name": "Whiffmania Staff",
     "type": "Organization",

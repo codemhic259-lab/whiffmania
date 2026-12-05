@@ -4,7 +4,7 @@ description: The Esports World Cup 2026 Street Fighter 6 event had 32 invited pl
 publishedAt: 2026-12-03T06:46:00Z
 game: street-fighter-6
 art: sf6-chun-li
-author: Whiffmania Staff
+author: C0de
 sources:
   - Esports World Cup Foundation: Street Fighter 6 at 2026 Esports World Cup Rulebook | https://cdn.esportsworldcup.com/resources/uploads/Street_Fighter_6_at_2026_Esports_World_Cup_Rulebook_7681407d17.pdf
 ---

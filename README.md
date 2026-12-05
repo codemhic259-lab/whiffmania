@@ -378,7 +378,7 @@ title: Capcom Cup 13: dates, venue and who's already qualified
 description: One or two sentences for search results and cards.
 publishedAt: 2026-11-18T10:00:00Z
 game: street-fighter-6
-author: Whiffmania Staff
+author: C0de
 sources:
   - Saiga NAK: Capcom Cup 13 date and venue | https://example.com/article
 ---

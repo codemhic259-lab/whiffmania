@@ -123,7 +123,7 @@ title: ${title}
 description: ${description}
 publishedAt: ${day}T08:00:00Z
 game: ${game.id}
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - Whiffmania: ${game.name} power rankings | https://whiffmania.com/power-rankings/${game.id}/

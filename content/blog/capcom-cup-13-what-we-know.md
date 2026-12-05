@@ -3,7 +3,7 @@ title: Capcom Cup 13: dates, venue and who's already qualified
 description: Capcom Cup 13 runs 10–14 March 2027 at Ryogoku Kokugikan in Tokyo, alongside the Street Fighter League World Championship. Here's what's confirmed so far and the players already through.
 publishedAt: 2026-11-18T10:00:00Z
 game: street-fighter-6
-author: Whiffmania Staff
+author: C0de
 sources:
   - Saiga NAK: Capcom Cup 13 date and venue | https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/
   - Saiga NAK: Capcom Pro Tour Premier points | https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/

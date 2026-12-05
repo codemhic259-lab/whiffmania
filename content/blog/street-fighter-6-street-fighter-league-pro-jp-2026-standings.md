@@ -4,7 +4,7 @@ description: Street Fighter League Pro-JP 2026 standings: Zeta Division and Sais
 publishedAt: 2026-11-29T06:51:00Z
 game: street-fighter-6
 art: sf6-cammy
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: SFL Pro-JP 2026 results and standings (updated with F division round 8) | https://www.eventhubs.com/news/2026/aug/28/sfl-pro-jp-2026-results/
 ---

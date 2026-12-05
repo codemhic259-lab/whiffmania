@@ -9,7 +9,7 @@
  *   publishedAt: 2026-11-18T12:00:00Z
  *   updatedAt: 2026-11-19T09:00:00Z         (optional)
  *   game: fatal-fury-city-of-the-wolves      (a games.json id)
- *   author: Whiffmania Staff
+ *   author: C0de
  *   sources:
  *     - SNK / TriplePoint | https://example.com/press-release
  *   image: /blog/images/venue.webp            (optional photo cover; the five fields

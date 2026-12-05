@@ -4,7 +4,7 @@ description: SNK World Championship 2026 Fatal Fury top 6 is set: Xiaohai and Go
 publishedAt: 2026-11-29T06:45:00Z
 updatedAt: 2026-12-01T09:30:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: SNK World Championship 2026 Finals stream and results (updated with day 2) | https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/
   - SNK / TriplePoint: finals schedule | https://pressreleases.triplepointpr.com/2026/11/17/snk-world-championship-2026-finals-schedule-revealed-ahead-of-november-27-kickoff-at-dreamhack-stockholm/

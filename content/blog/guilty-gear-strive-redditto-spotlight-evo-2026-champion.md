@@ -4,7 +4,7 @@ description: RedDitto won Guilty Gear -Strive- at Evo 2026 and sits second in th
 publishedAt: 2026-11-29T06:54:00Z
 game: guilty-gear-strive
 art: ggst-ramlethal
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: AWT 2026–2027 ranking (Guilty Gear -Strive-) | https://www.arcsystemworks.jp/awt2026/ranking/ggst/
   - Shacknews: Evo 2026 results, winners and top 8 | https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8

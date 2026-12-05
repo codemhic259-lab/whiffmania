@@ -4,7 +4,7 @@ description: Street Fighter 6's Star Detective Precure collab starts 17 December
 publishedAt: 2026-12-05T06:46:00Z
 game: street-fighter-6
 art: sf6-luke
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: SF6 x Star Detective Precure collaboration starts December 17 | https://www.eventhubs.com/news/2026/dec/04/sf6-star-detective-collaboration-soon/
   - Street Fighter official X post of 3 December 2026 (embedded by EventHubs) | https://x.com/StreetFighter/status/2128625353849454750

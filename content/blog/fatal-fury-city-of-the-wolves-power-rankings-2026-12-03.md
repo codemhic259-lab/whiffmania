@@ -4,7 +4,7 @@ description: GO1 climbs to number one from 6th in our Fatal Fury: City of the Wo
 publishedAt: 2026-12-03T08:00:00Z
 updatedAt: 2026-12-03T12:40:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - Whiffmania: Fatal Fury: City of the Wolves power rankings | https://whiffmania.com/power-rankings/fatal-fury-city-of-the-wolves/

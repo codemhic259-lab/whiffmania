@@ -3,7 +3,7 @@ title: Pakistan Tekken League 2026 Finale live: LCQ and Top 8 results
 description: Live results from the Pakistan Tekken League 2026 Finale in Lahore: the Last Chance Qualifier on 5 December and the Top 8 on 6 December, updated hourly.
 publishedAt: 2026-12-05T09:45:00Z
 game: tekken-8
-author: Whiffmania Staff
+author: C0de
 thumb: results
 live: b-ptl-2026-finale-lcq, b-ptl-2026-finale-top-8
 sources:

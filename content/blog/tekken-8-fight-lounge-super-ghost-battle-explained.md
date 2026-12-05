@@ -4,7 +4,7 @@ description: Tekken 8's Fight Lounge is an arcade-style online lobby with Ranked
 publishedAt: 2026-12-05T06:42:00Z
 game: tekken-8
 art: tekken-kazuya
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco Entertainment Europe: TEKKEN 8 Fight Lounge walkthrough (3 October 2023) | https://en.bandainamcoent.eu/tekken/news/tekken-8-tekken-fight-lounge-walkthrough
   - Bandai Namco Entertainment Europe: Discover Super Ghost Battles (10 October 2023) | https://en.bandainamcoent.eu/tekken/news/tekken-8-discover-about-super-ghost-battles

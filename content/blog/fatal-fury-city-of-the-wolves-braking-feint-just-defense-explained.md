@@ -3,7 +3,7 @@ title: Fatal Fury: City of the Wolves Braking, Feint and Just Defense
 description: In Fatal Fury: City of the Wolves, Braking stops a special move partway, Feint fakes one, and Just Defense is a perfectly timed block that slightly recovers health.
 publishedAt: 2026-12-04T06:54:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves web manual, Battle | https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/battle/?lang=en-US
 ---

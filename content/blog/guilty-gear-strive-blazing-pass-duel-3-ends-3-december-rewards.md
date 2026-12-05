@@ -4,7 +4,7 @@ description: Blazing Pass Duel 3 in Guilty Gear -Strive- ends on 3 December 2026
 publishedAt: 2026-12-02T06:48:00Z
 game: guilty-gear-strive
 art: ggst-i-no
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: Blazing Pass Duel 3 "Steal the Spotlight" Launches! | https://www.guiltygear.com/ggst/en/news/post-5226/
   - Arc System Works: Guilty Gear -Strive- news | https://www.guiltygear.com/ggst/en/news/

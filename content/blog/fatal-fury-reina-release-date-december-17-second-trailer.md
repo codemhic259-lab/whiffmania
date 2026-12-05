@@ -5,7 +5,7 @@ publishedAt: 2026-11-29T18:30:00Z
 game: fatal-fury-city-of-the-wolves
 art: tekken-reina
 thumb: release
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Season 4 Announcement Trailer | https://www.youtube.com/watch?v=O_elBaGKwW4

@@ -4,7 +4,7 @@ description: How Tekken 8's Special Style and Heat buttons work, which settings 
 publishedAt: 2026-11-21T13:45:00Z
 game: tekken-8
 art: tekken-king
-author: Whiffmania Staff
+author: C0de
 sources:
   - Bandai Namco: TEKKEN 8 Basic Operations | https://tk8.tekken-official.jp/en/battle/basic_operations.php
   - Bandai Namco: TEKKEN 8 battle system | https://tk8.tekken-official.jp/battle/system.php

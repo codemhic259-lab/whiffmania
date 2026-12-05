@@ -4,7 +4,7 @@ description: Ver. 2.03 cut Guilty Gear -Strive- Counter Blitz startup from 10F t
 publishedAt: 2026-12-01T06:56:00Z
 game: guilty-gear-strive
 art: ggst-may
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: [Ver. 2.03] Patch Notes (September 24, 2026) | https://www.guiltygear.com/ggst/en/news/post-5223/
   - Arc System Works: Developer's Backyard Vol. 21 (November 6, 2026) | https://www.guiltygear.com/ggst/en/news/post-5340/

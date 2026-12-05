@@ -4,7 +4,7 @@ description: Street Fighter 6 adds Outfit 4 beach costumes for Ed and Lily on 17
 publishedAt: 2026-12-02T06:52:00Z
 game: street-fighter-6
 art: sf6-chun-li
-author: Whiffmania Staff
+author: C0de
 sources:
   - EventHubs: Ed and Lily's Outfit 4 for Street Fighter 6 revealed | https://www.eventhubs.com/news/2026/nov/30/ed-and-lilys-outfit-4-street-fighter-6-revealed/
   - Famitsu: Street Fighter 6 Outfit 4 gameplay footage, seven characters | https://www.famitsu.com/article/202508/48998

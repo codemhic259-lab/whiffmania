@@ -4,7 +4,7 @@ description: How Guilty Gear -Strive- Wall Break works: sustained pressure in th
 publishedAt: 2026-11-30T07:02:00Z
 game: guilty-gear-strive
 art: ggst-nagoriyuki
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: GUILTY GEAR -STRIVE- Systems | https://www.guiltygear.com/ggst/en/system/
 ---

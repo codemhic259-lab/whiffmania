@@ -4,7 +4,7 @@ description: How the TWT 2026 Global Finals in Singapore work, who's in qualifyi
 publishedAt: 2026-11-18T11:00:00Z
 game: tekken-8
 art: tekken-kazuya
-author: Whiffmania Staff
+author: C0de
 sources:
   - Official TEKKEN World Tour leaderboard | https://tekken-esports.bn-ent.net/ranking?lang=en
   - TEKKEN World Tour: Global Finals | https://tekkenworldtour.com/finals

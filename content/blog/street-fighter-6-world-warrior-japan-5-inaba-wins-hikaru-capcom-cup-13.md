@@ -4,7 +4,7 @@ description: Inaba of Hiroshima TEAM iXA beat Hikaru 3-2 at CPT 2026 World Warri
 publishedAt: 2026-11-30T06:58:00Z
 game: street-fighter-6
 art: sf6-luke
-author: Whiffmania Staff
+author: C0de
 sources:
   - Esports World: World Warrior Japan #5 results report | https://esports-world.jp/report/68586
   - Saiga NAK: CAPCOM Pro Tour 2026 World Warrior Japan Round 5 | https://saiganak.com/event/sf-cpt-2026-world-warrior-japan-round-5-date-announcement

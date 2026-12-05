@@ -4,7 +4,7 @@ description: Capcom Pro Tour 2026 World Warrior Japan Round 5 is on 29 November 
 publishedAt: 2026-11-28T06:46:00Z
 game: street-fighter-6
 art: sf6-ryu
-author: Whiffmania Staff
+author: C0de
 sources:
   - Saiga NAK: CAPCOM Pro Tour 2026 World Warrior Japan Round 5 | https://saiganak.com/event/sf-cpt-2026-world-warrior-japan-round-5-date-announcement
   - Saiga NAK: Capcom Cup 13 date and venue | https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/

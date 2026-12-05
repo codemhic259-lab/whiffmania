@@ -3,7 +3,7 @@ title: Pakistan Tekken League 2026 results: every stage winner
 description: Four stages, four champions: Esharib, Shehram, usama abbasi and M. Zubair won the Pakistan Tekken League 2026 stages in Lahore. Full top 8s and grand finals.
 publishedAt: 2026-12-01T17:15:00Z
 game: tekken-8
-author: Whiffmania Staff
+author: C0de
 thumb: results
 sources:
   - start.gg: Pakistan Tekken League Stage 1 | https://www.start.gg/tournament/pakistan-tekken-league-stage-1/event/tekken-8

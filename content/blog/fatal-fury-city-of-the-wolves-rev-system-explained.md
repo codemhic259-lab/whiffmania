@@ -3,7 +3,7 @@ title: Fatal Fury: City of the Wolves REV system explained
 description: The REV system in Fatal Fury: City of the Wolves covers REV Arts, REV Accel and REV Blow, all tied to one REV Meter that overheats at maximum. Here is how it works.
 publishedAt: 2026-11-26T07:00:00Z
 game: fatal-fury-city-of-the-wolves
-author: Whiffmania Staff
+author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves web manual, Battle | https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/battle/?lang=en-US
 ---

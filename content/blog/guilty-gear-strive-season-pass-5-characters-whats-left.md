@@ -4,7 +4,7 @@ description: Guilty Gear -Strive- Season Pass 5 has four characters and costs â‚
 publishedAt: 2026-11-27T06:35:00Z
 game: guilty-gear-strive
 art: ggst-may
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works via Games Press: Jam Kuradoberi and Season Pass 5 | https://www.gamespress.com/GUILTY-GEAR--STRIVE--New-playable-character-Jam-Kuradoberi
   - Shacknews: Robo-Ky and the July 2 update | https://www.shacknews.com/article/149790/guilty-gear-strive-july-2-update-evo-2026

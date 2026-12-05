@@ -4,7 +4,7 @@ description: Atif is 319-61 in Tekken 8 sets with 18 titles on start.gg, won CEO
 publishedAt: 2026-12-04T06:46:00Z
 game: tekken-8
 art: tekken-paul
-author: Whiffmania Staff
+author: C0de
 sources:
   - start.gg: Atif records (compiled on our player page) | https://www.start.gg/
   - Bandai Namco Entertainment: TEKKEN World Tour 2026 Event Results, August 2026 | https://www.bandainamcoent.com/news/tekken-world-tour-2026-event-results-august-2026

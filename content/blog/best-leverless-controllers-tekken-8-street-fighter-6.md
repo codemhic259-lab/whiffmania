@@ -4,7 +4,7 @@ description: Four leverless controllers compared for Tekken 8 and Street Fighter
 publishedAt: 2026-11-21T13:05:00Z
 updatedAt: 2026-11-21T13:50:00Z
 game: tekken-8
-author: Whiffmania Staff
+author: C0de
 sources:
   - Razer: Razer Kitsune | https://www.razer.com/console-controllers/razer-kitsune
   - Turtle Beach: Victrix Pro KO Leverless Fight Stick | https://www.turtlebeach.com/products/victrix-pro-ko-leverless-fight-stick

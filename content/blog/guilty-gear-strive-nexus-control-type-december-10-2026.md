@@ -4,7 +4,7 @@ description: Guilty Gear -Strive- gets a new beginner-friendly control type, NEX
 publishedAt: 2026-12-04T06:42:00Z
 game: guilty-gear-strive
 art: ggst-sol
-author: Whiffmania Staff
+author: C0de
 sources:
   - Arc System Works: A new control type, NEXUS, arrives on December 10, 2026 (PT)! | https://www.guiltygear.com/ggst/en/news/post-5364/
   - Arc System Works: NEXUS Starter Guide video | https://youtu.be/GUyeLLI0j1s
