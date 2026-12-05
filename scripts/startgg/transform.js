@@ -188,7 +188,10 @@ export function toBracket(event, config, display = (n) => n) {
       : undefined,
     entrants: Number.isInteger(event.numEntrants) ? event.numEntrants : undefined,
     champion: placements.find((p) => p.place === '1')?.player,
-    ...(inProgress && { inProgress: true, recent: recentSets(finalPhaseSets, display) }),
+    ...(inProgress && {
+      inProgress: true,
+      recent: recentSets(event.recentSets?.nodes ?? [], display),
+    }),
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
     sections: buildSections(finalPhaseSets, topCutNames, display),
     placements,

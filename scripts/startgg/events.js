@@ -98,6 +98,23 @@ query FinalPhaseSets($slug: String!, $phaseId: ID!, $perPage: Int!) {
   }
 }`;
 
+// While an event is being played: its latest finished sets from every phase (pools
+// included), for the live blog and the "in progress" bracket card.
+const RECENT_SETS_QUERY = `
+query RecentSets($slug: String!, $perPage: Int!) {
+  event(slug: $slug) {
+    sets(page: 1, perPage: $perPage, sortType: RECENT) {
+      nodes {
+        id
+        round
+        fullRoundText
+        winnerId
+        slots { entrant { name } standing { stats { score { value } } } }
+      }
+    }
+  }
+}`;
+
 /** The top cut is the last non-exhibition phase of the event. */
 function finalPhaseId(phases) {
   const real = (phases ?? []).filter((p) => p && !p.isExhibition);
@@ -109,10 +126,14 @@ async function fetchEvent(token, slug) {
   const { event } = await gql(token, EVENT_QUERY, { slug });
   if (!event) return event;
 
+  if (event.state === 'ACTIVE') {
+    await sleep(DELAY_BETWEEN_REQUESTS_MS);
+    const data = await gql(token, RECENT_SETS_QUERY, { slug, perPage: SETS_PER_PAGE });
+    return { ...event, sets: { nodes: [] }, recentSets: data.event?.sets ?? { nodes: [] } };
+  }
+
   const phaseId = finalPhaseId(event.phases);
-  // Sets are fetched once anyone has a standing, or while the event is being played.
-  const started = event.standings?.nodes?.length || event.state === 'ACTIVE';
-  if (!phaseId || !started) return { ...event, sets: { nodes: [] } };
+  if (!phaseId || !event.standings?.nodes?.length) return { ...event, sets: { nodes: [] } };
 
   await sleep(DELAY_BETWEEN_REQUESTS_MS);
   const data = await gql(token, SETS_QUERY, { slug, phaseId, perPage: SETS_PER_PAGE });
@@ -154,7 +175,7 @@ export async function fetchBrackets(token, config, display = siteDisplayNames())
       }
       entrants.push(...(await eventIdentities(token, event, entry)));
       const bracket = toBracket(event, entry, display);
-      if (!bracket.placements.length && !(bracket.inProgress && bracket.sections.length)) {
+      if (!bracket.placements.length && !bracket.recent?.length) {
         // Not started yet (e.g. a future qualifier): don't show an empty card.
         console.log(`[start.gg] – ${entry.slug}: no standings yet, skipped`);
         continue;

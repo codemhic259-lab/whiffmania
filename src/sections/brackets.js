@@ -104,9 +104,23 @@ function bracketCard(b, games, players) {
           h('strong', {}, 'Latest sets'),
         ),
     ),
+    b.inProgress && b.recent?.length > 0 && sectionView(latestSection(b.recent)),
     b.sections?.map(sectionView),
     b.placements?.length > 0 && placementsView(b.placements, players),
   );
+}
+
+/** An event still being played: its latest finished sets, grouped by round, newest first. */
+function latestSection(recent) {
+  const rounds = new Map();
+  for (const set of recent) {
+    if (!rounds.has(set.round)) rounds.set(set.round, []);
+    rounds.get(set.round).push(set);
+  }
+  return {
+    name: 'Latest results',
+    rounds: [...rounds].map(([name, sets]) => ({ name, sets })),
+  };
 }
 
 function sectionView(section) {

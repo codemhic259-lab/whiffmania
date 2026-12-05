@@ -151,6 +151,32 @@ describe('toBracket', () => {
     // Every finished set so far counts, including ones against players outside the top 8.
     const sets = live.sections.flatMap((s) => s.rounds.flatMap((r) => r.sets));
     expect(sets.some((s) => s.p2 === 'Z')).toBe(true);
+    // Latest results come from every phase (pools too), while the event is being played.
+    const pools = {
+      nodes: [
+        {
+          id: 1,
+          round: 2,
+          fullRoundText: 'Winners Round 2',
+          winnerId: 5,
+          slots: [
+            { entrant: { name: 'P' }, standing: { stats: { score: { value: 2 } } } },
+            { entrant: { name: 'Q' }, standing: { stats: { score: { value: 1 } } } },
+          ],
+        },
+      ],
+    };
+    const early = toBracket(
+      {
+        ...event,
+        state: 'ACTIVE',
+        standings: { nodes: [] },
+        sets: { nodes: [] },
+        recentSets: pools,
+      },
+      { id: 'x', slug: 'a' },
+    );
+    expect(early.recent).toEqual([{ round: 'Winners Round 2', p1: 'P', p2: 'Q', s1: 2, s2: 1 }]);
     expect(toBracket({ ...event, state: 'COMPLETED' }, { id: 'x', slug: 'a' }).champion).toBe('A');
   });
 });
