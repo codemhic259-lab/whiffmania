@@ -24,6 +24,9 @@
  *   thumb: results                             (optional thumbnail motif without fan art:
  *                                               mascot, results, gear or release; guessed
  *                                               from the title when left out)
+ *   live: b-event-lcq, b-event-top-8           (optional: makes it a live blog. Bracket ids
+ *                                               from startgg-events.json; each rebuild
+ *                                               adds their latest results, see live-blog.js)
  *   ---
  *
  * Posts without a photo get a generated thumbnail (build/thumbnails.js): official fan-kit
@@ -299,6 +302,15 @@ export function parsePost(
     if (meta.thumb !== undefined && !THUMBS.includes(meta.thumb)) {
       throw new Error(`thumb must be one of ${THUMBS.join(', ')}`);
     }
+    const live =
+      meta.live === undefined
+        ? []
+        : String(meta.live)
+            .split(',')
+            .map((x) => x.trim());
+    if (live.some((id) => !/^b-[a-z0-9-]+$/.test(id))) {
+      throw new Error('live must be bracket ids separated by commas');
+    }
     const linkedBody = linkCharacterMentions(
       linkPlayerMentions(body, players, { game: meta.game }),
       characters,
@@ -318,6 +330,7 @@ export function parsePost(
       image,
       art,
       thumb: meta.thumb ?? null,
+      ...(live.length && { live }),
       faq: extractFaq(body),
       sponsored,
       html,

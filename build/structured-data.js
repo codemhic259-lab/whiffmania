@@ -134,8 +134,9 @@ export function blogPostingNode(post, base = '', games = GAMES) {
   const url = `${base}/blog/${post.slug}/`;
   const game = games.find((g) => g.id === post.game);
   return clean({
-    '@type': 'BlogPosting',
+    '@type': post.live ? 'LiveBlogPosting' : 'BlogPosting',
     '@id': `${url}#article`,
+    coverageStartTime: post.live ? post.publishedAt : undefined,
     url,
     headline: post.title,
     description: post.description,

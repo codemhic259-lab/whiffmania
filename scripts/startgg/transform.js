@@ -115,6 +115,37 @@ export function buildSections(sets, topCutNames, display = (n) => n) {
 }
 
 /**
+ * The latest finished sets of an event still being played, newest first (start.gg returns
+ * them most recent first): the live blog's "latest results".
+ */
+export function recentSets(sets, display = (n) => n, limit = 12) {
+  return sets
+    .filter((set) => {
+      const [a, b] = set.slots ?? [];
+      const scores = [scoreOf(a), scoreOf(b)];
+      return (
+        set.winnerId !== null &&
+        set.winnerId !== undefined &&
+        str(a?.entrant?.name) &&
+        str(b?.entrant?.name) &&
+        scores.every((s) => Number.isInteger(s) && s >= 0) &&
+        scores[0] !== scores[1]
+      );
+    })
+    .slice(0, limit)
+    .map((set) => {
+      const [a, b] = set.slots;
+      return {
+        round: str(set.fullRoundText) || `Round ${set.round}`,
+        p1: display(playerOf(a.entrant.name)),
+        p2: display(playerOf(b.entrant.name)),
+        s1: scoreOf(a),
+        s2: scoreOf(b),
+      };
+    });
+}
+
+/**
  * @param {object} event  `event` object from the start.gg query
  * @param {{ id: string, slug: string, tier?: string, name?: string }} config  `name`
  *   overrides start.gg's tournament name (e.g. "Thaiger Uppercut 2026" for "TGU 2026")
@@ -157,7 +188,7 @@ export function toBracket(event, config, display = (n) => n) {
       : undefined,
     entrants: Number.isInteger(event.numEntrants) ? event.numEntrants : undefined,
     champion: placements.find((p) => p.place === '1')?.player,
-    ...(inProgress && { inProgress: true }),
+    ...(inProgress && { inProgress: true, recent: recentSets(finalPhaseSets, display) }),
     source: { name: 'start.gg', url: `https://www.start.gg/${config.slug}` },
     sections: buildSections(finalPhaseSets, topCutNames, display),
     placements,

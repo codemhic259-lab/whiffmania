@@ -4424,3 +4424,55 @@ main > article ~ section {
   gap: 10px;
   margin: 16px 0 0;
 }
+
+/* Live blogs (build/live-blog.js): the post's "Live updates" box. */
+.live-blog {
+  display: grid;
+  gap: 12px;
+  margin-block: 0 24px;
+  padding: 20px;
+  border-top: 4px solid var(--accent);
+}
+
+.live-blog h2,
+.live-block h3 {
+  margin: 0;
+}
+
+.live-block {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.live-block p {
+  margin: 0;
+}
+
+.live-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.live-sets,
+.live-top8 {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-top8 .placement-rank {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 700;
+}

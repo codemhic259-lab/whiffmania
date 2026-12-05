@@ -91,6 +91,7 @@ query FinalPhaseSets($slug: String!, $phaseId: ID!, $perPage: Int!) {
         id
         round
         fullRoundText
+        winnerId
         slots { entrant { name } standing { stats { score { value } } } }
       }
     }

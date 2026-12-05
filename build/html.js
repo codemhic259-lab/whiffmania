@@ -24,6 +24,7 @@ import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
 import { loadBuildData, loadLeagues, loadSeries } from './data.js';
+import { liveBlogHtml } from './live-blog.js';
 import { seriesHtml } from './series-html.js';
 import { leagueHtml } from './league-html.js';
 import {
@@ -264,7 +265,13 @@ export function transformPage(html, page, siteUrl) {
     const { post } = page;
     out = out
       .replace('<!-- POST_META -->', postMetaHtml(post, GAMES))
-      .replace('<!-- POST_BODY -->', postBodyHtml(post))
+      .replace(
+        '<!-- POST_BODY -->',
+        postBodyHtml(
+          post,
+          post.live ? liveBlogHtml(post, loadBuildData().brackets ?? [], PLAYERS) : '',
+        ),
+      )
       .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
   }

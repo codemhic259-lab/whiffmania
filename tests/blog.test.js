@@ -210,7 +210,7 @@ describe('published posts', () => {
   });
 
   it('render as cards, feed items and BlogPosting data', () => {
-    const p = posts[0];
+    const p = posts.find((x) => !x.live);
     expect(postCardHtml(p, games)).toContain(`href="/blog/${p.slug}/"`);
     const feed = buildFeed('https://site.test', [], posts);
     expect(feed).toContain(`<link>https://site.test/blog/${p.slug}/</link>`);

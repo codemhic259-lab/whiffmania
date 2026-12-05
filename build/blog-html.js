@@ -88,7 +88,7 @@ export function postMetaHtml(post, games) {
   return `<div class="post-meta">${gameTag(games, post.game)}<p class="muted">${byline(post)}${updated}</p></div>`;
 }
 
-export function postBodyHtml(post) {
+export function postBodyHtml(post, live = '') {
   const toc =
     post.headings.length >= 3
       ? `<nav class="post-toc card" aria-label="In this post"><p class="post-toc-title">In this post</p><ol>${post.headings
@@ -98,7 +98,7 @@ export function postBodyHtml(post) {
   const disclosure = post.sponsored
     ? `<p class="affiliate-disclosure">${esc(AFFILIATE_DISCLOSURE)}</p>`
     : '';
-  return `${disclosure}${cover(post, true)}${toc}<div class="prose post-body">${post.html}</div>`;
+  return `${disclosure}${cover(post, true)}${live}${toc}<div class="prose post-body">${post.html}</div>`;
 }
 
 export function postSourcesHtml(post) {
