@@ -222,19 +222,6 @@
     "readMinutes": 3
   },
   {
-    "id": "n-capcom-cup-13-dates",
-    "game": "street-fighter-6",
-    "title": "Capcom Cup 13 set for 10–14 March 2027 at Ryogoku Kokugikan",
-    "summary": "Capcom will run Capcom Cup 13 and the Street Fighter League World Championship 2026 together in Tokyo, with 48 qualified players competing for the Street Fighter 6 world title.",
-    "category": "Esports",
-    "source": {
-      "name": "Saiga NAK",
-      "url": "https://saiganak.com/news/streetfighter-6-cpt-sfl2026-final-tournamnet-date-place-announcement/"
-    },
-    "publishedAt": "2026-08-12T00:00:00Z",
-    "readMinutes": 2
-  },
-  {
     "id": "n-evo-2026-ggst",
     "game": "guilty-gear-strive",
     "title": "RedDitto wins Guilty Gear -Strive- at Evo 2026",
@@ -284,6 +271,19 @@
       "url": "https://www.eventhubs.com/news/2026/nov/30/ed-and-lilys-outfit-4-street-fighter-6-revealed/"
     },
     "publishedAt": "2026-11-30T23:44:00Z",
+    "readMinutes": 2
+  },
+  {
+    "id": "n-sf6-precure-collab",
+    "game": "street-fighter-6",
+    "title": "Star Detective Precure! collaboration arrives in Street Fighter 6 on 17 December",
+    "summary": "Capcom's Street Fighter 6 crossover with Star Detective Precure! starts on 17 December 2026 and brings a four-part adventure with Luke, Jamie and Kimberly in the anime's art style, plus avatar items. EventHubs says the Precure character will not be a playable fighter.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/04/sf6-star-detective-collaboration-soon/"
+    },
+    "publishedAt": "2026-12-04T21:48:00Z",
     "readMinutes": 2
   }
 ]
