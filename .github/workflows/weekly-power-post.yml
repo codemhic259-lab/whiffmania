@@ -1,8 +1,9 @@
 name: Weekly power rankings posts
 
 # Every Monday: one blog post per game from the power rankings (top 10, climbers, new
-# entries), written by scripts/weekly-power-post.mjs straight from the data, then opened
-# as a pull request for the editor to review and merge. Run it by hand from the Actions tab.
+# entries), written by scripts/weekly-power-post.mjs straight from the data, opened as a
+# pull request, checked (lint, format, tests) and merged, then deployed. Run it by hand from
+# the Actions tab.
 on:
   workflow_dispatch:
   schedule:
@@ -11,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: weekly-power-post
@@ -26,10 +28,29 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # The latest deploy's start.gg data (at most a day old): fetching player data from
+      # scratch takes about 13 minutes. With it, only unfinished brackets are fetched again.
+      - name: Restore the latest start.gg data
+        id: players
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/data/players.startgg.json
+            src/data/players.startgg-lite.json
+          key: startgg-players-none
+          restore-keys: startgg-players-
+      - name: Restore the latest brackets
+        if: steps.players.outputs.cache-matched-key != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: src/data/brackets.startgg.json
+          key: startgg-brackets-none
+          restore-keys: startgg-brackets-
       - run: npm ci
       - name: Fetch fresh start.gg results
         env:
           STARTGG_TOKEN: ${{ secrets.STARTGG_TOKEN }}
+          STARTGG_BRACKETS_ONLY: '1'
         run: npm run fetch:startgg
       - name: Write the posts
         run: node scripts/weekly-power-post.mjs
@@ -50,4 +71,8 @@ jobs:
           git push -u origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "Blog: weekly power rankings, $day" \
-            --body "One post per game, generated from the power rankings data by scripts/weekly-power-post.mjs (top 10, biggest climbers, new entries; every number is the data's own). Check the names and results look right, then merge to publish; Bluesky posts them after the deploy."
+            --body "One post per game, generated from the power rankings data by scripts/weekly-power-post.mjs (top 10, biggest climbers, new entries; every number is the data's own). Merged automatically once lint, format and tests pass; Bluesky posts them after the deploy."
+          git checkout -q -- src/data
+          npm run lint && npm run format:check && npm test
+          for i in 1 2 3 4 5; do gh pr merge "$branch" --merge --delete-branch && break; sleep 15; done
+          gh workflow run deploy.yml --ref main

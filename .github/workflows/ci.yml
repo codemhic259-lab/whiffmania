@@ -31,11 +31,16 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+
+      # On main, the deploy builds the same commit straight after, so only pull requests
+      # build (and check the build on Apache) here.
       - run: npm run build
+        if: github.event_name == 'pull_request'
 
       # Serve the build from a real Apache with dist/.htaccess, as Hostinger (LiteSpeed,
       # which reads the same .htaccess) would, and check headers, redirects and the 404.
       - name: Check the site on Apache
+        if: github.event_name == 'pull_request'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq apache2 > /dev/null
           sudo a2enmod -q headers rewrite deflate mime dir

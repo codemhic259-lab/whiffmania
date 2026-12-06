@@ -28,6 +28,17 @@ on:
       - 'content/SOURCES.md'
       - 'content/blog/_*.md'
       - 'build/fankit/**/README.md'
+      # Changes that don't touch the built site (this file itself is still watched).
+      - 'tests/**'
+      - 'prd.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/careers.yml'
+      - '.github/workflows/cloudflare-*.yml'
+      - '.github/workflows/live-results.yml'
+      - '.github/workflows/player-photos.yml'
+      - '.github/workflows/pr-gatekeeper.yml'
+      - '.github/workflows/weekly-power-post.yml'
   workflow_dispatch:
     inputs:
       full_upload:
@@ -187,7 +198,7 @@ jobs:
           FTP_VERIFY_TLS: ${{ vars.HOSTINGER_FTP_VERIFY_TLS || 'yes' }}
           FULL_UPLOAD: ${{ inputs.full_upload && '1' || '' }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          sudo apt-get install -y -qq lftp > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null; }
           domain=$(node -p 'new URL(process.env.SITE_URL || require("./package.json").homepage).hostname')
           # Hostinger's FTP certificate is for *.hstgr.io, so an IP address as the host
           # can't match its name: the certificate chain is still verified.
