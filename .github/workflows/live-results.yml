@@ -1,11 +1,12 @@
 name: Live results
 
-# During big event weekends, rebuilds the site every hour with fresh start.gg brackets and
-# deploys it to Cloudflare, so event guides and the brackets page update while the event
-# is on. The build and deploy itself is .github/workflows/deploy.yml (also run on every push).
+# Rebuilds the site with fresh start.gg brackets and deploys it, so event guides and the
+# brackets page update while an event is on. The build and deploy itself is
+# .github/workflows/deploy.yml (also run on every push).
 #
-# Each schedule line covers one event's days and playing hours (times are UTC). Add a line
-# for a new event; remove old ones whenever convenient (past dates never fire again).
+# No schedule: hourly event refreshes (each a full deploy) used up the Actions minutes in
+# December 2026. Run it by hand, or add a schedule only for an event that needs it.
+# Cron lines have no year, so remove them after the event or they fire again next year.
 #
 # Needs repository secrets: STARTGG_TOKEN (already used by the careers workflow),
 # CLOUDFLARE_API_TOKEN (a token with "Edit Cloudflare Workers" permission) and
@@ -20,18 +21,6 @@ on:
         description: 'Only list the events of this start.gg tournament (tournament/<slug>)'
         required: false
         default: ''
-  schedule:
-    # Pakistan Tekken League 2026 Finale, Lahore: LCQ 5 Dec, Top 8 6 Dec (08:15–23:15 UTC)
-    - cron: '15 8-23 5-6 12 *'
-    # SNK World Championship 2026 Finals, Stockholm, 27–29 Nov (07:15–23:15 UTC)
-    - cron: '15 7-23 27-29 11 *'
-    # TEKKEN World Tour 2026 Global Finals, Singapore, 14–17 Jan (00:15–16:15 UTC)
-    - cron: '15 0-16 14-17 1 *'
-    # Arc World Tour 2026–2027 Finals, New York, 5–7 Mar (14:15 UTC to 05:15 UTC next day)
-    - cron: '15 14-23 5-7 3 *'
-    - cron: '15 0-5 6-8 3 *'
-    # Capcom Cup 13 and SFL World Championship, Tokyo, 10–14 Mar (00:15–15:15 UTC)
-    - cron: '15 0-15 10-14 3 *'
 
 permissions:
   contents: read
