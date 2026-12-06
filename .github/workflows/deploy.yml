@@ -29,6 +29,11 @@ on:
       - 'content/blog/_*.md'
       - 'build/fankit/**/README.md'
   workflow_dispatch:
+    inputs:
+      full_upload:
+        description: 'Upload every file over FTP, not just the ones that changed'
+        type: boolean
+        default: false
   workflow_call:
     secrets:
       STARTGG_TOKEN:
@@ -145,6 +150,10 @@ jobs:
       # FTP over TLS. New hashed assets go up first, so pages never point at a file that
       # isn't there yet; then everything else, deleting files the build no longer has.
       # The upload folder must hold only this site (.well-known, used for SSL, is kept).
+      # Only changed files are sent: scripts/deploy-diff.mjs compares file hashes with the
+      # .deploy-manifest.json the last deploy left on the server (uploaded last, so an
+      # interrupted deploy is redone next time). No manifest, or "full_upload" on a manual
+      # run, mirrors everything as before.
       # IndexNow (scripts/indexnow.mjs): hash the pages and work out which changed since the
       # last deploy, before the upload replaces the previous hashes on the site.
       - name: Find pages changed since the last deploy (IndexNow)
@@ -160,6 +169,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           FTP_DIR: ${{ vars.HOSTINGER_FTP_DIR }}
           FTP_VERIFY_TLS: ${{ vars.HOSTINGER_FTP_VERIFY_TLS || 'yes' }}
+          FULL_UPLOAD: ${{ inputs.full_upload && '1' || '' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
           domain=$(node -p 'new URL(process.env.SITE_URL || require("./package.json").homepage).hostname')
@@ -195,7 +205,26 @@ jobs:
           # .well-known/ is never mirrored with --delete (the host keeps its own files there,
           # e.g. for SSL); only our own .well-known/mcp/ (the MCP server card) is uploaded,
           # without delete.
-          ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude '^\.well-known/' dist $dir; mkdir -pf $dir/.well-known/mcp; mirror --reverse --no-perms dist/.well-known/mcp $dir/.well-known/mcp"
+          rm -f /tmp/prev-manifest.json
+          ftp "get $dir/.deploy-manifest.json -o /tmp/prev-manifest.json" > /dev/null 2>&1 || true
+          code=0; node scripts/deploy-diff.mjs dist /tmp/prev-manifest.json /tmp/deploy || code=$?
+          if [ "$code" = 0 ] && [ -z "$FULL_UPLOAD" ]; then
+            if [ -d /tmp/deploy/upload/assets ]; then
+              ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms /tmp/deploy/upload/assets $dir/assets"
+            fi
+            ftp "mirror --reverse --parallel=8 --no-perms --exclude ^assets/ /tmp/deploy/upload $dir"
+            if [ -s /tmp/deploy/remove.txt ]; then
+              while IFS= read -r p; do printf 'rm -f "%s"\n' "$dir/$p"; done < /tmp/deploy/remove.txt > /tmp/deploy/rm.lftp
+              ftp "source /tmp/deploy/rm.lftp"
+            fi
+          elif [ "$code" = 0 ] || [ "$code" = 3 ]; then
+            echo "Full upload."
+            ftp "mkdir -pf $dir/assets; mirror --reverse --parallel=8 --no-perms dist/assets $dir/assets; mirror --reverse --delete --parallel=8 --no-perms --exclude-glob _headers --exclude-glob _redirects --exclude-glob indexnow-pending.json --exclude-glob .deploy-manifest.json --exclude '^\.well-known/' dist $dir"
+          else
+            exit "$code"
+          fi
+          ftp "mkdir -pf $dir/.well-known/mcp; mirror --reverse --no-perms dist/.well-known/mcp $dir/.well-known/mcp"
+          ftp "put /tmp/deploy/manifest.json -o $dir/.deploy-manifest.json"
 
       # The same checks CI runs on Apache, against the live LiteSpeed server: headers,
       # redirects, the 404 page, caching and Markdown pages. A failure is reported as a
