@@ -114,6 +114,16 @@ jobs:
             src/data/players.startgg-lite.json
           key: startgg-players-${{ steps.day.outputs.date }}
 
+      # The previous deploy's brackets: finished events are reused rather than fetched again
+      # (scripts/startgg/events.js, finishedBrackets) when today's player data is cached.
+      - name: Restore the last brackets
+        if: steps.players.outputs.cache-hit == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: src/data/brackets.startgg.json
+          key: startgg-brackets-${{ github.run_id }}
+          restore-keys: startgg-brackets-
+
       - run: npm ci
 
       # STARTGG_STRICT: if start.gg fails, stop here. The data committed to the repo is
@@ -139,6 +149,12 @@ jobs:
             src/data/players.startgg.json
             src/data/players.startgg-lite.json
           key: startgg-players-${{ steps.day.outputs.date }}
+
+      - name: Save the brackets for the next deploy
+        uses: actions/cache/save@v4
+        with:
+          path: src/data/brackets.startgg.json
+          key: startgg-brackets-${{ github.run_id }}
 
       - name: Deploy to Cloudflare
         if: env.TARGET != 'hostinger'

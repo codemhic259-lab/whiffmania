@@ -11,6 +11,7 @@ import {
   readManifest,
   skipped,
 } from '../scripts/deploy-diff.mjs';
+import { finishedBrackets } from '../scripts/startgg/events.js';
 
 const dirs = [];
 const tmp = () => {
@@ -81,5 +82,35 @@ describe('deploy diff', () => {
     expect(readFileSync(join(out, 'upload/blog/a/index.html'), 'utf8')).toBe('changed');
     expect(() => readFileSync(join(out, 'upload/index.html'))).toThrow();
     expect(readFileSync(join(out, 'remove.txt'), 'utf8')).toBe('');
+  });
+});
+
+describe('reusing finished brackets', () => {
+  const entry = { id: 'b-x', game: 'tekken-8', slug: 'tournament/x/event/t8', tier: 'Major' };
+  const bracket = (over) => ({
+    id: 'b-x',
+    game: 'tekken-8',
+    tier: 'Major',
+    event: 'X',
+    sortDate: '2026-11-01',
+    source: { url: 'https://www.start.gg/tournament/x/event/t8' },
+    placements: [{ place: '1', player: 'A' }],
+    ...over,
+  });
+  const now = new Date('2026-12-07T00:00:00Z');
+
+  it('reuses a finished event a week or more old', () => {
+    expect(finishedBrackets([bracket()], [entry], now).get('b-x')).toEqual(bracket());
+  });
+
+  it('fetches again when recent, in progress, empty or configured differently', () => {
+    const none = (b, e = entry) => finishedBrackets([b], [e], now).size;
+    expect(none(bracket({ sortDate: '2026-12-03' }))).toBe(0);
+    expect(none(bracket({ inProgress: true }))).toBe(0);
+    expect(none(bracket({ placements: [] }))).toBe(0);
+    expect(none(bracket(), { ...entry, slug: 'tournament/y/event/t8' })).toBe(0);
+    expect(none(bracket(), { ...entry, tier: 'Premier' })).toBe(0);
+    expect(none(bracket(), { ...entry, name: 'Renamed' })).toBe(0);
+    expect(finishedBrackets(null, [entry], now).size).toBe(0);
   });
 });

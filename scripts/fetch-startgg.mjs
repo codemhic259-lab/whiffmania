@@ -18,7 +18,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { gqlPolite } from './startgg/client.js';
-import { fetchBrackets, profiledEntrants } from './startgg/events.js';
+import { fetchBrackets, finishedBrackets, profiledEntrants } from './startgg/events.js';
 import { summarisePlayer } from './startgg/players.js';
 
 const CONFIG = fileURLToPath(new URL('../src/data/startgg-events.json', import.meta.url));
@@ -145,7 +145,17 @@ async function main() {
   const config = JSON.parse(await readFile(CONFIG, 'utf8'));
   if (!Array.isArray(config)) throw new Error('startgg-events.json must be an array');
 
-  const { brackets, entrants, gameByVideogame } = await fetchBrackets(token, config);
+  // Brackets-only runs that keep the saved player data don't need every event's entrants,
+  // so finished events from the previous fetch are reused instead of fetched again.
+  const bracketsOnly = process.env.STARTGG_BRACKETS_ONLY === '1' && (await hasSavedPlayers());
+  const reuse = bracketsOnly ? finishedBrackets(await savedBrackets(), config) : new Map();
+  if (reuse.size) console.log(`[start.gg] Reusing ${reuse.size} finished bracket(s)`);
+  const { brackets, entrants, gameByVideogame } = await fetchBrackets(
+    token,
+    config,
+    undefined,
+    reuse,
+  );
   // Every event failing means start.gg (or the token) is down, not that there's no data:
   // never overwrite good data with an empty file.
   if (config.length > 0 && brackets.length === 0) {
@@ -156,7 +166,7 @@ async function main() {
 
   // Live-results runs (.github/workflows/live-results.yml) refresh brackets every hour but
   // reuse player data fetched earlier the same day, which takes much longer to fetch.
-  if (process.env.STARTGG_BRACKETS_ONLY === '1' && (await hasSavedPlayers())) {
+  if (bracketsOnly) {
     console.log('[start.gg] Brackets only: keeping the saved player data');
     return;
   }
@@ -174,6 +184,15 @@ async function hasSavedPlayers() {
     return Boolean(saved.generatedAt) && saved.players?.length > 0;
   } catch {
     return false;
+  }
+}
+
+/** Brackets from the previous fetch, or [] when there are none. */
+async function savedBrackets() {
+  try {
+    return JSON.parse(await readFile(BRACKETS_OUT, 'utf8'));
+  } catch {
+    return [];
   }
 }
 

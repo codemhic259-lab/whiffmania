@@ -178,13 +178,48 @@ async function eventIdentities(token, event, entry) {
  * Fetch every configured event (each isolated: one failure never blocks the rest).
  * @returns {Promise<{ brackets: Array, entrants: Array, gameByVideogame: Map<string, string> }>}
  */
-export async function fetchBrackets(token, config, display = siteDisplayNames()) {
+/** Days after its start date that a finished event's bracket is treated as final. */
+export const FINAL_AFTER_DAYS = 7;
+
+/**
+ * Brackets from an earlier fetch that can be reused as they are: finished (not in progress,
+ * with standings), started at least FINAL_AFTER_DAYS ago, and still configured the same way.
+ * Saves re-fetching dozens of old events on every deploy.
+ */
+export function finishedBrackets(previous, config, now = new Date()) {
+  const reuse = new Map();
+  if (!Array.isArray(previous)) return reuse;
+  const byId = new Map(previous.filter((b) => b?.id).map((b) => [b.id, b]));
+  const cutoff = now.getTime() - FINAL_AFTER_DAYS * 24 * 60 * 60 * 1000;
+  for (const entry of config) {
+    const b = byId.get(entry?.id);
+    if (!b || b.inProgress || !b.placements?.length || !b.sortDate) continue;
+    if (Date.parse(b.sortDate) > cutoff) continue;
+    if (b.source?.url !== `https://www.start.gg/${entry.slug}`) continue;
+    if (b.game !== entry.game || b.tier !== entry.tier) continue;
+    if (entry.name && b.event !== entry.name) continue;
+    reuse.set(entry.id, b);
+  }
+  return reuse;
+}
+
+export async function fetchBrackets(
+  token,
+  config,
+  display = siteDisplayNames(),
+  reuse = new Map(),
+) {
   const brackets = [];
   const entrants = [];
   const gameByVideogame = new Map();
   for (const [i, entry] of config.entries()) {
     if (!entry?.id || !SLUG_PATTERN.test(entry?.slug ?? '')) {
       console.warn(`[start.gg] Skipping invalid config entry: ${JSON.stringify(entry)}`);
+      continue;
+    }
+    if (reuse.has(entry.id)) {
+      brackets.push(reuse.get(entry.id));
+      console.log(`[start.gg] = ${entry.slug} (finished, reused)`);
       continue;
     }
     if (i > 0) await sleep(DELAY_BETWEEN_REQUESTS_MS);
