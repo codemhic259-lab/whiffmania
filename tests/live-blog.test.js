@@ -216,3 +216,14 @@ describe('streamed sets from start.gg', () => {
     ]);
   });
 });
+
+describe('pinned posts', () => {
+  const front = (extra) =>
+    `---\ntitle: T\ndescription: D\npublishedAt: 2026-12-05T09:45:00Z\ngame: tekken-8\nauthor: C0de\n${extra}sources:\n  - S | https://example.com/s\n---\nBody.`;
+
+  it('reads pin: true and rejects anything else', () => {
+    expect(parsePost('p', front('pin: true\n')).pin).toBe(true);
+    expect(parsePost('p', front('')).pin).toBeUndefined();
+    expect(() => parsePost('p', front('pin: yes\n'))).toThrow(/pin/);
+  });
+});

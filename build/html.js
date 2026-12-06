@@ -298,7 +298,10 @@ export function transformPage(html, page, siteUrl) {
       .replace(
         '<!-- GAME_POSTS -->',
         relatedPostsSection(
-          POSTS.filter((p) => p.game === page.game.id),
+          // Pinned posts first, then newest (sort is stable, so POSTS' order is kept).
+          POSTS.filter((p) => p.game === page.game.id).sort(
+            (a, b) => Number(Boolean(b.pin)) - Number(Boolean(a.pin)),
+          ),
           GAMES,
           { id: 'game-blog-title', title: `${page.game.short} on the blog` },
         ),

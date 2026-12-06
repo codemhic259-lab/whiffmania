@@ -79,9 +79,14 @@ Search engines rank it, answer engines (Google AI Overviews, Bing, Perplexity, C
 quote it. Both reward the same thing: a clear answer, early, with evidence.
 
 1. **Title** (≤ 65 characters): the topic plus the game name and the key fact or
-   question, e.g. "Tekken 8 Roger Jr. release date and season 3 roadmap".
-2. **description** (140–160 characters): a complete one-sentence answer. It is the
-   search snippet and the card text.
+   question, e.g. "Tekken 8 Roger Jr. release date and season 3 roadmap". Write it in
+   the words fans type into Google, not the official styling: "Guilty Gear Strive Season
+   5 characters" (what people search), not "Guilty Gear -Strive- Season Pass 5". Use
+   short names searchers use ("SF6", "CotW") when the full name doesn't fit. Put the main
+   search phrase first. Buying guides and "best …" lists end with the year, e.g. "(2026)".
+2. **description** (140–160 characters): a complete one-sentence answer with the key
+   fact in it (the date, the winner, the price), so a searcher gets the answer and a
+   reason to click. It is the search snippet and the card text.
 3. **Opening paragraph: answer first.** Two or three sentences that fully answer the
    main question (who / what / when / where), with the key numbers in **bold**. An
    answer engine should be able to quote this paragraph alone.
@@ -108,6 +113,13 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
   `/rankings/`, `/events/`, `/brackets/`, `/results/`, other posts `/blog/<slug>/`.
   The tests fail on internal links to pages that don't exist.
 - External: https only, to the sources.
+- Every new post links to 2–3 related posts on the site, and the most-searched related
+  post (the season roster, the release-date post, the event guide) gets a link from the new
+  post near the top. When a post becomes a big search page (Search Console), add
+  `pin: true` to its front matter so it stays first in its game hub's blog section.
+- When news lands on a topic that already has a post (a reveal, a release, a result),
+  update that post (new title if the answer changed, `updatedAt`, answer-first opening)
+  instead of only writing a new one, and link the two. Keep its file name and URL.
 
 ## 6. Front matter checklist
 

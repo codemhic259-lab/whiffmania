@@ -1,8 +1,9 @@
 ---
-title: Guilty Gear -Strive- Season Pass 5: characters and what's left
+title: Guilty Gear Strive Season 5 characters: roster and what's left
 description: Guilty Gear -Strive- Season Pass 5 has four characters and costs €24.99. Jam and Robo-Ky are out, and a guest character is due in winter 2026 (as of 27 November).
 publishedAt: 2026-11-27T06:35:00Z
 game: guilty-gear-strive
+pin: true
 art: ggst-may
 author: C0de
 sources:

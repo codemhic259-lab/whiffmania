@@ -1,5 +1,5 @@
 ---
-title: Best arcade sticks for Tekken 8 and Street Fighter 6
+title: Best arcade sticks for Tekken 8 and SF6 (2026)
 description: Four arcade sticks for Tekken 8 and Street Fighter 6 compared from makers' specs: platforms, lever and button parts, mod options and tournament rules.
 publishedAt: 2026-11-21T13:40:00Z
 game: street-fighter-6

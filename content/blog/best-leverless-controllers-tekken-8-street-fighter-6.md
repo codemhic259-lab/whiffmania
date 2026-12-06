@@ -1,5 +1,5 @@
 ---
-title: Best leverless controllers for Tekken 8 and Street Fighter 6
+title: Best leverless controllers for Tekken 8 and SF6 (2026)
 description: Four leverless controllers compared for Tekken 8 and Street Fighter 6, using makers' specs: platforms, switches, SOCD modes and tournament rules.
 publishedAt: 2026-11-21T13:05:00Z
 updatedAt: 2026-11-21T13:50:00Z

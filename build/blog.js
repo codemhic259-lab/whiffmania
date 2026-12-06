@@ -24,6 +24,9 @@
  *   thumb: results                             (optional thumbnail motif without fan art:
  *                                               mascot, results, gear or release; guessed
  *                                               from the title when left out)
+ *   pin: true                                  (optional: keep the post first in its game
+ *                                               hub's blog section, for evergreen pages people
+ *                                               search for, like a season's roster)
  *   live: b-event-lcq, b-event-top-8           (optional: makes it a live blog. Bracket ids
  *                                               from startgg-events.json; each rebuild
  *                                               adds their latest results, see live-blog.js)
@@ -302,6 +305,7 @@ export function parsePost(
     if (meta.thumb !== undefined && !THUMBS.includes(meta.thumb)) {
       throw new Error(`thumb must be one of ${THUMBS.join(', ')}`);
     }
+    if (meta.pin !== undefined && meta.pin !== 'true') throw new Error('pin must be true');
     const live =
       meta.live === undefined
         ? []
@@ -331,6 +335,7 @@ export function parsePost(
       art,
       thumb: meta.thumb ?? null,
       ...(live.length && { live }),
+      ...(meta.pin === 'true' && { pin: true }),
       faq: extractFaq(body),
       sponsored,
       html,
