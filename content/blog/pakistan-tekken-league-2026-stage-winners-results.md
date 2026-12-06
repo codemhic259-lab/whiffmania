@@ -14,6 +14,8 @@ sources:
   - Esports World Cup: Tekken 8 at EWC 26 champion | https://esportsworldcup.com/en/news/tekken8-at-ewc26-champion
 ---
 
+**Update:** usama abbasi won the [PTL 2026 Finale](/blog/pakistan-tekken-league-2026-finale-results-usama-abbasi-wins/) on 6 December.
+
 The **Pakistan Tekken League 2026** crowned a **different champion at every stage**. **Esharib**, **Shehram**, **usama abbasi** and **M. Zubair** won the four offline Tekken 8 stages in **Lahore** between **25 April and 18 July 2026**, which drew **507 entrants** in total, according to the results on start.gg.
 
 ## Key facts
@@ -57,7 +59,7 @@ The league's four stages sit on the [Tekken 8 hub](/games/tekken-8/), and our [T
 
 ### Who won the Pakistan Tekken League 2026?
 
-Each stage had its own champion: Esharib (Stage 1), Shehram (Stage 2), usama abbasi (Stage 3) and M. Zubair (Stage 4). We haven't found an overall season standing published on start.gg.
+usama abbasi won the season Finale in Lahore on 6 December 2026, beating Rangchu 3-0 in the grand final ([full Finale results](/blog/pakistan-tekken-league-2026-finale-results-usama-abbasi-wins/)). Each stage had its own champion: Esharib (Stage 1), Shehram (Stage 2), usama abbasi (Stage 3) and M. Zubair (Stage 4).
 
 ### Where was the Pakistan Tekken League played?
 

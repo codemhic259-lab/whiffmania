@@ -13,6 +13,8 @@ sources:
   - Sparkify: Pakistan Tekken League Finale 2026 | https://sparkify.social/events/pakistan-tekken-league-finale-2026-lahore
 ---
 
+**Result:** usama abbasi won the Pakistan Tekken League 2026 Finale without dropping a set, beating Rangchu 3-0 in the grand final. Read the full [PTL 2026 Finale results](/blog/pakistan-tekken-league-2026-finale-results-usama-abbasi-wins/).
+
 The **Pakistan Tekken League 2026 Finale** is being played in **Lahore** this weekend. The **Last Chance Qualifier (LCQ)** runs on **Saturday 5 December**, and its winner takes the last place in the **Top 8** on **Sunday 6 December**, where the first Pakistan Tekken League champion is crowned. The live updates above come straight from start.gg and refresh every hour while the event is on.
 
 ## Key facts
