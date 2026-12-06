@@ -1,0 +1,91 @@
+name: PR gatekeeper
+
+# Keeps pull requests to the ones Whiffmania's own automation opens:
+# - Closes and locks any pull request opened by anyone else (interaction limits should already stop
+#   them; this is the backstop). It never checks out or runs their code.
+# - Every 30 minutes, merges open pull requests from the scheduled routines (blog/, content/ and data/
+#   branches by codemhic259-lab) and the bot workflows (github-actions), once lint, format, tests and
+#   the build pass on that branch, then starts a deploy (merges made with GITHUB_TOKEN don't trigger
+#   the push deploy on their own).
+on:
+  pull_request_target:
+    types: [opened, reopened]
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: pr-gatekeeper
+  cancel-in-progress: false
+
+env:
+  ALLOWED: 'codemhic259-lab app/github-actions github-actions[bot]'
+
+jobs:
+  close-others:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close pull requests from anyone else
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh pr list --state open --limit 100 --json number,author,isCrossRepository \
+            -q '.[] | "\(.number) \(.author.login) \(.isCrossRepository)"' |
+          while read -r n who cross; do
+            case " $ALLOWED " in *" $who "*) [ "$cross" = "false" ] && continue ;; esac
+            echo "Closing #$n from $who"
+            gh pr close "$n" --comment "This repository only accepts changes from its maintainers." || true
+            gh api -X PUT "repos/$GH_REPO/issues/$n/lock" -f lock_reason=spam || true
+          done
+
+  merge-ours:
+    if: github.event_name != 'pull_request_target'
+    needs: close-others
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check and merge our pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          merged=0
+          for n in $(gh pr list --state open --limit 50 --json number,author,headRefName,isCrossRepository,isDraft \
+              -q '.[] | select(.isCrossRepository == false and .isDraft == false)
+                      | select(.headRefName | test("^(blog|content|data)/"))
+                      | "\(.number) \(.author.login)"' | sort -n |
+              while read -r n who; do case " $ALLOWED " in *" $who "*) echo "$n" ;; esac; done); do
+            echo "::group::#$n"
+            ref=$(gh pr view "$n" --json headRefName -q .headRefName)
+            git checkout -q --detach "origin/$ref" || { echo "::warning::#$n branch not found"; continue; }
+            if npm ci --no-audit --no-fund && npm run lint && npm run format:check && npm test && npm run build; then
+              if gh pr merge "$n" --merge; then
+                merged=1
+                gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$ref" > /dev/null || true
+              else
+                echo "#$n could not be merged (conflict?)"
+              fi
+            else
+              echo "::warning::#$n failed checks, left open"
+            fi
+            git checkout -q --detach origin/main
+            echo "::endgroup::"
+          done
+          if [ "$merged" = 1 ]; then gh workflow run deploy.yml --ref main; fi
