@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { PAGES, indexablePages, pageById } from '../build/pages.js';
 import { breadcrumbs, headTags, pageForPath, transformPage } from '../build/html.js';
 import { jsonLdScript, structuredData } from '../build/structured-data.js';
-import { buildLlmsTxt, buildRobots, AI_CRAWLERS } from '../build/site-files.js';
+import { buildLlmsTxt, buildNewsSitemap, buildRobots, AI_CRAWLERS } from '../build/site-files.js';
 import { loadBuildData } from '../build/data.js';
 import { prerenderPage } from '../build/prerender.js';
 import { faqFor, finalsWindow, summaryFor } from '../src/lib/content.js';
@@ -218,7 +218,32 @@ describe('crawler files', () => {
     const robots = buildRobots(SITE);
     for (const bot of AI_CRAWLERS) expect(robots).toContain(`User-agent: ${bot}`);
     expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+    expect(robots).toContain(`Sitemap: ${SITE}/news-sitemap.xml`);
     expect(robots).not.toMatch(/Disallow: \/\s/);
+  });
+
+  it('news sitemap lists only posts from the last 48 hours, newest first', () => {
+    const now = new Date('2026-12-07T12:00:00Z');
+    const post = (slug, publishedAt, title = slug) => ({ slug, publishedAt, title });
+    const xml = buildNewsSitemap(
+      SITE,
+      [
+        post('old', '2026-12-05T11:59:00Z'),
+        post('yesterday', '2026-12-06T09:00:00Z', 'Results: A & B'),
+        post('today', '2026-12-07T08:00:00Z'),
+        post('scheduled', '2026-12-08T08:00:00Z'),
+      ],
+      now,
+    );
+    expect(xml).toContain('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"');
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs).toEqual([`${SITE}/blog/today/`, `${SITE}/blog/yesterday/`]);
+    expect(xml).toContain('<news:title>Results: A &amp; B</news:title>');
+    expect(xml).toContain(
+      '<news:publication_date>2026-12-06T09:00:00.000Z</news:publication_date>',
+    );
+    expect(xml).toContain('<news:name>Whiffmania</news:name>');
+    expect(buildNewsSitemap(SITE, [], now)).toMatch(/<urlset [^>]+>\n<\/urlset>/);
   });
 
   it('llms.txt lists pages and key facts', () => {

@@ -20,6 +20,7 @@ import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
  * Generates crawler and AI-discovery files from the content at build time:
  *   - feed.xml     RSS 2.0 feed of news stories and blog posts
  *   - sitemap.xml  every indexable page with lastmod
+ *   - news-sitemap.xml  Google News sitemap: blog posts published in the last 2 days
  *   - robots.txt   open to search and AI crawlers, points at the sitemap
  *   - llms.txt     concise, factual Markdown overview for LLM/answer engines
  *
@@ -153,6 +154,43 @@ ${urls}
 `;
 }
 
+/** Google News only reads articles published in the last two days. */
+export const NEWS_SITEMAP_HOURS = 48;
+
+/**
+ * Google News sitemap (https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap):
+ * blog posts published in the last 48 hours, newest first, so new stories are found within
+ * hours. Rebuilt on every deploy; with nothing new it is a valid empty sitemap.
+ */
+export function buildNewsSitemap(siteUrl, posts = POSTS, now = new Date()) {
+  const since = now.getTime() - NEWS_SITEMAP_HOURS * 3_600_000;
+  const urls = posts
+    .filter((p) => {
+      const at = new Date(p.publishedAt).getTime();
+      return at >= since && at <= now.getTime();
+    })
+    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+    .slice(0, 1000)
+    .map(
+      (p) => `  <url>
+    <loc>${xmlEscape(`${siteUrl}/blog/${p.slug}/`)}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>${xmlEscape(SITE_NAME)}</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>${new Date(p.publishedAt).toISOString()}</news:publication_date>
+      <news:title>${xmlEscape(p.title)}</news:title>
+    </news:news>
+  </url>`,
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+${urls ? `${urls}\n` : ''}</urlset>
+`;
+}
+
 export function buildRobots(siteUrl) {
   const lines = [
     // Content Signals (https://contentsignals.org): how crawlers may use the content.
@@ -168,7 +206,9 @@ export function buildRobots(siteUrl) {
   ];
   for (const bot of AI_CRAWLERS) lines.push(`User-agent: ${bot}`);
   lines.push('Allow: /');
-  if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
+  if (siteUrl) {
+    lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`, `Sitemap: ${siteUrl}/news-sitemap.xml`);
+  }
   return `${lines.join('\n')}\n`;
 }
 
@@ -324,6 +364,11 @@ export function siteFiles({ siteUrl }) {
         type: 'asset',
         fileName: 'sitemap.xml',
         source: buildSitemap(siteUrl, lastmod),
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'news-sitemap.xml',
+        source: buildNewsSitemap(siteUrl),
       });
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: buildLlmsTxt(siteUrl, data) });
     },
