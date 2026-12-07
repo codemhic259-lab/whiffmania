@@ -5,8 +5,8 @@
   "name": "MetallicCake",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011345,
-  "updatedAt": "2026-11-30T04:02:25.000Z",
+  "cursor": 1796619589,
+  "updatedAt": "2026-12-07T04:59:49.000Z",
   "unmatched": {
     "Guilty Gear XX Accent Core Plus R": 8,
     "DRAGON BALL FighterZ": 1
@@ -365,7 +365,19 @@
     ["40909495","GGST",1,"RavPC",2021],
     ["39930154","GGST",0,"Faibu",2021],
     ["39930149","GGST",1,"duncc",2021,[["I-No",1]]],
-    ["39930089","GGST",0,"Aya",2021,[["I-No",1]]]
+    ["39930089","GGST",0,"Aya",2021,[["I-No",1]]],
+    ["110826081","GGST",0,"olliedog",2026],
+    ["110826080","GGST",1,"olliedog",2026],
+    ["110826111","GGST",1,"~<=L.A.Z=>~",2026],
+    ["110826079","GGST",0,"olliedog",2026],
+    ["110825985","Xrd",0,"KLO",2026],
+    ["110826016","Xrd",1,"~<=L.A.Z=>~",2026],
+    ["110825984","Xrd",0,"KLO",2026],
+    ["110826077","GGST",1,"Soop",2026],
+    ["110825983","Xrd",1,"olliedog",2026],
+    ["110826073","GGST",1,"30babybenchpress",2026],
+    ["110825980","Xrd",1,"Sivis",2026],
+    ["110826065","GGST",1,"Cashworks",2026]
   ],
   "events": [
     ["614201","GGST",13,26,"2021-09-28",1,"Guilty Gear Strive: CouchWarriors League Online - September 2021","tournament/guilty-gear-strive-couchwarriors-league-online-september-2021/event/guilty-gear-strive-online-september-couchwarriors-league"],
@@ -440,6 +452,8 @@
     ["1632245","GGST",17,21,"2026-06-13",0,"York Street Battles #118","tournament/york-street-battles-118/event/guilty-gear-strive"],
     ["1450955","GGST",25,663,"2026-01-30",0,"Frosty Faustings XVIII 2026","tournament/frosty-faustings-xviii-2026/event/guilty-gear-strive-arc-world-tour-qualifier"],
     ["1657242","GGST",129,198,"2026-10-31",0,"王者之战7 | FightClub Championship 7","tournament/7-fightclub-championship-7/event/guilty-gear-strive-awt-platinum"],
-    ["1516508","GGST",513,740,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-guilty-gear-strive"]
+    ["1516508","GGST",513,740,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-guilty-gear-strive"],
+    ["1765665","GGST",2,16,"2026-12-04",0,"Redfern Roman Cancel #8","tournament/redfern-roman-cancel-8/event/guilty-gear-strive"],
+    ["1765666","Xrd",2,10,"2026-12-04",0,"Redfern Roman Cancel #8","tournament/redfern-roman-cancel-8/event/guilty-gear-xrd-rev-2"]
   ]
 }

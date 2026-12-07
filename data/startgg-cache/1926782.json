@@ -5,15 +5,15 @@
   "name": "Supergrenas",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152200,
-  "updatedAt": "2026-12-01T19:10:00.000Z",
+  "cursor": 1796619857,
+  "updatedAt": "2026-12-07T05:04:17.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1113,
+    "The King of Fighters XV": 1116,
     "The King of Fighters 2002": 6,
     "2XKO": 2,
-    "The King of Fighters '98": 4,
+    "The King of Fighters '98": 5,
     "Mystery Game": 1,
-    "ACA NEOGEO ART OF FIGHTING 3": 2
+    "ACA NEOGEO ART OF FIGHTING 3": 3
   },
   "sets": [
     ["110505496","CotW",1,"BlckSpider88",2026],
@@ -3576,7 +3576,30 @@
     ["110743137","CotW",1,"PsicRogelio",2026],
     ["110743010","CotW",0,"PerroSᵢₙˡᵃᵍ",2026],
     ["110743002","CotW",1,"Rankger",2026],
-    ["110742986","CotW",1,"TUBBY1313",2026]
+    ["110742986","CotW",1,"TUBBY1313",2026],
+    ["110843609","CotW",0,"Kula",2026],
+    ["110843593","CotW",0,"Johny",2026],
+    ["110843592","CotW",1,"PerroSᵢₙˡᵃᵍ",2026],
+    ["110843189","CotW",1,"Kula",2026],
+    ["110817227","CotW",0,"Kula",2026,[["Preecha",3]]],
+    ["110817242","CotW",1,"Poetry Chef",2026,[["Preecha",3]]],
+    ["110817241","CotW",1,"RonDun",2026,[["Preecha",4]]],
+    ["110817239","CotW",1,"Neku",2026,[["Preecha",5]]],
+    ["110817237","CotW",1,"Gummy",2026,[["Preecha",4]]],
+    ["110817213","CotW",1,"EL Tio Yagami",2026],
+    ["110817153","CotW",0,"Kbzon",2026],
+    ["110816165","CotW",1,"Elrayomac",2026],
+    ["110816159","CotW",1,"Muzan",2026],
+    ["110769163","CotW",1,"PerroSᵢₙˡᵃᵍ",2026,[["Preecha",4]]],
+    ["110769162","CotW",1,"PerroSᵢₙˡᵃᵍ",2026,[["Preecha",3]]],
+    ["110769177","CotW",1,"LOA kriz taniz",2026,[["Preecha",3]]],
+    ["110769176","CotW",1,"Zerge",2026,[["Preecha",3]]],
+    ["110769174","CotW",1,"Peggy",2026,[["Preecha",4]]],
+    ["110769172","CotW",1,"RonDun",2026,[["Preecha",3]]],
+    ["110766675","CotW",1,"BETA|DRChaz",2026],
+    ["110766645","CotW",0,"ARMENTA",2026],
+    ["110762490","CotW",1,"RonDun",2026],
+    ["110762484","CotW",1,"Rankger",2026]
   ],
   "events": [
     ["500253","SFV",65,92,"2020-07-25",1,"Tales of Revolution: Street Fighter V: Champion Edition","tournament/tales-of-revolution-street-fighter-v-champion-edition/event/torneo-sfv-ce"],
@@ -4163,6 +4186,10 @@
     ["1763642","CotW",13,17,"2026-11-28",1,"CUNA DE LOBOS #89 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-89-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
     ["1761829","SF6",33,72,"2026-11-27",1,"Funda Series #37","tournament/funda-series-37/event/funda-series"],
     ["1759466","SF6",65,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"],
-    ["1762401","CotW",1,46,"2026-12-01",1,"City of the Cream 92 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-92-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"]
+    ["1762401","CotW",1,46,"2026-12-01",1,"City of the Cream 92 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-92-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
+    ["1764113","CotW",1,43,"2026-12-02",1,"Gop - Fatal Fury City Of The Friends 60","tournament/gop-fatal-fury-city-of-the-friends-60/event/city-of-the-friends-60"],
+    ["1765179","CotW",2,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"],
+    ["1765657","CotW",3,28,"2026-12-05",1,"CUNA DE LOBOS #90 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-90-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
+    ["1765900","CotW",9,17,"2026-12-07",1,"Bato City - Cream of the Crop! Series 3","tournament/bato-city-cream-of-the-crop-series-3/event/cotw"]
   ]
 }

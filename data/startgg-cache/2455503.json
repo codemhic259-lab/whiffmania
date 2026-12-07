@@ -5,8 +5,8 @@
   "name": "RedIAmNot",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152183,
-  "updatedAt": "2026-12-01T19:09:43.000Z",
+  "cursor": 1796619841,
+  "updatedAt": "2026-12-07T05:04:01.000Z",
   "unmatched": {
     "Duck Game": 7,
     "Ultimate": 2,
@@ -4745,7 +4745,14 @@
     ["110738586","GGST",1,"Domi",2026],
     ["110738582","GGST",1,"rin",2026],
     ["110738574","GGST",1,"nyoravim",2026],
-    ["110722117","GGST",1,"totsubunger",2026,[["Goldlewis",4]]]
+    ["110722117","GGST",1,"totsubunger",2026,[["Goldlewis",4]]],
+    ["110789804","GGST",0,"Peluna",2026],
+    ["110789803","GGST",1,"Peluna",2026],
+    ["110789834","GGST",1,"Kreator",2026],
+    ["110789802","GGST",0,"Peluna",2026],
+    ["110789800","GGST",1,"Kreator",2026],
+    ["110789796","GGST",1,"juibly",2026],
+    ["110789788","GGST",1,"packet",2026]
   ],
   "events": [
     ["865904","GGST",9,27,"2023-02-24",1,"Fightsticks & Flashkicks Weekly #24","tournament/fightsticks-flashkicks-weekly-24/event/open-bracket-guilty-gear-strive"],
@@ -5469,6 +5476,8 @@
     ["1761555","GGST",1,20,"2026-11-29",1,"Mr. Badguy's Wild Ride 90","tournament/mr-badguy-s-wild-ride-90/event/mr-badguy-s-wild-ride"],
     ["1759692","GGST",1,16,"2026-11-26",0,"Juicy Game Night #189","tournament/juicy-game-night-189/event/guilty-gear-strive-ps4-ver-on-ps5"],
     ["1762014","GGST",1,24,"2026-11-30",1,"EXTRAS Miss Charlotte Special – S5E11","tournament/extras-miss-charlotte-special-s5e11/event/miss-charlotte-special-s5e11"],
-    ["1763062","GGST",5,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"]
+    ["1763062","GGST",5,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"],
+    ["1763672","GGST",2,16,"2026-12-03",0,"Juicy Game Night #190","tournament/juicy-game-night-190/event/guilty-gear-strive-ps4-ver-on-ps5"],
+    ["1768811","GGST",17,26,"2026-12-07",1,"EXTRAS Miss Charlotte Special – S5E12","tournament/extras-miss-charlotte-special-s5e12/event/miss-charlotte-special-s5e12"]
   ]
 }

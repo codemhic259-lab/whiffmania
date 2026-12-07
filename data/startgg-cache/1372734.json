@@ -5,8 +5,8 @@
   "name": "Dawood Sikandar",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152214,
-  "updatedAt": "2026-12-01T19:10:14.000Z",
+  "cursor": 1796619873,
+  "updatedAt": "2026-12-07T05:04:33.000Z",
   "unmatched": {},
   "sets": [
     ["110196539","T8",0,"Yagami",2026,[["Alisa",3]]],
@@ -465,7 +465,14 @@
     ["22831594","T7",1,"TDS",2019],
     ["22831530","T7",0,"Esharib",2019],
     ["22831526","T7",1,"Irtaza Shaukat",2019],
-    ["22831519","T7",1,"Nadir Hussain",2019]
+    ["22831519","T7",1,"Nadir Hussain",2019],
+    ["110884422","T8",0,"Haris",2026],
+    ["110884420","T8",1,"Jinrang",2026],
+    ["110875865","T8",1,"Hafeez",2026],
+    ["110875801","T8",0,"Hafiz Tanveer",2026],
+    ["110875799","T8",1,"Gillani",2026],
+    ["110875795","T8",1,"AHMAD BHATTI",2026],
+    ["110875787","T8",1,"Zamil",2026]
   ],
   "events": [
     ["392933","T7",17,178,"2019-11-03",0,"Takra Cup 2019","tournament/takra-cup-2019/event/tekken-singles"],
@@ -554,6 +561,7 @@
     ["1574921","T8",49,78,"2026-10-03",0,"First Attack 2026","tournament/first-attack-2026-2/event/tekken-8-twt-2026-challenger-with-2-000-pot-bonus"],
     ["1703554","T8",49,66,"2026-10-25",0,"Jab Check Multan Oct 26","tournament/jab-check-multan-oct-26-1/event/jab-check-multan-oct-26"],
     ["1647941","T8",129,256,"2026-09-26",0,"Saudi eLeague - Fighting – 2026","tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event"],
-    ["1709185","T8",129,221,"2026-10-24",0,"PPG - Battle of Champions (Season 6)","tournament/ppg-battle-of-champions-season-6/event/tekken-8-dojo-96"]
+    ["1709185","T8",129,221,"2026-10-24",0,"PPG - Battle of Champions (Season 6)","tournament/ppg-battle-of-champions-season-6/event/tekken-8-dojo-96"],
+    ["1754148","T8",5,124,"2026-12-05",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/last-chance-qualifier-player-cap-128"]
   ]
 }

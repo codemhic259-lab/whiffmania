@@ -5,8 +5,8 @@
   "name": "Ayorichie",
   "complete": true,
   "picks": 1,
-  "cursor": 1796149890,
-  "updatedAt": "2026-12-01T18:31:30.000Z",
+  "cursor": 1796619719,
+  "updatedAt": "2026-12-07T05:01:59.000Z",
   "unmatched": {
     "EA Sports FC 24": 3
   },
@@ -1577,7 +1577,12 @@
     ["31083807","T7",0,"The Phantom",2020],
     ["31083803","T7",1,"Tupie San",2020],
     ["31083796","T7",1,"ShuShu",2020],
-    ["31083781","T7",1,"Meal",2020]
+    ["31083781","T7",1,"Meal",2020],
+    ["110804879","T8",1,"cupofnoodles",2026],
+    ["110804878","T8",1,"Jimalmightyy",2026],
+    ["110804876","T8",1,"alex",2026,[["Leo",2]]],
+    ["110802751","T8",1,"keemy",2026],
+    ["110802747","T8",1,"Red Swan",2026]
   ],
   "events": [
     ["509594","T7",3,15,"2020-08-15",1,"TwitchTv: DarkSonicUK Online Tournaments","tournament/twitchtv-darksonicuk-online-tournaments/event/eppro-tekken-7-tournament-003"],
@@ -1841,6 +1846,7 @@
     ["1730326","T8",3,14,"2026-10-22",0,"Wolves at the Wallis #97 - Wolverhampton SSBU/FGC Weeklies","tournament/wolves-at-the-wallis-97-wolverhampton-ssbu-fgc-weeklies/event/tekken-8"],
     ["1727911","T8",5,114,"2026-10-25",0,"DOUBLE K.O. - V.6","tournament/double-k-o-v-6/event/double-ko-tekken-8"],
     ["1720156","T8",5,32,"2026-10-29",0,"Black Country Foundry #44","tournament/black-country-foundry-44-1/event/foundry-44-t8"],
-    ["1602232","T8",33,975,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/tekken-8-ps5"]
+    ["1602232","T8",33,975,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/tekken-8-ps5"],
+    ["1761772","T8",1,18,"2026-12-03",0,"Wolves at the Wallis #100 - Wolverhampton SSBU/FGC Weeklies","tournament/wolves-at-the-wallis-100-wolverhampton-ssbu-fgc-weeklies/event/tekken-8"]
   ]
 }

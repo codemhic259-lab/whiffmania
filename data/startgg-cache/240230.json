@@ -5,10 +5,10 @@
   "name": "Punk",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152146,
-  "updatedAt": "2026-12-01T19:09:06.000Z",
+  "cursor": 1796619801,
+  "updatedAt": "2026-12-07T05:03:21.000Z",
   "unmatched": {
-    "Marvel Tokon: Fighting Souls": 181,
+    "Marvel Tokon: Fighting Souls": 182,
     "2XKO": 16,
     "Ultimate Marvel vs Capcom 3": 431,
     "Under Night In-Birth II Sys:Celes": 19,
@@ -5660,7 +5660,16 @@
     ["110741757","SF6",0,"Shine",2026],
     ["110737699","SF6",1,"Jueks",2026],
     ["110737695","SF6",1,"space rat",2026],
-    ["110737687","SF6",1,"Syrinine",2026]
+    ["110737687","SF6",1,"Syrinine",2026],
+    ["110794104","SF6",0,"Enzo",2026],
+    ["110794103","SF6",0,"Enzo",2026],
+    ["110794102","SF6",1,"Dual Kevin",2026],
+    ["110794100","SF6",1,"Bryan-D",2026,[["Cammy",3]]],
+    ["110792907","SF6",1,"RobTV",2026],
+    ["110792899","SF6",1,"Dyloch",2026],
+    ["110786919","SF6",1,"Jackie Tan",2026],
+    ["110786911","SF6",1,"space rat",2026],
+    ["110786895","SF6",1,"Jaded",2026]
   ],
   "events": [
     ["18788","SFV",7,255,"2016-10-24",1,"Proving Grounds Online October","tournament/proving-grounds-online-october/event/street-fighter-v-singles"],
@@ -6255,6 +6264,7 @@
     ["1602221","CotW",193,227,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/fatal-fury-city-of-the-wolves-ps5"],
     ["1755768","SF6",17,174,"2026-11-19",1,"TNS Street Fighter 6 #173","tournament/tns-street-fighter-6-173/event/street-fighter-6"],
     ["1758768","SF6",49,82,"2026-11-24",1,"MA: SF6 NA #169 (Crossplay) - Happy Thanksgiving","tournament/ma-sf6-na-169-crossplay-happy-thanksgiving/event/ma-sf6-na-169-crossplay-happy-thanksgiving"],
-    ["1763814","SF6",4,87,"2026-12-01",1,"MA: SF6 NA #170 (Crossplay) - 4 Weeks From Perfection!","tournament/ma-sf6-na-170-crossplay-4-weeks-from-perfection/event/ma-sf6-na-170-crossplay-4-weeks-from-perfection"]
+    ["1763814","SF6",4,87,"2026-12-01",1,"MA: SF6 NA #170 (Crossplay) - 4 Weeks From Perfection!","tournament/ma-sf6-na-170-crossplay-4-weeks-from-perfection/event/ma-sf6-na-170-crossplay-4-weeks-from-perfection"],
+    ["1763613","SF6",2,171,"2026-12-03",1,"TNS Street Fighter 6 #175","tournament/tns-street-fighter-6-175/event/street-fighter-6"]
   ]
 }

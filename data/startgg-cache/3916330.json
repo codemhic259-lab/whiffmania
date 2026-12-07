@@ -5,8 +5,8 @@
   "name": "Shigematsu",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152181,
-  "updatedAt": "2026-12-01T19:09:41.000Z",
+  "cursor": 1796619839,
+  "updatedAt": "2026-12-07T05:03:59.000Z",
   "unmatched": {
     "Iron Saga VS": 3
   },
@@ -325,7 +325,8 @@
     ["110583833","SF6",1,"orarin",2026],
     ["110583827","SF6",1,"Midori",2026],
     ["110583814","SF6",1,"midofa",2026],
-    ["110583788","SF6",1,"Dang_o",2026]
+    ["110583788","SF6",1,"Dang_o",2026],
+    ["83098873","SF6",1,"RC ひなお",2024]
   ],
   "events": [
     ["1097083","SF6",1,73,"2024-03-21",0,"Paradise Cup #35","tournament/paradise-cup-35/event/sf6-1vs1"],

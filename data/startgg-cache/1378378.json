@@ -5,8 +5,8 @@
   "name": "Hendo",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152248,
-  "updatedAt": "2026-12-01T19:10:48.000Z",
+  "cursor": 1796619911,
+  "updatedAt": "2026-12-07T05:05:11.000Z",
   "unmatched": {
     "Tekken Tag Tournament": 6,
     "Tekken Tag Tournament 2": 4,
@@ -1138,7 +1138,13 @@
     ["23164273","T7",0,"Mr.Joel",2019],
     ["22537267","T7",0,"SpartanMike",2019],
     ["22537263","T7",1,"Fuzzy J5",2019],
-    ["22537227","T7",0,"Hikari",2019]
+    ["22537227","T7",0,"Hikari",2019],
+    ["110915151","T8",1,"MormonKombat",2026],
+    ["110915150","T8",0,"MormonKombat",2026],
+    ["110915149","T8",1,"Clam",2026],
+    ["110915147","T8",1,"MormonKombat",2026],
+    ["110903940","T8",1,"Fuzzy J5",2026],
+    ["110903932","T8",1,"Ritsu",2026]
   ],
   "events": [
     ["363104","T7",7,14,"2019-08-17",0,"New Challengers, Stage 9 (FGC World)","tournament/new-challengers-stage-9-fgc-world/event/tekken-7"],
@@ -1334,6 +1340,7 @@
     ["1555345","T8",2,103,"2026-07-18",0,"Beast in the East 9","tournament/beast-in-the-east-9/event/tekken-8"],
     ["1732301","T8",2,44,"2026-11-14",0,"Iron Fist Monthly 45 (November 2026)","tournament/iron-fist-monthly-45-november-2026/event/tekken-8"],
     ["1517783","T8",7,788,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/tekken-8"],
-    ["1597045","T8",9,81,"2026-09-12",0,"F2CON 2026","tournament/f2con-2026/event/tekken-8-1v1"]
+    ["1597045","T8",9,81,"2026-09-12",0,"F2CON 2026","tournament/f2con-2026/event/tekken-8-1v1"],
+    ["1753109","T8",1,24,"2026-12-05",0,"RDU Tekken Monthly #45","tournament/rdu-tekken-monthly-45/event/tekken-8"]
   ]
 }

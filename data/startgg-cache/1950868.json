@@ -5,8 +5,8 @@
   "name": "Classified",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011343,
-  "updatedAt": "2026-11-30T04:02:23.000Z",
+  "cursor": 1796619586,
+  "updatedAt": "2026-12-07T04:59:46.000Z",
   "unmatched": {
     "Marvel Tokon: Fighting Souls": 10,
     "DRAGON BALL FighterZ": 411,
@@ -2028,7 +2028,14 @@
     ["110532467","GGST",1,"vendum",2026],
     ["110528432","GGST",0,"Kaneda",2026],
     ["110528424","GGST",1,"NuclearMonje",2026],
-    ["110528408","GGST",1,"PABLOMATIC",2026]
+    ["110528408","GGST",1,"PABLOMATIC",2026],
+    ["110859389","GGST",1,"TestYourLuck",2026],
+    ["110859388","GGST",0,"TestYourLuck",2026],
+    ["110859387","GGST",1,"TestYourLuck",2026],
+    ["110859385","GGST",1,"Tonsqi",2026],
+    ["110855950","GGST",1,"satanbug",2026],
+    ["110851128","GGST",1,"Screwz",2026],
+    ["110851124","GGST",1,"irite",2026]
   ],
   "events": [
     ["691698","GGST",97,126,"2022-03-13",1,"Next Level Battle Circuit: Online Edition #104 - Guilty Gear Strive","tournament/next-level-battle-circuit-online-edition-104-guilty-gear-strive/event/ggst-singles-pc"],
@@ -2291,6 +2298,7 @@
     ["1754985","GGST",5,53,"2026-11-14",1,"The Jeekly 114","tournament/the-jeekly-114-1/event/guilty-gear-strive"],
     ["1753251","GGST",13,122,"2026-11-17",1,"TNS Guilty Gear Strive #231","tournament/tns-guilty-gear-strive-231/event/guilty-gear-strive-crossplay"],
     ["1758753","GGST",17,53,"2026-11-21",1,"The Jeekly 115","tournament/the-jeekly-115/event/guilty-gear-strive"],
-    ["1758825","GGST",2,105,"2026-11-24",1,"TNS Guilty Gear Strive #232","tournament/tns-guilty-gear-strive-232/event/guilty-gear-strive-crossplay"]
+    ["1758825","GGST",2,105,"2026-11-24",1,"TNS Guilty Gear Strive #232","tournament/tns-guilty-gear-strive-232/event/guilty-gear-strive-crossplay"],
+    ["1767934","GGST",1,47,"2026-12-05",1,"The Jeekly 116","tournament/the-jeekly-116/event/guilty-gear-strive"]
   ]
 }

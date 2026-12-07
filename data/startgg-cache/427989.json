@@ -5,8 +5,8 @@
   "name": "NOMAR",
   "complete": true,
   "picks": 1,
-  "cursor": 1796146130,
-  "updatedAt": "2026-12-01T17:28:50.000Z",
+  "cursor": 1796619659,
+  "updatedAt": "2026-12-07T05:00:59.000Z",
   "unmatched": {
     "Marvel Tokon: Fighting Souls": 5,
     "Mortal Kombat 11": 16,
@@ -1250,7 +1250,19 @@
     ["9053401","T7",0,"Khaos Koi",2017],
     ["9053397","T7",1,"DreamManifested",2017],
     ["9053392","T7",1,"ascenelongforgotten",2017],
-    ["9053326","T7",0,"Antonio",2017]
+    ["9053326","T7",0,"Antonio",2017],
+    ["110789962","T8",0,"Genghis D0n",2026,[["Eddy",5]]],
+    ["110789993","T8",1,"Iso.Dgaf",2026,[["Roger Jr.",3]]],
+    ["110789961","T8",0,"Genghis D0n",2026,[["Eddy",5]]],
+    ["110789959","T8",1,"Iso.Dgaf",2026,[["Eddy",3]]],
+    ["110789955","T8",1,"yolopotat0",2026],
+    ["110768409","T8",0,"JoeCrush",2026,[["Roger Jr.",3]]],
+    ["110767041","T8",1,"Bomber",2026],
+    ["110766914","T8",0,"Dr.theJAKEMAN, M.D",2026],
+    ["110766908","T8",1,"TTVCAVEMANAT370",2026],
+    ["110761579","T8",1,"TheHandsofGod7",2026],
+    ["110761573","T8",1,"Don E.",2026],
+    ["110761561","T8",1,"Aeroblaze",2026]
   ],
   "events": [
     ["36052","T7",65,225,"2017-07-22",0,"DreamHack Atlanta 2017","tournament/dreamhack-atlanta-2017/event/tekken-7"],
@@ -1439,6 +1451,8 @@
     ["1749127","T8",9,177,"2026-11-11",1,"TNS TEKKEN 8 #141","tournament/tns-tekken-8-141/event/tekken-8"],
     ["1739008","T8",17,215,"2026-10-28",1,"TNS TEKKEN 8 #139","tournament/tns-tekken-8-139/event/tekken-8"],
     ["1758619","T8",17,154,"2026-11-25",1,"TNS TEKKEN 8 #143","tournament/tns-tekken-8-143/event/tekken-8"],
-    ["1754042","T8",33,191,"2026-11-18",1,"TNS TEKKEN 8 #142","tournament/tns-tekken-8-142/event/tekken-8"]
+    ["1754042","T8",33,191,"2026-11-18",1,"TNS TEKKEN 8 #142","tournament/tns-tekken-8-142/event/tekken-8"],
+    ["1765843","T8",2,11,"2026-12-03",0,"4o4 by Sh33rz: Tekken 8 #126","tournament/4o4-by-sh33rz-tekken-8-126/event/tekken-8-8pm"],
+    ["1763065","T8",7,164,"2026-12-02",1,"TNS TEKKEN 8 #144","tournament/tns-tekken-8-144/event/tekken-8"]
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "playerId": "3577837",
+  "key": "sayed",
+  "name": "Sayed",
+  "complete": true,
+  "picks": 1,
+  "cursor": 1796616783,
+  "updatedAt": "2026-12-07T04:13:03.000Z",
+  "unmatched": {},
+  "sets": [
+    ["108279882","T8",0,"Jin Ksa",2026,[["Leroy",5]]],
+    ["108279866","T8",0,"Farzeen",2026,[["Leroy",3]]],
+    ["108279864","T8",1,"Kurosaki",2026,[["Leroy",2]]],
+    ["108225943","T8",1,"Arslan Ash",2026,[["Leroy",2]]],
+    ["108225936","T8",1,"Zivl",2026],
+    ["108207424","T8",1,"AQEEL9",2026],
+    ["108207412","T8",1,"VNX | Chesto",2026],
+    ["108207388","T8",1,"Zeyy",2026],
+    ["82582058","T8",1,"Clapzyy",2024],
+    ["82582057","T8",1,"Clapzyy",2024],
+    ["82582184","T8",1,"Albalushi",2024],
+    ["82582183","T8",1,"Next_Monday_",2024],
+    ["82582181","T8",1,"Cibo",2024],
+    ["82582179","T8",1,"Honda_Civic",2024],
+    ["82582176","T8",1,"Zavidos",2024],
+    ["82582053","T8",0,"Clapzyy",2024],
+    ["82582049","T8",1,"cheeseguy",2024],
+    ["82582040","T8",1,"KingS",2024],
+    ["82582023","T8",1,"G_G22C",2024]
+  ],
+  "events": [
+    ["959704","T7",17,29,"2023-10-20",0,"Saudi Fighting League – Tekken 7 [Season 1]","tournament/saudi-fighting-league-tekken-7-season-1/event/tekken-7-sfl-season-1-monthlies-3-dammam-region"],
+    ["1263371","T8",1,54,"2024-11-22",1,"KOFGCCOman Tekken 8 Online Tournament","tournament/kofgccoman-tekken-8-online-tournament/event/kofgccoman-tekken-8-online-tournament"],
+    ["1373821","T8",49,60,"2025-05-10",1,"Tekken Saudi Community","tournament/tekken-saudi-community/event/tekken-saudi-community-online-tournament-3"],
+    ["1422187","T8",65,101,"2025-07-25",0,"Next level esports league #2","tournament/next-level-esports-league-2/event/next-level-esports-league-2"],
+    ["1374466","T8",193,415,"2025-08-07",0,"Esports World Cup 2025 - TEKKEN 8 LCQ","tournament/esports-world-cup-2025-tekken-8-lcq/event/tekken-8"],
+    ["1647941","T8",3,256,"2026-09-26",0,"Saudi eLeague - Fighting – 2026","tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event"]
+  ]
+}

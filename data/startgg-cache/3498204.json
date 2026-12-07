@@ -5,8 +5,8 @@
   "name": "SYRAXSLAYER",
   "complete": true,
   "picks": 1,
-  "cursor": 1796151249,
-  "updatedAt": "2026-12-01T18:54:09.000Z",
+  "cursor": 1796619740,
+  "updatedAt": "2026-12-07T05:02:20.000Z",
   "unmatched": {},
   "sets": [
     ["110288932","T8",0,"TrizzyTheRapper",2026],
@@ -530,7 +530,15 @@
     ["62259039","T7",1,"JessieLovely",2023],
     ["62259038","T7",1,"Pxtcakeszn-",2023],
     ["62259007","T7",0,"con",2023],
-    ["62259004","T7",1,"Deathstroke",2023]
+    ["62259004","T7",1,"Deathstroke",2023],
+    ["110768412","T8",0,"Dr.theJAKEMAN, M.D",2026],
+    ["110768410","T8",1,"PhiDX",2026,[["Leroy",2]]],
+    ["110767039","T8",1,"Fisherboat",2026],
+    ["110766916","T8",0,"pling",2026],
+    ["110766912","T8",1,"StrikeMist",2026],
+    ["110761296","T8",1,"PhiDX",2026],
+    ["110761289","T8",1,"tk_phaser",2026],
+    ["110761271","T8",1,"TiccingTimeBomb",2026]
   ],
   "events": [
     ["937049","T7",3,9,"2023-07-03",1,"Tekken 7 Spankfest #1 - Playstation Edition $200 Prize Pot","tournament/tekken-7-spankfest-1-playstation-edition-200-prize-pot/event/tekken-7-spankfest-1-playstation-edition"],
@@ -618,6 +626,7 @@
     ["1713140","T8",7,229,"2026-09-23",1,"TNS TEKKEN 8 #135","tournament/tns-tekken-8-135/event/tekken-8"],
     ["1690475","T8",17,280,"2026-08-19",1,"TNS TEKKEN 8 #130","tournament/tns-tekken-8-130/event/tekken-8"],
     ["1754042","T8",17,191,"2026-11-18",1,"TNS TEKKEN 8 #142","tournament/tns-tekken-8-142/event/tekken-8"],
-    ["1672775","T8",17,20,"2026-07-24",1,"AWE Presents The 23rd Tekken 8 Will Breaker Tournament","tournament/awe-presents-the-23rd-tekken-8-will-breaker-tournament/event/awe-presents-the-23rd-tekken-8-will-breaker-tournament"]
+    ["1672775","T8",17,20,"2026-07-24",1,"AWE Presents The 23rd Tekken 8 Will Breaker Tournament","tournament/awe-presents-the-23rd-tekken-8-will-breaker-tournament/event/awe-presents-the-23rd-tekken-8-will-breaker-tournament"],
+    ["1763065","T8",5,164,"2026-12-02",1,"TNS TEKKEN 8 #144","tournament/tns-tekken-8-144/event/tekken-8"]
   ]
 }

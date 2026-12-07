@@ -5,8 +5,8 @@
   "name": "usama abbasi",
   "complete": true,
   "picks": 1,
-  "cursor": 1796145890,
-  "updatedAt": "2026-12-01T17:24:50.000Z",
+  "cursor": 1796619654,
+  "updatedAt": "2026-12-07T05:00:54.000Z",
   "unmatched": {},
   "sets": [
     ["109920459","T8",0,"M. Zubair",2026,[["Eddy",4]]],
@@ -416,7 +416,11 @@
     ["62666807","T7",1,"Sunny Babar",2023],
     ["62666805","T7",1,"Bilal Malik",2023],
     ["62666802","T7",1,"Nouman Najib",2023],
-    ["62666742","T7",0,"Ramzan",2023]
+    ["62666742","T7",0,"Ramzan",2023],
+    ["110947124","T8",1,"Rangchu",2026],
+    ["110947123","T8",1,"Rangchu",2026],
+    ["110947122","T8",1,"Numan Ch",2026],
+    ["110947119","T8",1,"Farzeen",2026]
   ],
   "events": [
     ["987740","T7",3,118,"2023-10-14",0,"TS SHOWDOWN | Monthly Series #04","tournament/ts-showdown-monthly-series-04/event/ts-showdown-monthly-series-04"],

@@ -5,8 +5,8 @@
   "name": "Farzeen",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152301,
-  "updatedAt": "2026-12-01T19:11:41.000Z",
+  "cursor": 1796619963,
+  "updatedAt": "2026-12-07T05:06:03.000Z",
   "unmatched": {},
   "sets": [
     ["110196535","T8",0,"shadoe",2026,[["Lidia",2],["Victor",1]]],
@@ -608,7 +608,11 @@
     ["22818793","T7",1,"Shahbaz Eagle",2019],
     ["22818789","T7",1,"Billu master",2019],
     ["22818783","T7",1,"Sarfraz Mughal",2019],
-    ["22818715","T7",0,"Ejaz Aslam",2019]
+    ["22818715","T7",0,"Ejaz Aslam",2019],
+    ["110947138","T8",0,"Esharib",2026],
+    ["110947137","T8",1,"ATIF",2026],
+    ["110947135","T8",1,"Shehram",2026],
+    ["110947119","T8",0,"usama abbasi",2026]
   ],
   "events": [
     ["392933","T7",17,178,"2019-11-03",0,"Takra Cup 2019","tournament/takra-cup-2019/event/tekken-singles"],

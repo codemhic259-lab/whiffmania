@@ -5,8 +5,8 @@
   "name": "Nick RM",
   "complete": true,
   "picks": 1,
-  "cursor": 1796150120,
-  "updatedAt": "2026-12-01T18:35:20.000Z",
+  "cursor": 1796619722,
+  "updatedAt": "2026-12-07T05:02:02.000Z",
   "unmatched": {
     "Mystery Game": 2,
     "Tekken Tag Tournament 2": 3,
@@ -1104,7 +1104,16 @@
     ["73826863","T8",1,"Parkourr",2024],
     ["73826832","T8",0,"Rubyqb.TV",2024],
     ["73826828","T8",1,"Miltonation",2024],
-    ["73826821","T8",1,"Allen",2024]
+    ["73826821","T8",1,"Allen",2024],
+    ["110864288","T8",0,"High May",2026,[["Miary Zo",3]]],
+    ["110858558","T8",1,"Sergei Strokinov",2026,[["Miary Zo",3]]],
+    ["110863106","SF6",0,"Casual",2026],
+    ["110858498","T8",0,"YaBoiDre",2026,[["Miary Zo",2]]],
+    ["110858704","SF6",1,"Seth",2026],
+    ["110858700","SF6",1,"Jar",2026],
+    ["110858492","T8",1,"TFDante",2026,[["Miary Zo",2]]],
+    ["110858693","SF6",1,"9-D9",2026],
+    ["110858623","SF6",0,"Nahte",2026]
   ],
   "events": [
     ["1105026","T8",4,13,"2024-04-25",0,"Thursday Throwdown 93| @The Hub","tournament/thursday-throwdown-93-the-hub-1/event/tekken-8"],
@@ -1274,6 +1283,8 @@
     ["1728636","T8",7,273,"2026-10-14",1,"TNS TEKKEN 8 #137","tournament/tns-tekken-8-137/event/tekken-8"],
     ["1711281","T8",9,27,"2026-09-26",0,"FGC Meetups 130","tournament/fgc-meetups-130/event/tekken-8"],
     ["1758006","T8",17,42,"2026-11-24",1,"Kanme Klash Tekken 8 #53","tournament/kanme-klash-tekken-8-53/event/tekken-8-1v1"],
-    ["1711280","GGST",17,24,"2026-09-26",0,"FGC Meetups 130","tournament/fgc-meetups-130/event/guilty-gear-strive"]
+    ["1711280","GGST",17,24,"2026-09-26",0,"FGC Meetups 130","tournament/fgc-meetups-130/event/guilty-gear-strive"],
+    ["1764765","T8",7,23,"2026-12-05",0,"FGC Meetups 135","tournament/fgc-meetups-135/event/tekken-8"],
+    ["1764763","SF6",7,21,"2026-12-05",0,"FGC Meetups 135","tournament/fgc-meetups-135/event/street-fighter-6"]
   ]
 }

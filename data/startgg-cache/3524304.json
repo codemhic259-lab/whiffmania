@@ -5,8 +5,8 @@
   "name": "Craime",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152108,
-  "updatedAt": "2026-12-01T19:08:28.000Z",
+  "cursor": 1796619765,
+  "updatedAt": "2026-12-07T05:02:45.000Z",
   "unmatched": {},
   "sets": [
     ["110522788","SF6",0,"Adriansote",2026],
@@ -1516,7 +1516,14 @@
     ["110732113","SF6",1,"Benja Calder0n",2026],
     ["110731787","SF6",1,"JacintoGod420",2026],
     ["110731779","SF6",1,"He-Man",2026],
-    ["110731763","SF6",1,"Kuro",2026]
+    ["110731763","SF6",1,"Kuro",2026],
+    ["110812147","SF6",0,"EvilShaDoW_Cl",2026],
+    ["110812145","SF6",1,"Frozen",2026],
+    ["110812143","SF6",1,"Zangief_bolado",2026],
+    ["110806928","SF6",1,"Bekitos",2026],
+    ["110806864","SF6",0,"Dragon_Legend",2026],
+    ["110806860","SF6",1,"Migs.ok17",2026],
+    ["110806852","SF6",1,"Smokii",2026]
   ],
   "events": [
     ["989023","SF6",1,35,"2023-09-24",1,"Wake up Drive Impact #2","tournament/wake-up-drive-impact-2/event/torneo-de-sf6-crossplay"],
@@ -1696,6 +1703,7 @@
     ["1763103","SF6",1,47,"2026-11-26",1,"2Game Presenta Sushi de Delfín Tournament #35","tournament/2game-presenta-sushi-de-delf-n-tournament-35/event/sushi-de-delfin-tournament-35"],
     ["1758069","SF6",1,31,"2026-11-27",0,"Sushi de Delfín Tournament Presencial #21 Powered by Score","tournament/sushi-de-delf-n-tournament-presencial-21-powered-by-score/event/sushi-de-delf-n-tournament-presencial-21-powered-by-score"],
     ["1723540","SF6",1,13,"2026-11-14",0,"Torneo Regional 2° Semestre 2026, Street Fighter 6.","tournament/torneo-regional-2-semestre-2026-street-fighter-6/event/regional-sf6-2-semestre-2026"],
-    ["1742434","SF6",1,87,"2026-11-30",1,"Titanomaquia: Torneo semanal noviembre 2026","tournament/titanomaquia-torneo-semanal-noviembre-2026/event/titanomaquia-semana-iv"]
+    ["1742434","SF6",1,87,"2026-11-30",1,"Titanomaquia: Torneo semanal noviembre 2026","tournament/titanomaquia-torneo-semanal-noviembre-2026/event/titanomaquia-semana-iv"],
+    ["1767431","SF6",4,56,"2026-12-03",1,"2Game Presenta Sushi de Delfín Tournament #36","tournament/2game-presenta-sushi-de-delf-n-tournament-36/event/sushi-de-delfin-tournament-36"]
   ]
 }

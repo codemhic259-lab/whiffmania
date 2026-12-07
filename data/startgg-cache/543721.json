@@ -5,8 +5,8 @@
   "name": "Rangchu",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152303,
-  "updatedAt": "2026-12-01T19:11:43.000Z",
+  "cursor": 1796619965,
+  "updatedAt": "2026-12-07T05:06:05.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 1
   },
@@ -1050,7 +1050,12 @@
     ["11779578","T7",1,"Bboy Phoenix",2018],
     ["11779576","T7",1,"壊し屋シロー",2018],
     ["11769422","T7",1,"草薙",2018],
-    ["11769416","T7",1,"Deleted user",2018]
+    ["11769416","T7",1,"Deleted user",2018],
+    ["110947124","T8",0,"usama abbasi",2026],
+    ["110947139","T8",1,"Esharib",2026],
+    ["110947123","T8",0,"usama abbasi",2026],
+    ["110947121","T8",1,"ATIF",2026],
+    ["110947118","T8",1,"Esharib",2026]
   ],
   "events": [
     ["273597","T7",1,20,"2018-12-02",0,"TEKKEN World Tour Finals 2018","tournament/tekken-world-tour-finals-2018/event/twt-finals-day-tournament"],
@@ -1200,6 +1205,7 @@
     ["1591654","T8",9,187,"2026-11-14",0,"TGU 2026","tournament/tgu-2026/event/tekken-8-twt-master"],
     ["1615794","T8",13,100,"2026-06-25",0,"Battle in the Desert Pre EVO","tournament/battle-in-the-desert-pre-evo-1/event/bitd-tekken-8-twt-2026"],
     ["1658754","T8",49,49,"2026-07-25",0,"RAYBOLT TWT DOJO tournament","tournament/raybolt-twt-dojo-tournament-3/event/raybolt-twt-dojo-tournament"],
-    ["1517783","T8",513,788,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/tekken-8"]
+    ["1517783","T8",513,788,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/tekken-8"],
+    ["1767440","T8",2,8,"2026-12-06",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/ptl-finale-top-8"]
   ]
 }

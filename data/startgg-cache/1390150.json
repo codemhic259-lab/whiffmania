@@ -5,8 +5,8 @@
   "name": "THE JON",
   "complete": true,
   "picks": 1,
-  "cursor": 1796145318,
-  "updatedAt": "2026-12-01T17:15:18.000Z",
+  "cursor": 1796619639,
+  "updatedAt": "2026-12-07T05:00:39.000Z",
   "unmatched": {
     "The King of Fighters XV": 60,
     "EA Sports FC 24": 2,
@@ -376,7 +376,16 @@
     ["22822218","T7",0,"Arslan Ash",2019],
     ["22822215","T7",1,"Danielmado",2019],
     ["22822209","T7",1,"NRC",2019],
-    ["22822197","T7",1,"Iftikhar gigas",2019]
+    ["22822197","T7",1,"Iftikhar gigas",2019],
+    ["110884411","T8",0,"ATIF",2026],
+    ["110884410","T8",0,"ATIF",2026],
+    ["110884409","T8",1,"Hafiz Tanveer",2026],
+    ["110884408","T8",1,"Haris",2026],
+    ["110872072","T8",1,"Irtaxa",2026],
+    ["110872071","T8",1,"KARMA",2026],
+    ["110872068","T8",1,"Awais Liaqat",2026],
+    ["110872062","T8",1,"Umair khan",2026],
+    ["110872050","T8",1,"Future Player",2026]
   ],
   "events": [
     ["392933","T7",2,178,"2019-11-03",0,"Takra Cup 2019","tournament/takra-cup-2019/event/tekken-singles"],
@@ -440,6 +449,7 @@
     ["1594552","T8",17,672,"2026-09-04",0,"TAKEDOWN 2026","tournament/takedown-2026/event/tekken-8-twt-2026-challenger"],
     ["1613862","T8",25,132,"2026-05-16",0,"PAKISTAN TEKKEN LEAGUE - STAGE 2","tournament/pakistan-tekken-league-stage-2/event/tekken-8"],
     ["1633286","T8",49,207,"2026-07-11",0,"Guard Breaker II","tournament/guard-breaker-ii/event/tekken-8"],
-    ["1594421","T8",129,232,"2026-06-06",0,"SOOP Super Tournament 2026","tournament/soop-super-tournament-2026/event/twt2026-tekken-8"]
+    ["1594421","T8",129,232,"2026-06-06",0,"SOOP Super Tournament 2026","tournament/soop-super-tournament-2026/event/twt2026-tekken-8"],
+    ["1754148","T8",2,124,"2026-12-05",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/last-chance-qualifier-player-cap-128"]
   ]
 }

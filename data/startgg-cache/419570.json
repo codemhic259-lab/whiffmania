@@ -5,11 +5,11 @@
   "name": "Peluna",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011225,
-  "updatedAt": "2026-11-30T04:00:25.000Z",
+  "cursor": 1796619546,
+  "updatedAt": "2026-12-07T04:59:06.000Z",
   "unmatched": {
     "Avatar Legends: The Fighting Game": 10,
-    "Under Night In-Birth II Sys:Celes": 24,
+    "Under Night In-Birth II Sys:Celes": 29,
     "Ultimate": 447,
     "Mario Tennis Aces": 387,
     "Super Smash Bros. for Wii U": 1
@@ -674,7 +674,22 @@
     ["110576487","GGST",1,"MFCR",2026],
     ["110576485","GGST",1,"calamarikurusu",2026],
     ["110576481","GGST",1,"Dewgong567",2026],
-    ["110576473","GGST",1,"BoredFloor",2026]
+    ["110576473","GGST",1,"BoredFloor",2026],
+    ["110789804","GGST",1,"RedIAmNot",2026],
+    ["110789803","GGST",0,"RedIAmNot",2026],
+    ["110789802","GGST",1,"RedIAmNot",2026],
+    ["110789801","GGST",1,"scambolini_",2026],
+    ["110789798","GGST",1,"Beesto",2026],
+    ["110789792","GGST",1,"Greenborino",2026],
+    ["110744949","GGST",0,"SQ",2026],
+    ["110744948","GGST",1,"SQ",2026],
+    ["110744963","GGST",1,"*Insert*",2026],
+    ["110744947","GGST",0,"SQ",2026],
+    ["110744945","GGST",1,"UMISHO",2026,[["Dizzy",4]]],
+    ["110743684","GGST",1,"Cloned",2026],
+    ["110738466","GGST",1,"Fern22",2026],
+    ["110738462","GGST",1,"Env3lop",2026],
+    ["110738454","GGST",1,"Nadao",2026]
   ],
   "events": [
     ["647895","GGST",9,21,"2021-11-21",1,"Heaven Or Hell #18","tournament/heaven-or-hell-18/event/guilty-gear-strive-singles-pc"],
@@ -781,6 +796,8 @@
     ["1696047","GGST",13,16,"2026-08-30",1,"Shut Up and Fight! Series: Monthly Melee 4","tournament/shut-up-and-fight-series-monthly-melee-4/event/shut-up-and-fight-series-monthly-melee-4"],
     ["1755752","GGST",2,15,"2026-11-19",0,"Juicy Game Night #188","tournament/juicy-game-night-188/event/guilty-gear-strive-ps4-ver-on-ps5"],
     ["1755759","Xrd",3,10,"2026-11-19",0,"Juicy Game Night #188","tournament/juicy-game-night-188/event/guilty-gear-xrd-rev2-ps4-pro"],
-    ["1759692","GGST",2,16,"2026-11-26",0,"Juicy Game Night #189","tournament/juicy-game-night-189/event/guilty-gear-strive-ps4-ver-on-ps5"]
+    ["1759692","GGST",2,16,"2026-11-26",0,"Juicy Game Night #189","tournament/juicy-game-night-189/event/guilty-gear-strive-ps4-ver-on-ps5"],
+    ["1763672","GGST",1,16,"2026-12-03",0,"Juicy Game Night #190","tournament/juicy-game-night-190/event/guilty-gear-strive-ps4-ver-on-ps5"],
+    ["1763062","GGST",2,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"]
   ]
 }

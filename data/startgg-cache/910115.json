@@ -5,10 +5,10 @@
   "name": "Neku",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011396,
-  "updatedAt": "2026-11-30T04:03:16.000Z",
+  "cursor": 1796619612,
+  "updatedAt": "2026-12-07T05:00:12.000Z",
   "unmatched": {
-    "Marvel Tokon: Fighting Souls": 27,
+    "Marvel Tokon: Fighting Souls": 29,
     "DRAGON BALL FighterZ": 1115,
     "2XKO": 4,
     "Under Night In-Birth II Sys:Celes": 12,
@@ -1020,7 +1020,12 @@
     ["110553740","CotW",0,"Elrayomac",2026],
     ["110553708","CotW",0,"Supergrenas",2026],
     ["110548741","CotW",1,"DIDI98",2026],
-    ["110548735","CotW",1,"UltimateGem",2026]
+    ["110548735","CotW",1,"UltimateGem",2026],
+    ["110817239","CotW",0,"Supergrenas",2026,[["Cristiano",5]]],
+    ["110817225","CotW",0,"Poetry Chef",2026,[["Cristiano",5]]],
+    ["110817154","CotW",1,"PsicRogelio",2026],
+    ["110816067","CotW",1,"BlckSpider88",2026],
+    ["110816059","CotW",1,"Bob",2026]
   ],
   "events": [
     ["405926","T7",7,14,"2019-12-14",0,"BIG BANG V (León Gto.)","tournament/big-bang-v-le-n-gto/event/tekken-7-singles"],
@@ -1205,6 +1210,7 @@
     ["1736169","CotW",9,50,"2026-10-22",1,"FATAL FRAME #72 - JFR Fatal Fury: City of the Wolves NA Weekly","tournament/fatal-frame-72-jfr-fatal-fury-city-of-the-wolves-na-weekly/event/fatal-fury-city-of-the-wolves"],
     ["1745589","CotW",9,44,"2026-11-05",1,"FATAL FRAME #74 - JFR Fatal Fury: City of the Wolves NA Weekly","tournament/fatal-frame-74-jfr-fatal-fury-city-of-the-wolves-na-weekly/event/fatal-fury-city-of-the-wolves"],
     ["1758031","CotW",9,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"],
-    ["1760536","CotW",9,34,"2026-11-25",1,"Gop - Fatal Fury City Of The Friends 59","tournament/gop-fatal-fury-city-of-the-friends-59/event/city-of-the-friends-59"]
+    ["1760536","CotW",9,34,"2026-11-25",1,"Gop - Fatal Fury City Of The Friends 59","tournament/gop-fatal-fury-city-of-the-friends-59/event/city-of-the-friends-59"],
+    ["1765179","CotW",5,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"]
   ]
 }
