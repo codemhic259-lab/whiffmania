@@ -44,6 +44,8 @@ Braking and Feint change what you do with special moves, while supers and S.P.G.
 
 The [SNK World Championship 2026 final recap](/blog/snk-world-championship-2026-finals-recap/) and the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) have the results and brackets, so you can watch the matches yourself. We do not claim which players use Braking or Feint, because the manual does not say.
 
+Practice mode is the place to try Braking and Feint safely; our [game modes guide](/blog/fatal-fury-city-of-the-wolves-game-modes-arcade-eost-wolves-destiny/) shows where to find it.
+
 ## Frequently asked questions
 
 ### What does Braking do in Fatal Fury: City of the Wolves?

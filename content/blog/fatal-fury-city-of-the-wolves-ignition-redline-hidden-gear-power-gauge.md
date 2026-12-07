@@ -49,6 +49,8 @@ Both are timed blocks. **Just Defense** means blocking an attack at the right mo
 
 These systems decide the matches at the biggest events. Our coverage of the [SNK World Championship 2026](/events/snk-world-championship-2026/) and its [final results](/blog/fatal-fury-snk-world-championship-2026-go1-wins-final-results/) shows them in play, and the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) lists everything we cover for the game.
 
+New to the game? Our [game modes guide](/blog/fatal-fury-city-of-the-wolves-game-modes-arcade-eost-wolves-destiny/) walks through Arcade, the story modes and online play.
+
 ## Frequently asked questions
 
 ### How many Power Gauge bars can you have in Fatal Fury: City of the Wolves?

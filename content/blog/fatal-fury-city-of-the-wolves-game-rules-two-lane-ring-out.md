@@ -45,6 +45,8 @@ Online, only in Room Match, where the rules are changed on the Station Settings 
 
 The basics of health, super moves and defence work the same way whichever rule you use. Our guides to the [REV system](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/) and to [Ignition, Redline and Hidden Gear](/blog/fatal-fury-city-of-the-wolves-ignition-redline-hidden-gear-power-gauge/) explain the meters, which come from the same manual's Battle Mechanics page.
 
+To find VS, Training and the online modes in the menus, see our [game modes guide](/blog/fatal-fury-city-of-the-wolves-game-modes-arcade-eost-wolves-destiny/), which covers Arcade, EOST, Wolves' Destiny and the online options.
+
 ## Frequently asked questions
 
 ### How do you win a round in Fatal Fury: City of the Wolves?

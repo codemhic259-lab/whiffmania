@@ -56,6 +56,8 @@ The manual also lists **REV Guard** as a REV action, but gives it no separate se
 
 The system is on show at the biggest events. Our [SNK World Championship 2026 guide](/events/snk-world-championship-2026/) and [finals preview](/blog/snk-world-championship-2026-finals-preview/) cover the $1.5 million Stockholm finals. For recent results see [Arslan Ash's Thaiger Uppercut win](/blog/fatal-fury-arslan-ash-first-win-thaiger-uppercut-2026/), and for the roster, the [Laocorn Gaudeamus DLC post](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/). The [game hub](/games/fatal-fury-city-of-the-wolves/) lists everything else.
 
+To practise these systems against the CPU or in Training, our [game modes guide](/blog/fatal-fury-city-of-the-wolves-game-modes-arcade-eost-wolves-destiny/) explains where each mode is.
+
 ## Frequently asked questions
 
 ### What does REV stand for in Fatal Fury: City of the Wolves?

@@ -22,3 +22,10 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+
+# Feeds and calendar files are for apps, not search results: keep them out of Google's
+# index (they showed up as "Crawled - currently not indexed" in Search Console).
+/feed.xml
+  X-Robots-Tag: noindex
+/calendar/*
+  X-Robots-Tag: noindex
