@@ -1,9 +1,9 @@
 name: Weekly power rankings posts
 
 # Every Monday: one blog post per game from the power rankings (top 10, climbers, new
-# entries), written by scripts/weekly-power-post.mjs straight from the data, opened as a
-# pull request, checked (lint, format, tests) and merged, then deployed. Run it by hand from
-# the Actions tab.
+# entries), written by scripts/weekly-power-post.mjs straight from the data, checked (lint,
+# format, tests), committed straight to main and deployed. No pull request: its CI run would
+# only wait for an approval that never comes. Run it by hand from the Actions tab.
 on:
   workflow_dispatch:
   schedule:
@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
   actions: write
 
 concurrency:
@@ -54,7 +53,7 @@ jobs:
         run: npm run fetch:startgg
       - name: Write the posts
         run: node scripts/weekly-power-post.mjs
-      - name: Open a pull request
+      - name: Commit the posts to main and deploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,17 +61,13 @@ jobs:
           files=$(git ls-files --others --exclude-standard content/blog | grep -- '-power-rankings-' || true)
           if [ -z "$files" ]; then echo "No new posts this week."; exit 0; fi
           npx prettier --write $files
-          branch="blog/power-rankings-$day"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git add $files
-          git commit -m "blog: weekly power rankings $day"
-          git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "Blog: weekly power rankings, $day" \
-            --body "One post per game, generated from the power rankings data by scripts/weekly-power-post.mjs (top 10, biggest climbers, new entries; every number is the data's own). Merged automatically once lint, format and tests pass; Bluesky posts them after the deploy."
+          # Check the posts against the committed data, not the brackets fetched above.
           git checkout -q -- src/data
           npm run lint && npm run format:check && npm test
-          for i in 1 2 3 4 5; do gh pr merge "$branch" --merge --delete-branch && break; sleep 15; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $files
+          git commit -m "blog: weekly power rankings $day"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push origin HEAD:main && break; sleep 15; done
+          # Pushes made with GITHUB_TOKEN don't trigger the push deploy.
           gh workflow run deploy.yml --ref main

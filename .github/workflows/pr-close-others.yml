@@ -1,0 +1,34 @@
+name: Close outside pull requests
+
+# Backstop for the interaction limits: when anyone other than Whiffmania's own accounts
+# opens a pull request, closes and locks it. It never checks out or runs their code.
+# Kept apart from the PR gatekeeper (which merges our routine pull requests) so it has
+# only the permissions it needs.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close the pull request unless it is ours
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ALLOWED: 'codemhic259-lab app/github-actions github-actions[bot]'
+          N: ${{ github.event.pull_request.number }}
+          WHO: ${{ github.event.pull_request.user.login }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          case " $ALLOWED " in
+            *" $WHO "*) [ "$HEAD_REPO" = "$GH_REPO" ] && { echo "Ours: #$N"; exit 0; } ;;
+          esac
+          echo "Closing #$N from $WHO"
+          gh pr close "$N" --comment "This repository only accepts changes from its maintainers."
+          gh api -X PUT "repos/$GH_REPO/issues/$N/lock" -f lock_reason=spam || true

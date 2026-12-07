@@ -1,17 +1,12 @@
 name: PR gatekeeper
 
-# Keeps pull requests to the ones Whiffmania's own automation opens, without polling:
-# - When a pull request is opened by anyone else, closes and locks it (interaction limits
-#   should already stop them; this is the backstop). It never checks out or runs their code.
-# - When CI passes on a pull request from the scheduled routines (blog/, content/ and data/
-#   branches by codemhic259-lab), merges it and starts a deploy (merges made with
-#   GITHUB_TOKEN don't trigger the push deploy on their own). CI has already run lint,
-#   format, tests and the build, so nothing is checked twice.
-# - Bot pull requests (github-actions) merge themselves in the workflow that opens them.
-# - Run it by hand to merge any open routine pull request whose CI has passed.
+# Merges the pull requests Whiffmania's scheduled routines open, without polling: when CI
+# passes on a blog/, content/ or data/ branch pushed by codemhic259-lab, merges it and
+# starts a deploy (merges made with GITHUB_TOKEN don't trigger the push deploy on their
+# own). CI has already run lint, format, tests and the build, so nothing is checked twice.
+# Pull requests from anyone else are closed by pr-close-others.yml. Run it by hand to merge
+# any open routine pull request whose CI has passed.
 on:
-  pull_request_target:
-    types: [opened, reopened]
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -23,28 +18,10 @@ permissions:
   actions: write
 
 env:
-  ALLOWED: 'codemhic259-lab app/github-actions github-actions[bot]'
+  ALLOWED: 'codemhic259-lab'
   BRANCHES: '^(blog|content|data)/'
 
 jobs:
-  close-others:
-    if: github.event_name == 'pull_request_target'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Close the pull request unless it is ours
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          N: ${{ github.event.pull_request.number }}
-          WHO: ${{ github.event.pull_request.user.login }}
-          CROSS: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-        run: |
-          case " $ALLOWED " in *" $WHO "*) [ "$CROSS" = "false" ] && { echo "Ours: #$N"; exit 0; } ;; esac
-          echo "Closing #$N from $WHO"
-          gh pr close "$N" --comment "This repository only accepts changes from its maintainers."
-          gh api -X PUT "repos/$GH_REPO/issues/$N/lock" -f lock_reason=spam || true
-
   merge-ours:
     if: >-
       github.event_name == 'workflow_dispatch' ||

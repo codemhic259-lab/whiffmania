@@ -226,8 +226,8 @@ failure never blocks the rest, and failures are listed under `errors` in the out
 ### Careers (whole start.gg history)
 
 Too slow for a Netlify build, so it runs from the **start.gg careers** GitHub Action
-(`.github/workflows/careers.yml`): weekly on Mondays, or on demand from the Actions tab
-(_Run workflow_). It opens a pull request with:
+(`.github/workflows/careers.yml`): monthly on the 1st, or on demand from the Actions tab
+(_Run workflow_). It tests the new data, commits it straight to `main` and deploys:
 
 - `data/startgg-cache/<playerId>.json`: compact per-player history (one row per set or
   result). The first run backfills everything since 2015, about an hour for every
@@ -240,10 +240,8 @@ Older versions count towards each game through `startggTitles` in `games.json` (
 Tekken 7 → Tekken 8). The summary's `otherTitles` lists the most-played titles that
 didn't match, which helps spot a start.gg title name to add.
 
-Setup: add the start.gg token as the repository secret `STARTGG_TOKEN`, and enable
-_Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_.
-The job stops cleanly before its time limit and the next run resumes. start.gg only
-covers events it hosted (widely used by the FGC from about 2018), and the page says so.
+Setup: add the start.gg token as the repository secret `STARTGG_TOKEN`. The job stops
+cleanly before its time limit and the next run resumes. start.gg only covers events it hosted (widely used by the FGC from about 2018), and the page says so.
 
 ## Installable & offline
 

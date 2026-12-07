@@ -37,6 +37,7 @@ on:
       - '.github/workflows/cloudflare-*.yml'
       - '.github/workflows/live-results.yml'
       - '.github/workflows/player-photos.yml'
+      - '.github/workflows/pr-close-others.yml'
       - '.github/workflows/pr-gatekeeper.yml'
       - '.github/workflows/weekly-power-post.yml'
   workflow_dispatch:
@@ -71,11 +72,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # One deploy at a time; a waiting deploy runs after the current one, so the newest
-    # commit always ends up live.
+    # One deploy at a time, and the newest commit always ends up live: a waiting deploy
+    # replaces an older waiting one, and a push also cancels a deploy that is still running,
+    # so a burst of commits costs one deploy, not one each. Cancelling mid-upload is safe:
+    # the server's manifest is uploaded last, so the next deploy redoes the unfinished part.
+    # Manual and live-results deploys never cancel a running one.
     concurrency:
       group: deploy-site
-      cancel-in-progress: false
+      cancel-in-progress: ${{ github.event_name == 'push' }}
     env:
       TARGET: ${{ vars.DEPLOY_TARGET || 'cloudflare' }}
       SITE_URL: ${{ vars.SITE_URL }}
