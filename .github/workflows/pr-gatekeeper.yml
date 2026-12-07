@@ -4,8 +4,9 @@ name: PR gatekeeper
 # passes on a blog/, content/ or data/ branch pushed by codemhic259-lab, merges it and
 # starts a deploy (merges made with GITHUB_TOKEN don't trigger the push deploy on their
 # own). CI has already run lint, format, tests and the build, so nothing is checked twice.
-# Pull requests from anyone else are closed by pr-close-others.yml. Run it by hand to merge
-# any open routine pull request whose CI has passed.
+# Anyone else is blocked by the repository's interaction limit (collaborators only); GitHub
+# also blocks pull_request_target on public repositories, so there is no close-others job.
+# Run it by hand to merge any open routine pull request whose CI has passed.
 on:
   workflow_run:
     workflows: [CI]

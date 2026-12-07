@@ -37,7 +37,6 @@ on:
       - '.github/workflows/cloudflare-*.yml'
       - '.github/workflows/live-results.yml'
       - '.github/workflows/player-photos.yml'
-      - '.github/workflows/pr-close-others.yml'
       - '.github/workflows/pr-gatekeeper.yml'
       - '.github/workflows/weekly-power-post.yml'
   workflow_dispatch:
