@@ -33,6 +33,7 @@ How to use this list:
 - What are Tekken 8's Special Style and Arcade Quest modes, and how do they differ? Source: Bandai Namco's official guide.
 - Player spotlight: Farzeen's 2026 TWT season as leader of the official leaderboard, from our player page, brackets and start.gg.
 - Tekken 8's Arcade Style versus Special Style: what each control scheme is for (source: Bandai Namco Entertainment Europe's Arcade & Special Styles article), and what the Care eSports CUP 6 December 2026 results were.
+- Which Tekken 8 ranked ranks exist, and how do promotion and demotion work? Player spotlight: JeonDDing's Evo France 2026 win, from our player page, start.gg and Insider Gaming.
 
 ## Street Fighter 6
 
@@ -50,6 +51,7 @@ How to use this list:
 - What happened at Esports World Cup 2026 Street Fighter 6 (winner and top 8)? Source: Esports World Cup's official results page or Liquipedia.
 - Player spotlight: Higuchi (second in the CPT 2026 Premier standings), from our player page, start.gg and Saiga NAK. Also: the Drive system, once an official Capcom page can be fetched (game.capcom.com manual and streetfighter.com returned 403 to our tools).
 - Who won the CPT 2026 World Warrior Japan Regional Final on 13 December 2026, and who took Japan's last Capcom Cup 13 spot (source: esports-world.jp, Saiga NAK and Capcom's CPT page)?
+- Player spotlight: Hikaru, the World Warrior Japan 2026 points leader, from our player page, start.gg and esports-world.jp. Also: how do the Street Fighter League Pro-JP playoffs (10-11 January 2027) and Grand Finals (23 February 2027) play out, once results exist (source: EventHubs, streetfighterleague.com)?
 
 ## Fatal Fury: City of the Wolves
 
@@ -66,6 +68,7 @@ How to use this list:
 - What are the three S.P.G. types (Accel Ratio, Flux Ratio, Final Ratio) in City of the Wolves? Source: SNK's web manual Battle Mechanics > S.P.G. page, once its text is read.
 - How does the Fatal Fury: City of the Wolves REV Meter heat up and cool down? Source: SNK's web manual Battle page, once its REV Meter text is read.
 - What do the Training, Mission and Character Guide pages of SNK's web manual (snk-corp.co.jp/webmanual/fatalfury-cotw/) cover, and how do they help new players?
+- What did SNK's Season 4 reveal (January 2027) include, once SNK or Saiga NAK publishes the details? Also: Reina's release on 17 December 2026 and her moves, from SNK's official page.
 
 ## Guilty Gear -Strive-
 
@@ -82,6 +85,7 @@ How to use this list:
 - What did Season Pass 3 add, and when was each character released? Find an official page for each date first.
 - How do NEXUS and CLASSIC controls differ in practice once it launches on 10 December 2026? Source: guiltygear.com notice post-5364 and the patch notes.
 - What did Season Pass 2 add (Jack-O', Happy Chaos, Baiken, Testament), and when was each released? Find an official or Gematsu page for each date first.
+- What is Studio Takumi's new fighting game IP, once Arc System Works shows it (source: EventHubs and Arc System Works JP)? Also: the Season 5 guest character after the Game Awards reveal.
 
 ## All games
 
