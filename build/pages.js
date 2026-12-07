@@ -522,6 +522,28 @@ export const characterPage = (c) => {
   };
 };
 
+/** "December 2026": the month a tier list's data runs to. */
+export const tierMonth = (until) =>
+  new Date(`${until}T00:00:00Z`).toLocaleString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+/**
+ * Tier list titles in searchers' words, with the month so results look current
+ * ("Guilty Gear Strive", not "-Strive-").
+ */
+export function tierTitle(game, list) {
+  const name = game.name.replace(/\s-(\S+)-/, ' $1');
+  const month = list.until ? ` (${tierMonth(list.until)})` : '';
+  return seoTitle(
+    `${name} Tier List${month}: Tournament Results`,
+    `${name} Tier List${month}`,
+    `${game.short} Tier List${month}`,
+  );
+}
+
 /** One tournament tier list page per game: /tier-list/<game>/. */
 export const tierPage = ({ game, list }) => ({
   id: `tier-${game.id}`,
@@ -533,11 +555,7 @@ export const tierPage = ({ game, list }) => ({
   file: `tier-list/${game.id}/index.html`,
   path: `/tier-list/${game.id}/`,
   parent: { name: 'Tier lists', path: '/tier-list/' },
-  title: seoTitle(
-    `${game.name} Tier List: Best Characters by Tournament Results`,
-    `${game.name} Tier List from Tournament Results`,
-    `${game.short} Tier List: Tournament Results`,
-  ),
+  title: tierTitle(game, list),
   description: clip(tierSummary(list, game), 170),
   heading: `${game.name} tier list`,
   type: 'WebPage',

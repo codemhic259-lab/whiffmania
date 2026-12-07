@@ -114,3 +114,19 @@ describe('tier list pages', () => {
     expect(PAGES.some((p) => p.path === '/tier-list/')).toBe(true);
   });
 });
+
+describe('tier list titles', () => {
+  it('names the month and uses the searched spelling', async () => {
+    const { tierTitle } = await import('../build/pages.js');
+    const until = '2026-12-07';
+    expect(tierTitle({ name: 'Tekken 8', short: 'T8' }, { until })).toBe(
+      'Tekken 8 Tier List (December 2026) | Whiffmania',
+    );
+    expect(tierTitle({ name: 'Guilty Gear -Strive-', short: 'GGST' }, { until })).toBe(
+      'Guilty Gear Strive Tier List (December 2026) | Whiffmania',
+    );
+    expect(tierTitle({ name: 'Tekken 8', short: 'T8' }, {})).toBe(
+      'Tekken 8 Tier List: Tournament Results | Whiffmania',
+    );
+  });
+});
