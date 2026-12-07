@@ -15,6 +15,8 @@ sources:
 
 GO1 of DFM is the **SNK World Championship 2026** champion in _Fatal Fury: City of the Wolves_. He beat Falcons' Xiaohai **3-2** in the grand final at DreamHack Stockholm, which closed on 29 November 2026.
 
+For the full results, every top-8 placing and the prize money, see our [Fatal Fury SWC 2026 results](/blog/fatal-fury-snk-world-championship-2026-go1-wins-final-results/).
+
 ## The grand final
 
 EventHubs lists Go1 on Marco and Mai, and Xiaohai on Mr. Karate. Go1 came from the winners side, so Xiaohai had to win two sets. EventHubs' log records only one grand final set, and it was 3-2 to Go1, so there was no bracket reset. Xiaohai reached the final through the losers bracket, where he beat H-Dope 3-1. Our [preview](/blog/snk-world-championship-2026-finals-preview/) noted that Xiaohai had won Evo 2026 in Las Vegas, according to Shacknews.

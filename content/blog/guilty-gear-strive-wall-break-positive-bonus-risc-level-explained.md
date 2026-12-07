@@ -1,5 +1,5 @@
 ---
-title: Guilty Gear -Strive- Wall Break, Positive Bonus and R.I.S.C. explained
+title: Guilty Gear Strive Wall Break explained: Positive Bonus and RISC
 description: How Guilty Gear -Strive- Wall Break works: sustained pressure in the corner breaks the wall, moves the fight and grants a Positive Bonus, while the R.I.S.C. Level raises damage taken.
 publishedAt: 2026-11-30T07:02:00Z
 game: guilty-gear-strive
