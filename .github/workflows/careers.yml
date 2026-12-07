@@ -2,11 +2,13 @@ name: start.gg careers
 
 # Fetches whole-career start.gg history for every profiled player and opens a pull
 # request with the updated data. The first run backfills everything (about an hour);
-# weekly runs after that only fetch what changed.
+# monthly runs after that only fetch what changed.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 3 * * 1' # Mondays 03:00 UTC (08:00 PKT)
+    # Monthly: a full pass takes about 70 minutes of Actions time; player pages already get
+    # fresh 12-month results from every deploy.
+    - cron: '0 3 1 * *' # 1st of the month, 03:00 UTC (08:00 PKT)
 
 permissions:
   contents: write
