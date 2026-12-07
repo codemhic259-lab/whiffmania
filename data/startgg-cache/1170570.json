@@ -5,11 +5,11 @@
   "name": "JoeCrush",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152318,
-  "updatedAt": "2026-12-01T19:11:58.000Z",
+  "cursor": 1796619982,
+  "updatedAt": "2026-12-07T05:06:22.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 7,
-    "Tekken 6": 8
+    "Tekken 6": 9
   },
   "sets": [
     ["110339063","T8",1,"HorseSquad88",2026],
@@ -4983,7 +4983,20 @@
     ["110553865","T8",1,"Hidden_Main",2026],
     ["110550466","T8",1,"+Ultra?",2026],
     ["110550458","T8",1,"The TEA Drinker",2026],
-    ["110550442","T8",1,"Crilp",2026]
+    ["110550442","T8",1,"Crilp",2026],
+    ["110861229","T8",0,"Riddum",2026],
+    ["110861228","T8",0,"Riddum",2026],
+    ["110861227","T8",1,"Riddum",2026],
+    ["110857087","T8",1,"irollforlife86",2026],
+    ["110768413","T8",0,"Dr.theJAKEMAN, M.D",2026],
+    ["110768411","T8",1,"King S3rvbot",2026],
+    ["110768409","T8",1,"NOMAR",2026,[["Jack-8",3]]],
+    ["110767040","T8",1,"TheKingOfFriendZone",2026],
+    ["110766913","T8",0,"LighScrap",2026],
+    ["110766905","T8",1,"Fisherboat",2026],
+    ["110761004","T8",1,"Wu Tang Dan",2026],
+    ["110760996","T8",1,"itsnguyenable",2026],
+    ["110760980","T8",1,"NRLY PAUL",2026]
   ],
   "events": [
     ["361989","T7",1,35,"2019-06-29",0,"River City Rushdown: June 2019","tournament/river-city-rushdown-june-2019/event/tekken-7"],
@@ -5660,6 +5673,8 @@
     ["1591654","T8",25,187,"2026-11-14",0,"TGU 2026","tournament/tgu-2026/event/tekken-8-twt-master"],
     ["1741877","T8",33,48,"2026-10-29",1,"BREAKOUT Rivals Fall 2026: TEKKEN 8 | Week #7","tournament/breakout-rivals-fall-2026-tekken-8-week-7/event/rivals-tekken-8-week-7"],
     ["1751079","T8",4,12,"2026-11-19",1,"BREAKOUT Rivals Fall 2026 | Fall Final","tournament/breakout-rivals-fall-2026-fall-final/event/rivals-tekken-8-fall-final"],
-    ["1758619","T8",1,154,"2026-11-25",1,"TNS TEKKEN 8 #143","tournament/tns-tekken-8-143/event/tekken-8"]
+    ["1758619","T8",1,154,"2026-11-25",1,"TNS TEKKEN 8 #143","tournament/tns-tekken-8-143/event/tekken-8"],
+    ["1715226","T8",2,15,"2026-12-05",0,"Saucy X Richesart Comic Con Art Exhibit","tournament/saucy-x-richesart-comic-con-art-exhibit/event/tekken-8"],
+    ["1763065","T8",4,164,"2026-12-02",1,"TNS TEKKEN 8 #144","tournament/tns-tekken-8-144/event/tekken-8"]
   ]
 }

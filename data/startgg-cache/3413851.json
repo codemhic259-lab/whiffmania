@@ -5,10 +5,10 @@
   "name": "Precho",
   "complete": true,
   "picks": 1,
-  "cursor": 1796145834,
-  "updatedAt": "2026-12-01T17:23:54.000Z",
+  "cursor": 1796619652,
+  "updatedAt": "2026-12-07T05:00:52.000Z",
   "unmatched": {
-    "Avatar Legends: The Fighting Game": 42,
+    "Avatar Legends: The Fighting Game": 52,
     "2XKO": 9
   },
   "sets": [
@@ -311,7 +311,13 @@
     ["60087032","GGST",0,"mimi",2023],
     ["60087031","GGST",1,"SunnyD",2023],
     ["60087029","GGST",1,"mimi",2023],
-    ["60087026","GGST",1,"TeaDoubleDouble",2023]
+    ["60087026","GGST",1,"TeaDoubleDouble",2023],
+    ["110895487","GGST",1,"Saelyi",2026],
+    ["110895486","GGST",1,"Saelyi",2026],
+    ["110895484","GGST",1,"CourageousAmy_",2026],
+    ["110882669","GGST",1,"SonoSaint",2026],
+    ["110874899","GGST",1,"alice",2026],
+    ["110874895","GGST",1,"ShinyGAZE!!!!!!!! (Marie)",2026]
   ],
   "events": [
     ["905016","GGST",2,10,"2023-05-05",1,"Behemoth Brawl #2","tournament/behemoth-brawl-2/event/behemoth-brawl-2"],
@@ -355,6 +361,7 @@
     ["1744135","GGST",1,6,"2026-11-21",0,"MerseyBeats Volume 60!","tournament/merseybeats-volume-60/event/guilty-gear-strive-ps5"],
     ["1551566","GGST",7,218,"2026-07-24",0,"VSFighting XIV","tournament/vsfighting-xiv/event/guilty-gear-strive-arc-world-tour-2026-platinum-event"],
     ["1534526","GGST",25,122,"2026-03-20",0,"ARC WORLD TOUR 2025-2026 FINALS","tournament/arc-world-tour-2025-2026-finals/event/lcq-guilty-gear-strive"],
-    ["1609153","GGST",65,185,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/guilty-gear-strive-ps5"]
+    ["1609153","GGST",65,185,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/guilty-gear-strive-ps5"],
+    ["1625243","GGST",1,48,"2026-12-05",0,"Drowning Pools 2026","tournament/drowning-pools-2026/event/guilty-gear-strive"]
   ]
 }

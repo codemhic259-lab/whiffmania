@@ -5,8 +5,8 @@
   "name": "Qasim Meer",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152310,
-  "updatedAt": "2026-12-01T19:11:50.000Z",
+  "cursor": 1796619972,
+  "updatedAt": "2026-12-07T05:06:12.000Z",
   "unmatched": {},
   "sets": [
     ["109920472","T8",0,"M. Zubair",2026,[["Azucena",2],["Zafina",1]]],
@@ -605,7 +605,11 @@
     ["22654754","T7",1,"Meat",2019],
     ["22654723","T7",0,"Tejan",2019],
     ["22654720","T7",1,"Catharsis",2019],
-    ["22654714","T7",1,"MidAce",2019]
+    ["22654714","T7",1,"MidAce",2019],
+    ["110874592","T8",0,"Zayn",2026],
+    ["110874589","T8",1,"Ali Raza",2026],
+    ["110874527","T8",0,"Alihassan",2026],
+    ["110874519","T8",1,"Annas Howard",2026]
   ],
   "events": [
     ["373272","T7",4,84,"2019-09-07",0,"Penang Esports Festival","tournament/penang-esports-festival-1/event/penang-esports-festival"],
@@ -717,6 +721,7 @@
     ["1647941","T8",25,256,"2026-09-26",0,"Saudi eLeague - Fighting – 2026","tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event"],
     ["1602232","T8",33,975,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/tekken-8-ps5"],
     ["1685599","T8",49,76,"2026-10-03",0,"NYESPLA! #9: Tekken Major","tournament/nyespla-9-tekken-major/event/tekken-8"],
-    ["1596725","T8",65,101,"2026-10-17",0,"Paradise Game Battle 2026","tournament/paradise-game-battle-2026/event/pg-battle-2026-tekken-8-2"]
+    ["1596725","T8",65,101,"2026-10-17",0,"Paradise Game Battle 2026","tournament/paradise-game-battle-2026/event/pg-battle-2026-tekken-8-2"],
+    ["1754148","T8",25,124,"2026-12-05",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/last-chance-qualifier-player-cap-128"]
   ]
 }

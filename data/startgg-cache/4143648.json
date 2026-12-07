@@ -5,8 +5,8 @@
   "name": "Blaz",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011334,
-  "updatedAt": "2026-11-30T04:02:14.000Z",
+  "cursor": 1796619577,
+  "updatedAt": "2026-12-07T04:59:37.000Z",
   "unmatched": {},
   "sets": [
     ["110333829","SF6",0,"Craime",2026],
@@ -798,7 +798,11 @@
     ["76761282","SF6",1,"Frozen",2024],
     ["76761280","SF6",1,"Reina Rata",2024],
     ["76761275","SF6",1,"Warcry",2024],
-    ["76761265","SF6",1,"Mati96Cabj",2024]
+    ["76761265","SF6",1,"Mati96Cabj",2024],
+    ["110806833","SF6",0,"Cloud",2026],
+    ["110806769","SF6",0,"DARK817",2026],
+    ["110806765","SF6",1,"Vindalfuru",2026],
+    ["110806757","SF6",1,"Lotuz",2026]
   ],
   "events": [
     ["1138642","SF6",1,180,"2024-07-27",1,"De La Calle - World Warrior 2024 - SA East 2","tournament/de-la-calle-world-warrior-2024-sa-east-2/event/street-fighter-6"],
@@ -913,6 +917,7 @@
     ["1758766","SF6",2,44,"2026-11-19",1,"2Game Presenta Sushi de Delfín Tournament #34","tournament/2game-presenta-sushi-de-delf-n-tournament-34/event/sushi-de-delfin-tournament-34"],
     ["1602225","SF6",9,1071,"2026-10-09",0,"EVO FRANCE 2026","tournament/evo-france-2026/event/street-fighter-6-ps5"],
     ["1609152","SF6",17,512,"2026-09-12",0,"Ultimate Fighting Arena 2026","tournament/ultimate-fighting-arena-2026-2/event/street-fighter-6-pc"],
-    ["1753941","SF6",17,48,"2026-11-12",1,"2Game Presenta Sushi de Delfín Tournament #33","tournament/2game-presenta-sushi-de-delf-n-tournament-33/event/sushi-de-delfin-tournament-33"]
+    ["1753941","SF6",17,48,"2026-11-12",1,"2Game Presenta Sushi de Delfín Tournament #33","tournament/2game-presenta-sushi-de-delf-n-tournament-33/event/sushi-de-delfin-tournament-33"],
+    ["1767431","SF6",9,56,"2026-12-03",1,"2Game Presenta Sushi de Delfín Tournament #36","tournament/2game-presenta-sushi-de-delf-n-tournament-36/event/sushi-de-delfin-tournament-36"]
   ]
 }

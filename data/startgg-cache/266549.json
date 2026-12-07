@@ -5,8 +5,8 @@
   "name": "GO1",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152150,
-  "updatedAt": "2026-12-01T19:09:10.000Z",
+  "cursor": 1796619806,
+  "updatedAt": "2026-12-07T05:03:26.000Z",
   "unmatched": {
     "ACA NEOGEO ART OF FIGHTING 3": 19,
     "Under Night In-Birth II Sys:Celes": 11,
@@ -22,7 +22,7 @@
     "Dengeki Bunko: Fighting Climax Ignition": 6,
     "Melty Blood Actress Again Current Code": 7,
     "Other": 27,
-    "Marvel Tokon: Fighting Souls": 7
+    "Marvel Tokon: Fighting Souls": 8
   },
   "sets": [
     ["108953799","CotW",0,"xiaohai",2026],

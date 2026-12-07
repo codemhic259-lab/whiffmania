@@ -5,10 +5,10 @@
   "name": "LeoDecko",
   "complete": true,
   "picks": 1,
-  "cursor": 1796151471,
-  "updatedAt": "2026-12-01T18:57:51.000Z",
+  "cursor": 1796619749,
+  "updatedAt": "2026-12-07T05:02:29.000Z",
   "unmatched": {
-    "The King of Fighters 2002: Unlimited Match": 4,
+    "The King of Fighters 2002: Unlimited Match": 5,
     "The King of Fighters 2002": 4
   },
   "sets": [
@@ -222,7 +222,10 @@
     ["100634344","CotW",0,"ROBERT",2026],
     ["100634221","CotW",0,"Supergrenas",2026],
     ["100634215","CotW",1,"Clon",2026],
-    ["100634203","CotW",1,"Peggy",2026]
+    ["100634203","CotW",1,"Peggy",2026],
+    ["110766644","CotW",0,"LOA kriz taniz",2026],
+    ["110762488","CotW",1,"BETA|DRChaz",2026],
+    ["110762480","CotW",1,"Ryckter",2026]
   ],
   "events": [
     ["1584861","CotW",9,40,"2026-03-21",1,"CUNA DE LOBOS #54 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-54-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
@@ -276,6 +279,8 @@
     ["1753893","CotW",13,40,"2026-11-17",1,"City of the Cream 90 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-90-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
     ["1757178","CotW",13,33,"2026-11-20",1,"BREAKOUT Series: City of the Wolves | Week #71","tournament/breakout-series-city-of-the-wolves-week-71/event/city-of-the-wolves-week-71"],
     ["1659782","T8",25,38,"2026-10-17",0,"GRAND IMPACT 2026","tournament/grand-impact-2026-1/event/tekken-8-singles-comunidad-dojo-twt-2026"],
-    ["1685576","CotW",33,153,"2026-10-03",1,"SWC 2026 FATAL FURY: City of the Wolves | MX & CA Online Qualifier","tournament/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier"]
+    ["1685576","CotW",33,153,"2026-10-03",1,"SWC 2026 FATAL FURY: City of the Wolves | MX & CA Online Qualifier","tournament/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-mx-ca-online-qualifier"],
+    ["1764113","CotW",9,43,"2026-12-02",1,"Gop - Fatal Fury City Of The Friends 60","tournament/gop-fatal-fury-city-of-the-friends-60/event/city-of-the-friends-60"],
+    ["1765179","CotW",49,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"]
   ]
 }

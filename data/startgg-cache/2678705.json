@@ -5,10 +5,10 @@
   "name": "Kshuewhatdamoo",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152124,
-  "updatedAt": "2026-12-01T19:08:44.000Z",
+  "cursor": 1796619781,
+  "updatedAt": "2026-12-07T05:03:01.000Z",
   "unmatched": {
-    "Melty Blood Actress Again Current Code": 159,
+    "Melty Blood Actress Again Current Code": 160,
     "Marvel Tokon: Fighting Souls": 23,
     "Avatar Legends: The Fighting Game": 5,
     "Injustice 2": 5,
@@ -20,7 +20,7 @@
     "E's Laf++": 27,
     "EA Sports College Football 25": 3,
     "2XKO": 10,
-    "Mystery Game": 20,
+    "Mystery Game": 24,
     "Super Street Fighter II Turbo / X": 8,
     "DNF Duel": 13
   },
@@ -692,7 +692,12 @@
     ["55945776","GGST",0,"Chetoo",2023],
     ["55945757","GGST",1,"OneTrueSnorlax",2023],
     ["55945729","GGST",1,"Meeks",2023],
-    ["55945676","GGST",1,"Destryk",2023]
+    ["55945676","GGST",1,"Destryk",2023],
+    ["110918852","GGST",1,"ms. volcarona",2026],
+    ["110918851","GGST",1,"Cloned",2026],
+    ["110918850","GGST",1,"entoo",2026],
+    ["110918847","GGST",1,"Galanos",2026],
+    ["110918841","GGST",1,"Doo-Yah!",2026]
   ],
   "events": [
     ["686821","GGST",49,52,"2022-03-01",1,"WOOP STRIVE #30","tournament/woop-strive-30/event/guilty-gear-strive"],
@@ -775,6 +780,7 @@
     ["1516191","GGST",5,913,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/guilty-gear-strive"],
     ["1517775","GGST",7,523,"2026-08-14",0,"CEO 2026","tournament/ceo-2026/event/guilty-gear-strive"],
     ["1574917","GGST",7,30,"2026-10-03",0,"First Attack 2026","tournament/first-attack-2026-2/event/guilty-gear-strive-awt-gold-event"],
-    ["1730504","GGST",5,23,"2026-11-22",1,"Low Kick Online - AWT 2026 - NA North East & Central Guilty Gear -Strive-","tournament/low-kick-online-awt-2026-na-north-east-central-guilty-gear-strive/event/awt-na-north-east-central-qualifier-guilty-gear-strive"]
+    ["1730504","GGST",5,23,"2026-11-22",1,"Low Kick Online - AWT 2026 - NA North East & Central Guilty Gear -Strive-","tournament/low-kick-online-awt-2026-na-north-east-central-guilty-gear-strive/event/awt-na-north-east-central-qualifier-guilty-gear-strive"],
+    ["1743443","GGST",1,30,"2026-12-05",0,"Saturday Trials 8 ($500+ Pot Bonus!)","tournament/saturday-trials-8-500-pot-bonus/event/guilty-gear-strive"]
   ]
 }

@@ -5,15 +5,15 @@
   "name": "POONGKO",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152221,
-  "updatedAt": "2026-12-01T19:10:21.000Z",
+  "cursor": 1796619880,
+  "updatedAt": "2026-12-07T05:04:40.000Z",
   "unmatched": {
     "Street Fighter X Tekken": 5,
     "The King of Fighters XV": 92,
     "The King of Fighters XI": 3,
     "SAMURAI SHODOWN": 14,
     "Capcom vs. SNK 2": 6,
-    "ACA NEOGEO ART OF FIGHTING 3": 6
+    "ACA NEOGEO ART OF FIGHTING 3": 7
   },
   "sets": [
     ["108685522","USF4",1,"Linkexelo",2026],

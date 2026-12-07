@@ -5,8 +5,8 @@
   "name": "Lasagna_Slayer",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152237,
-  "updatedAt": "2026-12-01T19:10:37.000Z",
+  "cursor": 1796619898,
+  "updatedAt": "2026-12-07T05:04:58.000Z",
   "unmatched": {
     "Avatar Legends: The Fighting Game": 3,
     "Ultimate": 89,
@@ -2057,7 +2057,33 @@
     ["69867334","GGST",0,"ChiliLion",2024],
     ["69867089","GGST",0,"dig",2024],
     ["69867081","GGST",1,"Hourglass_of_rain",2024,[["Goldlewis",1]]],
-    ["69867064","GGST",1,"Kaneda",2024,[["Goldlewis",2]]]
+    ["69867064","GGST",1,"Kaneda",2024,[["Goldlewis",2]]],
+    ["110978239","GGST",0,"NoLs",2026,[["Venom",3]]],
+    ["110978254","GGST",1,"JazzPanther",2026,[["Venom",4]]],
+    ["110978253","GGST",1,"Stubydean",2026,[["Venom",3]]],
+    ["110978251","GGST",1,"Kensei",2026,[["Venom",3]]],
+    ["110978237","GGST",0,"JazzPanther",2026,[["Venom",4]]],
+    ["110967293","GGST",0,"*Insert*",2026],
+    ["110967308","GGST",1,"entoo",2026],
+    ["110967292","GGST",0,"*Insert*",2026],
+    ["110973853","GGST",1,"Furia",2026],
+    ["110973847","GGST",1,"irite",2026],
+    ["110967291","GGST",1,"katy",2026],
+    ["110967723","GGST",1,"entoo",2026],
+    ["110967718","GGST",1,"SeñorGangstar",2026],
+    ["110793720","GGST",0,"*Insert*",2026],
+    ["110793718","GGST",1,"cow",2026],
+    ["110793118","GGST",1,"Sedecimides",2026],
+    ["110792771","GGST",1,"Djang-O'",2026],
+    ["110792515","GGST",1,"Magical FailGirl",2026],
+    ["110792155","GGST",1,"PABLOMATIC",2026],
+    ["110790909","GGST",0,"DarkLord04",2026],
+    ["110790519","GGST",1,"Pushigoh",2026],
+    ["110789104","GGST",0,"*Insert*",2026],
+    ["110787819","GGST",1,"iitzmando",2026],
+    ["110785387","GGST",1,"LeBreadBoy",2026],
+    ["110784361","GGST",0,"Pikguy",2026],
+    ["110783182","GGST",1,"LUIZ_GRIZ",2026]
   ],
   "events": [
     ["1089723","GGST",1,22,"2024-03-09",1,"TOL x Casa | Week of 03.08.2024","tournament/tol-x-casa-week-of-03-08-2024/event/guilty-gear-strive-swiss"],
@@ -2349,6 +2375,8 @@
     ["1744889","GGST",9,119,"2026-11-10",1,"TNS Guilty Gear Strive #230","tournament/tns-guilty-gear-strive-230/event/guilty-gear-strive-crossplay"],
     ["1727743","GGST",9,117,"2026-10-13",1,"TNS Guilty Gear Strive #227","tournament/tns-guilty-gear-strive-227/event/guilty-gear-strive-crossplay"],
     ["1706712","GGST",9,28,"2026-09-25",1,"F&F Champion Bracket 2026","tournament/f-f-champion-bracket-2026/event/open-bracket-guilty-gear-strive"],
-    ["1707032","GGST",17,63,"2026-09-12",1,"The Jeekly 108","tournament/the-jeekly-108/event/guilty-gear-strive"]
+    ["1707032","GGST",17,63,"2026-09-12",1,"The Jeekly 108","tournament/the-jeekly-108/event/guilty-gear-strive"],
+    ["1765489","GGST",2,32,"2026-12-06",1,"Mr. Badguy's Wild Ride 91","tournament/mr-badguy-s-wild-ride-91/event/mr-badguy-s-wild-ride"],
+    ["1768811","GGST",2,26,"2026-12-07",1,"EXTRAS Miss Charlotte Special – S5E12","tournament/extras-miss-charlotte-special-s5e12/event/miss-charlotte-special-s5e12"]
   ]
 }

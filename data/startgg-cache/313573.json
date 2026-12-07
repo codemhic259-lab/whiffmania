@@ -5,8 +5,8 @@
   "name": "Shadow 20z",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152216,
-  "updatedAt": "2026-12-01T19:10:16.000Z",
+  "cursor": 1796619875,
+  "updatedAt": "2026-12-07T05:04:35.000Z",
   "unmatched": {
     "Tekken Tag Tournament 2": 12,
     "Melty Blood: Type Lumina": 21,
@@ -4795,7 +4795,22 @@
     ["110744977","T8",1,"TheHandsofGod7",2026],
     ["110736890","T8",1,"ThePiedPiplup",2026],
     ["110736882","T8",1,"f3arxgod",2026],
-    ["110736866","T8",1,"Larvaetar",2026]
+    ["110736866","T8",1,"Larvaetar",2026],
+    ["110821336","T8",0,"Shake",2026],
+    ["110821320","T8",0,"pling",2026],
+    ["110821319","T8",1,"Shake",2026],
+    ["110819393","T8",1,"Zatch",2026],
+    ["110818452","T8",1,"John3:16",2026],
+    ["110817939","T8",1,"Fradin",2026],
+    ["110816752","T8",1,"TheKingOfFriendZone",2026],
+    ["110814862","T8",1,"Surge",2026],
+    ["110813709","T8",1,"King S3rvbot",2026],
+    ["110812911","T8",1,"YoshisHashPipe",2026],
+    ["110811983","T8",1,"~YUUMA~ Drakidus",2026],
+    ["110767012","T8",0,"TheKingOfFriendZone",2026],
+    ["110761209","T8",0,"Tails",2026],
+    ["110761193","T8",1,"Renegod",2026],
+    ["110761171","T8",1,"KAYLAXE_SHOTGUN",2026]
   ],
   "events": [
     ["37283","T7",2,88,"2017-09-10",1,"Tekken World Tour Online 2017: North America East (Xbox One)","tournament/tekken-world-tour-online-2017-north-america-east-xbox-one/event/tekken-7-singles"],
@@ -5367,6 +5382,7 @@
     ["1717112","T8",49,72,"2026-10-23",0,"Stun City Pre-Clash - Tekken 8 TWT Dojo Tournament","tournament/stun-city-pre-clash-tekken-8-twt-dojo-tournament/event/tekken-8-ps5"],
     ["1758006","T8",1,42,"2026-11-24",1,"Kanme Klash Tekken 8 #53","tournament/kanme-klash-tekken-8-53/event/tekken-8-1v1"],
     ["1758619","T8",13,154,"2026-11-25",1,"TNS TEKKEN 8 #143","tournament/tns-tekken-8-143/event/tekken-8"],
-    ["1762411","T8",1,38,"2026-12-01",1,"Kanme Klash Tekken 8 #54","tournament/kanme-klash-tekken-8-54/event/tekken-8-1v1"]
+    ["1762411","T8",1,38,"2026-12-01",1,"Kanme Klash Tekken 8 #54","tournament/kanme-klash-tekken-8-54/event/tekken-8-1v1"],
+    ["1763065","T8",33,164,"2026-12-02",1,"TNS TEKKEN 8 #144","tournament/tns-tekken-8-144/event/tekken-8"]
   ]
 }

@@ -5,18 +5,18 @@
   "name": "Kula",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152166,
-  "updatedAt": "2026-12-01T19:09:26.000Z",
+  "cursor": 1796619821,
+  "updatedAt": "2026-12-07T05:03:41.000Z",
   "unmatched": {
-    "The King of Fighters XV": 1680,
-    "The King of Fighters '98": 13,
+    "The King of Fighters XV": 1686,
+    "The King of Fighters '98": 14,
     "The King of Fighters 2002": 29,
     "The King of Fighters 2002: Unlimited Match": 17,
     "The King of Fighters XIII": 13,
     "DRAGON BALL FighterZ": 13,
     "The King of Fighters XIV": 14,
     "THE KING OF FIGHTERS '98": 9,
-    "ACA NEOGEO ART OF FIGHTING 3": 2
+    "ACA NEOGEO ART OF FIGHTING 3": 3
   },
   "sets": [
     ["110290918","CotW",0,"Johny",2026,[["Kenshiro",5]]],
@@ -1617,7 +1617,29 @@
     ["110605272","CotW",0,"Kindevu",2026],
     ["110605266","CotW",1,"Fenritti",2026],
     ["110605258","CotW",1,"Seis mx",2026],
-    ["110605196","CotW",0,"Nemo",2026]
+    ["110605196","CotW",0,"Nemo",2026],
+    ["110971224","CotW",1,"LPPMKOFCHORRERA_507",2026],
+    ["110971223","CotW",1,"LPPMKOFCHORRERA_507",2026],
+    ["110971238","CotW",1,"Podosto",2026],
+    ["110971237","CotW",1,"Mumalo",2026],
+    ["110971235","CotW",1,"BlckSpider88",2026],
+    ["110971221","CotW",0,"LPPMKOFCHORRERA_507",2026],
+    ["110966470","CotW",1,"XIZZOU",2026],
+    ["110966468","CotW",1,"GERMANӼÐ",2026],
+    ["110966456","CotW",1,"Maximus IC",2026],
+    ["110843595","CotW",0,"Johny",2026],
+    ["110843594","CotW",1,"Johny",2026],
+    ["110843609","CotW",1,"Supergrenas",2026],
+    ["110843607","CotW",1,"ARMENTA",2026],
+    ["110843605","CotW",1,"ELPAPASTJ",2026],
+    ["110843249","CotW",1,"Axolo88",2026],
+    ["110843189","CotW",0,"Supergrenas",2026],
+    ["110817227","CotW",1,"Supergrenas",2026,[["Cristiano",3]]],
+    ["110817226","CotW",1,"Poetry Chef",2026,[["Cristiano",4]]],
+    ["110817224","CotW",1,"Kbzon",2026,[["Cristiano",3]]],
+    ["110817152","CotW",1,"PerroSᵢₙˡᵃᵍ",2026],
+    ["110816163","CotW",1,"RINO",2026],
+    ["110816155","CotW",1,"MrPopooMx",2026]
   ],
   "events": [
     ["947815","SF6",129,160,"2023-08-26",1,"Mexican Mash Series - World Warrior 2023 - Mexico 1","tournament/mexican-mash-series-world-warrior-2023-mexico-1/event/street-fighter-6"],
@@ -1850,6 +1872,9 @@
     ["1744879","CotW",9,45,"2026-11-04",1,"Gop - Fatal Fury City Of The Friends 56","tournament/gop-fatal-fury-city-of-the-friends-56/event/city-of-the-friends-56"],
     ["1753893","CotW",25,40,"2026-11-17",1,"City of the Cream 90 - FATAL FURY: City of the Wolves Tournament FF:COTW Torneo","tournament/city-of-the-cream-90-fatal-fury-city-of-the-wolves-tournament-ff-cotw-torneo/event/fatal-fury-city-of-the-wolves"],
     ["1757178","CotW",25,33,"2026-11-20",1,"BREAKOUT Series: City of the Wolves | Week #71","tournament/breakout-series-city-of-the-wolves-week-71/event/city-of-the-wolves-week-71"],
-    ["1758031","CotW",13,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
+    ["1758031","CotW",13,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"],
+    ["1765179","CotW",1,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"],
+    ["1768009","CotW",1,45,"2026-12-06",1,"QUE HABLEN LO CONTROLE Vol.4","tournament/que-hablen-lo-controle-vol-4/event/que-hablen-lo-controle"],
+    ["1765657","CotW",2,28,"2026-12-05",1,"CUNA DE LOBOS #90 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-90-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"]
   ]
 }

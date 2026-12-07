@@ -5,10 +5,10 @@
   "name": "Gummy",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152179,
-  "updatedAt": "2026-12-01T19:09:39.000Z",
+  "cursor": 1796619836,
+  "updatedAt": "2026-12-07T05:03:56.000Z",
   "unmatched": {
-    "Ultimate": 734,
+    "Ultimate": 735,
     "The King of Fighters XV": 326,
     "Mortal Kombat 1": 83,
     "Injustice 2": 27,
@@ -432,7 +432,13 @@
     ["38258738","GGST",1,"Levi_Shoto",2021],
     ["38258676","GGST",0,"Warpig",2021],
     ["110605259","CotW",0,"Sai",2026],
-    ["110605199","CotW",0,"mi2ha4",2026]
+    ["110605199","CotW",0,"mi2ha4",2026],
+    ["110817237","CotW",0,"Supergrenas",2026,[["Mr. Big",4]]],
+    ["110817214","CotW",1,"PerroSᵢₙˡᵃᵍ",2026],
+    ["110817210","CotW",1,"Elrayomac",2026],
+    ["110817203","CotW",1,"invoicefriend",2026],
+    ["110816068","CotW",0,"PsicRogelio",2026],
+    ["110816062","CotW",1,"Shadow King",2026]
   ],
   "events": [
     ["622125","GGST",3,42,"2021-11-21",0,"Astral Finish Fest","tournament/astral-finish-fest/event/guilty-gear-strive"],
@@ -516,6 +522,7 @@
     ["1517773","CotW",17,249,"2026-08-15",0,"CEO 2026","tournament/ceo-2026/event/fatal-fury-city-of-the-wolves"],
     ["1623669","CotW",17,107,"2026-06-30",1,"Road to ENC 26: FATAL FURY: CotW - CENTRAL AMERICA","tournament/road-to-enc-26-fatal-fury-cotw-central-america/event/road-to-enc-26-fatal-fury-cotw-central-america"],
     ["1516188","CotW",33,444,"2026-06-27",0,"Evo 2026","tournament/evo-2026/event/fatal-fury-city-of-the-wolves"],
-    ["1758031","CotW",25,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"]
+    ["1758031","CotW",25,34,"2026-11-27",0,"SNK World Championship 2026","tournament/snk-world-championship-2026-2/event/finals-fatal-fury-city-of-the-wolves"],
+    ["1765179","CotW",7,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"]
   ]
 }

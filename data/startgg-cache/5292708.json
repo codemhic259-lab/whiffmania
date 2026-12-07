@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "playerId": "5292708",
+  "key": "kurosaki",
+  "name": "Kurosaki",
+  "complete": true,
+  "picks": 1,
+  "cursor": 1796618314,
+  "updatedAt": "2026-12-07T04:38:34.000Z",
+  "unmatched": {},
+  "sets": [
+    ["108279880","T8",0,"Jin Ksa",2026,[["Jin",2]]],
+    ["108279864","T8",0,"Sayed",2026,[["Jin",2]]],
+    ["108225944","T8",1,"Glimmer",2026,[["Jin",2]]],
+    ["108207425","T8",1,"federer2009",2026],
+    ["108207413","T8",1,"Hafiz Tanveer",2026],
+    ["107000777","T8",0,"SPARTAN",2026],
+    ["107000774","T8",1,"kOzx-l",2026],
+    ["107000770","T8",1,"The Don",2026],
+    ["107000738","T8",0,"high pressure!",2026],
+    ["105382583","T8",0,"XO|Bobwasfi",2026],
+    ["105382553","T8",0,"Primis",2026],
+    ["104350828","T8",0,"SPARTAN",2026],
+    ["104350796","T8",0,"XO|Bobwasfi",2026],
+    ["101417166","T8",0,"sulimanO_O5",2026],
+    ["101417038","T8",0,"Kiileerrz",2026],
+    ["101417007","T8",1,"jesse_plus",2026],
+    ["101156504","T8",0,"SPARTAN",2026],
+    ["101156480","T8",1,"AMohsenQ7",2026],
+    ["101156254","T8",0,"XO|Bobwasfi",2026]
+  ],
+  "events": [
+    ["1647941","T8",5,256,"2026-09-26",0,"Saudi eLeague - Fighting – 2026","tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event"],
+    ["1668092","T8",7,14,"2026-07-17",1,"THE EAGLE ORDER","tournament/the-eagle-order/event/eagle-tournament-32"],
+    ["1696722","T8",7,14,"2026-08-28",1,"THE EAGLE ORDER","tournament/the-eagle-order/event/eagle-tournament-38"],
+    ["1688790","T8",9,13,"2026-08-21",1,"THE EAGLE ORDER","tournament/the-eagle-order/event/eagle-tournament-37"],
+    ["1623122","T8",13,13,"2026-06-19",1,"THE EAGLE ORDER","tournament/the-eagle-order/event/eagle-tournament-29"],
+    ["1598267","T8",33,82,"2026-04-10",0,"Saudi eLeague - Fighting – Tekken 8 - Tier A [Season 5]","tournament/saudi-eleague-fighting-tekken-8-tier-a-season-5/event/tekken-8-sel-fighting-season-5-regions-2-jeddah-region"],
+    ["1620416","T8",33,41,"2026-05-06",1,"M7MD_TV2 Friends","tournament/m7md_tv2-friends/event/m7md_tv2-friends"],
+    ["1592191","T8",49,114,"2026-04-03",0,"Saudi eLeague - Fighting – Tekken 8 - Tier A [Season 5]","tournament/saudi-eleague-fighting-tekken-8-tier-a-season-5/event/tekken-8-sel-fighting-season-5-jeddah-clash"]
+  ]
+}

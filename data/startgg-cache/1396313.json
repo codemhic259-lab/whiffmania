@@ -5,8 +5,8 @@
   "name": "Numan Ch",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152244,
-  "updatedAt": "2026-12-01T19:10:44.000Z",
+  "cursor": 1796619907,
+  "updatedAt": "2026-12-07T05:05:07.000Z",
   "unmatched": {},
   "sets": [
     ["110196536","T8",0,"Yagami",2026,[["Steve",3]]],
@@ -374,7 +374,10 @@
     ["22816044","T7",1,"AceOfSpades",2019],
     ["22816041","T7",1,"Awan",2019],
     ["22815979","T7",0,"Illusion Hassan Naruto",2019],
-    ["22815972","T7",1,"Amijee",2019]
+    ["22815972","T7",1,"Amijee",2019],
+    ["110947136","T8",0,"Esharib",2026],
+    ["110947122","T8",0,"usama abbasi",2026],
+    ["110947120","T8",1,"Shehram",2026]
   ],
   "events": [
     ["392933","T7",5,178,"2019-11-03",0,"Takra Cup 2019","tournament/takra-cup-2019/event/tekken-singles"],
@@ -434,6 +437,7 @@
     ["1637381","T8",129,178,"2026-07-04",0,"PPG - Challengers (Season 2)","tournament/ppg-challengers-season-2/event/tekken-8"],
     ["1647941","T8",193,256,"2026-09-26",0,"Saudi eLeague - Fighting – 2026","tournament/saudi-eleague-fighting-2026/event/saudi-eleague-fighting-tekken-8-challenger-event"],
     ["1516511","T8",513,882,"2026-05-01",0,"Evo Japan 2026 presented by Levtech","tournament/evo-japan-2026-presented-by-levtech/event/evo-japan-2026-tekken-8"],
-    ["1516199","T8",769,1355,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/tekken-8"]
+    ["1516199","T8",769,1355,"2026-06-26",0,"Evo 2026","tournament/evo-2026/event/tekken-8"],
+    ["1767440","T8",5,8,"2026-12-06",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/ptl-finale-top-8"]
   ]
 }

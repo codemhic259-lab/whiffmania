@@ -5,12 +5,12 @@
   "name": "MacMens",
   "complete": true,
   "picks": 1,
-  "cursor": 1796151524,
-  "updatedAt": "2026-12-01T18:58:44.000Z",
+  "cursor": 1796619752,
+  "updatedAt": "2026-12-07T05:02:32.000Z",
   "unmatched": {
-    "BlazBlue: Central Fiction": 491,
-    "Avatar Legends: The Fighting Game": 16,
-    "Granblue Fantasy Versus: Rising": 69,
+    "BlazBlue: Central Fiction": 509,
+    "Avatar Legends: The Fighting Game": 23,
+    "Granblue Fantasy Versus: Rising": 73,
     "Under Night In-Birth II Sys:Celes": 42,
     "Super Monkey Ball 2": 2,
     "Ultimate Marvel vs Capcom 3": 3
@@ -3332,7 +3332,10 @@
     ["38738171","GGST",1,"MonkHB",2021,[["Anji",1]]],
     ["38738012","GGST",0,"Jakobster",2021],
     ["38657009","GGST",0,"40%Flashkick",2021],
-    ["38656894","GGST",0,"SoulPanda",2021]
+    ["38656894","GGST",0,"SoulPanda",2021],
+    ["110905163","GGST",1,"Valkyraboo",2026],
+    ["110905161","GGST",1,"Chosen Undead",2026],
+    ["110905157","GGST",1,"Crzy",2026]
   ],
   "events": [
     ["603104","GGST",25,145,"2021-08-04",1,"Bamboo Battles: Guilty Gear Strive 8!(PC & PS4/PS5)","tournament/bamboo-battles-guilty-gear-strive-8-pc-ps4-ps5/event/guilty-gear-strive-pc"],

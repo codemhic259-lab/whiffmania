@@ -5,15 +5,15 @@
   "name": "Abbysairaf",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011429,
-  "updatedAt": "2026-11-30T04:03:49.000Z",
+  "cursor": 1796619630,
+  "updatedAt": "2026-12-07T05:00:30.000Z",
   "unmatched": {
-    "Iron Saga VS": 5,
-    "Mystery Game": 30,
-    "Avatar Legends: The Fighting Game": 18,
-    "Catherine: Full Body": 13,
-    "Umineko: Golden Fantasia": 32,
-    "Granblue Fantasy Versus: Rising": 193,
+    "Iron Saga VS": 6,
+    "Mystery Game": 31,
+    "Avatar Legends: The Fighting Game": 20,
+    "Catherine: Full Body": 14,
+    "Umineko: Golden Fantasia": 33,
+    "Granblue Fantasy Versus: Rising": 194,
     "Under Night In-Birth II Sys:Celes": 26,
     "2XKO": 12,
     "Tetris Attack": 9,
@@ -793,7 +793,16 @@
     ["39324021","GGST",1,"Kovas",2021,[["Potemkin",3]]],
     ["39324013","GGST",1,"Kaienshin",2021,[["Potemkin",2]]],
     ["39324002","GGST",1,"Alma Negra",2021,[["Potemkin",2]]],
-    ["39323884","GGST",0,"Rekkatsu",2021,[["Potemkin",2]]]
+    ["39323884","GGST",0,"Rekkatsu",2021,[["Potemkin",2]]],
+    ["110887949","GGST",0,"talvez seja o rang13",2026,[["Potemkin",3]]],
+    ["110887948","GGST",1,"Darkii",2026,[["Potemkin",3]]],
+    ["110887946","GGST",1,"Selend",2026,[["Potemkin",3]]],
+    ["110887932","GGST",0,"talvez seja o rang13",2026,[["Potemkin",3]]],
+    ["110887862","GGST",1,"Starbie",2026],
+    ["110887856","GGST",1,"Selend",2026],
+    ["110887336","GGST",1,"Clon110",2026],
+    ["110887328","GGST",1,"SaMiha",2026],
+    ["110887312","GGST",1,"MárioU",2026]
   ],
   "events": [
     ["624812","GGST",1,37,"2021-09-24",1,"Arcadian Online Warriors: GGST","tournament/arcadian-online-warriors-ggst/event/arcadian-online-warriors-1"],
@@ -912,6 +921,7 @@
     ["1733124","GGST",5,42,"2026-10-17",1,"The Midnight Carnival #21","tournament/the-midnight-carnival-21/event/bracket-america-del-sur"],
     ["1722553","GGST",5,41,"2026-10-03",1,"The Midnight Carnival #19","tournament/the-midnight-carnival-19/event/bracket-america-del-sur"],
     ["1715287","GGST",33,53,"2026-09-27",1,"La Fonda de los Gears","tournament/la-fonda-de-los-gears/event/la-fonda-de-los-gears-bracket"],
-    ["1753236","GGST",17,23,"2026-11-29",1,"NO SEAS EL PERDEDOR DEL TORNEO","tournament/no-seas-el-perdedor-del-torneo/event/torneo-de-perdedores"]
+    ["1753236","GGST",17,23,"2026-11-29",1,"NO SEAS EL PERDEDOR DEL TORNEO","tournament/no-seas-el-perdedor-del-torneo/event/torneo-de-perdedores"],
+    ["1763572","GGST",3,131,"2026-12-05",1,"Wallbreaker - AWT26/27 South America Online Silver Event","tournament/wallbreaker-awt26-27-south-america-online-silver-event/event/guilty-gear-strive-awt-silver"]
   ]
 }

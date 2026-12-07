@@ -5,8 +5,8 @@
   "name": "Jack",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011243,
-  "updatedAt": "2026-11-30T04:00:43.000Z",
+  "cursor": 1796619556,
+  "updatedAt": "2026-12-07T04:59:16.000Z",
   "unmatched": {},
   "sets": [
     ["110512330","GGST",1,"Classified",2026],
@@ -2601,7 +2601,22 @@
     ["57643331","GGST",1,"angxiii",2023],
     ["57642924","GGST",1,"Rat",2023],
     ["57642813","GGST",1,"Shurui",2023],
-    ["57642326","GGST",1,"Lookewarm",2023]
+    ["57642326","GGST",1,"Lookewarm",2023],
+    ["110766687","GGST",1,"*Insert*",2026],
+    ["110766686","GGST",1,"*Insert*",2026],
+    ["110766701","GGST",1,"NoLs",2026],
+    ["110766700","GGST",1,"ThatShuyGuy",2026],
+    ["110766699","GGST",1,"Kensei",2026],
+    ["110766683","GGST",0,"NoLs",2026],
+    ["110757519","GGST",1,"Poop Rat 69",2026],
+    ["110757511","GGST",1,"irite",2026],
+    ["110743744","GGST",0,"JazzPanther",2026],
+    ["110743739","GGST",1,"CloverDragon",2026],
+    ["110738337","GGST",1,"flyinbacon",2026],
+    ["110738334","GGST",1,"SirPinky",2026],
+    ["110738330","GGST",1,"Mergix",2026],
+    ["110738324","GGST",1,"Rheastorm",2026],
+    ["110738268","GGST",0,"NoLs",2026]
   ],
   "events": [
     ["875008","GGST",1,81,"2023-03-18",1,"9Moons Weekly #50 (Crossplay)","tournament/9moons-weekly-50-crossplay/event/double-elimination-bracket"],
@@ -2899,6 +2914,8 @@
     ["1705702","GGST",3,113,"2026-09-15",1,"TNS Guilty Gear Strive #223","tournament/tns-guilty-gear-strive-223/event/guilty-gear-strive-crossplay"],
     ["1707032","GGST",3,63,"2026-09-12",1,"The Jeekly 108","tournament/the-jeekly-108/event/guilty-gear-strive"],
     ["1709732","GGST",13,16,"2026-09-19",1,"Weekly Warrior League Finals","tournament/weekly-warrior-league-finals/event/wwl-finals"],
-    ["1706712","GGST",17,28,"2026-09-25",1,"F&F Champion Bracket 2026","tournament/f-f-champion-bracket-2026/event/open-bracket-guilty-gear-strive"]
+    ["1706712","GGST",17,28,"2026-09-25",1,"F&F Champion Bracket 2026","tournament/f-f-champion-bracket-2026/event/open-bracket-guilty-gear-strive"],
+    ["1753604","GGST",1,27,"2026-12-02",1,"The Endless Night Open #2","tournament/the-endless-night-open-2/event/the-endless-night-open"],
+    ["1763062","GGST",13,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"]
   ]
 }

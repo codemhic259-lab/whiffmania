@@ -5,8 +5,8 @@
   "name": "Hafiz Tanveer",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152246,
-  "updatedAt": "2026-12-01T19:10:46.000Z",
+  "cursor": 1796619909,
+  "updatedAt": "2026-12-07T05:05:09.000Z",
   "unmatched": {},
   "sets": [
     ["110199528","T8",0,"M-D-LUFFY-19",2026,[["Claudio",3]]],
@@ -453,7 +453,15 @@
     ["51521795","T7",1,"Abuhuraira Okara",2022],
     ["51521792","T7",1,"Lord's Slug",2022],
     ["51521762","T7",0,"Mohsin Shooter",2022],
-    ["51521755","T7",1,"Maddy the DEVIL",2022]
+    ["51521755","T7",1,"Maddy the DEVIL",2022],
+    ["110884425","T8",0,"ATIF",2026],
+    ["110884409","T8",0,"THE JON",2026],
+    ["110884407","T8",1,"ATIF",2026],
+    ["110875801","T8",1,"Dawood Sikandar",2026],
+    ["110875800","T8",1,"Hafeez",2026],
+    ["110875797","T8",1,"Punisher",2026],
+    ["110875791","T8",1,"Silly Yoshi",2026],
+    ["110875779","T8",1,"dacterweeb",2026]
   ],
   "events": [
     ["755691","T7",7,112,"2022-09-18",0,"All Pakistan Best of The Best Dojo","tournament/all-pakistan-best-of-the-best-dojo/event/all-pakistan-best-of-the-bests-tekken-dojo"],
@@ -540,6 +548,7 @@
     ["1694019","T8",33,67,"2026-08-30",0,"Pre Takedown Cup","tournament/pre-takedown-cup/event/tekken-8"],
     ["1596725","T8",65,101,"2026-10-17",0,"Paradise Game Battle 2026","tournament/paradise-game-battle-2026/event/pg-battle-2026-tekken-8-2"],
     ["1606707","T8",97,139,"2026-11-07",0,"Headstomper 2026","tournament/headstomper-2026/event/main-event-tekken-8-twt-2026-challenger-event"],
-    ["1596394","T8",193,349,"2026-09-19",0,"Manila Madness 5","tournament/manila-madness-5/event/tekken-8-singles"]
+    ["1596394","T8",193,349,"2026-09-19",0,"Manila Madness 5","tournament/manila-madness-5/event/tekken-8-singles"],
+    ["1754148","T8",3,124,"2026-12-05",0,"PAKISTAN TEKKEN LEAGUE 2026 FINALE","tournament/pakistan-tekken-league-2026-finale/event/last-chance-qualifier-player-cap-128"]
   ]
 }

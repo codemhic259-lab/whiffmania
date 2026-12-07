@@ -5,10 +5,10 @@
   "name": "Cloned",
   "complete": true,
   "picks": 1,
-  "cursor": 1796011436,
-  "updatedAt": "2026-11-30T04:03:56.000Z",
+  "cursor": 1796619634,
+  "updatedAt": "2026-12-07T05:00:34.000Z",
   "unmatched": {
-    "Avatar Legends: The Fighting Game": 43,
+    "Avatar Legends: The Fighting Game": 51,
     "Under Night In-Birth II Sys:Celes": 5,
     "Guilty Gear XX Accent Core Plus R": 1
   },
@@ -1481,7 +1481,18 @@
     ["67066288","GGST",1,"Eyra",2023],
     ["67066220","GGST",0,"Vanitasz",2023],
     ["63037348","GGST",0,"vxOblivionxv",2023],
-    ["63036859","GGST",0,"HackFraudWizard",2023]
+    ["63036859","GGST",0,"HackFraudWizard",2023],
+    ["110918915","GGST",0,"ms. volcarona",2026],
+    ["110918851","GGST",0,"Kshuewhatdamoo",2026],
+    ["110918849","GGST",1,"ms. volcarona",2026],
+    ["110918845","GGST",1,"Kibotsu",2026],
+    ["110918837","GGST",1,"Lovebound",2026],
+    ["110744958","GGST",0,"*Insert*",2026,[["Slayer",5]]],
+    ["110743746","GGST",1,"MacMens",2026],
+    ["110743684","GGST",0,"Peluna",2026],
+    ["110738467","GGST",1,"CloverDragon",2026],
+    ["110738464","GGST",1,"Element",2026],
+    ["110738458","GGST",1,"Nhelv Nervhell",2026]
   ],
   "events": [
     ["1033273","GGST",4,13,"2023-12-18",1,"Outer Heaven #8","tournament/outer-heaven-8/event/strive-mid-level"],
@@ -1751,6 +1762,8 @@
     ["1730504","GGST",5,23,"2026-11-22",1,"Low Kick Online - AWT 2026 - NA North East & Central Guilty Gear -Strive-","tournament/low-kick-online-awt-2026-na-north-east-central-guilty-gear-strive/event/awt-na-north-east-central-qualifier-guilty-gear-strive"],
     ["1744889","GGST",9,119,"2026-11-10",1,"TNS Guilty Gear Strive #230","tournament/tns-guilty-gear-strive-230/event/guilty-gear-strive-crossplay"],
     ["1733302","GGST",9,117,"2026-10-27",1,"TNS Guilty Gear Strive #228","tournament/tns-guilty-gear-strive-228/event/guilty-gear-strive-crossplay"],
-    ["1733956","GGST",49,62,"2026-10-17",1,"The Jeekly 112","tournament/the-jeekly-112-1/event/guilty-gear-strive"]
+    ["1733956","GGST",49,62,"2026-10-17",1,"The Jeekly 112","tournament/the-jeekly-112-1/event/guilty-gear-strive"],
+    ["1743443","GGST",3,30,"2026-12-05",0,"Saturday Trials 8 ($500+ Pot Bonus!)","tournament/saturday-trials-8-500-pot-bonus/event/guilty-gear-strive"],
+    ["1763062","GGST",7,111,"2026-12-09",1,"TNS Guilty Gear Strive #233","tournament/tns-guilty-gear-strive-233/event/guilty-gear-strive-crossplay"]
   ]
 }

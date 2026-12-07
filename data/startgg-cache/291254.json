@@ -2,11 +2,11 @@
   "version": 1,
   "playerId": "291254",
   "key": "crossoverrd",
-  "name": "CrossoverRD",
+  "name": "EVG CrossoverRD",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152250,
-  "updatedAt": "2026-12-01T19:10:50.000Z",
+  "cursor": 1796619914,
+  "updatedAt": "2026-12-07T05:05:14.000Z",
   "unmatched": {
     "The King of Fighters XV": 91,
     "DRAGON BALL FighterZ": 8,
@@ -3182,7 +3182,14 @@
     ["110578418","SF6",1,"Hexfactor",2026],
     ["110576289","SF6",0,"tdog02",2026],
     ["110576283","SF6",1,"Darkknight6682",2026],
-    ["110576271","SF6",1,"Waterboy",2026]
+    ["110576271","SF6",1,"Waterboy",2026],
+    ["110808601","SF6",0,"myguywins",2026],
+    ["110793033","SF6",0,"Star Platinum",2026],
+    ["110792910","SF6",0,"Enzo",2026],
+    ["110792906","SF6",1,"Bjr",2026],
+    ["110787290","SF6",1,"HorakyRD",2026],
+    ["110787272","SF6",1,"D4NT3",2026],
+    ["110787236","SF6",1,"Altair",2026]
   ],
   "events": [
     ["31202","SFV",1,259,"2017-05-04",1,"Proving Grounds Online 2017 - May","tournament/proving-grounds-online-2017-may/event/street-fighter-v-singles"],
@@ -3697,6 +3704,8 @@
     ["1729379","SF6",9,168,"2026-10-15",1,"TNS Street Fighter 6 #168","tournament/tns-street-fighter-6-168/event/street-fighter-6"],
     ["1749213","SF6",9,36,"2026-11-22",1,"Snow League Vol. 13","tournament/snow-league-vol-13/event/snow-league"],
     ["1761829","SF6",1,72,"2026-11-27",1,"Funda Series #37","tournament/funda-series-37/event/funda-series"],
-    ["1759466","SF6",17,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"]
+    ["1759466","SF6",17,138,"2026-11-26",1,"TNS Street Fighter 6 #174","tournament/tns-street-fighter-6-174/event/street-fighter-6"],
+    ["1763613","SF6",9,171,"2026-12-03",1,"TNS Street Fighter 6 #175","tournament/tns-street-fighter-6-175/event/street-fighter-6"],
+    ["1765368","SF6",49,87,"2026-12-04",1,"Funda Series #38","tournament/funda-series-38/event/funda-series"]
   ]
 }

@@ -5,8 +5,8 @@
   "name": "M. Zubair",
   "complete": true,
   "picks": 1,
-  "cursor": 1796152265,
-  "updatedAt": "2026-12-01T19:11:05.000Z",
+  "cursor": 1796619927,
+  "updatedAt": "2026-12-07T05:05:27.000Z",
   "unmatched": {},
   "sets": [
     ["109920459","T8",1,"usama abbasi",2026,[["Dragunov",4]]],
@@ -251,7 +251,9 @@
     ["66088490","T7",1,"Atif",2023],
     ["66088459","T7",0,"Irtaxa",2023],
     ["66088456","T7",1,"Shahbaz Riaz",2023],
-    ["66088450","T7",1,"Asuka",2023]
+    ["66088450","T7",1,"Asuka",2023],
+    ["110947134","T8",0,"Esharib",2026],
+    ["110947117","T8",0,"ATIF",2026]
   ],
   "events": [
     ["963049","T7",13,121,"2023-10-07",0,"PPG - BATTLE OF CHAMPIONS (SEASON 3) 2023","tournament/ppg-battle-of-champions-season-3-2023/event/tekken-7"],

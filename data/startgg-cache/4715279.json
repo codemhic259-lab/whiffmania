@@ -5,11 +5,11 @@
   "name": "PsicRogelio",
   "complete": true,
   "picks": 1,
-  "cursor": 1796148880,
-  "updatedAt": "2026-12-01T18:14:40.000Z",
+  "cursor": 1796619698,
+  "updatedAt": "2026-12-07T05:01:38.000Z",
   "unmatched": {
-    "Arcana Heart 3: Love Max Six StarS!!!!!!": 4,
-    "Avatar Legends: The Fighting Game": 21,
+    "Arcana Heart 3: Love Max Six StarS!!!!!!": 5,
+    "Avatar Legends: The Fighting Game": 24,
     "The King of Fighters XV": 2
   },
   "sets": [
@@ -1702,7 +1702,11 @@
     ["88393926","CotW",1,"Mikesaftig",2025],
     ["88393911","CotW",1,"CrispyCthulhu",2025],
     ["88393895","CotW",1,"josh",2025],
-    ["88393768","CotW",0,"Supergrenas",2025]
+    ["88393768","CotW",0,"Supergrenas",2025],
+    ["110817216","CotW",0,"RonDun",2026],
+    ["110817154","CotW",0,"Neku",2026],
+    ["110816068","CotW",1,"Gummy",2026],
+    ["110816061","CotW",1,"Executor",2026]
   ],
   "events": [
     ["1377078","CotW",4,21,"2025-05-14",1,"FGC Grab Bag #10 [FATAL FURY COTW]","tournament/fgc-grab-bag-10-fatal-fury-cotw/event/fatal-fury-cotw-singles"],
@@ -2013,6 +2017,7 @@
     ["1760536","CotW",13,34,"2026-11-25",1,"Gop - Fatal Fury City Of The Friends 59","tournament/gop-fatal-fury-city-of-the-friends-59/event/city-of-the-friends-59"],
     ["1763642","CotW",13,17,"2026-11-28",1,"CUNA DE LOBOS #89 - Fatal Fury: City of the Wolves (OPEN BRACKET)","tournament/cuna-de-lobos-89-fatal-fury-city-of-the-wolves-open-bracket/event/cuna"],
     ["1744322","SF6",17,33,"2026-11-04",1,"CALLE GEMA 59 - Torneo Street Fighter 6 Online Tournament SF6 (ENG OK!)","tournament/calle-gema-59-torneo-street-fighter-6-online-tournament-sf6-eng-ok/event/calle-gema-street-fighter-6"],
-    ["1612497","SF6",49,75,"2026-11-14",0,"Astral Finish 2026","tournament/astral-finish-2026/event/street-fighter-6"]
+    ["1612497","SF6",49,75,"2026-11-14",0,"Astral Finish 2026","tournament/astral-finish-2026/event/street-fighter-6"],
+    ["1765179","CotW",9,52,"2026-12-04",1,"BREAKOUT Series: City of the Wolves | Week #72","tournament/breakout-series-city-of-the-wolves-week-72/event/city-of-the-wolves-week-72"]
   ]
 }
