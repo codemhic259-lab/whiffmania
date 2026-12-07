@@ -1,7 +1,8 @@
 ---
-title: Guilty Gear Strive Season 5 characters: roster and what's left
-description: Guilty Gear -Strive- Season Pass 5 has four characters and costs €24.99. Jam and Robo-Ky are out, and a guest character is due in winter 2026 (as of 27 November).
+title: Guilty Gear Strive Season 5 characters: roster and guest reveal
+description: Guilty Gear Strive Season 5 has four characters: Jam and Robo-Ky are out, a guest is revealed at The Game Awards on 10 December 2026 and the last comes in spring 2027.
 publishedAt: 2026-11-27T06:35:00Z
+updatedAt: 2026-12-07T15:00:00Z
 game: guilty-gear-strive
 pin: true
 art: ggst-may
@@ -10,9 +11,10 @@ sources:
   - Arc System Works via Games Press: Jam Kuradoberi and Season Pass 5 | https://www.gamespress.com/GUILTY-GEAR--STRIVE--New-playable-character-Jam-Kuradoberi
   - Shacknews: Robo-Ky and the July 2 update | https://www.shacknews.com/article/149790/guilty-gear-strive-july-2-update-evo-2026
   - Saiga NAK: new guest character announcement | https://saiganak.com/news/ggst-new-guest-character-announcement-jul2026/amp/
+  - EventHubs: guest character revealed at The Game Awards 2026 | https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/
 ---
 
-**Guilty Gear -Strive- Season Pass 5** includes **four additional characters**, one new stage, extra colors and exclusive skins, and costs **€24.99** including tax in Europe. As of **27 November 2026**, **Jam Kuradoberi** and **Robo-Ky** are out, and Arc System Works has confirmed a new **guest character** for **winter 2026** as part of the pass. Its identity has not been revealed in the sources we checked.
+**Guilty Gear -Strive- Season Pass 5** includes **four additional characters**, one new stage, extra colors and exclusive skins, and costs **€24.99** including tax in Europe. **Jam Kuradoberi** and **Robo-Ky** are out. The third character, a **guest**, will be revealed at **The Game Awards on 10 December 2026**, per the official Guilty Gear account, and EventHubs says the fourth arrives in **spring 2027**. As of 7 December 2026, the guest has not been named. Read [how the Game Awards reveal works](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/).
 
 ## Key facts
 
@@ -21,7 +23,8 @@ sources:
 - **Price:** €24.99 including tax (European price on the press release)
 - **Jam Kuradoberi:** the first Season Pass 5 character, also sold alone for €6.99
 - **Robo-Ky:** released 2 July 2026
-- **Guest character:** winter 2026, identity not revealed
+- **Guest character (third):** revealed at The Game Awards, 10 December 2026; not yet named
+- **Fourth character:** spring 2027, per EventHubs
 
 ## What is in Season Pass 5?
 
@@ -36,7 +39,7 @@ Arc System Works' press release says Ver. 2.00 and Season Pass 5 became availabl
 
 On 5 July 2026, Saiga NAK reported that Arc System Works had announced a **new guest character** for winter 2026 as part of Season Pass 5. Saiga NAK says producer Ken Miyauchi confirmed it in a post shared by Arc System Works America, and that the character's identity was not revealed. It also notes that Season Pass 4 added Lucy from _Cyberpunk: Edgerunners_.
 
-The press release names only Jam and Robo-Ky among the four, so we cannot say who the fourth character is or when they arrive. We found no official date for the guest character either.
+On 3 December 2026, the official Guilty Gear account said the guest will be **unveiled at The Game Awards on 10 December**. EventHubs reports that it is the **third** Season 5 fighter and that one more is due in **spring 2027** to complete the pass. Nobody has named either character yet, and we don't repeat rumours. Our [Game Awards reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/) has the show times.
 
 ## Why does it matter for competitive play?
 
@@ -56,6 +59,10 @@ Four additional characters, according to Arc System Works' press release.
 
 On 2 July 2026, per Shacknews.
 
-### Who is the winter 2026 guest character?
+### Who is the Season 5 guest character?
 
-Not revealed in the sources we checked. Arc System Works says only that a new guest character arrives in winter 2026 as part of Season Pass 5.
+Not named yet. Arc System Works will reveal the guest at The Game Awards on 10 December 2026.
+
+### When does the last Season 5 character come out?
+
+Spring 2027, according to EventHubs. No name or exact date has been given.

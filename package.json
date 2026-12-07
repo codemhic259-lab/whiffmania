@@ -20,7 +20,8 @@
     "fetch:startgg": "node --env-file-if-exists=.env scripts/fetch-startgg.mjs",
     "flags": "node scripts/sync-flags.mjs",
     "fetch:careers": "node --env-file-if-exists=.env scripts/fetch-careers.mjs",
-    "images": "node scripts/to-webp.mjs"
+    "images": "node scripts/to-webp.mjs",
+    "stale": "node scripts/stale-posts.mjs"
   },
   "engines": {
     "node": ">=22"
