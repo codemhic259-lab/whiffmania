@@ -242,5 +242,20 @@
     "allDay": true,
     "detail": "Winner takes Japan's second Capcom Cup 13 spot",
     "url": "https://esports-world.jp/report/68586"
+  },
+  {
+    "id": "s-evo-japan-2027",
+    "game": "street-fighter-6",
+    "name": "Evo Japan 2027",
+    "tier": "Evo",
+    "city": "Tokyo",
+    "venue": "Tokyo Big Sight",
+    "country": "Japan",
+    "startsAt": "2027-04-29T00:00:00+09:00",
+    "endsAt": "2027-05-01T00:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": true,
+    "detail": "Tickets on sale; registration closes 15 March 2027",
+    "url": "https://saiganak.com/event/evojapan-2027-ticket-registration-announcement/"
   }
 ]
