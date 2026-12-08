@@ -10,7 +10,7 @@ import { loadBuildData, loadGames } from './data.js';
 import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
 import { loadPosts } from './blog.js';
 import { loadEvents } from './events.js';
-import { h2hPairs } from '../src/lib/h2h.js';
+import { h2hPairs, pairHistories } from '../src/lib/h2h.js';
 import { h2hSummary } from './h2h-html.js';
 import { characterPages } from '../src/lib/characters.js';
 import { characterSummary } from './character-html.js';
@@ -619,6 +619,15 @@ export const H2H_PAIRS = h2hPairs(PLAYER_INDEX);
 // Tournament tier lists and power rankings, from the committed start.gg history of every
 // profiled player (plus the hand-checked brackets for the rankings).
 const CAREER_CACHES = readCaches();
+// Year-by-year set history for each head-to-head page, only where it adds up to the same
+// total as the page's scoreboard (the two come from data refreshed at different times).
+{
+  const histories = pairHistories(CAREER_CACHES, PLAYER_INDEX, H2H_PAIRS);
+  for (const pair of H2H_PAIRS) {
+    const h = histories.get(pair.slug);
+    if (h && h.sets === pair.sets) pair.history = h;
+  }
+}
 export const TIER_LISTS = GAMES.map((game) => ({
   game,
   list: tierList(CAREER_CACHES, currentTitle(game)),

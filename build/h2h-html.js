@@ -58,6 +58,38 @@ export function h2hSummary(pair, games) {
     .join(' ');
 }
 
+/** start.gg title short code → name ("T7" → "Tekken 7"), from games.json. */
+function titleName(games, short) {
+  for (const g of games) {
+    const t = (g.startggTitles ?? []).find((x) => x.short === short);
+    if (t) return t.name;
+  }
+  return short;
+}
+
+/** "Arslan Ash 2–1", "level 1–1": one year's result from player a's side. */
+function rowResult(pair, row) {
+  if (row.aWins === row.bWins) return `level ${row.aWins}–${row.bWins}`;
+  return row.aWins > row.bWins
+    ? `${pair.a.name} ${row.aWins}–${row.bWins}`
+    : `${pair.b.name} ${row.bWins}–${row.aWins}`;
+}
+
+/** When they last met, from the set history (null without one). */
+function lastMet(pair, games) {
+  const years = pair.history?.years?.filter((r) => r.year) ?? [];
+  if (!years.length) return null;
+  const year = years[0].year;
+  const rows = years.filter((r) => r.year === year);
+  const total = rows.reduce((t, r) => ({ aWins: t.aWins + r.aWins, bWins: t.bWins + r.bWins }), {
+    aWins: 0,
+    bWins: 0,
+  });
+  const names = [...new Set(rows.map((r) => titleName(games, r.game)))].join(' and ');
+  const sets = total.aWins + total.bWins;
+  return `Their most recent sets on start.gg were in ${year}, in ${names}: ${sets} ${sets === 1 ? 'set' : 'sets'}, ${rowResult(pair, total)}.`;
+}
+
 export function h2hFaq(pair, games) {
   const { a, b } = pair;
   const titles = (p) => p.career?.titles ?? 0;
@@ -82,6 +114,14 @@ export function h2hFaq(pair, games) {
           : `${titles(a) > titles(b) ? a.name : b.name} has more start.gg event wins: ${Math.max(titles(a), titles(b))} to ${Math.min(titles(a), titles(b))}.`,
     },
   ];
+  const last = lastMet(pair, games);
+  if (last) {
+    items.push({
+      id: 'faq-h2h-last',
+      question: `When did ${a.name} and ${b.name} last play?`,
+      answer: last,
+    });
+  }
   if (shared.length) {
     items.push({
       id: 'faq-h2h-games',
@@ -130,6 +170,40 @@ function compareTable(pair, games) {
   return `<div class="table-scroll"><table class="h2h-compare"><caption class="visually-hidden">${esc(a.name)} and ${esc(b.name)} compared</caption><thead><tr><th scope="col"><span class="visually-hidden">Stat</span></th><th scope="col"><a href="/players/${esc(a.slug)}/">${esc(a.name)}</a></th><th scope="col"><a href="/players/${esc(b.slug)}/">${esc(b.name)}</a></th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+/** Year-by-year results and the characters each picked, from the set history. */
+function historyHtml(pair, games) {
+  const h = pair.history;
+  if (!h?.years?.length) return '';
+  const { a, b } = pair;
+  const rows = h.years
+    .map(
+      (r) =>
+        `<tr><th scope="row">${esc(r.year ?? 'Unknown')}</th><td>${esc(titleName(games, r.game))}</td><td>${r.aWins}</td><td>${r.bWins}</td><td>${esc(rowResult(pair, r))}</td></tr>`,
+    )
+    .join('');
+  const picks = (p, list) =>
+    list.length
+      ? `<li><a class="text-link" href="/players/${esc(p.slug)}/">${esc(p.name)}</a>: ${list
+          .map((c) => `${esc(c.name)} (${c.games} ${c.games === 1 ? 'game' : 'games'})`)
+          .join(', ')}</li>`
+      : '';
+  const pickList = picks(a, h.picks.a) + picks(b, h.picks.b);
+  return `<section class="section" aria-labelledby="h2h-history-title">
+  <div class="container container-narrow">
+    <header class="section-head"><h2 id="h2h-history-title">Year by year</h2></header>
+    <div class="table-scroll"><table class="h2h-compare h2h-history"><caption class="visually-hidden">Sets between ${esc(a.name)} and ${esc(b.name)} by year and game</caption><thead><tr><th scope="col">Year</th><th scope="col">Game</th><th scope="col">${esc(a.name)}</th><th scope="col">${esc(b.name)}</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="source-line">Sets won against each other each year, newest first, from start.gg.</p>${
+      pickList
+        ? `
+    <h3>Characters picked in these sets</h3>
+    <ul class="h2h-picks">${pickList}</ul>
+    <p class="source-line">Games played with each character in their sets against each other, where start.gg recorded the characters (it doesn't for every set).</p>`
+        : ''
+    }
+  </div>
+</section>`;
+}
+
 function faqHtml(items) {
   return `<div class="faq-list">${items
     .map(
@@ -167,6 +241,7 @@ export function h2hBodyHtml(pair, games, allPairs = []) {
     <p class="muted small h2h-note">Sets won against each other in start.gg tournaments, across all games, online and offline${updated ? `. Updated ${esc(formatDate(updated, 'UTC'))}` : ''}.</p>
   </div>
 </section>
+${historyHtml(pair, games)}
 <section class="section section-alt" aria-labelledby="h2h-compare-title">
   <div class="container container-narrow">
     <header class="section-head"><h2 id="h2h-compare-title">Side by side</h2></header>

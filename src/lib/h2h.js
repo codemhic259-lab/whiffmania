@@ -68,3 +68,78 @@ export const winRate = (record) =>
   record && record.wins + record.losses > 0
     ? Math.round((100 * record.wins) / (record.wins + record.losses))
     : null;
+
+/**
+ * Year-by-year history and character picks for every head-to-head pair, from the
+ * committed per-player start.gg histories (data/startgg-cache). Each side's history is
+ * read separately; the side with more sets against the other is used, like h2hPairs()
+ * does with the career summaries, so the totals agree.
+ *
+ * @param {Array<{playerId: string, sets: Array}>} caches  per-player histories
+ *   (sets: [setId, gameShort, won (1/0), opponentName, year, picks?])
+ * @param {{ find: (name: string) => any }} index  from buildPlayerIndex()
+ * @param {Array} pairs  from h2hPairs()
+ * @returns {Map<string, { sets: number, years: Array<{year: number, game: string,
+ *   aWins: number, bWins: number}>, picks: { a: Array<{name: string, games: number}>,
+ *   b: Array<{name: string, games: number}> } }>}  keyed by pair slug
+ */
+export function pairHistories(caches, index, pairs) {
+  const wanted = new Map(pairs.map((p) => [p.slug, p]));
+  const bySlug = new Map();
+  for (const p of pairs) for (const x of [p.a, p.b]) bySlug.set(x.slug, x);
+  const cacheOf = new Map(caches.map((c) => [String(c.playerId), c]));
+  const found = new Map();
+  const find = (name) => {
+    if (!found.has(name)) found.set(name, index.find(name)?.slug ?? null);
+    return found.get(name);
+  };
+
+  // side[pairSlug][playerSlug] = that player's own record of the matchup
+  const sides = new Map();
+  for (const player of bySlug.values()) {
+    const cache = cacheOf.get(String(player.career?.startggPlayerId ?? ''));
+    if (!cache) continue;
+    for (const [, game, won, opp, year, picks] of cache.sets ?? []) {
+      const oSlug = opp ? find(opp) : null;
+      if (!oSlug || oSlug === player.slug) continue;
+      const slug = pairSlug(player.slug, oSlug);
+      if (!wanted.has(slug)) continue;
+      if (!sides.has(slug)) sides.set(slug, new Map());
+      const mine = sides.get(slug);
+      if (!mine.has(player.slug)) mine.set(player.slug, { sets: [], picks: new Map() });
+      const side = mine.get(player.slug);
+      side.sets.push({ game, won: Boolean(won), year: year ?? null });
+      for (const [name, n] of picks ?? []) side.picks.set(name, (side.picks.get(name) ?? 0) + n);
+    }
+  }
+
+  const out = new Map();
+  for (const [slug, mine] of sides) {
+    const pair = wanted.get(slug);
+    const [ownerSlug, owner] = [...mine].sort((x, y) => y[1].sets.length - x[1].sets.length)[0];
+    const ownerIsA = ownerSlug === pair.a.slug;
+    const rows = new Map();
+    for (const s of owner.sets) {
+      const key = `${s.year}|${s.game}`;
+      const row = rows.get(key) ?? { year: s.year, game: s.game, aWins: 0, bWins: 0 };
+      if (s.won === ownerIsA) row.aWins += 1;
+      else row.bWins += 1;
+      rows.set(key, row);
+    }
+    const top = (side) =>
+      side
+        ? [...side.picks]
+            .map(([name, games]) => ({ name, games }))
+            .sort((x, y) => y.games - x.games || x.name.localeCompare(y.name))
+            .slice(0, 3)
+        : [];
+    out.set(slug, {
+      sets: owner.sets.length,
+      years: [...rows.values()].sort(
+        (x, y) => (y.year ?? 0) - (x.year ?? 0) || x.game.localeCompare(y.game),
+      ),
+      picks: { a: top(mine.get(pair.a.slug)), b: top(mine.get(pair.b.slug)) },
+    });
+  }
+  return out;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { h2hPairs, leadText, pairPath, pairSlug, winRate } from '../src/lib/h2h.js';
+import { h2hPairs, leadText, pairHistories, pairPath, pairSlug, winRate } from '../src/lib/h2h.js';
 import { h2hBodyHtml, h2hFaq, h2hListHtml, h2hSummary } from '../build/h2h-html.js';
 import { H2H_PAIRS, PAGES } from '../build/pages.js';
 import games from '../src/data/games.json';
@@ -94,5 +94,71 @@ describe('published head-to-head pages', () => {
     const html = h2hListHtml(H2H_PAIRS);
     expect(html).toContain(`href="/head-to-head/${H2H_PAIRS[0].slug}/"`);
     expect(html.match(/class="h2h-link"/g)).toHaveLength(Math.min(24, H2H_PAIRS.length));
+  });
+});
+
+describe('head-to-head set history', () => {
+  const atif = player('atif', 'Atif', [], { career: { startggPlayerId: 2 } });
+  const arslan = player('arslan-ash', 'Arslan Ash', [], { career: { startggPlayerId: 1 } });
+  const idx = index([atif, arslan]);
+  const pair = { slug: 'arslan-ash-vs-atif', a: arslan, b: atif, aWins: 3, bWins: 2, sets: 5 };
+  const caches = [
+    {
+      playerId: '1',
+      sets: [
+        ['s1', 'T8', 1, 'Atif', 2026, [['Nina', 3]]],
+        ['s2', 'T8', 0, 'Atif', 2026],
+        [
+          's3',
+          'T8',
+          1,
+          'Atif',
+          2025,
+          [
+            ['Nina', 2],
+            ['Anna', 2],
+          ],
+        ],
+        ['s4', 'T7', 1, 'Atif', 2023],
+        ['s5', 'T7', 0, 'Atif', 2023],
+        ['s6', 'T8', 1, 'Someone else', 2026],
+      ],
+    },
+    // Atif's own copy is older (fewer sets), so Arslan Ash's side is used.
+    { playerId: '2', sets: [['s1', 'T8', 0, 'Arslan Ash', 2026, [['Bryan', 2]]]] },
+  ];
+  const h = pairHistories(caches, idx, [pair]).get(pair.slug);
+
+  it('groups sets by year and game from the fuller side, newest first', () => {
+    expect(h.sets).toBe(5);
+    expect(h.years).toEqual([
+      { year: 2026, game: 'T8', aWins: 1, bWins: 1 },
+      { year: 2025, game: 'T8', aWins: 1, bWins: 0 },
+      { year: 2023, game: 'T7', aWins: 1, bWins: 1 },
+    ]);
+  });
+
+  it('counts each player’s own character picks', () => {
+    expect(h.picks.a).toEqual([
+      { name: 'Nina', games: 5 },
+      { name: 'Anna', games: 2 },
+    ]);
+    expect(h.picks.b).toEqual([{ name: 'Bryan', games: 2 }]);
+  });
+
+  it('shows the years, picks and a "last played" answer on the page', () => {
+    const withHistory = { ...pair, history: h };
+    const html = h2hBodyHtml(withHistory, games, []);
+    expect(html).toContain('Year by year');
+    expect(html).toMatch(
+      /<th scope="row">2023<\/th><td>Tekken 7<\/td><td>1<\/td><td>1<\/td><td>level 1–1<\/td>/,
+    );
+    expect(html).toContain('Nina (5 games)');
+    const last = h2hFaq(withHistory, games).find((f) => f.id === 'faq-h2h-last');
+    expect(last.answer).toBe(
+      'Their most recent sets on start.gg were in 2026, in Tekken 8: 2 sets, level 1–1.',
+    );
+    expect(h2hBodyHtml(pair, games, [])).not.toContain('Year by year');
+    expect(h2hFaq(pair, games).some((f) => f.id === 'faq-h2h-last')).toBe(false);
   });
 });
