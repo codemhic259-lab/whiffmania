@@ -55,9 +55,11 @@ function picksOf(node, entrantId) {
 }
 
 /**
- * One set → [setId, titleShort, won (1|0), opponentTag, year, picks?], or why it was
- * skipped. `picks` ([[character, games], …]) is present only when start.gg recorded the
- * player's characters (organisers usually enter them for streamed and top-cut sets).
+ * One set → [setId, titleShort, won (1|0), opponentTag, year, picks?, eventId?], or why it
+ * was skipped. `picks` ([[character, games], …]) is present only when start.gg recorded
+ * the player's characters (organisers usually enter them for streamed and top-cut sets);
+ * it is null when there are no picks but an event id follows. `eventId` matches the
+ * first column of the player's event rows (compactStanding), which name the tournament.
  * @returns {{ row: Array } | { unmatched: string } | null}
  */
 export function compactSet(node, playerId, titles) {
@@ -75,6 +77,7 @@ export function compactSet(node, playerId, titles) {
   if (!title) return gameName ? { unmatched: gameName } : null;
   const year = dateOf(node.event?.startAt)?.slice(0, 4) ?? null;
   const picks = picksOf(node, mine.entrant.id);
+  const eventId = node.event?.id ? String(node.event.id) : null;
   return {
     row: [
       String(node.id),
@@ -82,7 +85,8 @@ export function compactSet(node, playerId, titles) {
       String(node.winnerId) === String(mine.entrant.id) ? 1 : 0,
       str(theirs.entrant.participants[0]?.player?.gamerTag),
       year ? Number(year) : null,
-      ...(picks.length ? [picks] : []),
+      ...(picks.length || eventId ? [picks.length ? picks : null] : []),
+      ...(eventId ? [eventId] : []),
     ],
   };
 }

@@ -47,9 +47,9 @@ const STANDINGS_SPLIT_AT = STANDINGS_LIMIT;
 const START_SETS_PER_PAGE = 16;
 const MAX_MINUTES = Number(process.env.CAREERS_MAX_MINUTES) || 270;
 const CACHE_VERSION = 1;
-// Caches written before set rows carried character picks re-fetch their sets once (not
-// their results), then go back to fetching only what changed.
-const PICKS_VERSION = 1;
+// Caches written before set rows carried character picks (1) and event ids (2) re-fetch
+// their sets once (not their results), then go back to fetching only what changed.
+const PICKS_VERSION = 2;
 
 const SETS_QUERY = `
 query CareerSets($id: ID!, $page: Int!, $perPage: Int!, $after: Timestamp) {
@@ -59,7 +59,7 @@ query CareerSets($id: ID!, $page: Int!, $perPage: Int!, $after: Timestamp) {
       nodes {
         id
         winnerId
-        event { startAt videogame { displayName } }
+        event { id startAt videogame { displayName } }
         slots {
           entrant { id participants { player { id gamerTag } } }
           standing { stats { score { value } } }

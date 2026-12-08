@@ -170,6 +170,36 @@ function compareTable(pair, games) {
   return `<div class="table-scroll"><table class="h2h-compare"><caption class="visually-hidden">${esc(a.name)} and ${esc(b.name)} compared</caption><thead><tr><th scope="col"><span class="visually-hidden">Stat</span></th><th scope="col"><a href="/players/${esc(a.slug)}/">${esc(a.name)}</a></th><th scope="col"><a href="/players/${esc(b.slug)}/">${esc(b.name)}</a></th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+/** The events where they met, newest first (only sets whose event is known). */
+const MEETINGS_SHOWN = 20;
+function meetingsHtml(pair, games) {
+  const list = pair.history?.meetings ?? [];
+  if (!list.length) return '';
+  const shown = list.slice(0, MEETINGS_SHOWN);
+  const items = shown
+    .map((m) => {
+      const name = m.url
+        ? `<a class="text-link" href="${esc(m.url)}" rel="noopener">${esc(m.tournament)}</a>`
+        : esc(m.tournament);
+      const when = m.date
+        ? ` <span class="muted small">${esc(formatDate(m.date, 'UTC'))}</span>`
+        : '';
+      return `<li>${name}${when} · ${esc(titleName(games, m.game))} · ${esc(rowResult(pair, m))}</li>`;
+    })
+    .join('');
+  // Sets not listed here: older events beyond the first MEETINGS_SHOWN, or sets whose
+  // event start.gg didn't return. They still count in the year table.
+  const rest = pair.sets - shown.reduce((n, m) => n + m.aWins + m.bWins, 0);
+  const note =
+    rest > 0
+      ? ` ${rest} other ${rest === 1 ? 'set counts' : 'sets count'} in the table above but ${rest === 1 ? 'isn’t' : 'aren’t'} listed here.`
+      : '';
+  return `
+    <h3>Where they met</h3>
+    <ul class="h2h-picks h2h-meetings">${items}</ul>
+    <p class="source-line">Each event's sets between them, newest first, linked to start.gg.${note}</p>`;
+}
+
 /** Year-by-year results and the characters each picked, from the set history. */
 function historyHtml(pair, games) {
   const h = pair.history;
@@ -192,7 +222,7 @@ function historyHtml(pair, games) {
   <div class="container container-narrow">
     <header class="section-head"><h2 id="h2h-history-title">Year by year</h2></header>
     <div class="table-scroll"><table class="h2h-compare h2h-history"><caption class="visually-hidden">Sets between ${esc(a.name)} and ${esc(b.name)} by year and game</caption><thead><tr><th scope="col">Year</th><th scope="col">Game</th><th scope="col">${esc(a.name)}</th><th scope="col">${esc(b.name)}</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="source-line">Sets won against each other each year, newest first, from start.gg.</p>${
+    <p class="source-line">Sets won against each other each year, newest first, from start.gg.</p>${meetingsHtml(pair, games)}${
       pickList
         ? `
     <h3>Characters picked in these sets</h3>

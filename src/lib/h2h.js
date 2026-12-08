@@ -80,8 +80,11 @@ export const winRate = (record) =>
  * @param {{ find: (name: string) => any }} index  from buildPlayerIndex()
  * @param {Array} pairs  from h2hPairs()
  * @returns {Map<string, { sets: number, years: Array<{year: number, game: string,
- *   aWins: number, bWins: number}>, picks: { a: Array<{name: string, games: number}>,
- *   b: Array<{name: string, games: number}> } }>}  keyed by pair slug
+ *   aWins: number, bWins: number}>, meetings: Array<{tournament: string, date: string,
+ *   url: string|null, game: string, aWins: number, bWins: number}>, picks: { a: Array<{name: string, games: number}>,
+ *   b: Array<{name: string, games: number}> } }>}  keyed by pair slug. `meetings` lists
+ *   the events they met at, newest first, for sets whose row names its event (rows
+ *   fetched since event ids were added); sets without one only count in `years`.
  */
 export function pairHistories(caches, index, pairs) {
   const wanted = new Map(pairs.map((p) => [p.slug, p]));
@@ -99,16 +102,17 @@ export function pairHistories(caches, index, pairs) {
   for (const player of bySlug.values()) {
     const cache = cacheOf.get(String(player.career?.startggPlayerId ?? ''));
     if (!cache) continue;
-    for (const [, game, won, opp, year, picks] of cache.sets ?? []) {
+    for (const [, game, won, opp, year, picks, eventId] of cache.sets ?? []) {
       const oSlug = opp ? find(opp) : null;
       if (!oSlug || oSlug === player.slug) continue;
       const slug = pairSlug(player.slug, oSlug);
       if (!wanted.has(slug)) continue;
       if (!sides.has(slug)) sides.set(slug, new Map());
       const mine = sides.get(slug);
-      if (!mine.has(player.slug)) mine.set(player.slug, { sets: [], picks: new Map() });
+      if (!mine.has(player.slug))
+        mine.set(player.slug, { sets: [], picks: new Map(), events: cache.events ?? [] });
       const side = mine.get(player.slug);
-      side.sets.push({ game, won: Boolean(won), year: year ?? null });
+      side.sets.push({ game, won: Boolean(won), year: year ?? null, eventId: eventId ?? null });
       for (const [name, n] of picks ?? []) side.picks.set(name, (side.picks.get(name) ?? 0) + n);
     }
   }
@@ -126,6 +130,23 @@ export function pairHistories(caches, index, pairs) {
       else row.bWins += 1;
       rows.set(key, row);
     }
+    const eventRows = new Map(owner.events.map((e) => [String(e[0]), e]));
+    const meetings = new Map();
+    for (const s of owner.sets) {
+      const e = s.eventId ? eventRows.get(s.eventId) : null;
+      if (!e) continue;
+      const m = meetings.get(s.eventId) ?? {
+        tournament: e[6],
+        date: e[4],
+        url: e[7] ? `https://www.start.gg/${e[7]}` : null,
+        game: s.game,
+        aWins: 0,
+        bWins: 0,
+      };
+      if (s.won === ownerIsA) m.aWins += 1;
+      else m.bWins += 1;
+      meetings.set(s.eventId, m);
+    }
     const top = (side) =>
       side
         ? [...side.picks]
@@ -137,6 +158,11 @@ export function pairHistories(caches, index, pairs) {
       sets: owner.sets.length,
       years: [...rows.values()].sort(
         (x, y) => (y.year ?? 0) - (x.year ?? 0) || x.game.localeCompare(y.game),
+      ),
+      meetings: [...meetings.values()].sort(
+        (x, y) =>
+          String(y.date ?? '').localeCompare(String(x.date ?? '')) ||
+          x.tournament.localeCompare(y.tournament),
       ),
       picks: { a: top(mine.get(pair.a.slug)), b: top(mine.get(pair.b.slug)) },
     });

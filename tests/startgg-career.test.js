@@ -290,6 +290,20 @@ describe('career character picks', () => {
     ]);
   });
 
+  it('adds the event id, with null picks when start.gg has none', () => {
+    const { row } = compactSet(
+      {
+        id: 11,
+        winnerId: 'a',
+        event: { id: 555, startAt: 1_770_000_000, videogame: { displayName: 'Tekken 8' } },
+        slots: [slot('a', 'me', 'Me'), slot('b', 'x', 'Rival')],
+      },
+      'me',
+      titles,
+    );
+    expect(row.slice(5)).toEqual([null, '555']);
+  });
+
   it('leaves the picks out when start.gg has none', () => {
     const { row } = compactSet(
       {

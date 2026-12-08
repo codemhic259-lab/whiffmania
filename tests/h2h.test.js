@@ -162,3 +162,55 @@ describe('head-to-head set history', () => {
     expect(h2hFaq(pair, games).some((f) => f.id === 'faq-h2h-last')).toBe(false);
   });
 });
+
+describe('head-to-head meetings by event', () => {
+  const atif = player('atif', 'Atif', [], { career: { startggPlayerId: 2 } });
+  const arslan = player('arslan-ash', 'Arslan Ash', [], { career: { startggPlayerId: 1 } });
+  const pair = { slug: 'arslan-ash-vs-atif', a: arslan, b: atif, aWins: 2, bWins: 2, sets: 4 };
+  const caches = [
+    {
+      playerId: '1',
+      sets: [
+        ['s1', 'T8', 1, 'Atif', 2026, null, 'e2'],
+        ['s2', 'T8', 0, 'Atif', 2026, null, 'e2'],
+        ['s3', 'T8', 1, 'Atif', 2025, null, 'e1'],
+        ['s4', 'T7', 0, 'Atif', 2023],
+      ],
+      events: [
+        ['e1', 'T8', 1, 300, '2025-08-01', 0, 'Evo 2025', 'tournament/evo/event/t8'],
+        ['e2', 'T8', 2, 120, '2026-11-14', 0, 'Thaiger Uppercut 2026', ''],
+      ],
+    },
+  ];
+  const h = pairHistories(caches, index([atif, arslan]), [pair]).get(pair.slug);
+
+  it('groups sets with a known event, newest first', () => {
+    expect(h.meetings).toEqual([
+      {
+        tournament: 'Thaiger Uppercut 2026',
+        date: '2026-11-14',
+        url: null,
+        game: 'T8',
+        aWins: 1,
+        bWins: 1,
+      },
+      {
+        tournament: 'Evo 2025',
+        date: '2025-08-01',
+        url: 'https://www.start.gg/tournament/evo/event/t8',
+        game: 'T8',
+        aWins: 1,
+        bWins: 0,
+      },
+    ]);
+    expect(h.years.reduce((n, r) => n + r.aWins + r.bWins, 0)).toBe(4);
+  });
+
+  it('lists them on the page and says how many sets are not listed', () => {
+    const html = h2hBodyHtml({ ...pair, history: h }, games, []);
+    expect(html).toContain('Where they met');
+    expect(html).toContain('href="https://www.start.gg/tournament/evo/event/t8"');
+    expect(html).toMatch(/Thaiger Uppercut 2026.*level 1–1/);
+    expect(html).toContain('1 other set counts in the table above but isn’t listed here.');
+  });
+});
