@@ -40,7 +40,10 @@ export function scoreEntry(entry, queryWords) {
   return score;
 }
 
-/** Best matches first; ties go to the newest item, then alphabetical. */
+/**
+ * Best matches first; ties go to pages people usually mean (players, event guides, games),
+ * then the newest item, then alphabetical.
+ */
 export function search(index, query, limit = 30) {
   const q = words(query);
   if (!q.length) return [];
@@ -50,6 +53,7 @@ export function search(index, query, limit = 30) {
     .sort(
       (a, b) =>
         b.score - a.score ||
+        (KIND_BOOST[b.entry.k] ?? 0) - (KIND_BOOST[a.entry.k] ?? 0) ||
         String(b.entry.at ?? '').localeCompare(String(a.entry.at ?? '')) ||
         a.entry.t.localeCompare(b.entry.t),
     )

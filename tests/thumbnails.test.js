@@ -6,6 +6,7 @@ import { renderNews } from '../src/sections/news.js';
 import { THEMES, thumbKind, thumbnailSvg } from '../build/thumbnails.js';
 import { postThumbPaths } from '../build/thumb-paths.js';
 import { postCardHtml, postBodyHtml } from '../build/blog-html.js';
+import { escapeHtml } from '../build/blog.js';
 import { cardPath } from '../build/share-cards.js';
 import { GAMES, POSTS } from '../build/pages.js';
 
@@ -166,7 +167,7 @@ describe('thumbnails', () => {
     const post = POSTS.find((p) => p.art);
     expect(post).toBeTruthy();
     const html = postBodyHtml(post);
-    expect(html).toContain(post.art.kit.notice);
+    expect(html).toContain(escapeHtml(post.art.kit.notice));
     expect(html).toContain(post.art.kit.url);
     expect(html).toContain(post.art.character);
   });
