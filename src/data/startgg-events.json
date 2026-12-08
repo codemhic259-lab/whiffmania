@@ -532,5 +532,47 @@
     "slug": "tournament/world-warrior-2026-japan-5/event/street-fighter-6",
     "tier": "CPT World Warrior",
     "name": "CPT World Warrior 2026 Japan 5"
+  },
+  {
+    "id": "b-swc26-oq-south-asia",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-south-asia-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-south-asia-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 South Asia Online Qualifier"
+  },
+  {
+    "id": "b-swc26-oq-mena",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-mena-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-mena-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 MENA Online Qualifier"
+  },
+  {
+    "id": "b-swc26-oq-brazil",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-brazil-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-brazil-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 Brazil Online Qualifier"
+  },
+  {
+    "id": "b-swc26-oq-south-america-north",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-south-america-north-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-south-america-north-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 South America North Online Qualifier"
+  },
+  {
+    "id": "b-swc26-oq-south-america-south",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-south-america-south-online-qualifier/event/swc-2026-fatal-fury-city-of-the-wolves-south-america-south-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 South America South Online Qualifier"
+  },
+  {
+    "id": "b-swc26-oq-europe",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/swc-2026-fatal-fury-city-of-the-wolves-europe-online-qualifier-2/event/swc-2026-fatal-fury-city-of-the-wolves-europe-online-qualifier",
+    "tier": "SWC Qualifier",
+    "name": "SWC 2026 Europe Online Qualifier"
   }
 ]
