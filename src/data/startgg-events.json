@@ -476,5 +476,61 @@
     "slug": "tournament/evo-singapore-2027/event/guilty-gear-strive-ps5",
     "tier": "Evo",
     "name": "Evo Singapore 2027"
+  },
+  {
+    "id": "b-bam16-sf6",
+    "game": "street-fighter-6",
+    "slug": "tournament/bam-16-battle-arena-melbourne-16/event/street-fighter-6-bam-2026-capcom-pro-tour-premier-event-cpt2026",
+    "tier": "CPT Premier",
+    "name": "BAM 16 (2026)"
+  },
+  {
+    "id": "b-bam16-ggst",
+    "game": "guilty-gear-strive",
+    "slug": "tournament/bam-16-battle-arena-melbourne-16/event/guilty-gear-strive-bam-2026",
+    "tier": "Major",
+    "name": "BAM 16 (2026)"
+  },
+  {
+    "id": "b-bam16-ff",
+    "game": "fatal-fury-city-of-the-wolves",
+    "slug": "tournament/bam-16-battle-arena-melbourne-16/event/fatal-fury-city-of-the-wolves-bam-2026-snk-world-championship-2026",
+    "tier": "SWC Qualifier",
+    "name": "BAM 16 (2026)"
+  },
+  {
+    "id": "b-cpt-ww-japan-1",
+    "game": "street-fighter-6",
+    "slug": "tournament/world-warrior-2026-japan-1/event/street-fighter-6",
+    "tier": "CPT World Warrior",
+    "name": "CPT World Warrior 2026 Japan 1"
+  },
+  {
+    "id": "b-cpt-ww-japan-2",
+    "game": "street-fighter-6",
+    "slug": "tournament/world-warrior-2026-japan-2/event/street-fighter-6",
+    "tier": "CPT World Warrior",
+    "name": "CPT World Warrior 2026 Japan 2"
+  },
+  {
+    "id": "b-cpt-ww-japan-3",
+    "game": "street-fighter-6",
+    "slug": "tournament/world-warrior-2026-japan-3/event/street-fighter-6",
+    "tier": "CPT World Warrior",
+    "name": "CPT World Warrior 2026 Japan 3"
+  },
+  {
+    "id": "b-cpt-ww-japan-4",
+    "game": "street-fighter-6",
+    "slug": "tournament/world-warrior-2026-japan-4/event/street-fighter-6",
+    "tier": "CPT World Warrior",
+    "name": "CPT World Warrior 2026 Japan 4"
+  },
+  {
+    "id": "b-cpt-ww-japan-5",
+    "game": "street-fighter-6",
+    "slug": "tournament/world-warrior-2026-japan-5/event/street-fighter-6",
+    "tier": "CPT World Warrior",
+    "name": "CPT World Warrior 2026 Japan 5"
   }
 ]
