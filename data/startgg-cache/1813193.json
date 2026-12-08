@@ -5,12 +5,12 @@
   "name": "Seis mx",
   "complete": true,
   "picks": 2,
-  "cursor": 1796739460,
-  "updatedAt": "2026-12-08T14:17:40.000Z",
+  "cursor": 1796758970,
+  "updatedAt": "2026-12-08T19:42:50.000Z",
   "unmatched": {
-    "The King of Fighters '98": 20,
-    "The King of Fighters XV": 1112,
-    "SAMURAI SHODOWN": 107,
+    "The King of Fighters '98": 21,
+    "The King of Fighters XV": 1113,
+    "SAMURAI SHODOWN": 108,
     "Granblue Fantasy Versus: Rising": 96,
     "The King of Fighters XIII": 40,
     "Street Fighter III: 3rd Strike": 10,
@@ -20,7 +20,7 @@
     "The King of Fighters 2002: Unlimited Match": 28,
     "The King of Fighters XIV": 1,
     "Mystery Game": 1,
-    "ACA NEOGEO ART OF FIGHTING 3": 3
+    "ACA NEOGEO ART OF FIGHTING 3": 4
   },
   "sets": [
     ["110605258","CotW",0,"Kula",2026,null,"1758031"],

@@ -5,12 +5,12 @@
   "name": "Pangma",
   "complete": true,
   "picks": 2,
-  "cursor": 1796737564,
-  "updatedAt": "2026-12-08T13:46:04.000Z",
+  "cursor": 1796758925,
+  "updatedAt": "2026-12-08T19:42:05.000Z",
   "unmatched": {
-    "The King of Fighters XV": 349,
+    "The King of Fighters XV": 350,
     "The King of Fighters XIII": 9,
-    "The King of Fighters '98": 9
+    "The King of Fighters '98": 10
   },
   "sets": [
     ["110600272","CotW",0,"ALEX",2026,null,"1705661"],

@@ -5,13 +5,13 @@
   "name": "KINGMAN",
   "complete": true,
   "picks": 2,
-  "cursor": 1796731846,
-  "updatedAt": "2026-12-08T12:10:46.000Z",
+  "cursor": 1796758827,
+  "updatedAt": "2026-12-08T19:40:27.000Z",
   "unmatched": {
-    "Street Fighter III: 3rd Strike": 29,
+    "Street Fighter III: 3rd Strike": 30,
     "Ultimate": 6,
     "Invincible Vs.": 1,
-    "E's Laf++": 2
+    "E's Laf++": 3
   },
   "sets": [
     ["110718237","SF6",0,"tdog02",2026,null,"1723733"],

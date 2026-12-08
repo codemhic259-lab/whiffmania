@@ -5,12 +5,12 @@
   "name": "Oil King",
   "complete": true,
   "picks": 2,
-  "cursor": 1796737765,
-  "updatedAt": "2026-12-08T13:49:25.000Z",
+  "cursor": 1796758934,
+  "updatedAt": "2026-12-08T19:42:14.000Z",
   "unmatched": {
     "SAMURAI SHODOWN": 26,
-    "The King of Fighters '98": 11,
-    "ACA NEOGEO ART OF FIGHTING 3": 13
+    "The King of Fighters '98": 12,
+    "ACA NEOGEO ART OF FIGHTING 3": 14
   },
   "sets": [
     ["108929636","SF6",0,"Ugang",2026,null,"1594761"],
