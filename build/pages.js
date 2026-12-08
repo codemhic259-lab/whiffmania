@@ -547,13 +547,11 @@ export const tierMonth = (until) =>
  * ("Guilty Gear Strive", not "-Strive-").
  */
 export function tierTitle(game, list) {
-  const name = game.name.replace(/\s-(\S+)-/, ' $1');
+  // The full name even if the brand has to go: people search "fatal fury city of the
+  // wolves tier list", not "FF CotW".
+  const name = game.name.replace(/\s-(\S+)-/, ' $1').replace(':', '');
   const month = list.until ? ` (${tierMonth(list.until)})` : '';
-  return seoTitle(
-    `${name} Tier List${month}: Tournament Results`,
-    `${name} Tier List${month}`,
-    `${game.short} Tier List${month}`,
-  );
+  return seoTitle(`${name} Tier List${month}: Tournament Results`, `${name} Tier List${month}`);
 }
 
 /** One tournament tier list page per game: /tier-list/<game>/. */

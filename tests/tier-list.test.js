@@ -128,6 +128,9 @@ describe('tier list titles', () => {
     expect(tierTitle({ name: 'Tekken 8', short: 'T8' }, {})).toBe(
       'Tekken 8 Tier List: Tournament Results | Whiffmania',
     );
+    expect(tierTitle({ name: 'Fatal Fury: City of the Wolves', short: 'FF CotW' }, { until })).toBe(
+      'Fatal Fury City of the Wolves Tier List (December 2026)',
+    );
   });
 });
 
