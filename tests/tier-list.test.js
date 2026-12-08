@@ -130,3 +130,18 @@ describe('tier list titles', () => {
     );
   });
 });
+
+describe('character page titles', () => {
+  it('use "best <character> players", the searched game name and the year', async () => {
+    const { characterTitle } = await import('../build/pages.js');
+    expect(characterTitle({ name: 'Lee' }, { name: 'Tekken 8' }, 2026)).toBe(
+      'Best Lee Players in Tekken 8 (2026) & Pick Rate | Whiffmania',
+    );
+    expect(characterTitle({ name: 'Sol' }, { name: 'Guilty Gear -Strive-' }, 2026)).toBe(
+      'Best Sol Players in Guilty Gear Strive (2026) | Whiffmania',
+    );
+    expect(
+      characterTitle({ name: 'Mr. Karate' }, { name: 'Fatal Fury: City of the Wolves' }, 2026),
+    ).toBe('Best Mr. Karate Players in Fatal Fury (2026) | Whiffmania');
+  });
+});

@@ -499,6 +499,22 @@ export const h2hPage = (pair) => ({
   lastmod: [pair.a.career?.updatedAt, pair.b.career?.updatedAt].filter(Boolean).sort().at(-1),
 });
 
+/** The year of the site's data, for titles that should look current. */
+const DATA_YEAR = new Date(loadSiteData().meta?.updatedAt ?? Date.now()).getUTCFullYear();
+
+/**
+ * Character page titles in searchers' words ("best Dragunov players"), with the year:
+ * "Best Dragunov Players in Tekken 8 (2026) & Pick Rate".
+ */
+export function characterTitle(c, game, year = DATA_YEAR) {
+  // The name people type: "Guilty Gear Strive", "Fatal Fury" (not "FF CotW").
+  const name = game.name.replace(/\s-(\S+)-/, ' $1').replace(/:.*$/, '');
+  return seoTitle(
+    `Best ${c.name} Players in ${name} (${year}) & Pick Rate`,
+    `Best ${c.name} Players in ${name} (${year})`,
+  );
+}
+
 /** One page per character with enough players: /characters/<game>/<character>/. */
 export const characterPage = (c) => {
   const game = GAMES.find((g) => g.id === c.gameId);
@@ -511,11 +527,7 @@ export const characterPage = (c) => {
     file: `${c.path.slice(1)}index.html`,
     path: c.path,
     parent: { name: 'Characters', path: '/characters/' },
-    title: seoTitle(
-      `${c.name} in ${game.name}: Pro Players & Pick Rate`,
-      `${c.name} in ${game.short}: Pro Players & Pick Rate`,
-      `${c.name} (${game.short}): Pro Players`,
-    ),
+    title: characterTitle(c, game),
     description: clip(characterSummary(c, GAMES), 170),
     heading: `${c.name}`,
     type: 'WebPage',
