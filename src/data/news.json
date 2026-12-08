@@ -157,19 +157,6 @@
     "readMinutes": 3
   },
   {
-    "id": "n-evo-france",
-    "game": "tekken-8",
-    "title": "JeonDDing claims his first Evo title at Evo France 2026",
-    "summary": "Team Vitality's JeonDDing won TEKKEN 8 in Nice, earning €15,300 and a place at the Global Finals. LowHigh finished second and ULSAN third.",
-    "category": "Esports",
-    "source": {
-      "name": "Insider Gaming",
-      "url": "https://insider-gaming.com/evo-france-2026-all-tournament-winners/"
-    },
-    "publishedAt": "2026-10-12T10:00:00Z",
-    "readMinutes": 3
-  },
-  {
     "id": "n-ff-reina",
     "game": "fatal-fury-city-of-the-wolves",
     "title": "Tekken 8’s Reina joins Fatal Fury: City of the Wolves in December",
@@ -298,5 +285,18 @@
     },
     "publishedAt": "2026-12-04T21:48:00Z",
     "readMinutes": 2
+  },
+  {
+    "id": "n-care-esports-cup-14",
+    "game": "tekken-8",
+    "title": "Tekken 8 Care eSports CUP sets Guinness record with an average player age of 94",
+    "summary": "The 14th Care eSports CUP, played online by care-home residents in Japan on 6 December, was certified for the highest average age of players in an esports tournament: 94 years 121 days.",
+    "category": "Community",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/news/careesports-cup-14th-guinness-world-record/"
+    },
+    "publishedAt": "2026-12-07T09:00:00Z",
+    "readMinutes": 3
   }
 ]
