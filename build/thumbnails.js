@@ -88,13 +88,17 @@ function speedLines(color) {
 }
 
 /** Thumbnail motifs for posts without fan-kit art. */
-export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release', 'wolf'];
+export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release', 'wolf', 'guitar'];
 
 /**
  * Fatal Fury has no publisher art (SNK declined permission), so its posts default to an
- * original howling-wolf motif ("City of the Wolves") instead of the mascot.
+ * original howling-wolf motif ("City of the Wolves") instead of the mascot. Guilty Gear
+ * posts default to an original guitar motif whenever the (non-commercial) fan kit is off.
  */
-const DEFAULT_KIND = { 'fatal-fury-city-of-the-wolves': 'wolf' };
+const DEFAULT_KIND = {
+  'fatal-fury-city-of-the-wolves': 'wolf',
+  'guilty-gear-strive': 'guitar',
+};
 
 /** The motif a post gets: its `thumb` front matter, else a guess from the title. */
 export function thumbKind(post) {
@@ -157,6 +161,36 @@ const MOTIFS = {
     <polygon points="${burstPoints(0, 0, 230, 160, 16)}" fill="#ffc53d" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
     <polygon points="${burstPoints(0, 0, 150, 112, 16)}" fill="${t.accent}"/>
     <text x="0" y="48" text-anchor="middle" font-family="Anton" font-size="150" letter-spacing="2" fill="#ffffff" stroke="${INK}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">NEW!</text>
+  </g>`,
+  // An original angular electric guitar struck by lightning (Guilty Gear's rock theme),
+  // drawn here, no publisher art: used when the fan kit is off (e.g. once the site earns money).
+  guitar: (t) => `<g transform="translate(950 350)">
+    <circle cx="0" cy="-10" r="225" fill="${t.accent}" opacity="0.55"/>
+    <circle cx="0" cy="-10" r="225" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.3"/>
+    <polygon points="${burstPoints(0, -10, 205, 150, 12)}" fill="${t.glow}" opacity="0.35"/>
+    <g transform="rotate(32) scale(0.92)">
+      <polygon points="-26,-300 26,-300 44,-372 6,-352 -36,-396" fill="#20232e" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="#c9ccd6" stroke="${INK}" stroke-width="3"><circle cx="-36" cy="-330" r="7"/><circle cx="36" cy="-330" r="7"/><circle cx="-30" cy="-360" r="7"/><circle cx="38" cy="-362" r="7"/></g>
+      <rect x="-17" y="-306" width="34" height="300" rx="5" fill="#3a2a22" stroke="${INK}" stroke-width="7"/>
+      ${[0, 1, 2, 3, 4, 5, 6]
+        .map(
+          (i) =>
+            `<rect x="-15" y="${-280 + i * 38}" width="30" height="4" fill="#c9ccd6" opacity="0.8"/>`,
+        )
+        .join('')}
+      <polygon points="0,-30 110,-80 176,30 96,78 150,196 0,140 -150,196 -96,78 -176,30 -110,-80" fill="${t.glow}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="0,-12 92,-56 140,28 74,66 0,40" fill="#ffffff" opacity="0.16"/>
+      <rect x="-46" y="20" width="92" height="26" rx="6" fill="${INK}"/>
+      <rect x="-46" y="66" width="92" height="26" rx="6" fill="${INK}"/>
+      <rect x="-40" y="112" width="80" height="14" rx="4" fill="#c9ccd6" stroke="${INK}" stroke-width="4"/>
+      <g stroke="#f4f4f8" stroke-width="1.6" opacity="0.85">${[-9, -5, -1.5, 1.5, 5, 9]
+        .map((x) => `<line x1="${x}" y1="-300" x2="${x * 2.2}" y2="118"/>`)
+        .join('')}</g>
+      <circle cx="120" cy="120" r="13" fill="#c9ccd6" stroke="${INK}" stroke-width="4"/>
+    </g>
+    <polygon points="-210,-215 -86,-112 -122,-92 -16,-4 -52,10 70,128 -10,-2 26,-16 -92,-104 -56,-122" fill="#ffffff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="-196,-200 -92,-114 -112,-104 -36,-36" fill="${t.accent}" opacity="0.45"/>
+    <g fill="#ffffff" opacity="0.8"><rect x="200" y="-200" width="10" height="10" transform="rotate(45 205 -195)"/><rect x="-232" y="90" width="8" height="8" transform="rotate(45 -228 94)"/><rect x="214" y="120" width="7" height="7" transform="rotate(45 217 123)"/></g>
   </g>`,
   // An original low-poly wolf howling at a full moon (no publisher art).
   wolf: (t) => `<g transform="translate(935 330)">

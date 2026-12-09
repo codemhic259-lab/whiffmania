@@ -48,9 +48,17 @@ describe('fan-kit art', () => {
     expect(() => resolveFanArt('ff-terry', 'fatal-fury-city-of-the-wolves')).toThrow(/unknown art/);
   });
 
-  it('refuses the non-commercial fan kit once Ko-fi or affiliate links are on', () => {
-    expect(() => resolveFanArt('ggst-sol', GGST, { kofi: 'whiffmania' })).toThrow(/non-commercial/);
-    expect(() => resolveFanArt('ggst-sol', GGST, { amazonTag: 'wm-21' })).toThrow(/non-commercial/);
+  it('drops the non-commercial fan kit once Ko-fi or affiliate links are on', () => {
+    expect(resolveFanArt('ggst-sol', GGST, { kofi: 'whiffmania' })).toBeNull();
+    expect(resolveFanArt('ggst-sol', GGST, { amazonTag: 'wm-21' })).toBeNull();
+    expect(resolveFanArt(undefined, GGST, { amazonTag: 'wm-21' })).toBeNull();
+    // Other kits are unaffected.
+    expect(resolveFanArt('tekken-jin', 'tekken-8', { amazonTag: 'wm-21' })).toBeTruthy();
+  });
+
+  it('gives Guilty Gear posts an original guitar motif when the fan kit is off', () => {
+    expect(thumbKind({ title: 'Burst explained', game: GGST })).toBe('guitar');
+    expect(thumbnailSvg({ title: 'Burst explained', game: GGST })).not.toContain('<image');
   });
 });
 

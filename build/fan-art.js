@@ -6,8 +6,8 @@
  *
  * Guilty Gear -Strive- fan kit (Arc System Works): free for individuals' non-commercial use,
  * including "articles introducing, giving strategies for, or reviewing the game on personal
- * websites, blogs". No direct or indirect monetary benefit, so the build refuses to use it
- * while Ko-fi or Amazon affiliate links are switched on (src/data/monetization.json).
+ * websites, blogs". No direct or indirect monetary benefit, so the build stops using it (original
+ * motifs instead) while Ko-fi or Amazon affiliate links are on (src/data/monetization.json).
  * Lucy's art is excluded (it falls under CD PROJEKT RED's own guideline).
  *
  * Tekken 8 (Bandai Namco) art is taken unmodified from the publisher's own website
@@ -182,11 +182,9 @@ export function resolveFanArt(key, game, monetization = {}) {
   }
   // Switched off: the post falls back to its original thumbnail motif.
   if (kit.pendingPermission && !PENDING_PERMISSION_ART) return null;
-  if (kit.nonCommercial && (monetization.kofi || monetization.amazonTag)) {
-    throw new Error(
-      `${kit.name} art is for non-commercial use only: remove it before switching on Ko-fi or affiliate links`,
-    );
-  }
+  // Non-commercial kits switch off by themselves once the site earns money (Ko-fi or
+  // affiliate links): the post falls back to its original motif (Guilty Gear: the guitar).
+  if (kit.nonCommercial && (monetization.kofi || monetization.amazonTag)) return null;
   return {
     key: chosen,
     character: art.character,
