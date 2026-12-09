@@ -40,9 +40,10 @@ describe('revenue features are off until configured', () => {
     );
   });
 
-  it('ships with only Cloudflare Web Analytics switched on', () => {
-    const { cloudflareToken, ...rest } = MONETIZATION;
+  it('ships with only Cloudflare Web Analytics and Amazon Associates switched on', () => {
+    const { cloudflareToken, amazonTag, ...rest } = MONETIZATION;
     expect(cloudflareToken).toMatch(/^[a-f0-9]{32}$/);
+    expect(amazonTag).toBe('whiffmania-20');
     expect(Object.values(rest).every((v) => v === null)).toBe(true);
   });
 });

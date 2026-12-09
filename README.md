@@ -568,8 +568,9 @@ added after the last build), the card falls back to its drawn cover.
 - **Guilty Gear -Strive-** posts show a character from Arc System Works' official fan kit
   (`art:` in the front matter, files in `build/fankit/ggst/`, list in `build/fan-art.js`),
   with "© ARC SYSTEM WORKS" on the image and a credit under the cover. The kit is for
-  non-commercial use only, so the build fails if Ko-fi or Amazon affiliate links are
-  switched on while it is used. See `build/fankit/ggst/README.md` for the terms.
+  non-commercial use only, so while Ko-fi or Amazon affiliate links are switched on the
+  kit is not used and posts show the original guitar motif instead. See
+  `build/fankit/ggst/README.md` for the terms.
 - **Tekken 8 and Street Fighter 6** posts can show official character art from Bandai
   Namco's and Capcom's own sites (`build/fankit/bandai/`, `capcom/`; Capcom's renders were
   saved by hand, as its site refuses automated downloads), credited with each publisher's
