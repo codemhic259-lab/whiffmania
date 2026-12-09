@@ -88,14 +88,26 @@ function speedLines(color) {
 }
 
 /** Thumbnail motifs for posts without fan-kit art. */
-export const THUMB_KINDS = ['mascot', 'results', 'gear', 'release', 'wolf', 'guitar'];
+export const THUMB_KINDS = [
+  'mascot',
+  'results',
+  'gear',
+  'release',
+  'wolf',
+  'guitar',
+  'fist',
+  'spray',
+];
 
 /**
  * Fatal Fury has no publisher art (SNK declined permission), so its posts default to an
- * original howling-wolf motif ("City of the Wolves") instead of the mascot. Guilty Gear
- * posts default to an original guitar motif whenever the (non-commercial) fan kit is off.
+ * original howling-wolf motif ("City of the Wolves") instead of the mascot. The other games
+ * get their own original motifs too (Tekken: a fist in flames, Street Fighter 6: a spray
+ * can, Guilty Gear: a guitar), used whenever a post has no official art.
  */
 const DEFAULT_KIND = {
+  'tekken-8': 'fist',
+  'street-fighter-6': 'spray',
   'fatal-fury-city-of-the-wolves': 'wolf',
   'guilty-gear-strive': 'guitar',
 };
@@ -191,6 +203,63 @@ const MOTIFS = {
     <polygon points="-210,-215 -86,-112 -122,-92 -16,-4 -52,10 70,128 -10,-2 26,-16 -92,-104 -56,-122" fill="#ffffff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
     <polygon points="-196,-200 -92,-114 -112,-104 -36,-36" fill="${t.accent}" opacity="0.45"/>
     <g fill="#ffffff" opacity="0.8"><rect x="200" y="-200" width="10" height="10" transform="rotate(45 205 -195)"/><rect x="-232" y="90" width="8" height="8" transform="rotate(45 -228 94)"/><rect x="214" y="120" width="7" height="7" transform="rotate(45 217 123)"/></g>
+  </g>`,
+  // An original taped fist bursting out of flames (Tekken's Heat and "Iron Fist"), no
+  // publisher art.
+  fist: (t) => `<g transform="translate(945 335)">
+    <polygon points="${burstPoints(0, 0, 250, 175, 14)}" fill="${t.accent}" opacity="0.4"/>
+    <path d="M-250 330L-170 190C-230 90-170 0-120 -40C-130 30-90 50-70 30C-110 -60-40 -150 10 -190C0 -120 40 -90 60 -110C60 -170 110 -210 150 -220C120 -150 200 -90 190 0C230 -20 240 -70 230 -100C290 0 250 140 170 190L260 330Z" fill="${t.glow}" opacity="0.9"/>
+    <path d="M-180 330L-110 190C-150 120-110 60-80 30C-80 80-50 90-30 70C-50 10 0 -60 30 -90C30 -40 60 -20 80 -40C90 -80 120 -110 140 -120C130 -60 180 -10 160 60C180 50 190 30 190 10C220 80 190 160 130 190L200 330Z" fill="#ffc53d"/>
+    <g transform="rotate(-12)">
+      <rect x="-70" y="70" width="140" height="150" rx="18" fill="#e9c7a6" stroke="${INK}" stroke-width="8"/>
+      ${[0, 1, 2]
+        .map(
+          (i) =>
+            `<rect x="-72" y="${96 + i * 40}" width="144" height="24" fill="#f4f4f8" stroke="${INK}" stroke-width="5"/>`,
+        )
+        .join('')}
+      <rect x="-118" y="-120" width="236" height="200" rx="54" fill="#e9c7a6" stroke="${INK}" stroke-width="8"/>
+      ${[0, 1, 2, 3]
+        .map(
+          (i) =>
+            `<rect x="${-112 + i * 56}" y="-150" width="56" height="96" rx="26" fill="#e9c7a6" stroke="${INK}" stroke-width="7"/>`,
+        )
+        .join('')}
+      <path d="M-118 -10C-150 -40-150 -96-104 -100L-30 -96C0 -94 6 -56-24 -50L-70 -44" fill="#e9c7a6" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="-104" y="-150" width="208" height="30" fill="#f4f4f8" stroke="${INK}" stroke-width="5" opacity="0.95"/>
+      <path d="M-80 20Q0 40 80 20" fill="none" stroke="${INK}" stroke-width="5" opacity="0.35"/>
+    </g>
+    <g fill="#ffffff" opacity="0.8"><rect x="-240" y="-170" width="10" height="10" transform="rotate(45 -235 -165)"/><rect x="220" y="-210" width="8" height="8" transform="rotate(45 224 -206)"/><rect x="238" y="110" width="7" height="7" transform="rotate(45 241 113)"/></g>
+  </g>`,
+  // An original spray can with paint splashes (Street Fighter 6's street-art look), no
+  // publisher art.
+  spray: (t) => `<g transform="translate(940 325)">
+    <path d="M-230 -40C-250 -150-120 -240 0 -220C140 -250 250 -140 230 -10C260 110 140 230 10 200C-120 240-250 120-230 -40Z" fill="${t.glow}" opacity="0.85"/>
+    <path d="M-170 60C-200 -60-80 -170 40 -150C160 -150 200 -40 170 50C150 140 40 170-40 150C-120 160-150 120-170 60Z" fill="${t.accent}"/>
+    ${[
+      [-150, 140, 70],
+      [-60, 165, 110],
+      [60, 160, 80],
+      [140, 120, 60],
+    ]
+      .map(
+        ([x, y, h]) =>
+          `<rect x="${x - 9}" y="${y - 20}" width="18" height="${h}" rx="9" fill="${t.accent}"/><circle cx="${x}" cy="${y + h - 20}" r="13" fill="${t.accent}"/>`,
+      )
+      .join('')}
+    <g fill="#ffffff"><circle cx="-200" cy="-150" r="10"/><circle cx="210" cy="-170" r="7"/><circle cx="-220" cy="60" r="6"/><circle cx="200" cy="80" r="9"/></g>
+    <g transform="rotate(18)">
+      <rect x="-58" y="-150" width="116" height="270" rx="22" fill="#20232e" stroke="${INK}" stroke-width="8"/>
+      <rect x="-58" y="-60" width="116" height="110" fill="#ffffff" stroke="${INK}" stroke-width="6"/>
+      <path d="M-40 -6L-10 -40L10 -14L40 -44" fill="none" stroke="${t.glow}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-40 26L40 26" stroke="${t.accent}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-58 -150Q0 -200 58 -150" fill="#c9ccd6" stroke="${INK}" stroke-width="7"/>
+      <rect x="-18" y="-206" width="36" height="34" rx="6" fill="#c9ccd6" stroke="${INK}" stroke-width="6"/>
+      <rect x="-40" y="-140" width="14" height="250" rx="7" fill="#ffffff" opacity="0.14"/>
+    </g>
+    <g fill="#ffffff" opacity="0.85">${[0, 1, 2, 3, 4, 5]
+      .map((i) => `<circle cx="${-120 - i * 18}" cy="${-150 - (i % 3) * 14}" r="${4 + (i % 3)}"/>`)
+      .join('')}</g>
   </g>`,
   // An original low-poly wolf howling at a full moon (no publisher art).
   wolf: (t) => `<g transform="translate(935 330)">

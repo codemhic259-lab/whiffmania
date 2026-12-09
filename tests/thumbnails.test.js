@@ -56,6 +56,12 @@ describe('fan-kit art', () => {
     expect(resolveFanArt('tekken-jin', 'tekken-8', { amazonTag: 'wm-21' })).toBeTruthy();
   });
 
+  it('gives every game its own original motif for posts without official art', () => {
+    expect(thumbKind({ title: 'Heat explained', game: 'tekken-8' })).toBe('fist');
+    expect(thumbKind({ title: 'Drive explained', game: 'street-fighter-6' })).toBe('spray');
+    expect(thumbKind({ title: 'Heat explained' })).toBe('mascot');
+  });
+
   it('gives Guilty Gear posts an original guitar motif when the fan kit is off', () => {
     expect(thumbKind({ title: 'Burst explained', game: GGST })).toBe('guitar');
     expect(thumbnailSvg({ title: 'Burst explained', game: GGST })).not.toContain('<image');
@@ -155,7 +161,11 @@ describe('thumbnails', () => {
     );
     expect(withArt).toContain('© ARC SYSTEM WORKS');
     expect(withArt).toContain('<image href="data:image/png');
-    const plain = thumbnailSvg({ title: 'Road to <again> & more', game: 'tekken-8' });
+    const plain = thumbnailSvg({
+      title: 'Road to <again> & more',
+      game: 'tekken-8',
+      thumb: 'mascot',
+    });
     expect(plain).not.toContain('<image');
     expect(plain).toContain('thumb-clip');
     expect(plain).toContain('&lt;AGAIN&gt;');
