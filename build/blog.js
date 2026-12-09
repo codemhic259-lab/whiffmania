@@ -90,11 +90,25 @@ export function parseFrontMatter(text) {
       meta[key] = [];
       listKey = key;
     } else {
-      meta[key] = value.trim();
+      meta[key] = unquote(value.trim());
       listKey = null;
     }
   }
   return { meta, body: m[2] };
+}
+
+/**
+ * YAML-style quoting ('Title: subtitle' or "Title: subtitle") is optional in our front
+ * matter, but writers add it around values with a colon: strip one matching pair, and
+ * undo the doubled quote YAML uses inside single quotes ('Jack-O''s' → Jack-O's).
+ */
+function unquote(v) {
+  const q = v[0];
+  if (v.length < 2 || (q !== "'" && q !== '"') || v.at(-1) !== q) return v;
+  const inner = v.slice(1, -1);
+  // A lone quote inside means the value isn't one quoted string ('Sol' vs 'Ky').
+  if (q === "'") return inner.replaceAll("''", '').includes("'") ? v : inner.replaceAll("''", "'");
+  return inner.replaceAll('\\"', '').includes('"') ? v : inner.replaceAll('\\"', '"');
 }
 
 /**

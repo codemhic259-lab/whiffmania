@@ -31,6 +31,15 @@ describe('front matter', () => {
     expect(meta.sources).toEqual(['Source One | https://example.com/one']);
     expect(body).toBe('Hello **world**.');
   });
+  it('strips YAML-style quotes around a value', () => {
+    const read = (v) => parseFrontMatter(`---\ntitle: ${v}\n---\n`).meta.title;
+    expect(read(`'Kobayan spotlight: record'`)).toBe('Kobayan spotlight: record');
+    expect(read(`"Go1: world champion"`)).toBe('Go1: world champion');
+    expect(read(`'Jack-O''s guide'`)).toBe("Jack-O's guide");
+    // Quotes that don't wrap the whole value stay.
+    expect(read(`'Sol' vs 'Ky'`)).toBe(`'Sol' vs 'Ky'`);
+    expect(read(`Don't panic`)).toBe(`Don't panic`);
+  });
   it('requires front matter', () => {
     expect(() => parseFrontMatter('no front matter')).toThrow(/front matter/);
   });
