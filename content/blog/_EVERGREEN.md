@@ -31,7 +31,7 @@ How to use this list:
 - How does the TWT 2026 Global Finals seeding use points, and who has qualified directly? Source: bandainamcoent.com TWT 2026 rules update and Global Finals announcement.
 - Player spotlight: Atif's 2026 TWT season (Thaiger Uppercut and CEO wins), from our player page, brackets and start.gg.
 - What are Tekken 8's Special Style and Arcade Quest modes, and how do they differ? Source: Bandai Namco's official guide.
-- Player spotlight: Farzeen's 2026 TWT season as leader of the official leaderboard, from our player page, brackets and start.gg.
+- Player spotlight: Farzeen is done (9 Dec 2026); next for Tekken 8, Mulgold (second on the TWT 2026 leaderboard) or Rangchu (fourth), from our player pages and start.gg.
 - Tekken 8's Arcade Style versus Special Style: what each control scheme is for (source: Bandai Namco Entertainment Europe's Arcade & Special Styles article), and what the Care eSports CUP 6 December 2026 results were.
 - Which Tekken 8 ranked ranks exist, and how do promotion and demotion work? Player spotlight: JeonDDing's Evo France 2026 win, from our player page, start.gg and Insider Gaming.
 - What did Tekken 8's patch v3.03.01 and earlier Season 3 patches (v3.00 to v3.02.02) change, and what happened to Heat-related moves? Source: tekken.com patch-note pages on bandainamcoent.com.
@@ -54,8 +54,7 @@ How to use this list:
 - Player spotlight: Higuchi (second in the CPT 2026 Premier standings), from our player page, start.gg and Saiga NAK. Also: the Drive system, once an official Capcom page can be fetched (game.capcom.com manual and streetfighter.com returned 403 to our tools).
 - Who won the CPT 2026 World Warrior Japan Regional Final on 13 December 2026, and who took Japan's last Capcom Cup 13 spot (source: esports-world.jp, Saiga NAK and Capcom's CPT page)?
 - Player spotlight: Hikaru, the World Warrior Japan 2026 points leader, from our player page, start.gg and esports-world.jp. Also: how do the Street Fighter League Pro-JP playoffs (10-11 January 2027) and Grand Finals (23 February 2027) play out, once results exist (source: EventHubs, streetfighterleague.com)?
-- Player spotlight: Kobayan (third in the CPT 2026 Premier standings, 710 points), from our player page, start.gg and Saiga NAK.
-- Player spotlight: Micky (fourth in the CPT 2026 Premier standings, 650 points) is done; next, Tachikawa (eighth, 320 points) or cosa (sixth, 460 points) from our player pages and start.gg.
+- Player spotlight: Kobayan, Micky and Kilzyou (third to fifth in the CPT 2026 Premier standings) are done; next, cosa (sixth, 460 points) or Tachikawa (eighth, 320 points).
 
 ## Fatal Fury: City of the Wolves
 
@@ -75,6 +74,7 @@ How to use this list:
 - What did SNK's Season 4 reveal (January 2027) include, once SNK or Saiga NAK publishes the details? Also: Reina's release on 17 December 2026 and her moves, from SNK's official page.
 - What do the Practice and Missions pages of SNK's web manual (snk-corp.co.jp/webmanual/fatalfury-cotw/practice/ and missions/) cover, and how does Cross-Platform Play work (crossplay/ page)?
 - What do the Battle Coliseum modes Ranked, Casual, Room and Versus do in City of the Wolves beyond what our ranked explainer covers, and what do the Chronicles pages (Skills, Special Stages, South Town Map) of SNK's web manual say?
+- Player spotlights for Go1 and Xiaohai are done (8-9 Dec 2026); next, H-Dope (3rd at the SNK World Championship 2026) or Laggia (4th), from our player pages, start.gg and EventHubs.
 
 ## Guilty Gear -Strive-
 
