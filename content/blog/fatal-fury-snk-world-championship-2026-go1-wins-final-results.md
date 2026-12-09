@@ -1,5 +1,5 @@
 ---
-title: Fatal Fury SWC 2026 results: Go1 wins $1.5M title over Xiaohai
+title: 'SNK World Championship 2026 results: Go1 wins, full top 8'
 description: Go1 of DFM beat Falcons' Xiaohai 3-2 in the SNK World Championship 2026 Fatal Fury grand final in Stockholm; H-Dope took 3rd and Laggia 4th. Full top 8 inside.
 publishedAt: 2026-11-30T06:50:00Z
 updatedAt: 2026-12-01T09:30:00Z
