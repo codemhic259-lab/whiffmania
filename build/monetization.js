@@ -85,7 +85,7 @@ export function supportCardHtml(m = MONETIZATION) {
   }
   if (m.amazonTag) {
     parts.push(
-      '<p>Some guides contain affiliate links: if you buy through them, Whiffmania may earn a small commission at no extra cost to you. Affiliate links never influence our coverage, and every post that uses them says so at the top.</p>',
+      '<p>Some guides contain affiliate links. As an Amazon Associate, Whiffmania earns from qualifying purchases, at no extra cost to you. Affiliate links never influence our coverage, and every post that uses them says so at the top.</p>',
     );
   }
   return `<h2 id="support">How Whiffmania is funded</h2><div class="card support-card">${parts.join('')}</div>`;
@@ -131,4 +131,4 @@ export function affiliateLink(href, m = MONETIZATION) {
 }
 
 export const AFFILIATE_DISCLOSURE =
-  'This post contains affiliate links. If you buy through them, Whiffmania may earn a small commission at no extra cost to you. It never affects what we recommend.';
+  'This post contains affiliate links. As an Amazon Associate, Whiffmania earns from qualifying purchases, at no extra cost to you. It never affects what we recommend.';

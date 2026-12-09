@@ -30,17 +30,17 @@ A leverless controller (often called a "Hit Box" style controller) replaces the 
 
 ## Which leverless controller is best for PS5?
 
-The **[Razer Kitsune](https://www.razer.com/console-controllers/razer-kitsune)** is built for PS5 and PC. Razer says it doesn't support PS4 directly, though it can play PS4 games running on a PS5. It uses Razer's low-profile linear optical switches and a detachable USB-C cable with a built-in lock. Its firmware offers several SOCD modes, with Neutral as the default, and you choose them with the lock switch and hotkeys, so no software is needed. The lock switch also disables the top-edge buttons, including pause, which matters in a tournament.
+The **[Razer Kitsune](https://www.razer.com/console-controllers/razer-kitsune)** is built for PS5 and PC. Razer says it doesn't support PS4 directly, though it can play PS4 games running on a PS5. It uses Razer's low-profile linear optical switches and a detachable USB-C cable with a built-in lock. Its firmware offers several SOCD modes, with Neutral as the default, and you choose them with the lock switch and hotkeys, so no software is needed. The lock switch also disables the top-edge buttons, including pause, which matters in a tournament. [See the Razer Kitsune on Amazon](https://www.amazon.com/s?k=Razer+Kitsune+leverless).
 
-The **[Victrix Pro KO](https://www.turtlebeach.com/products/victrix-pro-ko-leverless-fight-stick)** covers PS5, PS4 and Windows 10/11 with a console mode switch. It has 16 movable, mappable buttons on hot-swappable Cherry MX Speed Silver switches, a removable aluminium top plate, a tournament lock switch and a 3 m braided USB-C cable. It weighs 1,225 g and measures 339 × 235 × 20 mm. Turtle Beach's product page doesn't list SOCD modes, so check the settings in its Victrix Control Hub app before an event.
+The **[Victrix Pro KO](https://www.turtlebeach.com/products/victrix-pro-ko-leverless-fight-stick)** covers PS5, PS4 and Windows 10/11 with a console mode switch. It has 16 movable, mappable buttons on hot-swappable Cherry MX Speed Silver switches, a removable aluminium top plate, a tournament lock switch and a 3 m braided USB-C cable. It weighs 1,225 g and measures 339 × 235 × 20 mm. Turtle Beach's product page doesn't list SOCD modes, so check the settings in its Victrix Control Hub app before an event. [See the Victrix Pro KO on Amazon](https://www.amazon.com/s?k=Victrix+Pro+KO+Leverless).
 
 ## What is the best budget or travel leverless controller?
 
-The **[Snack Box Micro](https://junkfoodarcades.com/)** from JunkFood Custom Arcades is half an inch thick with twelve buttons and hot-swappable switches. The maker describes it as one of the thinnest, lightest leverless controllers made. It was listed at **$89** for Switch 1 and 2, PC and Steam Deck, or **$188** with PS5 and Xbox support.
+The **[Snack Box Micro](https://junkfoodarcades.com/)** from JunkFood Custom Arcades is half an inch thick with twelve buttons and hot-swappable switches. The maker describes it as one of the thinnest, lightest leverless controllers made. It was listed at **$89** for Switch 1 and 2, PC and Steam Deck, or **$188** with PS5 and Xbox support. It's sold through JunkFood's own store rather than Amazon.
 
 ## Which one works wirelessly?
 
-The **[8BitDo Arcade Controller](https://www.8bitdo.com/arcade-controller)** connects by Bluetooth to Switch, by 2.4G to Windows, or by cable to either. 8BitDo lists Windows and Switch only, so it is **not** a PS5 or Xbox option. It has 16 low-profile mechanical switches on a hot-swappable board, SOCD cleaning and a tournament lock set through 8BitDo's Ultimate Software V2, and a 1000 mAh battery rated at 20 hours.
+The **[8BitDo Arcade Controller](https://www.8bitdo.com/arcade-controller)** connects by Bluetooth to Switch, by 2.4G to Windows, or by cable to either. 8BitDo lists Windows and Switch only, so it is **not** a PS5 or Xbox option. It has 16 low-profile mechanical switches on a hot-swappable board, SOCD cleaning and a tournament lock set through 8BitDo's Ultimate Software V2, and a 1000 mAh battery rated at 20 hours. [See the 8BitDo Arcade Controller on Amazon](https://www.amazon.com/s?k=8BitDo+Arcade+Controller+leverless).
 
 ## Are leverless controllers legal in tournaments?
 
