@@ -7,7 +7,7 @@
  * games/<id>/index.html (copy an existing one and change data-game).
  */
 import { loadBuildData, loadGames } from './data.js';
-import { buildPlayerIndex, notablePlayers } from '../src/lib/players.js';
+import { buildPlayerIndex, leagueFact, notablePlayers } from '../src/lib/players.js';
 import { loadPosts } from './blog.js';
 import { loadEvents } from './events.js';
 import { h2hPairs, pairHistories } from '../src/lib/h2h.js';
@@ -406,9 +406,11 @@ export const playerPage = (p, games) => {
     ? `#${best.rank} in the ${best.title} with ${Number(best.points).toLocaleString('en-US')} points.`
     : p.titles.length
       ? `Champion of ${p.titles.map((t) => t.event).join(', ')}.`
-      : p.placements[0]
-        ? `${ordinal(p.placements[0].place)} at ${p.placements[0].event}.`
-        : '';
+      : p.leagues?.[0]
+        ? `${leagueFact(p.leagues[0])}.`
+        : p.placements[0]
+          ? `${ordinal(p.placements[0].place)} at ${p.placements[0].event}.`
+          : '';
   return {
     id: `player-${p.slug}`,
     kind: 'player',

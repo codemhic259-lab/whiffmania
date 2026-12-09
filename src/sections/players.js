@@ -1,6 +1,6 @@
 import { h, mount, avatar, emptyState } from '../lib/dom.js';
 import { formatDateTime, formatNumber } from '../lib/format.js';
-import { notablePlayers } from '../lib/players.js';
+import { leagueFact, notablePlayers } from '../lib/players.js';
 import { gameData } from './game-tag.js';
 import { flag } from './player-link.js';
 import { playerSocials } from './player-startgg.js';
@@ -147,6 +147,43 @@ export function renderPlayerStandings(container, p, { games = [] } = {}) {
   );
 }
 
+/** Team league qualifications (e.g. Street Fighter League regional champion), sourced. */
+export function renderPlayerLeagues(container, p) {
+  if (!p?.leagues?.length) {
+    mount(container);
+    return;
+  }
+  mount(
+    container,
+    h(
+      'ul',
+      { class: 'standing-list' },
+      p.leagues.map((l) =>
+        h(
+          'li',
+          { class: 'card standing-item' },
+          h(
+            'span',
+            { class: 'player-info' },
+            h('strong', {}, leagueFact(l)),
+            l.teammates.length > 0 &&
+              h('span', { class: 'muted small' }, `Teammates: ${l.teammates.join(', ')}`),
+            h('span', { class: 'small' }, l.result),
+            l.source &&
+              h(
+                'span',
+                { class: 'muted small' },
+                'Source: ',
+                h('a', { href: l.source.url, class: 'text-link', rel: 'noopener' }, l.source.name),
+              ),
+          ),
+          l.guide && h('a', { class: 'section-link', href: l.guide }, 'World Championship →'),
+        ),
+      ),
+    ),
+  );
+}
+
 /** Top-8 placements, newest first, each linked to its bracket. */
 export function renderPlayerResults(container, p, { games = [] } = {}) {
   if (!p?.placements.length) {
@@ -220,7 +257,9 @@ export function renderPlayersDirectory(container, index, { games = [], limit } =
           ? `#${best.rank} · ${formatNumber(best.points)} pts`
           : p.titles.length
             ? `${p.titles.length} title${p.titles.length > 1 ? 's' : ''}`
-            : `${p.placements.length} top-8 finishes`;
+            : p.leagues?.length && p.placements.length < 2
+              ? `${p.leagues[0].region} league champion`
+              : `${p.placements.length} top-8 finishes`;
         return h(
           'article',
           { class: 'card player-card', dataset: gameData({ game: p.games }) },

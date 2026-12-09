@@ -529,6 +529,13 @@ Game hubs can show a team league (Street Fighter League on the SF6 hub) from
 hub's HTML to show its league. When Japan's team is decided, set that region to
 `champion` with the team, players, result and source.
 
+Every player on a `champion` team also gets a profile page: the player index reads the
+rosters, so a regional league title counts toward a profile like a ranking or a title
+does. The profile shows a "Team leagues" section (team, teammates, result, source), and
+the league fact appears in the page description, share card and structured data. A
+roster name is merged with the same player's other results (spelling-insensitive), so
+write handles as the player writes them. Roster names on the hub link to the profiles.
+
 ## Site search
 
 `/search/` searches a small index (`search-index.json`, about 25 KB) built from every

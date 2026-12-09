@@ -110,7 +110,9 @@ export function cardFor(page, { games = [], showdowns = [] } = {}) {
         ? `#${best.rank} · ${best.title} · ${Number(best.points).toLocaleString('en-US')} pts`
         : p.titles?.length
           ? `${p.titles.length} title${p.titles.length > 1 ? 's' : ''} · ${p.titles[0].event}`
-          : (p.team ?? '');
+          : p.leagues?.[0]
+            ? `${p.leagues[0].league} · ${p.leagues[0].region} champion`
+            : (p.team ?? '');
       return {
         eyebrow: ['Player profile', ...(p.games ?? []).map(shortOf).filter(Boolean)].join(' · '),
         title: p.name,

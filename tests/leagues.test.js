@@ -4,6 +4,9 @@ import games from '../src/data/games.json';
 import { leagueHtml } from '../build/league-html.js';
 import { buildSearchIndex } from '../build/search-index.js';
 import { search } from '../src/lib/search.js';
+import { buildPlayerIndex, leagueFact } from '../src/lib/players.js';
+import { loadBuildData } from '../build/data.js';
+import { PLAYERS } from '../build/pages.js';
 
 describe('team leagues data', () => {
   it('belongs to real games and sources every region', () => {
@@ -60,5 +63,82 @@ describe('league section', () => {
       '/games/street-fighter-6/',
     );
     expect(search(index, 'red dunes').map((e) => e.u)).toContain('/games/street-fighter-6/');
+  });
+});
+
+describe('league rosters in the player index', () => {
+  const league = {
+    id: 'l',
+    game: 'g',
+    name: 'Test League',
+    worldChampionship: { guide: '/events/x/' },
+    regions: [
+      {
+        region: 'West',
+        status: 'champion',
+        team: 'ACES',
+        players: ['Alpha', 'Bravo'],
+        result: 'Won the final.',
+        source: { name: 'Recap', url: 'https://example.com/recap' },
+      },
+      {
+        region: 'East',
+        status: 'in-progress',
+        team: null,
+        players: ['Charlie'],
+        result: 'Ongoing.',
+      },
+    ],
+  };
+  const index = buildPlayerIndex({ leagues: [league] });
+
+  it('gives every qualified roster player a profile with the league result', () => {
+    const alpha = index.find('alpha');
+    expect(alpha.notable).toBe(true);
+    expect(alpha.games).toEqual(['g']);
+    expect(alpha.leagues).toEqual([
+      expect.objectContaining({
+        league: 'Test League',
+        region: 'West',
+        team: 'ACES',
+        teammates: ['Bravo'],
+        guide: '/events/x/',
+      }),
+    ]);
+    expect(leagueFact(alpha.leagues[0])).toBe('Test League West champion with ACES');
+  });
+
+  it('skips regions that have not finished', () => {
+    expect(index.find('Charlie')).toBeNull();
+  });
+
+  it('adds the league to an existing player instead of a duplicate', () => {
+    const both = buildPlayerIndex({
+      leagues: [league],
+      brackets: [
+        { id: 'b', game: 'g', event: 'Cup', placements: [{ place: '2', player: 'ALPHA' }] },
+      ],
+    });
+    expect(both.list.filter((p) => p.key === 'alpha')).toHaveLength(1);
+    expect(both.find('Alpha').placements).toHaveLength(1);
+    expect(both.find('Alpha').leagues).toHaveLength(1);
+  });
+
+  it('builds profile pages for the real SFL regional champions', () => {
+    const real = buildPlayerIndex(loadBuildData());
+    for (const r of leagues[0].regions.filter((x) => x.status === 'champion')) {
+      for (const name of r.players) {
+        const p = real.find(name);
+        expect(p?.notable, name).toBe(true);
+        expect(
+          p.leagues.map((l) => l.team),
+          name,
+        ).toContain(r.team);
+        expect(
+          PLAYERS.some((x) => x.slug === p.slug),
+          name,
+        ).toBe(true);
+      }
+    }
   });
 });

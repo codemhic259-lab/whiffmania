@@ -30,14 +30,21 @@ const isForGame = (item, id) => [].concat(item?.game ?? []).includes(id);
 const firstGame = (item) => [].concat(item?.game ?? [])[0];
 
 /** Where a spelling came from; higher = more trusted for the display name. */
-const SPELLING_WEIGHT = { curated: 100, rankings: 50, interview: 40, match: 30, bracket: 20 };
+const SPELLING_WEIGHT = {
+  curated: 100,
+  rankings: 50,
+  league: 45,
+  interview: 40,
+  match: 30,
+  bracket: 20,
+};
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * Build the player index.
  * @param {{ games?: Array, rankings?: Record<string, any>, brackets?: Array, matches?: Array,
- *   interviews?: Array, news?: Array, players?: Array }} data  site-wide (unscoped) datasets
+ *   interviews?: Array, news?: Array, players?: Array, leagues?: Array }} data  site-wide (unscoped) datasets
  * @returns {{ list: Array, byKey: Map<string, any>, bySlug: Map<string, any>, find: (name: string) => any }}
  */
 export function buildPlayerIndex(data) {
@@ -68,6 +75,7 @@ export function buildPlayerIndex(data) {
         placements: [],
         matches: [],
         quotes: [],
+        leagues: [],
         news: [],
       });
     }
@@ -140,6 +148,30 @@ export function buildPlayerIndex(data) {
     }
   }
 
+  // Team leagues: every player on a region's qualified team (e.g. a Street Fighter League
+  // regional champion heading to the World Championship).
+  for (const league of data.leagues ?? []) {
+    for (const region of league.regions ?? []) {
+      if (region.status !== 'champion' || !region.team) continue;
+      for (const name of region.players ?? []) {
+        const r = get(name, 'league');
+        if (!r) continue;
+        r.games.add(league.game);
+        r.leagues.push({
+          id: league.id,
+          league: league.name,
+          game: league.game,
+          region: region.region,
+          team: region.team,
+          teammates: (region.players ?? []).filter((n) => n !== name),
+          result: region.result,
+          source: region.source ?? null,
+          guide: league.worldChampionship?.guide ?? null,
+        });
+      }
+    }
+  }
+
   // Interviews
   for (const iv of data.interviews ?? []) {
     const r = get(iv.player, 'interview');
@@ -199,6 +231,7 @@ export function buildPlayerIndex(data) {
       titles,
       matches: r.matches,
       quotes: r.quotes,
+      leagues: r.leagues,
       news: [],
       startgg: sg
         ? {
@@ -215,9 +248,11 @@ export function buildPlayerIndex(data) {
       career: careers.get(r.key) ?? null,
     };
     // Notable = enough real content for a useful page (curated details alone are not enough):
-    // a ranking, a title, a quote, two top-8 finishes, or one top 8 at a major.
+    // a ranking, a title, a quote, a team league qualification, two top-8 finishes, or one
+    // top 8 at a major.
     player.notable =
       player.rankings.length > 0 ||
+      player.leagues.length > 0 ||
       titles.length > 0 ||
       player.quotes.length > 0 ||
       player.placements.length >= 2 ||
@@ -226,7 +261,8 @@ export function buildPlayerIndex(data) {
       player.rankings.reduce((n, x) => n + 100 - x.rank, 0) +
       titles.length * 40 +
       player.placements.length * 5 +
-      player.quotes.length * 10;
+      player.quotes.length * 10 +
+      player.leagues.length * 15;
     list.push(player);
   }
 
@@ -276,10 +312,14 @@ export const PLAYER_NEEDS = [
   'news',
   'players',
   'playersStartggLite',
+  'leagues',
 ];
 
 /** Profile sections also need the full start.gg data (results, head-to-head, socials). */
 export const PROFILE_NEEDS = [...PLAYER_NEEDS, 'playersStartgg'];
+
+/** "Street Fighter League 2026 Americas champion with 2GAME" (for one-line facts). */
+export const leagueFact = (l) => `${l.league} ${l.region} champion with ${l.team}`;
 
 export const notablePlayers = (index) => index.list.filter((p) => p.notable);
 

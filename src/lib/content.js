@@ -221,6 +221,10 @@ export function summaryFor(page, data, now = Date.now()) {
         best &&
           `${p.name} is ranked #${best.rank} in the ${best.title} with ${pts(best)} as of ${longDate(best.asOf)}.`,
         p.titles.length > 0 && `Titles: ${list(p.titles.map((t) => t.event))}.`,
+        ...(p.leagues ?? []).map(
+          (l) =>
+            `${p.name} won the ${l.league} ${l.region} title with ${l.team}${l.teammates.length ? ` (${list(l.teammates)})` : ''}.`,
+        ),
         recent && `Also finished ${ordinal(recent.place)} at ${recent.event}.`,
       ]
         .filter(Boolean)

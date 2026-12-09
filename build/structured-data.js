@@ -122,7 +122,13 @@ export function personNode(p, base, games = []) {
     memberOf: p.team ? { '@type': 'SportsTeam', name: p.team } : undefined,
     nationality: p.country ? { '@type': 'Country', name: countryName(p.country) } : undefined,
     knowsAbout: p.games.map(gameName).filter(Boolean),
-    award: p.titles.length ? p.titles.map((t) => `Champion, ${t.event}`) : undefined,
+    award:
+      p.titles.length || p.leagues?.length
+        ? [
+            ...p.titles.map((t) => `Champion, ${t.event}`),
+            ...(p.leagues ?? []).map((l) => `${l.league} ${l.region} champion (${l.team})`),
+          ]
+        : undefined,
     description: p.rankings[0]
       ? `#${p.rankings[0].rank} in the ${p.rankings[0].title} (${p.rankings[0].points} points)`
       : undefined,

@@ -36,6 +36,8 @@ const LOADERS = {
   // Name, country and set record only: enough for flags and cards on every page.
   playersStartggLite: () => json(() => import('../data/players.startgg-lite.json')),
   playersCareers: () => json(() => import('../data/players.careers.json')),
+  // Team league rosters (Street Fighter League): roster players get profiles.
+  leagues: () => json(() => import('../data/leagues.json')),
   brackets: async () => ({
     generated: await json(() => import('../data/brackets.startgg.json')),
     manual: await json(() => import('../data/brackets.json')),

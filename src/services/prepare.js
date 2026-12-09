@@ -31,6 +31,8 @@ export const prepare = {
   playersStartggLite: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
   /** Whole-career start.gg summaries (only loaded by profile pages: it is the largest file). */
   playersCareers: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
+  /** Team leagues: one entry per league, with each region's team and roster. */
+  leagues: (raw) => (Array.isArray(raw) ? raw : []),
 
   /**
    * start.gg brackets override hand-written ones with the same id; the merged list is

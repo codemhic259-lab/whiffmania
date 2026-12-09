@@ -35,6 +35,7 @@ export function loadBuildData() {
     playersStartgg: prepare.playersStartgg(read('players.startgg.json')),
     playersStartggLite: prepare.playersStartggLite(read('players.startgg-lite.json')),
     playersCareers: prepare.playersCareers(read('players.careers.json')),
+    leagues: prepare.leagues(read('leagues.json')),
     brackets: prepare.brackets({
       generated: read('brackets.startgg.json'),
       manual: read('brackets.json'),
