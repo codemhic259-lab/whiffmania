@@ -1,3 +1,7 @@
 # Merged player profiles: old URL → the profile it was merged into.
 /players/evg-crossoverrd/ /players/crossoverrd/ 301
 /players/evg-crossoverrd /players/crossoverrd/ 301
+
+# Duplicate post merged into the earlier one.
+/blog/street-fighter-6-micky-spotlight-mai-cpt-2026-premier-fourth/ /blog/street-fighter-6-micky-spotlight-cpt-2026-premier-fourth/ 301
+/blog/street-fighter-6-micky-spotlight-mai-cpt-2026-premier-fourth /blog/street-fighter-6-micky-spotlight-cpt-2026-premier-fourth/ 301

@@ -33,7 +33,7 @@ The top 8 of the Premier points race go to Capcom Cup 13, and Kilzyou finished 5
 | 6   | cosa        | 460     |
 | 7   | Tantanmen   | 360     |
 
-The two players above have their own spotlights: [Kobayan](/blog/street-fighter-6-kobayan-spotlight-zangief-cpt-2026-premier-third/) and [Micky](/blog/street-fighter-6-micky-spotlight-mai-cpt-2026-premier-fourth/).
+The two players above have their own spotlights: [Kobayan](/blog/street-fighter-6-kobayan-spotlight-zangief-cpt-2026-premier-third/) and [Micky](/blog/street-fighter-6-micky-spotlight-cpt-2026-premier-fourth/).
 
 ## 2026 results
 
