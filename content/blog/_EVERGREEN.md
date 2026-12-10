@@ -36,6 +36,7 @@ How to use this list:
 - Which Tekken 8 ranked ranks exist, and how do promotion and demotion work? Player spotlight: JeonDDing's Evo France 2026 win, from our player page, start.gg and Insider Gaming.
 - What did Tekken 8's patch v3.03.01 and earlier Season 3 patches (v3.00 to v3.02.02) change, and what happened to Heat-related moves? Source: tekken.com patch-note pages on bandainamcoent.com.
 - What do Bandai Namco's interview and the PlayStation Blog say about Tekken 8's Story mode and Tekken Ball, and how do they differ from Arcade Quest (sources: en.bandainamcoent.eu/node/8764, blog.playstation.com Tekken 8 hands-on)?
+- Player spotlight: Mulgold is done (10 Dec 2026); next for Tekken 8, Rangchu (VARREL, fourth on the TWT 2026 leaderboard) or LowHigh (KRX, fifth), from our player pages, start.gg and the official leaderboard. Also: what Yujiro Hanma's gameplay trailer at the Global Finals (January 2027) shows, once Bandai Namco publishes it.
 
 ## Street Fighter 6
 
@@ -55,6 +56,7 @@ How to use this list:
 - Who won the CPT 2026 World Warrior Japan Regional Final on 13 December 2026, and who took Japan's last Capcom Cup 13 spot (source: esports-world.jp, Saiga NAK and Capcom's CPT page)?
 - Player spotlight: Hikaru, the World Warrior Japan 2026 points leader, from our player page, start.gg and esports-world.jp. Also: how do the Street Fighter League Pro-JP playoffs (10-11 January 2027) and Grand Finals (23 February 2027) play out, once results exist (source: EventHubs, streetfighterleague.com)?
 - Player spotlight: Kobayan, Micky and Kilzyou (third to fifth in the CPT 2026 Premier standings) are done; next, cosa (sixth, 460 points) or Tachikawa (eighth, 320 points).
+- Capcom's Platinum Titles sales page: how many copies has each Street Fighter game sold, once capcom.co.jp/ir can be fetched. Also: the Fighter Pass 4 roster and dates (Yasmine and Arjun released; Bosch and Tifa still to come), from an official Capcom page.
 
 ## Fatal Fury: City of the Wolves
 
@@ -75,6 +77,7 @@ How to use this list:
 - What do the Practice and Missions pages of SNK's web manual (snk-corp.co.jp/webmanual/fatalfury-cotw/practice/ and missions/) cover, and how does Cross-Platform Play work (crossplay/ page)?
 - What do the Battle Coliseum modes Ranked, Casual, Room and Versus do in City of the Wolves beyond what our ranked explainer covers, and what do the Chronicles pages (Skills, Special Stages, South Town Map) of SNK's web manual say?
 - Player spotlights for Go1 and Xiaohai are done (8-9 Dec 2026); next, H-Dope (3rd at the SNK World Championship 2026) or Laggia (4th), from our player pages, start.gg and EventHubs.
+- Fatal Fury: City of the Wolves' Chronicles pages (Skills, Special Stages, South Town Map) and the Missions page (Trials: 15 Arcade Style and 9 Smart Style per character) of SNK's web manual, which our crossplay post (10 Dec 2026) did not cover.
 
 ## Guilty Gear -Strive-
 
@@ -94,6 +97,7 @@ How to use this list:
 - What is Studio Takumi's new fighting game IP, once Arc System Works shows it (source: EventHubs and Arc System Works JP)? Also: the Season 5 guest character after the Game Awards reveal.
 - Player spotlight: Tyurara (ZETA, fifth in the Arc World Tour 2026–2027 ranking) or Resil (YoKai, third), from our player pages, start.gg and arcsystemworks.jp.
 - Player spotlight: Resil is done; next, Jiro (E36, sixth in the Arc World Tour 2026–2027 ranking with 416 points) or Verix (BMS, seventh, 400 points), from our player pages, start.gg and arcsystemworks.jp.
+- Player spotlight: Jiro is done (10 Dec 2026); next for Guilty Gear -Strive-, Verix (BMS, seventh with 400 points) or Tyurara (ZETA), from our player pages, start.gg and arcsystemworks.jp. Also: the Season 5 guest character, once Arc System Works names them.
 
 ## All games
 
