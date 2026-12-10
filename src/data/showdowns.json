@@ -256,6 +256,21 @@
     "timeZone": "Asia/Tokyo",
     "allDay": true,
     "detail": "Tickets on sale; registration closes 15 March 2027",
-    "url": "https://saiganak.com/event/evojapan-2027-ticket-registration-announcement/"
+    "url": "https://saiganak.com/event/evojapan-2027-ticket-registration-announcement/",
+    "guide": "/events/evo-japan-2027/"
+  },
+  {
+    "id": "s-evo-japan-2027-registration-deadline",
+    "game": "street-fighter-6",
+    "name": "Evo Japan 2027 registration closes",
+    "tier": "Deadline",
+    "city": "Online",
+    "country": "start.gg",
+    "startsAt": "2027-03-15T00:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": true,
+    "detail": "Entry fee on start.gg, 11:59 pm JST",
+    "url": "https://saiganak.com/event/evojapan-2027-ticket-registration-announcement/",
+    "guide": "/events/evo-japan-2027/"
   }
 ]
