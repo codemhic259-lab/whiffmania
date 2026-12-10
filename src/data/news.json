@@ -209,19 +209,6 @@
     "readMinutes": 3
   },
   {
-    "id": "n-cpt-2026-premier-points",
-    "game": "street-fighter-6",
-    "title": "Capcom Pro Tour Premier wraps up with Punk on top of the points race",
-    "summary": "With all eight Premier events finished, the top 8 in the points standings advance to Capcom Cup 13. Punk leads with 850 points ahead of Higuchi (730) and Kobayan (710).",
-    "category": "Esports",
-    "source": {
-      "name": "Saiga NAK",
-      "url": "https://saiganak.com/news/sf-cpt-premier-top-in-point-oct2026/"
-    },
-    "publishedAt": "2026-10-15T00:00:00Z",
-    "readMinutes": 3
-  },
-  {
     "id": "n-evo-2026-ggst",
     "game": "guilty-gear-strive",
     "title": "RedDitto wins Guilty Gear -Strive- at Evo 2026",
@@ -298,5 +285,18 @@
     },
     "publishedAt": "2026-12-07T09:00:00Z",
     "readMinutes": 3
+  },
+  {
+    "id": "n-sf6-mecha-honda-outfit-4",
+    "game": "street-fighter-6",
+    "title": "Mecha Honda is E. Honda's Outfit 4, arriving 17 December",
+    "summary": "Street Fighter 6 adds a mecha-themed Outfit 4 for E. Honda on 17 December 2026, the same day as the Ed and Lily costumes, according to EventHubs. The outlet's page did not link a Capcom announcement, so the date rests on that report.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/07/mecha-honda-outfit-4-sf6/"
+    },
+    "publishedAt": "2026-12-07T23:55:00Z",
+    "readMinutes": 2
   }
 ]
