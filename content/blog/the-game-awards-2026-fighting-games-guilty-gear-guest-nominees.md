@@ -1,7 +1,8 @@
 ---
-title: 'The Game Awards 2026: Guilty Gear guest, fighting game nominees'
-description: The Game Awards 2026 airs 10 December at 4:30 p.m. PT (5:30 a.m. 11 December in Pakistan). Guilty Gear Strive reveals a guest fighter; five games are up for Best Fighting Game.
+title: 'The Game Awards 2026: Ragna joins Guilty Gear, fighting winner'
+description: At The Game Awards 2026, Ragna was revealed as Guilty Gear Strive's guest and Marvel Tōkon: Fighting Souls won Best Fighting Game; SF6 showed Tifa.
 publishedAt: 2026-12-08T17:34:00Z
+updatedAt: 2026-12-11T05:01:00Z
 game: guilty-gear-strive
 pin: true
 author: C0de
@@ -11,27 +12,30 @@ sources:
   - WCCFtech: The Game Awards 2026, where to watch | https://wccftech.com/the-game-awards-2026-where-to-watch-all-nominees-what-to-expect/
   - PlayNews: Game Awards 2026, where and when to watch | https://www.playnews.gg/en/news/game-awards-2026-where-and-when-to-watch-the-ceremony-also-on-disney
   - EventHubs: guest character for Guilty Gear Strive revealed at The Game Awards 2026 | https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/
+  - Gematsu: Ragna the Bloodedge announced | https://www.gematsu.com/2026/12/guilty-gear-strive-dlc-character-ragna-the-bloodedge-from-blazblue-announced
+  - Siliconera: new guest character is Ragna | https://www.siliconera.com/guilty-gear-strive-new-guest-character-is-ragna/
+  - GameSpot: The Game Awards 2026 winners | https://www.gamespot.com/articles/the-game-awards-2026-winners-nominees/
+  - BGR: The Game Awards 2026 liveblog | https://www.bgr.com/2341611/game-awards-2026-liveblog-winners-reveals-trailers/
+  - Yahoo News UK: The Game Awards 2026 announcements | https://uk.news.yahoo.com/game-awards-2026-major-announcements-000000752.html
 ---
 
-**The Game Awards 2026** airs on **Thursday 10 December** from the **Peacock Theater in Los Angeles**, starting at **4:30 p.m. PT** (7:30 p.m. ET, 00:30 UTC on 11 December, **5:30 a.m. on 11 December in Pakistan**). For fighting game fans, the headline is confirmed: Arc System Works reveals the **next guest fighter for _Guilty Gear -Strive-_** during the show. Five games are nominated for **Best Fighting Game**, and none of them is one of the four games we cover. Here's what to watch for.
+**The Game Awards 2026** took place on **10 December** at the Peacock Theater in Los Angeles. For fighting game fans, **Ragna the Bloodedge** from _BlazBlue_ was revealed as the next **Guilty Gear -Strive-** guest fighter, out on 11 December per Gematsu. **Marvel Tōkon: Fighting Souls** won **Best Fighting Game**, per GameSpot and BGR. Street Fighter 6 also showed a gameplay trailer for Tifa, due on 26 January 2027, per Yahoo News UK.
 
 ## Key facts
 
-- **When:** 10 December 2026, 4:30 p.m. PT; Dot Esports lists that as the Opening Act, with the main show at 5 p.m. PT
-- **Pakistan time:** 5:30 a.m. PKT on Friday 11 December (main show 6:00 a.m.)
-- **Where to watch:** free on the official Twitch, YouTube, X, TikTok, Steam, Facebook and Kick channels, and live on Disney+ in some countries
-- **Guilty Gear Strive:** a guest character is revealed; it's the third of four Season 5 fighters
-- **Best Fighting Game nominees:** 2XKO, Avatar Legends: The Fighting Game, Invincible VS, Marvel Tōkon: Fighting Souls, My Hero Academia: All's Justice
+- **Date:** 10 December 2026, Peacock Theater, Los Angeles
+- **Guilty Gear Strive:** Ragna the Bloodedge revealed, the third of four Season 5 fighters; see our [Season 5 roster guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/)
+- **Best Fighting Game winner:** Marvel Tōkon: Fighting Souls (Arc System Works)
+- **Other nominees:** 2XKO, Avatar Legends: The Fighting Game, Invincible VS, My Hero Academia: All's Justice
+- **Street Fighter 6:** Tifa gameplay trailer, release 26 January 2027, per Yahoo News UK
 
-## The Guilty Gear Strive guest reveal
+## What was the Guilty Gear Strive reveal?
 
-The official Guilty Gear account said on 3 December that "the next playable Guest Character joining Guilty Gear -Strive- will be unveiled at #TheGameAwards on December 10th". EventHubs reports that it's the **third Season 5 fighter**, after Jam Kuradoberi and Robo-Ky, with a fourth due in **spring 2027**. The character hasn't been named, and we don't repeat rumours. The last guest was Lucy from _Cyberpunk: Edgerunners_ in Season Pass 4.
+Arc System Works revealed **Ragna the Bloodedge** with a short trailer, per Siliconera. Gematsu says he "will launch on December 11 as part of Season Pass 5", after Jam Kuradoberi and Robo-Ky, with a fourth fighter due in spring 2027 per EventHubs. Details, prices and sources are in our [Season Pass 5 guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/) and the [reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/). The new **NEXUS** control type also arrived this week: see our [NEXUS guide](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/).
 
-We'll update our [Season 5 characters guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/) as soon as the guest is shown. The background is in our [reveal preview](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/). The same day, the new **NEXUS** control type arrives, putting special moves on one button: see our [NEXUS guide](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/).
+## Who won Best Fighting Game?
 
-## Best Fighting Game: the nominees
-
-The category is "for a game designed primarily around head-to-head combat", and this year's five nominees, per Dexerto, are:
+**Marvel Tōkon: Fighting Souls**, made by Arc System Works, won, according to GameSpot and BGR. The nominees were:
 
 - **2XKO**
 - **Avatar Legends: The Fighting Game**
@@ -39,38 +43,36 @@ The category is "for a game designed primarily around head-to-head combat", and 
 - **Marvel Tōkon: Fighting Souls**
 - **My Hero Academia: All's Justice**
 
-_Tekken 8_, _Street Fighter 6_, _Guilty Gear -Strive-_ and _Fatal Fury: City of the Wolves_ aren't nominated.
+_Tekken 8_, _Street Fighter 6_, _Guilty Gear -Strive-_ and _Fatal Fury: City of the Wolves_ were not nominated.
 
 ## Fighting game esports at the show
 
-No fighting game player or game is nominated in the esports categories. **Best Esports Game** is between Counter-Strike 2, Dota 2, League of Legends, Mobile Legends: Bang Bang and Valorant.
+No fighting game player or game was nominated in the esports categories. **Best Esports Game** was between Counter-Strike 2, Dota 2, League of Legends, Mobile Legends: Bang Bang and Valorant, per Dexerto's nominee list.
 
-There is one link to our scene: **Team Falcons**, the team of Tekken World Tour leader [Farzeen](/players/farzeen/) and [Atif](/players/atif/), is nominated **twice for Best Esports Team**, for its Counter-Strike 2 and Rocket League squads. Both Falcons players head to the [TWT 2026 Global Finals](/blog/road-to-twt-2026-global-finals/) on 14–17 January.
+One link to our scene: **Team Falcons**, the team of Tekken World Tour leader [Farzeen](/players/farzeen/) and [Atif](/players/atif/), was nominated **twice for Best Esports Team**, for its Counter-Strike 2 and Rocket League squads. Both Falcons players head to the [TWT 2026 Global Finals](/blog/road-to-twt-2026-global-finals/) on 14–17 January. We did not check the esports winners.
 
 ## What about Tekken, Street Fighter and Fatal Fury?
 
-We haven't seen any reveals announced by Bandai Namco, Capcom or SNK for the show, as of 8 December 2026. If one comes, we'll cover it. What's already scheduled:
-
-- **Tekken 8:** Yujiro Hanma, the last Season 3 Pass fighter, arrives in early 2027 ([Season 3 Pass guide](/blog/tekken-8-season-3-pass-characters-release-dates/)).
-- **Fatal Fury:** Reina from _Tekken 8_ joins on 17 December ([release date](/blog/fatal-fury-reina-release-date-december-17-second-trailer/)), and Season 4 starts in January.
-- **Street Fighter 6:** Ed and Lily get Outfit 4 costumes on 17 December ([full list](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/)).
+- **Street Fighter 6:** Capcom showed a gameplay trailer for Tifa, releasing on 26 January 2027, per Yahoo News UK. Our earlier post covers [Ed and Lily's Outfit 4 costumes](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/) on 17 December.
+- **Tekken 8:** the outlets we checked (Yahoo News UK, BGR) mention no announcement at the show. Yujiro Hanma still arrives in early 2027 ([Season 3 Pass guide](/blog/tekken-8-season-3-pass-characters-release-dates/)).
+- **Fatal Fury:** the same outlets mention no announcement at the show. Reina from _Tekken 8_ joins on 17 December ([release date](/blog/fatal-fury-reina-release-date-december-17-second-trailer/)).
 
 For everything that follows in 2027, see our [fighting game esports calendar](/blog/fighting-game-esports-calendar-2027-twt-capcom-cup-awt/).
 
 ## Frequently asked questions
 
-### What time are The Game Awards 2026 in Pakistan?
+### Who won Best Fighting Game at The Game Awards 2026?
 
-5:30 a.m. PKT on Friday 11 December, when the 4:30 p.m. PT Opening Act starts. The main show begins at 6:00 a.m. PKT.
+Marvel Tōkon: Fighting Souls, per GameSpot and BGR. It beat 2XKO, Avatar Legends: The Fighting Game, Invincible VS and My Hero Academia: All's Justice.
 
-### Is a Guilty Gear Strive character being revealed at The Game Awards?
+### Who is the new Guilty Gear Strive guest character?
 
-Yes. Arc System Works reveals the next playable guest fighter during the show. It's the third of four Season 5 characters.
+Ragna the Bloodedge from _BlazBlue_, revealed at the show and launching on 11 December 2026 as part of Season Pass 5, per Gematsu.
 
-### What games are nominated for Best Fighting Game 2026?
+### What did Street Fighter 6 show at The Game Awards 2026?
 
-2XKO, Avatar Legends: The Fighting Game, Invincible VS, Marvel Tōkon: Fighting Souls and My Hero Academia: All's Justice.
+A gameplay trailer for Tifa, with a release on 26 January 2027, per Yahoo News UK.
 
-### Is Tekken 8 or Street Fighter 6 nominated at The Game Awards 2026?
+### Was Tekken 8 or Street Fighter 6 nominated at The Game Awards 2026?
 
-No. Neither is up for Best Fighting Game or any of the esports awards, per the nominee list.
+No. Neither was up for Best Fighting Game or any of the esports awards, per the nominee list.
