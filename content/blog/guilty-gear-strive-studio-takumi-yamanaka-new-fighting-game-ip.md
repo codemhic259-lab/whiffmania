@@ -2,6 +2,7 @@
 title: Studio Takumi: Guilty Gear Strive producer leads new studio
 description: Takeshi Yamanaka, a producer of Guilty Gear -Strive-, will be Studio Director of Arc System Works' Studio Takumi, which is making a new competitive fighting game IP.
 publishedAt: 2026-12-07T06:30:00Z
+updatedAt: 2026-12-11T16:30:00Z
 game: guilty-gear-strive
 art: ggst-ramlethal
 author: C0de
@@ -44,7 +45,7 @@ Most of his credits sit in the _Guilty Gear_ and _BlazBlue_ families, per the sa
 
 ## Does this change anything for Guilty Gear -Strive-?
 
-Nothing in the sources says so. Strive's own roadmap is unchanged: the **NEXUS** control type arrives on 10 December 2026 (see our [NEXUS explainer](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/)), and Arc System Works will reveal the next Season 5 guest character at The Game Awards the same day (see the [guest reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/)). For the full cast of the season, read [what is left of Season Pass 5](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/). Our [Guilty Gear -Strive- hub](/games/guilty-gear-strive/) keeps the tournament side, including the Arc World Tour 2026-27 points race.
+Nothing in the sources says so. Strive's own roadmap is unchanged: the **NEXUS** control type arrived on 10 December 2026 (see our [NEXUS explainer](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/)), and Arc System Works revealed the Season 5 guest, Ragna the Bloodedge from _BlazBlue_, at The Game Awards the same day (see the [guest reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/)). For the full cast of the season, read [what is left of Season Pass 5](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/). Our [Guilty Gear -Strive- hub](/games/guilty-gear-strive/) keeps the tournament side, including the Arc World Tour 2026-27 points race.
 
 ## Frequently asked questions
 

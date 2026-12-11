@@ -1,25 +1,28 @@
 ---
 title: Guilty Gear -Strive- NEXUS control type: release date and how it works
-description: Guilty Gear -Strive- gets a new beginner-friendly control type, NEXUS, on 10 December 2026 (PT): an SP button for special moves and one-button combo strings.
+description: NEXUS, Guilty Gear -Strive-'s beginner-friendly control type, arrived on 10 December 2026 (PT) with Ver. 2.04: an SP button for special moves and one-button combo strings.
 publishedAt: 2026-12-04T06:42:00Z
 game: guilty-gear-strive
 art: ggst-sol
+updatedAt: 2026-12-11T16:30:00Z
 author: C0de
 sources:
   - Arc System Works: A new control type, NEXUS, arrives on December 10, 2026 (PT)! | https://www.guiltygear.com/ggst/en/news/post-5364/
+  - Arc System Works: [Ver. 2.04] Patch Notes (December 11, 2026) | https://www.guiltygear.com/ggst/en/news/post-5378/
   - Arc System Works: NEXUS Starter Guide video | https://youtu.be/GUyeLLI0j1s
 ---
 
-**NEXUS**, a new control type for _Guilty Gear -Strive-_, arrives on **10 December 2026 (PT)**, according to Arc System Works' official notice of 4 December 2026. It adds a dedicated **SP (Special) button** for special moves and lets you **press one attack button repeatedly** to string a combo together. The notice gives no time of day and does not say which platforms get it, so check the official page before planning around it.
+**NEXUS**, a new control type for _Guilty Gear -Strive-_, arrived on **10 December 2026 (PT)** with **Ver. 2.04**, whose patch notes are dated 11 December in Japan. It adds a dedicated **SP (Special) button** for special moves and lets you **press one attack button repeatedly** to string a combo together. You pick NEXUS or CLASSIC on the character select screen. The same patch added the guest fighter Ragna; see our [Ver. 2.04 patch notes](/blog/guilty-gear-strive-ver-2-04-patch-notes-ragna-balance-changes/).
 
 ## Key facts
 
 - **Name:** NEXUS, a new control type for _Guilty Gear -Strive-_
-- **Release date:** 10 December 2026 (PT), per the official notice
+- **Released:** 10 December 2026 (PT), in Ver. 2.04
 - **Announced:** 4 December 2026 on guiltygear.com
 - **Special moves:** the SP button plus directions
 - **Combos:** repeat the same attack button; the follow-ups change if the first hit connects or is blocked
-- **Options:** NEXUS or CLASSIC
+- **Options:** NEXUS or CLASSIC, chosen on the character select screen
+- **Platforms:** PlayStation 4 and 5, Steam, Xbox Series X|S, Xbox One and Windows, per the Ver. 2.04 notes
 - **Starter guide:** an official NEXUS Starter Guide video is available
 
 ## What is NEXUS in Guilty Gear -Strive-?
@@ -45,13 +48,13 @@ The official notice says nothing about tournament use. Event organisers write th
 
 ## What else is new for the game right now?
 
-The same official news page also lists the latest Developer's Backyard post, Vol. 21, from 6 November 2026. Our summary of the previous update is in [Ver. 2.03 Counter Blitz changes](/blog/guilty-gear-strive-ver-2-03-counter-blitz-changes-developers-backyard-21/), and the current mechanics are covered in our [Burst and Tension Gauge explainer](/blog/guilty-gear-strive-burst-tension-gauge-explained/).
+Ver. 2.04 also added Ragna the Bloodedge, new missions, Combo Search and Replay Theater filters and an updated tutorial; see our [Ver. 2.04 patch notes](/blog/guilty-gear-strive-ver-2-04-patch-notes-ragna-balance-changes/). New players can start with our [Guilty Gear Strive beginner's guide](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/). Our summary of the previous update is in [Ver. 2.03 Counter Blitz changes](/blog/guilty-gear-strive-ver-2-03-counter-blitz-changes-developers-backyard-21/), and the current mechanics are covered in our [Burst and Tension Gauge explainer](/blog/guilty-gear-strive-burst-tension-gauge-explained/).
 
 ## Frequently asked questions
 
-### When does NEXUS come out in Guilty Gear -Strive-?
+### When did NEXUS come out in Guilty Gear -Strive-?
 
-Arc System Works says NEXUS arrives on 10 December 2026 (PT). The notice gives no specific time of day.
+On 10 December 2026 (PT), in Ver. 2.04. Arc System Works dated the patch notes 11 December, Japan time.
 
 ### What does NEXUS change about the controls?
 
@@ -63,7 +66,7 @@ No. The official notice says players choose between two control types, NEXUS and
 
 ### Which platforms get NEXUS?
 
-The notice does not list platforms or a version number, so we cannot confirm them. Check the official page.
+Ver. 2.04, which added NEXUS, covers PlayStation 4 and 5, Steam, Xbox Series X|S, Xbox One and Windows, per Arc System Works' patch notes.
 
 ### Is there an official guide to NEXUS?
 

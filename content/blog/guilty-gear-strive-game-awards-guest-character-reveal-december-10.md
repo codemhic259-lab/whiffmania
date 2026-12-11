@@ -2,7 +2,7 @@
 title: Guilty Gear Strive guest is Ragna: Game Awards reveal
 description: Arc System Works revealed Ragna the Bloodedge from BlazBlue as Guilty Gear -Strive-'s Season 5 guest at The Game Awards on 10 December 2026; out 11 December.
 publishedAt: 2026-12-05T06:50:00Z
-updatedAt: 2026-12-11T05:01:00Z
+updatedAt: 2026-12-11T16:30:00Z
 game: guilty-gear-strive
 art: ggst-ky
 author: C0de
@@ -43,7 +43,7 @@ Our [Season Pass 5 guide](/blog/guilty-gear-strive-season-pass-5-characters-what
 
 ## What else came this week?
 
-NEXUS, a beginner-oriented control type with an SP button and one-button combo strings, was due the same week. Read how it works in our [NEXUS explainer](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/). Noisy Pixel quotes producer Ken Miyauchi: "I hope that the release of NEXUS will allow even more people to experience the world of Guilty Gear."
+NEXUS, a beginner-oriented control type with an SP button and one-button combo strings, arrived the same week, in the same Ver. 2.04 update as Ragna. Read how it works in our [NEXUS explainer](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/). Noisy Pixel quotes producer Ken Miyauchi: "I hope that the release of NEXUS will allow even more people to experience the world of Guilty Gear."
 
 ## What does it mean for competitive play?
 
@@ -65,4 +65,4 @@ Yes. He is the third Season 5 fighter after Jam Kuradoberi and Robo-Ky, with a f
 
 ### When was NEXUS released?
 
-Arc System Works says NEXUS arrives on 10 December 2026 (PT); Noisy Pixel and Inven Global say 11 December.
+On 10 December 2026 (PT), in Ver. 2.04, which is dated 11 December in Japan; that explains why Noisy Pixel and Inven Global gave 11 December. See our [Ver. 2.04 patch notes](/blog/guilty-gear-strive-ver-2-04-patch-notes-ragna-balance-changes/).

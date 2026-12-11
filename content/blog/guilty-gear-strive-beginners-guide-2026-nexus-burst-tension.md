@@ -1,6 +1,6 @@
 ---
 title: Guilty Gear Strive beginner's guide (2026): NEXUS and meters
-description: Everything a new Guilty Gear Strive player needs in one place: the NEXUS controls (from 10 December 2026), Burst and Tension, Wall Break, R.I.S.C., the roster and the pros.
+description: Everything a new Guilty Gear Strive player needs in one place: the new NEXUS controls, Burst and Tension, Wall Break, R.I.S.C., the roster and the pros.
 publishedAt: 2026-12-11T08:09:00Z
 game: guilty-gear-strive
 pin: true
@@ -15,11 +15,11 @@ sources:
   - Arc System Works: ARC WORLD TOUR 2026-2027 Official Rules | https://www.arcsystemworks.jp/awt2026/assets/pdf/AWT26_27OfficialRules_EN.pdf
 ---
 
-New to _Guilty Gear -Strive-_? Start with the new **NEXUS** controls, which arrive on **10 December 2026 (PT)** and put special moves on one **SP button**. Then learn the game's two meters: the **Tension Gauge** (Overdrives and Roman Cancel) and the **Burst Gauge** (Psych Burst, Counter Blitz and Deflect Shield). Finally, understand what corner pressure does: it raises the defender's **R.I.S.C. Level** and ends in a **Wall Break**. This guide covers each in a few lines, based on Arc System Works' official pages, and links to our full explainer for every system.
+New to _Guilty Gear -Strive-_? Start with the new **NEXUS** controls, which arrived on **10 December 2026 (PT)** in Ver. 2.04 and put special moves on one **SP button**. Then learn the game's two meters: the **Tension Gauge** (Overdrives and Roman Cancel) and the **Burst Gauge** (Psych Burst, Counter Blitz and Deflect Shield). Finally, understand what corner pressure does: it raises the defender's **R.I.S.C. Level** and ends in a **Wall Break**. This guide covers each in a few lines, based on Arc System Works' official pages, and links to our full explainer for every system.
 
 ## Key facts
 
-- **Controls:** NEXUS (new, simpler) or CLASSIC; NEXUS arrives 10 December 2026 (PT)
+- **Controls:** NEXUS (new, simpler) or CLASSIC; NEXUS arrived 10 December 2026 (PT) in Ver. 2.04
 - **Tension Gauge:** builds as you advance and attack; Overdrives cost 50%
 - **Burst Gauge:** Psych Burst 100%, Counter Blitz and Deflect Shield 50% each
 - **Corner pressure:** the defender's R.I.S.C. Level rises as they block; a Wall Break moves the fight and gives the attacker a Positive Bonus
@@ -76,7 +76,7 @@ Your controls (NEXUS or CLASSIC), then the Tension Gauge for Overdrives and the 
 
 ### What is NEXUS in Guilty Gear Strive?
 
-A new control type arriving on 10 December 2026 (PT). It adds an SP button for special moves and lets you string combos by pressing one attack button repeatedly.
+A new control type that arrived on 10 December 2026 (PT) in Ver. 2.04. It adds an SP button for special moves and lets you string combos by pressing one attack button repeatedly.
 
 ### What does Psych Burst do?
 

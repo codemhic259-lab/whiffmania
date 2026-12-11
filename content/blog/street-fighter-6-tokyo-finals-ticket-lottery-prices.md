@@ -1,7 +1,8 @@
 ---
 title: Street Fighter 6 Tokyo finals ticket lottery: prices and dates
-description: The Capcom Cup 13 ticket lottery is open until 7 December 2026, Japan time, with seats from ¥2,000 to ¥22,000 for Tokyo on 10–14 March 2027. Here is how it works.
+description: The Capcom Cup 13 ticket lottery closed on 7 December 2026 and results went out from 8 December. Seats cost ¥2,000 to ¥22,000 for Tokyo on 10–14 March 2027.
 publishedAt: 2026-11-27T06:30:00Z
+updatedAt: 2026-12-11T16:30:00Z
 game: street-fighter-6
 art: sf6-luke
 author: C0de
@@ -10,12 +11,13 @@ sources:
   - Saiga NAK: Street Fighter League Americas 2026 final | https://saiganak.com/event/street-fighter-league-americas-2026-final-2game-victory/amp/
 ---
 
-The second-round **Capcom Cup 13 ticket lottery** is open now and closes on **7 December 2026 at 11:59 p.m. Japan time**. Tickets cover **Capcom Cup 13** and the **Street Fighter League World Championship 2026** at **Ryogoku Kokugikan** in Tokyo, from **10 to 14 March 2027**, at prices from **¥2,000** to **¥22,000** before fees.
+The second-round **Capcom Cup 13 ticket lottery** closed on **7 December 2026 at 11:59 p.m. Japan time**, and results were announced in sequence from **8 December**. As of 11 December 2026, the sources we checked list no further sale, so watch Lawson Ticket and AXS if you missed out. Tickets cover **Capcom Cup 13** and the **Street Fighter League World Championship 2026** at **Ryogoku Kokugikan** in Tokyo, from **10 to 14 March 2027**, at prices from **¥2,000** to **¥22,000** before fees.
 
 ## Key facts
 
-- **Lottery registration:** 24 November, 3:00 p.m., to 7 December 2026, 11:59 p.m. Japan time
+- **Lottery registration:** 24 November, 3:00 p.m., to 7 December 2026, 11:59 p.m. Japan time (closed)
 - **Results:** announced in sequence starting 8 December 2026
+- **Next sale:** none announced as of 11 December 2026
 - **Sellers:** Lawson Ticket and AXS
 - **Venue:** Ryogoku Kokugikan, Tokyo
 - **Fees:** Lawson Ticket or AXS adds a service fee to every purchase
@@ -30,7 +32,7 @@ Saiga NAK lists the days at the venue:
 - **13 March:** Capcom Cup 13 top 16 and finals
 - **14 March:** Street Fighter League World Championship 2026 final
 
-The first-come sale already ran from 9 November to 23 November 2026, so the lottery is the way in now.
+The first-come sale ran from 9 November to 23 November 2026, and the lottery followed it.
 
 ## How much do tickets cost?
 
@@ -55,13 +57,17 @@ Capcom Cup 13 has 48 qualifiers. The Capcom Pro Tour Premier top 8 are already i
 
 ## Frequently asked questions
 
-### When does the Capcom Cup 13 ticket lottery close?
+### When did the Capcom Cup 13 ticket lottery close?
 
 On 7 December 2026 at 11:59 p.m. Japan time. Registration opened on 24 November at 3:00 p.m.
 
-### When are lottery results announced?
+### Can I still buy Capcom Cup 13 tickets?
 
-Starting 8 December 2026, announced in sequence.
+No further sale had been announced as of 11 December 2026. Check Lawson Ticket and AXS for any later release.
+
+### When were lottery results announced?
+
+In sequence, starting 8 December 2026.
 
 ### How much is the cheapest ticket?
 
