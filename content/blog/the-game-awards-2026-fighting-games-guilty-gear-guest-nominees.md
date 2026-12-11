@@ -1,5 +1,5 @@
 ---
-title: 'The Game Awards 2026: Ragna joins Guilty Gear, fighting winner'
+title: 'The Game Awards 2026: Ragna joins Guilty Gear, Marvel Tōkon wins'
 description: At The Game Awards 2026, Ragna was revealed as Guilty Gear Strive's guest and Marvel Tōkon: Fighting Souls won Best Fighting Game; SF6 showed Tifa.
 publishedAt: 2026-12-08T17:34:00Z
 updatedAt: 2026-12-11T05:01:00Z
