@@ -37,7 +37,7 @@ Street Fighter 6 has three control types:
 - **Modern** lets you perform a special move by combining the **Special Move button with one direction**, per the PlayStation Blog. It's the usual pick for new players who still want to play online and in tournaments.
 - **Dynamic** is "designed for the most beginner of players to button-mash their way to victory", per PlayStation's guide. It's **limited to offline play in certain Fighting Ground modes**, so it's for casual games with friends, not for ranked or tournaments.
 
-**Modern is tournament-legal.** At the Esports World Cup 2026, Classic and Modern were allowed and Dynamic was not; see our [tournament rules guide](/blog/street-fighter-6-tournament-rules-controls-dlc-legal-ewc-rulebook/). For hardware, our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides cover the popular options.
+**Modern is tournament-legal.** At the Esports World Cup 2026, Classic and Modern were allowed and Dynamic was not; see our [tournament rules guide](/blog/street-fighter-6-tournament-rules-controls-dlc-legal-ewc-rulebook/). Our [Modern vs Classic guide](/blog/street-fighter-6-modern-vs-classic-controls-which-to-use/) helps you choose. For hardware, our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides cover the popular options.
 
 ## Step 2: Learn the Drive Gauge
 
@@ -49,7 +49,7 @@ The **Drive Gauge** sits under your health bar, has **six bars**, and pays for f
 - **Drive Reversal (2 bars):** a counterattack while blocking that gets you out of pressure.
 - **Overdrive Arts (2 bars):** powered-up special moves, like EX moves in older games.
 
-The gauge **refills over time**, and faster when you **walk forward and land attacks**. **Blocking** drains it, and so does being hit by a **Punish Counter** (hit while your attack is recovering), a Drive Impact or a Super Art.
+The gauge **refills over time**, and faster when you **walk forward and land attacks**. **Blocking** drains it, and so does being hit by a **Punish Counter** (hit while your attack is recovering), a Drive Impact or a Super Art. Read the full [Drive Gauge guide](/blog/street-fighter-6-drive-gauge-explained-drive-rush-parry-impact-burnout/).
 
 ## Step 3: Don't burn out
 
