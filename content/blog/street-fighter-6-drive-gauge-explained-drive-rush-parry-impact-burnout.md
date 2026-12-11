@@ -1,5 +1,5 @@
 ---
-title: "SF6 Drive Gauge explained (2026): Drive Rush, Parry, Burnout"
+title: 'SF6 Drive Gauge explained (2026): Drive Rush, Parry, Burnout'
 description: Street Fighter 6's Drive Gauge has six bars. Drive Impact costs 1, Drive Reversal and Overdrive 2, Drive Rush 1 from a parry or 3 from a normal; run out and you're in Burnout.
 publishedAt: 2026-12-11T19:14:00Z
 game: street-fighter-6
