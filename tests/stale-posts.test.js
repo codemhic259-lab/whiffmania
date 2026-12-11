@@ -20,6 +20,15 @@ describe('stale posts', () => {
     expect(reasons('As of November 1, 2026, it was X.')).toHaveLength(1);
   });
 
+  it('skips the "as of" check for posts written or updated in the last 30 days', () => {
+    const old = 'Sales were 7.5 million as of 30 September 2026.';
+    expect(reasons(old, { publishedAt: '2026-12-10T07:00:00Z' })).toEqual([]);
+    expect(
+      reasons(old, { publishedAt: '2026-09-01T07:00:00Z', updatedAt: '2026-12-15T07:00:00Z' }),
+    ).toEqual([]);
+    expect(reasons(old, { publishedAt: '2026-10-01T07:00:00Z' })).toHaveLength(1);
+  });
+
   it('flags a forward-looking date that has passed', () => {
     expect(reasons('Registration closes on 15 December 2026, per the site.')[0]).toMatch(
       /looks ahead to 15 December 2026/,

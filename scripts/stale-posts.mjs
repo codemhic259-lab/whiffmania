@@ -72,7 +72,7 @@ function sentences(text) {
 }
 
 /**
- * @param {{slug: string, title: string, description?: string, body: string}[]} posts
+ * @param {{slug: string, title: string, description?: string, publishedAt?: string, updatedAt?: string, body: string}[]} posts
  * @returns {{slug: string, title: string, reasons: string[]}[]}
  */
 export function findStale(posts, now = new Date(), { days = 30 } = {}) {
@@ -84,7 +84,11 @@ export function findStale(posts, now = new Date(), { days = 30 } = {}) {
     const reasons = [];
 
     const asOf = [...text.matchAll(AS_OF)].map(toDate).filter(Boolean);
-    if (asOf.length) {
+    // A post written or updated recently is current even if it quotes an older "as of"
+    // figure (e.g. "7.5 million as of 30 September" in a December sales post).
+    const touched = Date.parse(post.updatedAt || post.publishedAt || '');
+    const fresh = Number.isFinite(touched) && today - touched <= days * DAY;
+    if (asOf.length && !fresh) {
       const newest = new Date(Math.max(...asOf.map(Number)));
       const age = Math.floor((today - newest) / DAY);
       if (age > days) reasons.push(`newest "as of" is ${label(newest)}, ${age} days ago`);
@@ -142,7 +146,14 @@ function readPosts({ git }) {
     .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
     .map((f) => {
       const { meta, body } = parseFrontMatter(read(f));
-      return { slug: f.slice(0, -3), title: meta.title, description: meta.description, body };
+      return {
+        slug: f.slice(0, -3),
+        title: meta.title,
+        description: meta.description,
+        publishedAt: meta.publishedAt,
+        updatedAt: meta.updatedAt,
+        body,
+      };
     });
 }
 
