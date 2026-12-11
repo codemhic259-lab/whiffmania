@@ -88,6 +88,10 @@ The roster keeps growing: **Reina** from _Tekken 8_ arrives on **17 December 202
 
 The biggest event of 2026 was the **SNK World Championship** in Stockholm, where **Go1** won the $1,500,000 title: see the [final results](/blog/fatal-fury-snk-world-championship-2026-go1-wins-final-results/). Our weekly [Fatal Fury power rankings](/power-rankings/fatal-fury-city-of-the-wolves/) follow who's winning now.
 
+## Trying other fighting games?
+
+We have beginner's guides for [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Guilty Gear Strive](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/) too.
+
 ## Frequently asked questions
 
 ### What should a Fatal Fury: City of the Wolves beginner learn first?

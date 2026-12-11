@@ -64,6 +64,10 @@ The roster is still growing. **Season Pass 5** has four characters: **Jam Kurado
 
 The official circuit is the **Arc World Tour 2026–2027**. **22 players** reach its Finals: 10 by winning Platinum Rank qualifiers, 10 from the tour points ranking and 2 from the Last Chance Qualifier, per Arc System Works' rules. Read our [Arc World Tour points guide](/blog/guilty-gear-strive-arc-world-tour-2026-27-points-qualification/) and the [Finals event page](/events/arc-world-tour-2026-2027-finals/). The weekly [power rankings](/power-rankings/guilty-gear-strive/) show who's winning now, and spotlights such as [NitroNY's](/blog/guilty-gear-strive-nitrony-spotlight-arc-world-tour-leader/) follow the leaders.
 
+## Trying other fighting games?
+
+We have beginner's guides for [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Fatal Fury: City of the Wolves](/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/) too.
+
 ## Frequently asked questions
 
 ### What should a Guilty Gear Strive beginner learn first?
