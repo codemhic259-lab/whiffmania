@@ -1,5 +1,58 @@
 [
   {
+    "id": "n-ggst-ragna",
+    "game": "guilty-gear-strive",
+    "title": "Ragna the Bloodedge is Guilty Gear -Strive-'s next guest fighter",
+    "summary": "Arc System Works revealed BlazBlue's Ragna the Bloodedge in a trailer at The Game Awards 2026, with release set for 11 December as part of Season 5.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/10/ragna-guest-guilty-gear-strive/"
+    },
+    "publishedAt": "2026-12-10T00:00:00Z",
+    "readMinutes": 1,
+    "featured": true
+  },
+  {
+    "id": "n-sf6-tifa-date",
+    "game": "street-fighter-6",
+    "title": "Tifa Lockhart gets a gameplay trailer and a 26 January 2027 release",
+    "summary": "Capcom showed Tifa in action at The Game Awards 2026 and dated her Year 4 debut for 26 January 2027; Year 4 Character Pass and Ultimate Pass owners get her automatically.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/10/tifa-lockhart-gameplay-trailer-sf6/"
+    },
+    "publishedAt": "2026-12-10T00:00:00Z",
+    "readMinutes": 1
+  },
+  {
+    "id": "n-sf6-8m-sales",
+    "game": "street-fighter-6",
+    "title": "Street Fighter 6 passes 8 million copies sold",
+    "summary": "Capcom said on 9 December that Street Fighter 6 has sold more than 8 million copies worldwide since its June 2023 launch.",
+    "category": "Industry",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/10/sf6-8-million-milestone-achieved/"
+    },
+    "publishedAt": "2026-12-10T00:00:00Z",
+    "readMinutes": 1
+  },
+  {
+    "id": "n-ff-season-4-collabs",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "SNK teases surprise Season 4 collaborations for Fatal Fury",
+    "summary": "Game designer Eisuke Ogura said at the SNK World Championship Finals that SNK has collaborations planned for Season 4 that will surprise players, after a presentation teasing Alfred Airhawk.",
+    "category": "Game",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/08/collaborations-fatal-fury-season-4/"
+    },
+    "publishedAt": "2026-12-09T01:08:00Z",
+    "readMinutes": 1
+  },
+  {
     "id": "n-ggst-takumi-studio",
     "game": "guilty-gear-strive",
     "title": "Guilty Gear -Strive- producer Takeshi Yamanaka to lead Arc System Works' new Studio Takumi",
@@ -49,8 +102,7 @@
       "url": "https://www.eventhubs.com/news/2026/nov/26/snk-world-championship-2026-results/"
     },
     "publishedAt": "2026-11-29T17:02:00Z",
-    "readMinutes": 3,
-    "featured": true
+    "readMinutes": 3
   },
   {
     "id": "n-ff-reina-date",
@@ -183,32 +235,6 @@
     "readMinutes": 5
   },
   {
-    "id": "n-sfl-americas-2026",
-    "game": "street-fighter-6",
-    "title": "2GAME win Street Fighter League Americas 2026",
-    "summary": "2GAME, the third seed, beat top seed BANDITS 70–20 in the final at Anime Pasadena on 8 November, earning a place at the Street Fighter League World Championship 2026 alongside Capcom Cup 13 in Tokyo.",
-    "category": "Esports",
-    "source": {
-      "name": "Street Fighter League",
-      "url": "https://www.streetfighterleague.com/street-fighter-league-americas-2026-finals-recap/"
-    },
-    "publishedAt": "2026-11-09T00:00:00Z",
-    "readMinutes": 3
-  },
-  {
-    "id": "n-sfl-emeaa-2026",
-    "game": "street-fighter-6",
-    "title": "RED DUNES win Street Fighter League EMEAA 2026",
-    "summary": "RED DUNES beat regular-season leaders GTW 70–30 in the final at MCM Comic Con London on 24 October, taking EMEAA's place at the Street Fighter League World Championship 2026 in Tokyo. YESPORTS finished third.",
-    "category": "Esports",
-    "source": {
-      "name": "Street Fighter League",
-      "url": "https://www.streetfighterleague.com/street-fighter-league-emeaa-finals-2026-recap/"
-    },
-    "publishedAt": "2026-10-24T00:00:00Z",
-    "readMinutes": 3
-  },
-  {
     "id": "n-evo-2026-ggst",
     "game": "guilty-gear-strive",
     "title": "RedDitto wins Guilty Gear -Strive- at Evo 2026",
@@ -220,19 +246,6 @@
     },
     "publishedAt": "2026-06-29T07:00:00Z",
     "readMinutes": 3
-  },
-  {
-    "id": "n-swc-2026-streams",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "Where to watch the SNK World Championship 2026 Finals",
-    "summary": "All three stages stream on SNK's official YouTube channel (Japanese and English) and on Twitch. On the final day, 29 November, SNK will share City of the Wolves news, its 2027 esports roadmap and a new content creator programme.",
-    "category": "Esports",
-    "source": {
-      "name": "Saiga NAK",
-      "url": "https://saiganak.com/event/snk-world-championship-detail-information-nov2026/amp/"
-    },
-    "publishedAt": "2026-11-18T00:00:00Z",
-    "readMinutes": 2
   },
   {
     "id": "n-wwj-5-2026",
