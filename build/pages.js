@@ -588,6 +588,9 @@ const authorPage = (author) => ({
   description: clip(author.bio, 170),
   heading: author.name,
   type: 'ProfilePage',
+  // An author with no posts would be an empty profile page: keep it reachable, but out of
+  // search and the sitemap until a post carries the byline.
+  ...(POSTS.some((p) => p.author === author.name) ? {} : { noindex: true }),
 });
 
 /** One power rankings page per game: /power-rankings/<game>/. */

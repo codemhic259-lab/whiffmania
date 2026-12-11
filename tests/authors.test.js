@@ -50,4 +50,11 @@ describe('authors', () => {
       expect(PAGES.some((p) => p.kind === 'author' && p.path === authorPath(a))).toBe(true);
     }
   });
+
+  it('keeps author pages without posts out of search and the sitemap', () => {
+    for (const page of PAGES.filter((p) => p.kind === 'author')) {
+      const hasPosts = POSTS.some((p) => p.author === page.author.name);
+      expect(Boolean(page.noindex), page.path).toBe(!hasPosts);
+    }
+  });
 });
