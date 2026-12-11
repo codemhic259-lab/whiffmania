@@ -1,8 +1,8 @@
 ---
-title: Guilty Gear Strive Season 5 characters: roster and guest reveal
-description: Guilty Gear Strive Season 5 has four characters: Jam and Robo-Ky are out, a guest is revealed at The Game Awards on 10 December 2026 and the last comes in spring 2027.
+title: Guilty Gear Strive Season 5: Ragna joins, full roster
+description: Guilty Gear Strive Season 5 has Jam, Robo-Ky and guest Ragna the Bloodedge from BlazBlue, out 11 December 2026; one more character is due in spring 2027.
 publishedAt: 2026-11-27T06:35:00Z
-updatedAt: 2026-12-07T15:00:00Z
+updatedAt: 2026-12-11T05:01:00Z
 game: guilty-gear-strive
 pin: true
 art: ggst-may
@@ -12,9 +12,14 @@ sources:
   - Shacknews: Robo-Ky and the July 2 update | https://www.shacknews.com/article/149790/guilty-gear-strive-july-2-update-evo-2026
   - Saiga NAK: new guest character announcement | https://saiganak.com/news/ggst-new-guest-character-announcement-jul2026/amp/
   - EventHubs: guest character revealed at The Game Awards 2026 | https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/
+  - Guilty Gear official X: Ragna the Bloodedge new character trailer | https://x.com/GUILTYGEAR_PR/status/2131220714816667958
+  - Gematsu: Ragna the Bloodedge announced | https://www.gematsu.com/2026/12/guilty-gear-strive-dlc-character-ragna-the-bloodedge-from-blazblue-announced
+  - Siliconera: new guest character is Ragna | https://www.siliconera.com/guilty-gear-strive-new-guest-character-is-ragna/
+  - Game Rant: Ragna revealed at The Game Awards 2026 | https://gamerant.com/guilty-gear-strive-new-guest-character-finally-revealed-who-tga-2026-the-game-awards/
+  - Steam: Guilty Gear -Strive- Season Pass 5 | https://store.steampowered.com/app/4413190/Guilty_Gear_Strive_Season_Pass_5/
 ---
 
-**Guilty Gear -Strive- Season Pass 5** includes **four additional characters**, one new stage, extra colors and exclusive skins, and costs **€24.99** including tax in Europe. **Jam Kuradoberi** and **Robo-Ky** are out. The third character, a **guest**, will be revealed at **The Game Awards on 10 December 2026**, per the official Guilty Gear account, and EventHubs says the fourth arrives in **spring 2027**. As of 7 December 2026, the guest has not been named. Read [how the Game Awards reveal works](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/).
+**Ragna the Bloodedge**, the hero of the _BlazBlue_ series, is the **Guilty Gear -Strive- Season Pass 5 guest character**. Arc System Works revealed him at **The Game Awards on 10 December 2026**, and he launches on **11 December 2026**, according to Gematsu and Siliconera. Season Pass 5 now has three named characters, **Jam Kuradoberi**, **Robo-Ky** and **Ragna**, and EventHubs says the fourth arrives in **spring 2027**. Read [what was shown at the Game Awards reveal](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/).
 
 ## Key facts
 
@@ -23,8 +28,9 @@ sources:
 - **Price:** €24.99 including tax (European price on the press release)
 - **Jam Kuradoberi:** the first Season Pass 5 character, also sold alone for €6.99
 - **Robo-Ky:** released 2 July 2026
-- **Guest character (third):** revealed at The Game Awards, 10 December 2026; not yet named
-- **Fourth character:** spring 2027, per EventHubs
+- **Guest character (third):** Ragna the Bloodedge from _BlazBlue_, revealed at The Game Awards on 10 December 2026; launches 11 December 2026
+- **Ragna price:** Game Rant lists the Season Pass 5 at $24.99 and Ragna alone as the "Additional Character 20 - Ragna the Bloodedge" pack for $6.99
+- **Fourth character:** spring 2027, per EventHubs; not named yet
 
 ## What is in Season Pass 5?
 
@@ -35,11 +41,19 @@ Arc System Works' press release says Ver. 2.00 and Season Pass 5 became availabl
 - **Jam Kuradoberi** is the first playable character of the pass, sold alone at €6.99 or included in it.
 - **Robo-Ky** arrived on **2 July 2026**, according to Shacknews, with a new Blazing Pass and balance changes the same day. His full gameplay trailer premiered at Evo 2026.
 
-## What is coming next?
+## Who is the Season 5 guest character?
 
-On 5 July 2026, Saiga NAK reported that Arc System Works had announced a **new guest character** for winter 2026 as part of Season Pass 5. Saiga NAK says producer Ken Miyauchi confirmed it in a post shared by Arc System Works America, and that the character's identity was not revealed. It also notes that Season Pass 4 added Lucy from _Cyberpunk: Edgerunners_.
+On 5 July 2026, Saiga NAK reported that Arc System Works had announced a **new guest character** for winter 2026 as part of Season Pass 5, without naming them. On 3 December, the official Guilty Gear account said the guest would be unveiled at The Game Awards on 10 December.
 
-On 3 December 2026, the official Guilty Gear account said the guest will be **unveiled at The Game Awards on 10 December**. EventHubs reports that it is the **third** Season 5 fighter and that one more is due in **spring 2027** to complete the pass. Nobody has named either character yet, and we don't repeat rumours. Our [Game Awards reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/) has the show times.
+At the show, Arc System Works revealed **Ragna the Bloodedge** from _BlazBlue_ with a short trailer, per Siliconera, which says it shows his new 3D model and some of his moves. The official Guilty Gear account posted the trailer as the "Season Pass 5 DLC guest character". Gematsu says he "will launch on December 11 as part of Season Pass 5", and Game Rant says his English voice actor, Patrick Seitz, returns. Siliconera also notes a starter guide video of about eight minutes. Season Pass 4 added Lucy from _Cyberpunk: Edgerunners_ as the previous guest.
+
+## How much is Ragna and how do I get him?
+
+Game Rant reports that Ragna is in the $24.99 Season Pass 5 and also sold alone as the "Additional Character 20 - Ragna the Bloodedge" pack for $6.99. Those are US dollar prices; the European pass price in Arc System Works' press release is €24.99 including tax. Our sources did not give a European price for Ragna alone. Game Rant says he is available on all supported platforms, and Guilty Gear -Strive- runs on PS5, PS4, Xbox Series X|S, Xbox One, Switch and PC (Steam), per Siliconera.
+
+## What is still to come?
+
+One character remains. EventHubs says the fourth Season 5 fighter is due in **spring 2027**, and the Steam listing shows an unnamed fourth character for that window. No name or exact date has been given, and we don't repeat rumours. Our [Game Awards reveal post](/blog/guilty-gear-strive-game-awards-guest-character-reveal-december-10/) has the details of the show.
 
 ## Why does it matter for competitive play?
 
@@ -49,11 +63,11 @@ New characters change what players pick at events. The [Arc World Tour 2026–27
 
 ### How many characters are in Guilty Gear -Strive- Season Pass 5?
 
-Four additional characters, according to Arc System Works' press release.
+Four additional characters, according to Arc System Works' press release: Jam Kuradoberi, Robo-Ky, guest Ragna the Bloodedge and one more due in spring 2027.
 
 ### How much is Season Pass 5?
 
-€24.99 including tax in Europe. Prices elsewhere may differ.
+€24.99 including tax in Europe, per the press release, and $24.99 in the US, per Game Rant and Steam. Prices elsewhere may differ.
 
 ### When did Robo-Ky come out?
 
@@ -61,7 +75,7 @@ On 2 July 2026, per Shacknews.
 
 ### Who is the Season 5 guest character?
 
-Not named yet. Arc System Works will reveal the guest at The Game Awards on 10 December 2026.
+Ragna the Bloodedge from _BlazBlue_, revealed at The Game Awards on 10 December 2026 and out on 11 December 2026, per Gematsu and Siliconera.
 
 ### When does the last Season 5 character come out?
 
