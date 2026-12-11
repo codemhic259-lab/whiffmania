@@ -66,7 +66,7 @@ The official circuit is the **Arc World Tour 2026–2027**. **22 players** reach
 
 ## Trying other fighting games?
 
-We have beginner's guides for [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Fatal Fury: City of the Wolves](/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/) too.
+We have beginner's guides for [Street Fighter 6](/blog/street-fighter-6-beginners-guide-2026-drive-gauge-controls-modes/), [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Fatal Fury: City of the Wolves](/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/) too.
 
 ## Frequently asked questions
 

@@ -85,7 +85,7 @@ Bandai Namco's Steam troubleshooting page says the game targets a stable **60 fp
 
 ## Trying other fighting games?
 
-We have beginner's guides for [Guilty Gear Strive](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/) and [Fatal Fury: City of the Wolves](/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/) too.
+We have beginner's guides for [Street Fighter 6](/blog/street-fighter-6-beginners-guide-2026-drive-gauge-controls-modes/), [Guilty Gear Strive](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/) and [Fatal Fury: City of the Wolves](/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/) too.
 
 ## Frequently asked questions
 

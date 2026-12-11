@@ -90,7 +90,7 @@ The biggest event of 2026 was the **SNK World Championship** in Stockholm, where
 
 ## Trying other fighting games?
 
-We have beginner's guides for [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Guilty Gear Strive](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/) too.
+We have beginner's guides for [Street Fighter 6](/blog/street-fighter-6-beginners-guide-2026-drive-gauge-controls-modes/), [Tekken 8](/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/) and [Guilty Gear Strive](/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/) too.
 
 ## Frequently asked questions
 
