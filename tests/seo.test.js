@@ -193,6 +193,16 @@ describe('structured data', () => {
     }
   });
 
+  it('lists finished brackets as plain entries, not events', () => {
+    const ld = structuredData(pageById('brackets'), data, SITE);
+    const list = ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity;
+    expect(list.itemListElement).toHaveLength(data.brackets.length);
+    for (const entry of list.itemListElement) {
+      expect(entry.item).toBeUndefined();
+      expect(entry.name).toBeTruthy();
+    }
+  });
+
   it("names each world finals' publisher as its organiser", () => {
     const ld = structuredData(pageById('events'), data, SITE);
     const list = ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity;
@@ -201,6 +211,7 @@ describe('structured data', () => {
       const s = data.showdowns.find((x) => x.name === item.name);
       if (s?.tier === 'Finals' || s?.tier === 'Team finals') {
         expect(item.organizer?.name, item.name).toBe(publisherOf[[].concat(s.game)[0]]);
+        expect(item.organizer?.url, item.name).toMatch(/^https:\/\//);
       } else {
         expect(item.organizer, item.name).toBeUndefined();
       }

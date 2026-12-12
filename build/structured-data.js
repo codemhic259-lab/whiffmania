@@ -42,7 +42,9 @@ const SPORT = 'Fighting game esports';
 export function eventOrganizer(s, games = GAMES) {
   if (s.tier !== 'Finals' && s.tier !== 'Team finals') return undefined;
   const g = games.find((x) => x.id === [].concat(s.game ?? [])[0]);
-  return g?.publisher ? { '@type': 'Organization', name: g.publisher } : undefined;
+  return g?.publisher
+    ? clean({ '@type': 'Organization', name: g.publisher, url: g.circuitUrl })
+    : undefined;
 }
 
 function eventNode(s, base = '') {
@@ -71,7 +73,7 @@ function eventNode(s, base = '') {
             addressCountry: s.country,
           },
         },
-    description: s.detail,
+    description: s.detail ?? [s.tier, 'event', s.city && `in ${s.city}`].filter(Boolean).join(' '),
     organizer: eventOrganizer(s),
   });
 }
@@ -289,36 +291,18 @@ function mainEntityFor(page, data, base = '') {
       return {
         '@type': 'ItemList',
         name: 'Fighting game top 8 brackets',
-        itemListElement: data.brackets.map((b, i) => {
-          // Only a bracket with a date and a place (or an online event) is described as a
-          // SportsEvent; anything else is a plain list entry, so no event lacks a location.
-          const online = !b.location && /online/i.test(b.event);
-          const isEvent = b.sortDate && (b.location || (online && b.source?.url));
-          const description = b.champion ? `Champion: ${b.champion}` : undefined;
-          return {
-            '@type': 'ListItem',
-            position: i + 1,
-            ...(isEvent
-              ? {
-                  item: clean({
-                    '@type': 'SportsEvent',
-                    name: b.event,
-                    sport: SPORT,
-                    startDate: b.sortDate,
-                    eventStatus: 'https://schema.org/EventScheduled',
-                    eventAttendanceMode: online
-                      ? 'https://schema.org/OnlineEventAttendanceMode'
-                      : 'https://schema.org/OfflineEventAttendanceMode',
-                    location: online
-                      ? { '@type': 'VirtualLocation', url: b.source.url }
-                      : { '@type': 'Place', name: b.location },
-                    description,
-                    url: b.source?.url,
-                  }),
-                }
-              : clean({ name: b.event, description, url: b.source?.url })),
-          };
-        }),
+        // Finished tournaments are results, not events anyone can attend, so they are plain
+        // list entries: Google's Event rich results are for upcoming events, and marking past
+        // brackets as events only produced "missing offers/performer/endDate" warnings.
+        itemListElement: data.brackets.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          ...clean({
+            name: b.event,
+            description: b.champion ? `Champion: ${b.champion}` : undefined,
+            url: b.source?.url,
+          }),
+        })),
       };
     case 'interviews':
       return {
