@@ -78,7 +78,7 @@ section so the list never runs dry.
 Search engines rank it, answer engines (Google AI Overviews, Bing, Perplexity, ChatGPT)
 quote it. Both reward the same thing: a clear answer, early, with evidence.
 
-1. **Title** (≤ 65 characters): the topic plus the game name and the key fact or
+1. **Title** (≤ 65 characters, counted including spaces; tests/blog.test.js fails above 65): the topic plus the game name and the key fact or
    question, e.g. "Tekken 8 Roger Jr. release date and season 3 roadmap". Write it in
    the words fans type into Google, not the official styling: "Guilty Gear Strive Season
    5 characters" (what people search), not "Guilty Gear -Strive- Season Pass 5". Use

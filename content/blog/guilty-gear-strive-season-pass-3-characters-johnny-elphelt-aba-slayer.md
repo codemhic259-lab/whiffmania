@@ -1,5 +1,5 @@
 ---
-title: Guilty Gear -Strive- Season Pass 3: Johnny, Elphelt, A.B.A, Slayer
+title: 'Guilty Gear Strive Season Pass 3: Johnny, Elphelt, A.B.A, Slayer'
 description: Guilty Gear -Strive- Season Pass 3 added Johnny, Elphelt Valentine, A.B.A and Slayer between August 2023 and May 2024 for $24.99, with each fighter $6.99 alone.
 publishedAt: 2026-12-06T06:40:00Z
 game: guilty-gear-strive

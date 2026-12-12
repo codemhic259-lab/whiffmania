@@ -1,5 +1,5 @@
 ---
-title: SNK World Championship 2026 Finals preview: $1.5 million in Stockholm
+title: 'SNK World Championship 2026 Finals preview: $1.5M in Stockholm'
 description: Fatal Fury: City of the Wolves crowns its world champion at DreamHack Stockholm on 27–29 November, with 32 players chasing a $1.5 million first prize. Here's what's confirmed and the form going in.
 publishedAt: 2026-11-18T12:00:00Z
 updatedAt: 2026-11-21T15:30:00Z

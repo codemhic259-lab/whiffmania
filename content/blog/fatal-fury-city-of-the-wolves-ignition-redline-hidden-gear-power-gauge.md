@@ -1,5 +1,5 @@
 ---
-title: Fatal Fury: City of the Wolves supers: Ignition, Redline, Hidden Gear
+title: 'Fatal Fury supers explained: Ignition, Redline and Hidden Gear'
 description: Fatal Fury: City of the Wolves supers use a two-bar Power Gauge: Ignition Gear costs one bar, Redline Gear two, and Hidden Gear needs S.P.G. active and both bars full.
 publishedAt: 2026-12-01T06:52:00Z
 game: fatal-fury-city-of-the-wolves

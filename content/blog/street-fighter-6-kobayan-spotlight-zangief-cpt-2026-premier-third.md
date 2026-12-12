@@ -1,5 +1,5 @@
 ---
-title: 'Kobayan spotlight: Street Fighter 6 Zangief, record and Capcom Cup'
+title: 'Kobayan spotlight: Street Fighter 6 Zangief and Capcom Cup'
 description: Kobayan finished 3rd in the Capcom Pro Tour 2026 Premier points with 710, qualifying for Capcom Cup 13. The Zangief player is 28-7 in sets over the last 12 months on start.gg.
 publishedAt: 2026-12-08T17:43:00Z
 game: street-fighter-6

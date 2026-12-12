@@ -1,5 +1,5 @@
 ---
-title: Fatal Fury Season 4 "Rise of the Eclipse" teaser: who is the pilot?
+title: 'Fatal Fury Season 4 Rise of the Eclipse teaser: who is the pilot?'
 description: SNK's Season 4 teaser for Fatal Fury: City of the Wolves shows a goggled pilot leaping from a plane; fans think it is Alfred, but SNK has not named him. Here is what is confirmed.
 publishedAt: 2026-12-02T06:44:00Z
 game: fatal-fury-city-of-the-wolves

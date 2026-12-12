@@ -199,7 +199,8 @@ describe('published posts', () => {
 
   it('have search-friendly titles and descriptions (content/blog/_GUIDE.md)', () => {
     for (const p of posts) {
-      expect(p.title.length, `${p.slug} title`).toBeLessThanOrEqual(70);
+      // Search results and our <title> show about 65 characters (TITLE_MAX); longer gets cut.
+      expect(p.title.length, `${p.slug} title`).toBeLessThanOrEqual(65);
       expect(p.description.length, `${p.slug} description`).toBeGreaterThanOrEqual(100);
       expect(p.description.length, `${p.slug} description`).toBeLessThanOrEqual(200);
       expect(new Date(p.publishedAt).getTime(), p.slug).toBeLessThanOrEqual(Date.now() + 864e5);
