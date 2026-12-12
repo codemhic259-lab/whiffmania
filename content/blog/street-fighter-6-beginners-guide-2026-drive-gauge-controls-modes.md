@@ -59,7 +59,7 @@ The beginner's lesson: spending all six bars on Drive Rush feels great until you
 
 ## Step 4: Save up for Super Arts
 
-The **Super Art Gauge** is separate from the Drive Gauge and has **three levels**. Each character has a Super Art for each level, and the level 3 becomes a stronger **Critical Art** when your health is **25% or less**, per Giant Bomb's game wiki. Landing a Super Art also costs your opponent part of their Drive Gauge, so a well-timed one can swing a round.
+The **Super Art Gauge** is separate from the Drive Gauge and has **three levels**. Each character has a Super Art for each level, and the level 3 becomes a stronger **Critical Art** when your health is **25% or less**, per Giant Bomb's game wiki. Landing a Super Art also costs your opponent part of their Drive Gauge, so a well-timed one can swing a round. Read our [Punish Counter and Super Arts guide](/blog/street-fighter-6-punish-counter-super-arts-critical-art-explained/).
 
 ## Step 5: Choose a mode
 

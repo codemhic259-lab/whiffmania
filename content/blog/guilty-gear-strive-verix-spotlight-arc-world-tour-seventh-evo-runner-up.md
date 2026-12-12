@@ -1,5 +1,5 @@
 ---
-title: 'Verix spotlight: Guilty Gear Strive record and Arc World Tour rank'
+title: 'Verix spotlight: Guilty Gear Strive record and Arc World Tour'
 description: Verix (BMS) is 7th in the Arc World Tour 2026-2027 ranking with 400 points, finished 2nd at Evo 2026 and Evo France 2026, and is 214-49 in Strive sets on start.gg.
 publishedAt: 2026-12-12T06:52:00Z
 game: guilty-gear-strive
