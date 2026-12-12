@@ -1,6 +1,6 @@
 ---
-title: Best leverless controllers for Tekken 8 and SF6 (2026)
-description: Four leverless controllers compared for Tekken 8 and Street Fighter 6, using makers' specs: platforms, switches, SOCD modes and tournament rules.
+title: 'Best leverless controller for Tekken 8 and SF6 (2026): 4 picks'
+description: Razer Kitsune for PS5, Victrix Pro KO for Cherry MX switches, Snack Box Micro (listed at $89) for travel and 8BitDo for wireless PC and Switch play, plus the tournament SOCD rules.
 publishedAt: 2026-11-21T13:05:00Z
 updatedAt: 2026-11-21T13:50:00Z
 game: tekken-8
