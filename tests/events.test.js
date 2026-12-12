@@ -71,6 +71,8 @@ describe('published event guides', () => {
       expect(node).toMatchObject({ '@type': 'SportsEvent', name: e.title });
       expect(node.startDate, e.slug).toBeTruthy();
       expect(node.endDate, e.slug).toBeTruthy();
+      // Every event guide is a world finals or an Evo, so it names who runs it.
+      expect(node.organizer?.url, e.slug).toMatch(/^https:\/\//);
     }
   });
 

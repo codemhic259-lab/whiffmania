@@ -212,6 +212,8 @@ describe('structured data', () => {
       if (s?.tier === 'Finals' || s?.tier === 'Team finals') {
         expect(item.organizer?.name, item.name).toBe(publisherOf[[].concat(s.game)[0]]);
         expect(item.organizer?.url, item.name).toMatch(/^https:\/\//);
+      } else if (s?.tier === 'Evo') {
+        expect(item.organizer?.name, item.name).toBe('Evo');
       } else {
         expect(item.organizer, item.name).toBeUndefined();
       }

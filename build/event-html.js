@@ -31,6 +31,9 @@ export function eventSchedule(event, showdowns = []) {
     venue: main.venue ?? null,
     city: main.city ?? null,
     country: main.country ?? null,
+    // Kept so structured data can name the organiser (see eventOrganizer).
+    tier: main.tier,
+    game: main.game,
     items,
   };
 }

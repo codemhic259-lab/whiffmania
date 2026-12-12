@@ -36,10 +36,11 @@ const SPORT = 'Fighting game esports';
 
 /**
  * Who runs an event, when we know: a circuit's world finals ("Finals") and a team league's
- * championship ("Team finals") are run by the game's publisher. Other events are run by
- * independent organisers we don't record, so they get none.
+ * championship ("Team finals") are run by the game's publisher, and Evo events by Evo. Other
+ * events are run by independent organisers we don't record, so they get none.
  */
 export function eventOrganizer(s, games = GAMES) {
+  if (s.tier === 'Evo') return { '@type': 'Organization', name: 'Evo', url: 'https://www.evo.gg/' };
   if (s.tier !== 'Finals' && s.tier !== 'Team finals') return undefined;
   const g = games.find((x) => x.id === [].concat(s.game ?? [])[0]);
   return g?.publisher
@@ -57,7 +58,8 @@ function eventNode(s, base = '') {
     url: s.url,
     image: base ? `${base}/og/events.png` : undefined,
     startDate: day(s.startsAt),
-    endDate: day(s.endsAt),
+    // An all-day entry with no end is a single-day event: it ends the day it starts.
+    endDate: day(s.endsAt ?? (s.allDay ? s.startsAt : undefined)),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: online
       ? 'https://schema.org/OnlineEventAttendanceMode'
@@ -66,7 +68,7 @@ function eventNode(s, base = '') {
       ? { '@type': 'VirtualLocation', url: s.url }
       : {
           '@type': 'Place',
-          name: s.venue ?? s.city,
+          name: s.venue ?? s.city ?? s.country,
           address: {
             '@type': 'PostalAddress',
             addressLocality: s.city,
