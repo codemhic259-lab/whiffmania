@@ -272,5 +272,18 @@
     "detail": "Entry fee on start.gg, 11:59 pm JST",
     "url": "https://saiganak.com/event/evojapan-2027-ticket-registration-announcement/",
     "guide": "/events/evo-japan-2027/"
+  },
+  {
+    "id": "s-sf6-voice-actor-tag-2026",
+    "game": "street-fighter-6",
+    "name": "SF6 Voice Actors vs. SF League Players: Ultimate Tag Team Showdown",
+    "tier": "Exhibition",
+    "city": "Online",
+    "country": "Japan",
+    "startsAt": "2026-12-27T18:00:00+09:00",
+    "timeZone": "Asia/Tokyo",
+    "allDay": false,
+    "detail": "Six voice actor and SF League pro tag teams, streamed on Capcom's YouTube channel",
+    "url": "https://saiganak.com/event/streetfighter-6-best-tag-team-battle-dec2026-announcement/"
   }
 ]
