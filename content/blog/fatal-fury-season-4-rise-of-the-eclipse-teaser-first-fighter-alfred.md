@@ -37,7 +37,7 @@ SNK's announcement trailer, shown during the SNK World Championship 2026 finals,
 
 ## What is coming before Season 4?
 
-**Reina**, the _Tekken 8_ guest fighter, is dated for **17 December 2026**, after SNK's second trailer. Our post on the [Laocorn Gaudeamus release and Reina demo](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/) covers the previous DLC. The finals where the announcement was made are in our [SNK World Championship 2026 recap](/blog/snk-world-championship-2026-finals-recap/), where Go1 won the title.
+**Reina**, the _Tekken 8_ guest fighter, is dated for **17 December 2026**, after SNK's second trailer. Our post on the [Laocorn Gaudeamus release and Reina demo](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/) covers the previous DLC. The finals where the announcement was made are in our [SNK World Championship 2026 recap](/blog/snk-world-championship-2026-finals-recap/), where Go1 won the title. Every fighter released so far is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 For players, the useful moves right now are practical ones: learn the current game systems in our [REV system guide](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/) and follow the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) for the next announcement.
 

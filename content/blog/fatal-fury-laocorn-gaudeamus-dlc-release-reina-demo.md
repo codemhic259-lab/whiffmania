@@ -1,8 +1,8 @@
 ---
 title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
-description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth DLC fighter. Reina, the last Season 3 character, is due in December.
+description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth DLC fighter. Reina, the last Season 3 character, follows on 17 December.
 publishedAt: 2026-11-21T07:00:00Z
-updatedAt: 2026-11-21T10:00:00Z
+updatedAt: 2026-12-13T15:30:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
@@ -10,6 +10,7 @@ sources:
   - Saiga NAK: Laocorn Gaudeamus now available | https://saiganak.com/news/fatalfury-cotw-laocorn-dlc-available/
   - EventHubs: Laocorn secret super animation | https://www.eventhubs.com/news/2026/nov/20/laocorn-gear-secret-animation-ffcotw/
   - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
+  - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
 ---
 
 **Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **fifth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, is expected in **December**, and she is playable at DreamHack Stockholm on **27–29 November 2026**.
@@ -19,7 +20,7 @@ sources:
 - **Character:** Laocorn Gaudeamus, Season Pass 3 DLC fighter number five
 - **Release date:** 19 November 2026
 - **Origin:** an opponent of Terry Bogard in _Fatal Fury: The Motion Picture_ (1994)
-- **Next up:** Reina, due in December 2026 according to EventHubs
+- **Next up:** Reina, due on 17 December 2026 according to SNK's second trailer
 - **Hands-on demo:** SNK Demo Area at DreamHack Stockholm, 27–29 November 2026
 - **Note on spelling:** sources spell his name differently ("Laocoon Godamas" appears in one Saiga NAK article); we use "Laocorn Gaudeamus", as EventHubs does
 
@@ -39,7 +40,7 @@ Yes. EventHubs says players who don't buy Laocorn can still fight him through a 
 
 ## What is coming next for Season 3?
 
-Reina is described by EventHubs as the last remaining character of the season, with a release "sometime in December". She comes from Tekken 8; see our [Tekken 8 hub](/games/tekken-8/) for that side of the crossover. EventHubs says a hands-on Reina demo will be in the SNK Demo Area at DreamHack Stockholm 2026 during the SNK World Championship, and it expects a gameplay trailer before then. We could not confirm an exact December release date.
+Reina is described by EventHubs as the last remaining character of the season, with a release "sometime in December". She comes from Tekken 8; see our [Tekken 8 hub](/games/tekken-8/) for that side of the crossover. EventHubs says a hands-on Reina demo will be in the SNK Demo Area at DreamHack Stockholm 2026 during the SNK World Championship, and it expects a gameplay trailer before then. SNK has since confirmed the date: her second trailer, posted on 29 November 2026, gives **17 December 2026**; see our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/). Every Season 1–3 fighter and release date is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 The event itself is covered in our [SNK World Championship 2026 Finals preview](/blog/snk-world-championship-2026-finals-preview/). For the latest competitive result, read how [Arslan Ash won Thaiger Uppercut 2026](/blog/fatal-fury-arslan-ash-first-win-thaiger-uppercut-2026/), and visit the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) for brackets and results.
 
@@ -51,7 +52,7 @@ He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the
 
 ### Who is the last Season 3 character?
 
-Reina, from Tekken 8. EventHubs says she is scheduled for release in December 2026 and will be playable at DreamHack Stockholm on 27–29 November.
+Reina, from Tekken 8. She is due on 17 December 2026, according to SNK's second trailer.
 
 ### Can I fight Laocorn without buying the DLC?
 

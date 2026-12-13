@@ -70,7 +70,7 @@ She launches with her own **Arcade Mode** and **Episodes of South Town** stories
 
 SNK also released a **Season 4 announcement trailer**: the season starts in **January 2027**, with more details to come. EventHubs reports that the season is called **"Rise of the Eclipse"** and that SNK showed no character silhouettes. On the same day SNK opened applications for its **SNK Creators Program**, which is planned to start in February 2027; see our [news page](/news/) for both.
 
-For the tournament itself, read our [SNK World Championship 2026 day 2 report](/blog/fatal-fury-snk-world-championship-2026-day-2-results-top-6/). The previous Season 3 fighter is covered in our [Laocorn Gaudeamus release post](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/), and Reina's Tekken side lives on our [Tekken 8 hub](/games/tekken-8/).
+For the tournament itself, read our [SNK World Championship 2026 day 2 report](/blog/fatal-fury-snk-world-championship-2026-day-2-results-top-6/). The previous Season 3 fighter is covered in our [Laocorn Gaudeamus release post](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/), and Reina's Tekken side lives on our [Tekken 8 hub](/games/tekken-8/). For every fighter in the game so far, see the [full Fatal Fury roster](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 ## Frequently asked questions
 
