@@ -311,5 +311,18 @@
     },
     "publishedAt": "2026-12-07T23:55:00Z",
     "readMinutes": 2
+  },
+  {
+    "id": "n-sf6-voice-actor-tag-showdown",
+    "game": "street-fighter-6",
+    "title": "Capcom sets Street Fighter 6 voice actors against SF League pros in a 27 December tag showdown",
+    "summary": "Six teams, each pairing an SF6 character voice actor with a Street Fighter League player, play tag matches for the No. 1 tag team title, streamed on Capcom's YouTube channel at 6:00 pm JST on 27 December.",
+    "category": "Event",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/event/streetfighter-6-best-tag-team-battle-dec2026-announcement/"
+    },
+    "publishedAt": "2026-12-09T00:00:00Z",
+    "readMinutes": 1
   }
 ]
