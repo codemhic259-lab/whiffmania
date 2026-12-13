@@ -536,6 +536,12 @@ the league fact appears in the page description, share card and structured data.
 roster name is merged with the same player's other results (spelling-insensitive), so
 write handles as the player writes them. Roster names on the hub link to the profiles.
 
+World finals qualifiers live in `src/data/qualifiers.json`: one entry per event (Capcom Cup
+13 so far), each player with the route they qualified by (`via`) and a source. Every listed
+player gets a profile with a "World finals" section, and the qualification feeds the page
+description, share card and summary. Add players as they qualify; spell handles as their
+existing profile does so they merge.
+
 ## Site search
 
 `/search/` searches a small index (`search-index.json`, about 25 KB) built from every

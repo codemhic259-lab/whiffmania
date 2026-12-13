@@ -225,6 +225,9 @@ export function summaryFor(page, data, now = Date.now()) {
           (l) =>
             `${p.name} won the ${l.league} ${l.region} title with ${l.team}${l.teammates.length ? ` (${list(l.teammates)})` : ''}.`,
         ),
+        ...(p.qualifications ?? []).map(
+          (q) => `${p.name} has qualified for ${q.event}. Route: ${q.via}.`,
+        ),
         recent && `Also finished ${ordinal(recent.place)} at ${recent.event}.`,
       ]
         .filter(Boolean)

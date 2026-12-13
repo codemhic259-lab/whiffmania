@@ -34,6 +34,7 @@ const SPELLING_WEIGHT = {
   curated: 100,
   rankings: 50,
   league: 45,
+  qualifier: 44,
   interview: 40,
   match: 30,
   bracket: 20,
@@ -44,7 +45,8 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
  * Build the player index.
  * @param {{ games?: Array, rankings?: Record<string, any>, brackets?: Array, matches?: Array,
- *   interviews?: Array, news?: Array, players?: Array, leagues?: Array }} data  site-wide (unscoped) datasets
+ *   interviews?: Array, news?: Array, players?: Array, leagues?: Array,
+ *   qualifiers?: Array }} data  site-wide (unscoped) datasets
  * @returns {{ list: Array, byKey: Map<string, any>, bySlug: Map<string, any>, find: (name: string) => any }}
  */
 export function buildPlayerIndex(data) {
@@ -76,6 +78,7 @@ export function buildPlayerIndex(data) {
         matches: [],
         quotes: [],
         leagues: [],
+        qualifications: [],
         news: [],
       });
     }
@@ -172,6 +175,23 @@ export function buildPlayerIndex(data) {
     }
   }
 
+  // World finals qualifiers (e.g. Capcom Cup 13): each player's sourced route in.
+  for (const q of data.qualifiers ?? []) {
+    for (const entry of q.players ?? []) {
+      const r = get(entry.name, 'qualifier');
+      if (!r) continue;
+      r.games.add(q.game);
+      r.qualifications.push({
+        id: q.id,
+        event: q.event,
+        game: q.game,
+        via: entry.via,
+        source: entry.source ?? null,
+        guide: q.guide ?? null,
+      });
+    }
+  }
+
   // Interviews
   for (const iv of data.interviews ?? []) {
     const r = get(iv.player, 'interview');
@@ -232,6 +252,7 @@ export function buildPlayerIndex(data) {
       matches: r.matches,
       quotes: r.quotes,
       leagues: r.leagues,
+      qualifications: r.qualifications,
       news: [],
       startgg: sg
         ? {
@@ -248,11 +269,12 @@ export function buildPlayerIndex(data) {
       career: careers.get(r.key) ?? null,
     };
     // Notable = enough real content for a useful page (curated details alone are not enough):
-    // a ranking, a title, a quote, a team league qualification, two top-8 finishes, or one
-    // top 8 at a major.
+    // a ranking, a title, a quote, a team league qualification, a world finals qualification,
+    // two top-8 finishes, or one top 8 at a major.
     player.notable =
       player.rankings.length > 0 ||
       player.leagues.length > 0 ||
+      player.qualifications.length > 0 ||
       titles.length > 0 ||
       player.quotes.length > 0 ||
       player.placements.length >= 2 ||
@@ -262,7 +284,8 @@ export function buildPlayerIndex(data) {
       titles.length * 40 +
       player.placements.length * 5 +
       player.quotes.length * 10 +
-      player.leagues.length * 15;
+      player.leagues.length * 15 +
+      player.qualifications.length * 15;
     list.push(player);
   }
 
@@ -313,6 +336,7 @@ export const PLAYER_NEEDS = [
   'players',
   'playersStartggLite',
   'leagues',
+  'qualifiers',
 ];
 
 /** Profile sections also need the full start.gg data (results, head-to-head, socials). */
@@ -320,6 +344,9 @@ export const PROFILE_NEEDS = [...PLAYER_NEEDS, 'playersStartgg'];
 
 /** "Street Fighter League 2026 Americas champion with 2GAME" (for one-line facts). */
 export const leagueFact = (l) => `${l.league} ${l.region} champion with ${l.team}`;
+
+/** "Qualified for Capcom Cup 13: Capcom Cup 12 champion" (for one-line facts). */
+export const qualificationFact = (q) => `Qualified for ${q.event}: ${q.via}`;
 
 export const notablePlayers = (index) => index.list.filter((p) => p.notable);
 

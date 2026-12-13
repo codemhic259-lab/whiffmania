@@ -17,6 +17,7 @@ import { refreshHeroStats, renderHeroStats, renderUpdated } from './chrome.js';
 import { renderCircuits, renderGameCards, renderGameFilter } from './games.js';
 import {
   renderPlayerLeagues,
+  renderPlayerQualifications,
   renderPlayerProfile,
   renderPlayerResults,
   renderPlayerStandings,
@@ -199,6 +200,10 @@ export const SECTIONS = {
   'player-leagues': {
     needs: () => PLAYER_NEEDS,
     render: (el, d) => renderPlayerLeagues(el, d.player),
+  },
+  'player-qualifications': {
+    needs: () => PLAYER_NEEDS,
+    render: (el, d) => renderPlayerQualifications(el, d.player),
   },
   'player-results': {
     needs: () => PLAYER_NEEDS,

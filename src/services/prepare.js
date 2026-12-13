@@ -33,6 +33,8 @@ export const prepare = {
   playersCareers: (raw) => (Array.isArray(raw?.players) ? raw.players : []),
   /** Team leagues: one entry per league, with each region's team and roster. */
   leagues: (raw) => (Array.isArray(raw) ? raw : []),
+  /** World finals qualifiers: one entry per event, each player with a sourced route. */
+  qualifiers: (raw) => (Array.isArray(raw) ? raw : []),
 
   /**
    * start.gg brackets override hand-written ones with the same id; the merged list is

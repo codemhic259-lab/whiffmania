@@ -38,6 +38,8 @@ const LOADERS = {
   playersCareers: () => json(() => import('../data/players.careers.json')),
   // Team league rosters (Street Fighter League): roster players get profiles.
   leagues: () => json(() => import('../data/leagues.json')),
+  // World finals qualifiers (Capcom Cup 13): qualified players get profiles.
+  qualifiers: () => json(() => import('../data/qualifiers.json')),
   brackets: async () => ({
     generated: await json(() => import('../data/brackets.startgg.json')),
     manual: await json(() => import('../data/brackets.json')),
