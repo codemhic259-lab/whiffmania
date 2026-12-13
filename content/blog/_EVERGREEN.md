@@ -39,6 +39,7 @@ How to use this list:
 - Player spotlight: Mulgold is done (10 Dec 2026); next for Tekken 8, Rangchu (VARREL, fourth on the TWT 2026 leaderboard) or LowHigh (KRX, fifth), from our player pages, start.gg and the official leaderboard. Also: what Yujiro Hanma's gameplay trailer at the Global Finals (January 2027) shows, once Bandai Namco publishes it.
 - Player spotlight: Rangchu is done (11 Dec 2026); next for Tekken 8, LowHigh (KRX, fifth with 1,940 points) or JeonDDing (Vitality, sixth), from our player pages, start.gg and the official leaderboard. Also: how Tekken 8's Season 3 final character (winter 2027) arrives, once Bandai Namco names them.
 - LowHigh is done (12 Dec 2026); next for Tekken 8, JeonDDing (Vitality, sixth with 1,910 points) or Arslan Ash's TWT 2026 finals path, from our player pages, start.gg and the official leaderboard. Also: what the Care eSports CUP result was, once the Care eSports Association publishes it.
+- JeonDDing is done (13 Dec 2026); next for Tekken 8, ULSAN (DNS, eighth with 1,560 points) or NOBI (Team YAMASA, ninth with 1,550) from our player pages, start.gg and the official leaderboard. Also: what Yujiro Hanma's Season 3 release shows, once Bandai Namco dates him.
 
 ## Street Fighter 6
 
@@ -61,6 +62,7 @@ How to use this list:
 - Capcom's Platinum Titles sales page: how many copies has each Street Fighter game sold, once capcom.co.jp/ir can be fetched. Also: the Fighter Pass 4 roster and dates (Yasmine and Arjun released; Bosch and Tifa still to come), from an official Capcom page.
 - Street Fighter 6 Year 4 is done (11 Dec 2026); next: what Bosch's release date and gameplay reveal show (once Capcom dates him for Spring 2027), or Tifa's moves once she releases on 26 January 2027 (source: an official Capcom page and EventHubs). Also: Hikaru's player spotlight once a player page exists.
 - cosa is done (12 Dec 2026); next for Street Fighter 6, Tantanmen (seventh, 360 points) or Tachikawa (eighth, 320 points), from our player pages, start.gg and Saiga NAK. Also: who won the 13 December 2026 Regional Final, once results exist.
+- The Japan Regional Final preview is done (13 Dec 2026); next for Street Fighter 6, the Regional Final result and Japan's last Capcom Cup 13 qualifier once Capcom, Esports World or Saiga NAK publishes it (source: esports-world.jp, Capcom's CPT page), then the Tantanmen (seventh, 360 points) or Tachikawa (eighth, 320 points) spotlights.
 
 ## Fatal Fury: City of the Wolves
 
@@ -84,6 +86,7 @@ How to use this list:
 - Fatal Fury: City of the Wolves' Chronicles pages (Skills, Special Stages, South Town Map) and the Missions page (Trials: 15 Arcade Style and 9 Smart Style per character) of SNK's web manual, which our crossplay post (10 Dec 2026) did not cover.
 - South Town Map and Special Stages are done (11 Dec 2026); next for Fatal Fury, the Chronicles pages for Wolves' Destiny (story) and EOST Home Character and Showcase (snk-corp.co.jp/webmanual/fatalfury-cotw/wolvesdestiny/ and eost/), or the Menu Hub pages Color Edit, Jukebox and Gallery (coloredit/, jukebox/, gallery/).
 - Color Edit, Jukebox and Gallery are done (12 Dec 2026); next for Fatal Fury, the Chronicles pages for Wolves' Destiny and EOST (snk-corp.co.jp/webmanual/fatalfury-cotw/wolvesdestiny/ and eost/) or the Help and Settings pages of the same manual.
+- Boss Challenge, Room Match spectating and Ver. 3.3.2 are done (13 Dec 2026); next for Fatal Fury, what Ver. 3.4.1's Laocorn collaboration episode and three new stages (Ruins of the Fallen, Flood Keep, Affluent Neighborhood) add (snk-corp.co.jp/us/games/fatalfury-cotw/patchnotes/v3.4.1/), or what the Tokyo Revengers collaboration brought, from the same patch notes pages.
 
 ## Guilty Gear -Strive-
 
@@ -106,6 +109,7 @@ How to use this list:
 - Player spotlight: Jiro is done (10 Dec 2026); next for Guilty Gear -Strive-, Verix (BMS, seventh with 400 points) or Tyurara (ZETA), from our player pages, start.gg and arcsystemworks.jp. Also: the Season 5 guest character, once Arc System Works names them.
 - Guilty Gear -Strive- Ver. 2.04 is done (11 Dec 2026); next: the Ragna the Bloodedge move list and how he plays, once Arc System Works or a first-hand outlet publishes it (guiltygear.com character page), or Season Pass 5's remaining characters Robo-Ky and Jam balance changes in Ver. 2.04 versus their launch versions.
 - Verix is done (12 Dec 2026); next for Guilty Gear -Strive-, Tyurara (ZETA, fifth with 473 points) or Peluna's Arc World Tour path from our player pages, start.gg and arcsystemworks.jp. Also: Ragna the Bloodedge's moves, once Arc System Works publishes them.
+- Tyurara is done (13 Dec 2026); next for Guilty Gear -Strive-, T Y (11th with 292 points) or Kshuewhatdamoo (EVX, 15th with 256 points, 40 Strive titles on start.gg) from our player pages, start.gg and arcsystemworks.jp. Also: the full Blazing Pass Duel 4 reward list (13 free items, 36 Plus items, Plus at $5.99) from guiltygear.com/ggst/en/news/post-5380/ if our Duel 4 post is not updated with it.
 
 ## All games
 
