@@ -25,6 +25,14 @@ import { powerRankings, SHOWN } from './power-rankings.js';
 import { powerSummary } from './power-rankings-html.js';
 import { authorPath, loadAuthors } from './authors.js';
 import { countryGroups, countrySummary } from './countries.js';
+import {
+  hubLastmod,
+  hubSummary,
+  hubTitle,
+  patchHubs,
+  patchPath,
+  searchName,
+} from './patch-notes.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -260,6 +268,28 @@ const STATIC_PAGES = [
     nav: 'Countries',
     parent: { name: 'Players', path: '/players/' },
     type: 'CollectionPage',
+  },
+  {
+    id: 'patch-notes',
+    file: 'patch-notes/index.html',
+    path: '/patch-notes/',
+    title: `Fighting Game Patch Notes: Tekken 8, SF6, GGST | ${SITE_NAME}`,
+    description:
+      'Latest patch notes for Tekken 8, Street Fighter 6, Fatal Fury and Guilty Gear -Strive-, summarised: new characters, balance changes and links to the official notes.',
+    heading: 'Patch notes',
+    type: 'CollectionPage',
+  },
+  {
+    // Template for /patch-notes/<game>/ pages; one per game with a patch post.
+    id: 'patch-template',
+    kind: 'patch-template',
+    file: 'patch-notes/_game/index.html',
+    path: '/patch-notes/_game/',
+    title: SITE_NAME,
+    description: 'Patch notes template.',
+    heading: 'Patch notes',
+    type: 'WebPage',
+    noindex: true,
   },
   {
     // Template for /countries/<country>/ pages; one per country with enough players.
@@ -708,6 +738,23 @@ export const EVENTS = loadEvents(
   undefined,
   linkable,
 );
+/** One patch notes hub per game with a patch post: /patch-notes/<game>/. */
+export const PATCH_HUBS = patchHubs(POSTS, GAMES);
+const patchPage = (hub) => ({
+  id: `patch-${hub.game.id}`,
+  kind: 'patch',
+  virtual: true,
+  hub,
+  game: hub.game,
+  file: `${patchPath(hub.game).slice(1)}index.html`,
+  path: patchPath(hub.game),
+  parent: { name: 'Patch notes', path: '/patch-notes/' },
+  title: seoTitle(hubTitle(hub), `${searchName(hub.game)} Patch Notes`),
+  description: clip(hubSummary(hub), 170),
+  heading: `${hub.game.name} patch notes`,
+  type: 'CollectionPage',
+  lastmod: hubLastmod(hub),
+});
 export const PAGES = [
   ...STATIC_PAGES,
   ...GAMES.map(gamePage),
@@ -720,6 +767,7 @@ export const PAGES = [
   ...POWER_RANKINGS.map(powerPage),
   ...AUTHORS.map(authorPage),
   ...COUNTRIES.map(countryPage),
+  ...PATCH_HUBS.map(patchPage),
 ];
 
 export const pageById = (id) => PAGES.find((p) => p.id === id);

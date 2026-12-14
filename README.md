@@ -434,6 +434,11 @@ markup and the disclosure are added automatically.
 
 ## Event guides
 
+Patch notes hubs (`/patch-notes/` and `/patch-notes/<game>/`, `build/patch-notes.js`) are
+built from blog posts whose slug contains `patch-notes`: the newest one's "Key facts" list
+at the top, earlier ones below. Name a patch post `<game>-...-patch-notes-...` and its game's
+hub updates itself; the post links back to the hub above its sources.
+
 Major events get a guide at `/events/<slug>/`, written as Markdown in
 `content/events/<slug>.md` (format documented at the top of `build/events.js`). The guide
 lists the event's showdown ids from `showdowns.json`, which supply the dates, venue and a

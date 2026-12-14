@@ -15,11 +15,19 @@ import {
   POWER_RANKINGS,
   powerRankOf,
   COUNTRIES,
+  PATCH_HUBS,
   playerByStartggId,
 } from './pages.js';
 import { powerBodyHtml, powerIndexHtml, powerSummary } from './power-rankings-html.js';
 import { homeFormHtml } from './home-form-html.js';
 import { countryBodyHtml, countryIndexHtml, countrySummary } from './countries.js';
+import {
+  hubBodyHtml,
+  hubForPost,
+  hubIndexHtml,
+  hubSummary,
+  postHubLinkHtml,
+} from './patch-notes.js';
 import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
@@ -210,11 +218,13 @@ const navId = (page) =>
             ? 'characters'
             : page.kind === 'tier'
               ? 'tier-list'
-              : page.kind === 'country' || page.id === 'countries'
-                ? 'players'
-                : page.kind === 'power' || page.id === 'power-rankings'
-                  ? 'rankings'
-                  : page.id;
+              : page.kind === 'patch' || page.id === 'patch-notes'
+                ? 'blog'
+                : page.kind === 'country' || page.id === 'countries'
+                  ? 'players'
+                  : page.kind === 'power' || page.id === 'power-rankings'
+                    ? 'rankings'
+                    : page.id;
 
 /** Ranked player's name, profile link and team (power rankings). */
 const rankedPlayer = (id) => {
@@ -283,7 +293,11 @@ export function transformPage(html, page, siteUrl) {
             : '',
         ),
       )
-      .replace('<!-- POST_SOURCES -->', postSourcesHtml(post))
+      .replace(
+        '<!-- POST_SOURCES -->',
+        (hubForPost(post, PATCH_HUBS) ? postHubLinkHtml(hubForPost(post, PATCH_HUBS)) : '') +
+          postSourcesHtml(post),
+      )
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
   }
   if (page.kind === 'game') {
@@ -370,6 +384,22 @@ export function transformPage(html, page, siteUrl) {
       .replace('<!-- COUNTRY_BODY -->', countryBodyHtml(c));
   }
   out = out.replace('<!-- COUNTRY_INDEX -->', countryIndexHtml(COUNTRIES));
+  if (page.kind === 'patch') {
+    const { game } = page.hub;
+    const guide = POSTS.find((p) => p.game === game.id && p.slug.includes('beginners-guide'));
+    out = out.replace('<!-- PATCH_LEDE -->', text(hubSummary(page.hub))).replace(
+      '<!-- PATCH_BODY -->',
+      hubBodyHtml(page.hub, {
+        postList: (posts) => postListHtml(posts, GAMES),
+        links: [
+          { label: `${game.short} hub`, path: `/games/${game.id}/` },
+          { label: 'Tier list', path: `/tier-list/${game.id}/` },
+          ...(guide ? [{ label: "Beginner's guide", path: `/blog/${guide.slug}/` }] : []),
+        ],
+      }),
+    );
+  }
+  out = out.replace('<!-- PATCH_INDEX -->', hubIndexHtml(PATCH_HUBS));
   if (page.kind === 'author') {
     const a = page.author;
     const posts = POSTS.filter((p) => p.author === a.name);

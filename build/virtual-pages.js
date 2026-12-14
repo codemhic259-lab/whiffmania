@@ -15,6 +15,7 @@ const TEMPLATES = {
   'power-rankings/_game/index.html': 'power',
   'authors/_author/index.html': 'author',
   'countries/_country/index.html': 'country',
+  'patch-notes/_game/index.html': 'patch',
 };
 
 /**
