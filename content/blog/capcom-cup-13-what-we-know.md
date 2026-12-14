@@ -1,6 +1,6 @@
 ---
 title: Capcom Cup 13: dates, venue and who's already qualified
-description: Capcom Cup 13 runs 10–14 March 2027 at Ryogoku Kokugikan in Tokyo, alongside the Street Fighter League World Championship. Here's what's confirmed so far and the players already through.
+description: "Capcom Cup 13 runs 10–14 March 2027 at Ryogoku Kokugikan in Tokyo, alongside the SFL World Championship: what's confirmed and who has qualified."
 publishedAt: 2026-11-18T10:00:00Z
 game: street-fighter-6
 author: C0de

@@ -1,6 +1,6 @@
 ---
 title: 'Xiaohai spotlight: Fatal Fury Evo champion, record and rivals'
-description: Falcons' Xiaohai won Evo Japan, Evo 2026 and CEO 2026 in Fatal Fury City of the Wolves, was runner-up at the SNK World Championship, and won Combo Breaker 2026 in Street Fighter 6.
+description: "Falcons' Xiaohai won Evo Japan, Evo 2026 and CEO 2026 in Fatal Fury City of the Wolves, was SNK World Championship runner-up and won Combo Breaker 2026 in SF6."
 publishedAt: 2026-12-09T10:28:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de

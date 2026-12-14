@@ -1,6 +1,6 @@
 ---
 title: "Guilty Gear Strive Blazing Pass: Duel 4 dates, Duel 3 ended"
-description: Guilty Gear Strive's Blazing Pass Duel 4, World Ablaze, runs from 11 December 2026 to 18 March 2027. Duel 3 ended on 3 December, and its claim window closed on 9 December.
+description: "Guilty Gear Strive's Blazing Pass Duel 4, World Ablaze, runs from 11 December 2026 to 18 March 2027. Duel 3 ended on 3 December; claims closed on 9 December."
 publishedAt: 2026-12-02T06:48:00Z
 updatedAt: 2026-12-11T16:30:00Z
 game: guilty-gear-strive

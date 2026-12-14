@@ -1,6 +1,6 @@
 ---
 title: "GGST patch notes 2.04 (Dec 2026): Ragna, Sol, Ky and May changes"
-description: "GGST patch notes for Ver. 2.04 (11 December 2026): Ragna joins, old controls become CLASSIC, Gold Psych Burst drops from +32F to +16F, and Sol, Ky, May, Potemkin and Ramlethal change."
+description: "GGST patch notes for Ver. 2.04 (11 December 2026): Ragna joins, old controls become CLASSIC, Gold Psych Burst drops to +16F, and Sol, Ky, May and more change."
 publishedAt: 2026-12-11T06:50:00Z
 game: guilty-gear-strive
 art: ggst-ky

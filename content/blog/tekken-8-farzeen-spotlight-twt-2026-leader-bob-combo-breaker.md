@@ -1,6 +1,6 @@
 ---
 title: 'Farzeen spotlight: Tekken 8 results, record and TWT 2026 lead'
-description: Farzeen leads the TEKKEN World Tour 2026 leaderboard with 2,065 points going into the Global Finals, after winning Combo Breaker 2026, and is 25-6 in sets over 12 months on start.gg.
+description: 'Farzeen leads the TEKKEN World Tour 2026 with 2,065 points going into the Global Finals, after winning Combo Breaker 2026, and is 25-6 in sets over 12 months.'
 publishedAt: 2026-12-09T10:40:00Z
 game: tekken-8
 author: C0de

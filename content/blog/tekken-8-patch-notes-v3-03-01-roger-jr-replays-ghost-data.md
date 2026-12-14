@@ -1,6 +1,6 @@
 ---
 title: Tekken 8 patch v3.03.01: Roger Jr., replays and fixes explained
-description: Tekken 8 patch v3.03.01 (12 November 2026) added Roger Jr., deleted pre-update online replays and made one general fix for whiffing attacks. No per-character balance changes.
+description: "Tekken 8 patch v3.03.01 (12 November 2026) added Roger Jr., deleted pre-update online replays and made one fix for whiffing attacks. No per-character balance changes."
 publishedAt: 2026-12-08T06:42:00Z
 game: tekken-8
 art: tekken-roger-jr

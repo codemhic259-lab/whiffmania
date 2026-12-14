@@ -1,6 +1,6 @@
 ---
 title: Tekken 8 Arcade Quest explained: what the mode is for
-description: Arcade Quest is Tekken 8's story mode for newcomers: you play an avatar who builds a crew and rises through arcades, and Bandai Namco calls it the perfect mode for newcomers.
+description: "Arcade Quest is Tekken 8's story mode for newcomers: you play an avatar who builds a crew and rises through arcades, a mode Bandai Namco calls perfect for newcomers."
 publishedAt: 2026-12-09T06:50:00Z
 game: tekken-8
 art: tekken-paul

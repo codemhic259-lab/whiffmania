@@ -1,6 +1,6 @@
 ---
 title: Tekken 8 Season 3 Pass: all four characters and release dates
-description: Tekken 8's Season 3 Pass has four characters: Kunimitsu, Bob, Roger Jr. and Yujiro Hanma. Three are out; Yujiro is due in early 2027, with no exact date yet (as of 7 December 2026).
+description: "Tekken 8's Season 3 Pass has Kunimitsu, Bob, Roger Jr. and Yujiro Hanma. Three are out; Yujiro is due in early 2027, with no exact date (as of 7 December 2026)."
 publishedAt: 2026-11-27T06:25:00Z
 game: tekken-8
 art: tekken-paul

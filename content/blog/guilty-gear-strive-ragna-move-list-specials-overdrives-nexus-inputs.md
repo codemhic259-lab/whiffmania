@@ -1,6 +1,6 @@
 ---
 title: 'GGST Ragna move list: specials, Overdrives and NEXUS inputs'
-description: "Ragna the Bloodedge's official Guilty Gear Strive move list: Hell's Fang, Gauntlet Hades, Inferno Divider, Dead Spike and Blood Kain IDEA, with CLASSIC and NEXUS inputs, price and release date."
+description: "Ragna's official Guilty Gear Strive move list: Hell's Fang, Gauntlet Hades, Inferno Divider, Dead Spike and Blood Kain IDEA in CLASSIC and NEXUS inputs, plus price."
 publishedAt: 2026-12-14T10:30:00Z
 game: guilty-gear-strive
 art: ggst-ky

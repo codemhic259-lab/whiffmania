@@ -1,6 +1,6 @@
 ---
 title: 'Go1 spotlight: Fatal Fury world champion, record and 2026 titles'
-description: Go1 won the SNK World Championship 2026, Evo France, Combo Breaker and Frosty Faustings in Fatal Fury City of the Wolves, and is 28-3 in sets over the last 12 months on start.gg.
+description: 'Go1 won the SNK World Championship 2026, Evo France, Combo Breaker and Frosty Faustings in Fatal Fury City of the Wolves, and is 28-3 in sets over 12 months.'
 publishedAt: 2026-12-08T17:43:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de

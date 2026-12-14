@@ -1,6 +1,6 @@
 ---
 title: SF6 World Warrior Japan Round 5: final CPT stop on 29 Nov
-description: Capcom Pro Tour 2026 World Warrior Japan Round 5 is on 29 November 2026: the last regular Japan event, with a direct Capcom Cup 13 spot and the Regional Final field at stake.
+description: "Capcom Pro Tour 2026 World Warrior Japan Round 5 is on 29 November 2026: the last regular Japan event, with a Capcom Cup 13 spot and Regional Final places at stake."
 publishedAt: 2026-11-28T06:46:00Z
 game: street-fighter-6
 art: sf6-ryu

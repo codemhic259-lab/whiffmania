@@ -1,6 +1,6 @@
 ---
 title: 'SF6 Japan Regional Final results: Kawano takes Capcom Cup 13 spot'
-description: "Kawano won the CPT 2026 World Warrior Japan Regional Final on 13 December 2026 without dropping a set, beating Fujimura in the grand final for Japan's last Capcom Cup 13 spot."
+description: "Kawano won the CPT 2026 World Warrior Japan Regional Final on 13 December 2026 without dropping a set, beating Fujimura for Japan's last Capcom Cup 13 spot."
 publishedAt: 2026-12-13T14:30:00Z
 game: street-fighter-6
 art: sf6-luke

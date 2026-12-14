@@ -1,6 +1,6 @@
 ---
 title: "Street Fighter 6 beginner's guide (2026): Drive, controls, modes"
-description: Everything a new Street Fighter 6 player needs in one place: Classic, Modern or Dynamic controls, the Drive Gauge and Burnout, Super Arts, the three main modes, the roster and the pros.
+description: "A new Street Fighter 6 player's guide: Classic, Modern or Dynamic controls, the Drive Gauge and Burnout, Super Arts, the three main modes, the roster and the pros."
 publishedAt: 2026-12-11T15:44:00Z
 game: street-fighter-6
 pin: true

@@ -1,6 +1,6 @@
 ---
 title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
-description: Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth DLC fighter. Reina, the last Season 3 character, follows on 17 December.
+description: "Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth fighter. Reina, the last, follows on 17 December."
 publishedAt: 2026-11-21T07:00:00Z
 updatedAt: 2026-12-13T15:30:00Z
 game: fatal-fury-city-of-the-wolves

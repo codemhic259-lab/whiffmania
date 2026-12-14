@@ -1,6 +1,6 @@
 ---
 title: 'Guilty Gear Strive NEXUS controls explained: SP button and combos'
-description: NEXUS, Guilty Gear -Strive-'s beginner-friendly control type, arrived on 10 December 2026 (PT) with Ver. 2.04: an SP button for special moves and one-button combo strings.
+description: "NEXUS, Guilty Gear -Strive-'s beginner-friendly control type, arrived on 10 December 2026 (PT) with Ver. 2.04: an SP button for specials and one-button combos."
 publishedAt: 2026-12-04T06:42:00Z
 game: guilty-gear-strive
 art: ggst-sol

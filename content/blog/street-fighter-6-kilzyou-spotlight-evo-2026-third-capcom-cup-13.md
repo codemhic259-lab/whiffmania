@@ -1,6 +1,6 @@
 ---
 title: 'Kilzyou spotlight: Street Fighter 6 results and Capcom Cup 13'
-description: France's Kilzyou finished 3rd at Evo 2026 and 5th in the Capcom Pro Tour 2026 Premier points with 550, qualifying for Capcom Cup 13, and also plays Fatal Fury City of the Wolves.
+description: "France's Kilzyou was 3rd at Evo 2026 and 5th in the CPT 2026 Premier points (550), qualifying for Capcom Cup 13, and also plays Fatal Fury City of the Wolves."
 publishedAt: 2026-12-09T10:28:00Z
 game: street-fighter-6
 author: C0de
