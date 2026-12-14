@@ -1991,11 +1991,46 @@ a.stat:hover {
 }
 
 .input-dir {
+  min-width: 1.85em;
+  height: 1.85em;
   border-radius: 6px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--text);
-  font-family: system-ui, sans-serif;
+}
+
+.input-dir svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+/* The arrow is drawn pointing forward (6); numpad direction → rotation. */
+.input-dir-3 svg {
+  transform: rotate(45deg);
+}
+
+.input-dir-2 svg {
+  transform: rotate(90deg);
+}
+
+.input-dir-1 svg {
+  transform: rotate(135deg);
+}
+
+.input-dir-4 svg {
+  transform: rotate(180deg);
+}
+
+.input-dir-7 svg {
+  transform: rotate(225deg);
+}
+
+.input-dir-8 svg {
+  transform: rotate(270deg);
+}
+
+.input-dir-9 svg {
+  transform: rotate(315deg);
 }
 
 .input-btn {

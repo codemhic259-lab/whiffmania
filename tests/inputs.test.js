@@ -41,7 +41,9 @@ describe('input notation', () => {
     expect(html).toContain('<span class="visually-hidden">214P</span>');
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('class="input-btn input-btn-p">P<');
-    expect(html.match(/class="input-dir"/g)).toHaveLength(3);
+    expect(html.match(/class="input-dir input-dir-\d"/g)).toHaveLength(3);
+    expect(html).toContain('input-dir-2');
+    expect(html).toContain('<svg');
   });
 
   it('falls back to escaped plain text for unknown notation', () => {
