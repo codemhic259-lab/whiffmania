@@ -1,7 +1,8 @@
 ---
 title: 'Fatal Fury City of the Wolves characters: full roster (2026)'
-description: 'Fatal Fury: City of the Wolves has 34 fighters as of 12 December 2026: 17 at launch plus 17 DLC across three Season Passes. Reina makes it 35 on 17 December.'
+description: "Fatal Fury: City of the Wolves has 35 fighters as of 17 December 2026: 17 at launch plus 18 DLC across three Season Passes, ending with Tekken 8's Reina."
 publishedAt: 2026-12-12T15:30:00Z
+updatedAt: 2026-12-17T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
@@ -15,7 +16,7 @@ sources:
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Season 4 Announcement Trailer | https://www.youtube.com/watch?v=O_elBaGKwW4
 ---
 
-_Fatal Fury: City of the Wolves_ has **34 playable fighters** as of **12 December 2026**: the **17** it launched with on **24 April 2025**, plus **17 DLC fighters** from **Season Passes 1, 2 and 3**. **Reina** from _Tekken 8_ arrives on **17 December 2026** as the last Season 3 fighter, which brings the roster to **35**. **Season 4** starts in **January 2027**. Below is every character, grouped by season, with release dates.
+_Fatal Fury: City of the Wolves_ has **35 playable fighters** as of **17 December 2026**: the **17** it launched with on **24 April 2025**, plus **18 DLC fighters** from **Season Passes 1, 2 and 3**. The last of them, **Reina** from _Tekken 8_, arrived on **17 December 2026** and completes Season 3. **Season 4** starts in **January 2027**. Below is every character, grouped by season, with release dates.
 
 ## Key facts
 
@@ -23,7 +24,7 @@ _Fatal Fury: City of the Wolves_ has **34 playable fighters** as of **12 Decembe
 - **Season Pass 1:** 5 fighters, June to December 2025
 - **Season Pass 2:** 6 fighters, January to June 2026
 - **Season Pass 3:** 7 fighters, July to December 2026 (Mikey and Draken came out together)
-- **Total after Reina:** 35 fighters
+- **Total:** 35 fighters (17 base, 18 DLC)
 - **Guests:** Ken and Chun-Li (_Street Fighter_), Kenshiro (_Fist of the North Star_), Mikey and Draken (_Tokyo Revengers_), Reina (_Tekken 8_), plus footballer Cristiano Ronaldo and DJ Salvatore Ganacci
 - **Next:** Season 4 from January 2027; SNK hasn't named its fighters yet
 
@@ -114,7 +115,7 @@ New to the game? Start with our [Fatal Fury beginner's guide](/blog/fatal-fury-c
 
 ### How many characters are in Fatal Fury: City of the Wolves?
 
-34 as of 12 December 2026: 17 base fighters and 17 DLC fighters. Reina makes it 35 on 17 December 2026.
+35 as of 17 December 2026: 17 base fighters and 18 DLC fighters. Reina, released on 17 December, was the last Season 3 fighter.
 
 ### Who are the guest characters in Fatal Fury: City of the Wolves?
 
@@ -122,7 +123,7 @@ Ken and Chun-Li from _Street Fighter_, Kenshiro from _Fist of the North Star_, M
 
 ### Who is the last Season 3 character?
 
-Reina from _Tekken 8_, out on 17 December 2026.
+Reina from _Tekken 8_, released on 17 December 2026.
 
 ### Are Mikey and Draken one character or two?
 

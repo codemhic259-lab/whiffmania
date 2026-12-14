@@ -1,8 +1,8 @@
 ---
 title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
-description: "Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth fighter. Reina, the last, follows on 17 December."
+description: "Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth fighter. Reina, the last, followed on 17 December."
 publishedAt: 2026-11-21T07:00:00Z
-updatedAt: 2026-12-13T15:30:00Z
+updatedAt: 2026-12-17T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
@@ -20,7 +20,7 @@ sources:
 - **Character:** Laocorn Gaudeamus, Season Pass 3 DLC fighter number five
 - **Release date:** 19 November 2026
 - **Origin:** an opponent of Terry Bogard in _Fatal Fury: The Motion Picture_ (1994)
-- **Next up:** Reina, due on 17 December 2026 according to SNK's second trailer
+- **Next up:** Reina, released on 17 December 2026 as the last Season 3 fighter
 - **Hands-on demo:** SNK Demo Area at DreamHack Stockholm, 27–29 November 2026
 - **Note on spelling:** sources spell his name differently ("Laocoon Godamas" appears in one Saiga NAK article); we use "Laocorn Gaudeamus", as EventHubs does
 
@@ -52,7 +52,7 @@ He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the
 
 ### Who is the last Season 3 character?
 
-Reina, from Tekken 8. She is due on 17 December 2026, according to SNK's second trailer.
+Reina, from Tekken 8. She was released on 17 December 2026, the date SNK's second trailer gave.
 
 ### Can I fight Laocorn without buying the DLC?
 
