@@ -44,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { affiliateLink, MONETIZATION } from './monetization.js';
 import { linkCharacterMentions, linkPlayerMentions } from './player-links.js';
 import { resolveFanArt } from './fan-art.js';
+import { INPUT_MARKER, renderInput } from './inputs.js';
 
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content', 'blog');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -120,6 +121,11 @@ export function renderInline(text, { affiliate = MONETIZATION, onSponsored } = {
   const links = [];
   const withTokens = String(text)
     .replaceAll('\uE000', '')
+    // {{236HS}} \u2192 input icons (build/inputs.js), kept out of the emphasis rules.
+    .replace(INPUT_MARKER, (_, notation) => {
+      links.push(renderInput(notation));
+      return `\uE000${links.length - 1}\uE000`;
+    })
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
       const safe = safeHref(url);
       const inner = emphasis(escapeHtml(label));
@@ -150,6 +156,34 @@ export const headingId = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+/** "| a | b |" → ['a', 'b']. */
+const tableCells = (line) =>
+  line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
+
+/** A GitHub-style table: every line starts with |, the second is the --- separator. */
+const isTable = (lines) =>
+  lines.length >= 2 &&
+  lines.every((l) => l.startsWith('|')) &&
+  tableCells(lines[1]).every((c) => /^:?-{3,}:?$/.test(c));
+
+/**
+ * Table → the site's results-table. Each cell carries its column name (data-label), so
+ * on phones, where the header row is hidden and rows stack, every value keeps its label.
+ */
+function renderTable(lines, inline) {
+  const head = tableCells(lines[0]);
+  const labels = head.map((h) => escapeHtml(plainText(h)));
+  const rows = lines.slice(2).map((l) => {
+    const cells = tableCells(l);
+    return `<tr>${head.map((_, i) => `<td data-label="${labels[i]}"><span>${inline(cells[i] ?? '')}</span></td>`).join('')}</tr>`;
+  });
+  return `<div class="card table-card table-scroll post-table"><table class="results-table is-labelled"><thead><tr>${head.map((h) => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
 
 /** Block Markdown → HTML. Returns { html, headings } (h2s, for a table of contents). */
 export function renderMarkdown(md, { affiliate = MONETIZATION } = {}) {
@@ -185,6 +219,7 @@ export function renderMarkdown(md, { affiliate = MONETIZATION } = {}) {
         if (level === 2) headings.push({ id, text: h[2] });
         return `<h${level} id="${id}">${inline(h[2])}</h${level}>`;
       }
+      if (isTable(lines)) return renderTable(lines, inline);
       if (lines.every((l) => /^-\s+/.test(l))) {
         return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
       }
@@ -204,6 +239,7 @@ export function renderMarkdown(md, { affiliate = MONETIZATION } = {}) {
 /** Markdown inline text → plain text (links keep their label, emphasis markers go). */
 const plainText = (md) =>
   String(md)
+    .replace(INPUT_MARKER, '$1')
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1$2')

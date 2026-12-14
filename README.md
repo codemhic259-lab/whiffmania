@@ -383,8 +383,11 @@ sources:
 ```
 
 `updatedAt` is optional. The body supports `##`/`###` headings, paragraphs, `-` and `1.`
-lists, `>` quotes, bold, italic and links (https or site paths only). Raw HTML is
-escaped. Posts are rendered to static HTML at build time (`build/blog.js`), with a
+lists, `>` quotes, bold, italic, links (https or site paths only) and `| a | b |` tables
+(header row, then a `| --- |` row; on phones each row stacks with its column labels).
+Fighting-game inputs written as `{{236HS}}` or `{{4 + SP + D}}` become our own arrow and
+button icons (`build/inputs.js`: numpad directions, Strive CLASSIC/NEXUS and SF6 buttons);
+anything that doesn't parse shows as plain text. Raw HTML is escaped. Posts are rendered to static HTML at build time (`build/blog.js`), with a
 generated cover in the game's colour, a table of contents for longer posts, a sources
 list, BlogPosting structured data, and entries in the sitemap, RSS feed and `llms.txt`.
 

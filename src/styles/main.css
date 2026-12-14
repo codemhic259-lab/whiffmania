@@ -1946,6 +1946,96 @@ a.stat:hover {
   color: var(--accent);
 }
 
+/* Markdown tables in posts (build/blog.js renderTable). */
+.prose .post-table {
+  max-width: none;
+  min-width: 0; /* a grid item: without this a wide table widens the whole column */
+  padding: 0;
+}
+
+.prose .post-table td {
+  vertical-align: top;
+}
+
+@media (max-width: 700px) {
+  /* Stacked rows: label on the left, the cell's content (text and icons together) beside it. */
+  .prose .post-table.table-card td[data-label] {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 10px;
+    justify-content: start;
+  }
+}
+
+/* Fighting-game inputs, {{236HS}} in posts (build/inputs.js): our own icons. */
+.input {
+  white-space: nowrap;
+}
+
+.input-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.input-dir,
+.input-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.input-dir {
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.input-btn {
+  padding: 0 0.35em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: #5b6270;
+}
+
+.input-btn-p {
+  background: #c2417e;
+}
+
+.input-btn-k {
+  background: #2f6fd6;
+}
+
+.input-btn-s {
+  background: #23955b;
+}
+
+.input-btn-hs {
+  background: #c8372d;
+}
+
+.input-btn-d {
+  background: #c27a12;
+}
+
+.input-btn-sp {
+  background: #7a4bd1;
+}
+
+.input-plus {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
 .form {
   display: grid;
   gap: 16px;
