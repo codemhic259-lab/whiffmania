@@ -16,6 +16,7 @@ import {
   powerRankOf,
   COUNTRIES,
   PATCH_HUBS,
+  MOVE_LIST_POSTS,
   playerByStartggId,
 } from './pages.js';
 import { powerBodyHtml, powerIndexHtml, powerSummary } from './power-rankings-html.js';
@@ -28,6 +29,7 @@ import {
   hubSummary,
   postHubLinkHtml,
 } from './patch-notes.js';
+import { isMoveListPost, moveListSummary, postMoveListLinkHtml } from './move-lists.js';
 import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
@@ -218,7 +220,7 @@ const navId = (page) =>
             ? 'characters'
             : page.kind === 'tier'
               ? 'tier-list'
-              : page.kind === 'patch' || page.id === 'patch-notes'
+              : page.kind === 'patch' || page.id === 'patch-notes' || page.kind === 'move-lists'
                 ? 'blog'
                 : page.kind === 'country' || page.id === 'countries'
                   ? 'players'
@@ -296,6 +298,7 @@ export function transformPage(html, page, siteUrl) {
       .replace(
         '<!-- POST_SOURCES -->',
         (hubForPost(post, PATCH_HUBS) ? postHubLinkHtml(hubForPost(post, PATCH_HUBS)) : '') +
+          (isMoveListPost(post) && MOVE_LIST_POSTS.includes(post) ? postMoveListLinkHtml() : '') +
           postSourcesHtml(post),
       )
       .replace('<!-- POST_MORE -->', morePostsHtml(post, POSTS, GAMES));
@@ -400,6 +403,11 @@ export function transformPage(html, page, siteUrl) {
     );
   }
   out = out.replace('<!-- PATCH_INDEX -->', hubIndexHtml(PATCH_HUBS));
+  if (page.kind === 'move-lists') {
+    out = out
+      .replace('<!-- MOVE_LISTS_LEDE -->', text(moveListSummary(MOVE_LIST_POSTS)))
+      .replace('<!-- MOVE_LISTS -->', postListHtml(MOVE_LIST_POSTS, GAMES));
+  }
   if (page.kind === 'author') {
     const a = page.author;
     const posts = POSTS.filter((p) => p.author === a.name);

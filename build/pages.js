@@ -33,6 +33,13 @@ import {
   patchPath,
   searchName,
 } from './patch-notes.js';
+import {
+  MOVE_LIST_GAME,
+  MOVE_LIST_PATH,
+  moveListLastmod,
+  moveListPosts,
+  moveListSummary,
+} from './move-lists.js';
 
 /** All datasets needed to work out which players get a page. */
 const loadSiteData = () => loadBuildData();
@@ -755,8 +762,24 @@ const patchPage = (hub) => ({
   type: 'CollectionPage',
   lastmod: hubLastmod(hub),
 });
+/** GGST move list index: /move-lists/guilty-gear-strive/ (real file; lists every move list post). */
+export const MOVE_LIST_POSTS = moveListPosts(POSTS);
+const moveListPage = {
+  id: 'move-lists-ggst',
+  kind: 'move-lists',
+  game: GAMES.find((g) => g.id === MOVE_LIST_GAME),
+  file: `${MOVE_LIST_PATH.slice(1)}index.html`,
+  path: MOVE_LIST_PATH,
+  parent: { name: 'Guilty Gear -Strive-', path: `/games/${MOVE_LIST_GAME}/` },
+  title: seoTitle('GGST Move Lists 2026: Specials, Overdrives & NEXUS Inputs'),
+  description: clip(moveListSummary(MOVE_LIST_POSTS), 170),
+  heading: 'GGST move lists',
+  type: 'CollectionPage',
+  lastmod: moveListLastmod(MOVE_LIST_POSTS),
+};
 export const PAGES = [
   ...STATIC_PAGES,
+  ...(MOVE_LIST_POSTS.length ? [moveListPage] : []),
   ...GAMES.map(gamePage),
   ...PLAYERS.map((p) => playerPage(p, GAMES)),
   ...POSTS.map(postPage),
