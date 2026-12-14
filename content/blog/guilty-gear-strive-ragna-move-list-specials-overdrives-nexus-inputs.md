@@ -72,7 +72,7 @@ He is too new for tournament results, so he is not in our [Guilty Gear Strive ti
 
 ## How do I get Ragna?
 
-Buy him alone as "Additional Character 20 - Ragna the Bloodedge" for $6.99, or get him in Season Pass 5 for $24.99, per Game Rant. Our [Season Pass 5 guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/) covers the pass and the character still to come in spring 2027. He arrived in the same update as NEXUS and a round of balance changes; see our [GGST patch notes 2.04](/blog/guilty-gear-strive-ver-2-04-patch-notes-ragna-balance-changes/).
+Buy him alone as "Additional Character 20 - Ragna the Bloodedge" for $6.99, or get him in Season Pass 5 for $24.99, per Game Rant. Our [Season Pass 5 guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/) covers the pass and the character still to come in spring 2027, and our [Jam move list](/blog/guilty-gear-strive-jam-move-list-specials-overdrives-nexus-inputs/) and [Robo-Ky move list](/blog/guilty-gear-strive-robo-ky-move-list-specials-overdrives-nexus-inputs/) cover the other two. He arrived in the same update as NEXUS and a round of balance changes; see our [GGST patch notes 2.04](/blog/guilty-gear-strive-ver-2-04-patch-notes-ragna-balance-changes/).
 
 ## Frequently asked questions
 
