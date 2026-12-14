@@ -13,7 +13,7 @@ sources:
   - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
 ---
 
-**Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **fifth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, is expected in **December**, and she is playable at DreamHack Stockholm on **27–29 November 2026**.
+**Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **fifth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, followed on **17 December 2026**, after a hands-on demo was scheduled for DreamHack Stockholm on **27–29 November 2026**.
 
 ## Key facts
 
@@ -21,7 +21,7 @@ sources:
 - **Release date:** 19 November 2026
 - **Origin:** an opponent of Terry Bogard in _Fatal Fury: The Motion Picture_ (1994)
 - **Next up:** Reina, released on 17 December 2026 as the last Season 3 fighter
-- **Hands-on demo:** SNK Demo Area at DreamHack Stockholm, 27–29 November 2026
+- **Hands-on demo:** scheduled for the SNK Demo Area at DreamHack Stockholm, 27–29 November 2026
 - **Note on spelling:** sources spell his name differently ("Laocoon Godamas" appears in one Saiga NAK article); we use "Laocorn Gaudeamus", as EventHubs does
 
 ## Who is Laocorn Gaudeamus?
@@ -40,7 +40,7 @@ Yes. EventHubs says players who don't buy Laocorn can still fight him through a 
 
 ## What is coming next for Season 3?
 
-Reina is described by EventHubs as the last remaining character of the season, with a release "sometime in December". She comes from Tekken 8; see our [Tekken 8 hub](/games/tekken-8/) for that side of the crossover. EventHubs says a hands-on Reina demo will be in the SNK Demo Area at DreamHack Stockholm 2026 during the SNK World Championship, and it expects a gameplay trailer before then. SNK has since confirmed the date: her second trailer, posted on 29 November 2026, gives **17 December 2026**; see our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/). Every Season 1–3 fighter and release date is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
+When Laocorn launched, EventHubs described Reina as the last remaining character of the season, with a release "sometime in December". She comes from Tekken 8; see our [Tekken 8 hub](/games/tekken-8/) for that side of the crossover. EventHubs reported that a hands-on Reina demo would be in the SNK Demo Area at DreamHack Stockholm 2026 during the SNK World Championship. SNK then confirmed the date: her second trailer, posted on 29 November 2026, gave **17 December 2026**, and she was released that day; see our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/). Every Season 1–3 fighter and release date is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 The event itself is covered in our [SNK World Championship 2026 Finals preview](/blog/snk-world-championship-2026-finals-preview/). For the latest competitive result, read how [Arslan Ash won Thaiger Uppercut 2026](/blog/fatal-fury-arslan-ash-first-win-thaiger-uppercut-2026/), and visit the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) for brackets and results.
 
@@ -48,7 +48,7 @@ The event itself is covered in our [SNK World Championship 2026 Finals preview](
 
 ### When was Laocorn Gaudeamus released in Fatal Fury: City of the Wolves?
 
-He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, with Reina to follow as the sixth.
+He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, Reina followed as the sixth on 17 December 2026.
 
 ### Who is the last Season 3 character?
 
