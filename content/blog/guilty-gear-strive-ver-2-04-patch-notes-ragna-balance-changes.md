@@ -44,9 +44,9 @@ Arc System Works lists system changes first:
 
 Character changes include:
 
-- **Sol:** ground Bandit Revolver startup improves from 12F to 11F, Fafnir's Clean Hit range is expanded, and Volcanic Viper's mid-air landing recovery rises from 10F to 22F.
-- **Ky:** Vapor Thrust is revised for Dragon Install. Ground S version advantage on hit falls from +18F to +6F, and mid-air landing recovery rises from 12F to 20F.
-- **May:** the downward hitbox of jumping HS is reduced and Split's forward speed is lowered.
+- **Sol:** ground Bandit Revolver startup improves from 12F to 11F, Fafnir's Clean Hit range is expanded, and Volcanic Viper's mid-air landing recovery rises from 10F to 22F. See the [Sol move list](/blog/guilty-gear-strive-sol-move-list-specials-overdrives-nexus-inputs/).
+- **Ky:** Vapor Thrust is revised for Dragon Install. Ground S version advantage on hit falls from +18F to +6F, and mid-air landing recovery rises from 12F to 20F. See the [Ky move list](/blog/guilty-gear-strive-ky-move-list-specials-overdrives-nexus-inputs/).
+- **May:** the downward hitbox of jumping HS is reduced and Split's forward speed is lowered. See the [May move list](/blog/guilty-gear-strive-may-move-list-specials-overdrives-nexus-inputs/).
 - **Potemkin:** Potemkin Buster now lets opponents tech on landing, pushes Potemkin back near the stage edge and gives less Tension Gauge on success. His Guts is also reduced.
 - **Ramlethal:** ground Sildo Detruo startup goes from 21F to 29F and landing recovery from 20F to 7F. Sabrobato and Agressa Ordono now allow a tech on landing.
 - **Jam:** Far Standing S carries momentum more easily, Standing HS moves forward faster with a larger hitbox, and Bakushuu and Brake get larger upward hurtboxes.
