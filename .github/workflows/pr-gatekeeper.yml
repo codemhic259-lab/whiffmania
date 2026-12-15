@@ -60,6 +60,4 @@ jobs:
               echo "::warning::#$n could not be merged (conflict?)"
             fi
           done < /tmp/prs.txt
-          # No deploy here: merged posts go live at the next scheduled deploy (deploy.yml,
-          # three times a day) to save Actions minutes once the repo is private.
-          if [ "$merged" != 1 ]; then echo "Nothing to merge."; fi
+          if [ "$merged" = 1 ]; then gh workflow run deploy.yml --ref main; else echo "Nothing to merge."; fi
