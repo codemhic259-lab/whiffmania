@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it } from 'vitest';
 import { normalize, search } from '../src/lib/search.js';
 import { buildSearchIndex } from '../build/search-index.js';
@@ -75,7 +76,8 @@ describe('search index', () => {
   });
 
   it('stays small enough to load on a phone', () => {
-    expect(JSON.stringify(index).length).toBeLessThan(150_000);
+    // Phones download it gzipped (about 26 KB at 450 entries in Dec 2026), so budget that.
+    expect(gzipSync(JSON.stringify(index)).length).toBeLessThan(60_000);
   });
 });
 
