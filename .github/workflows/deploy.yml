@@ -217,9 +217,11 @@ jobs:
 
           # Log in first, and stop early if Hostinger refuses: before, a failed login fell
           # through to the folder search below, which tried every folder with retries and
-          # took ~20 minutes to fail. Three tries, a minute apart, then give up.
+          # took ~20 minutes to fail. Three tries, a minute apart, then give up. Each try is a
+          # single attempt (net:max-retries 1 = no retries): with lftp's own retries, three
+          # refused logins still took ~11 minutes (15 Dec); now about 3.
           for attempt in 1 2 3; do
-            if ftp "cls -1 -F" > /tmp/top.txt; then break; fi
+            if lftp --env-password -u "$FTP_USER" -e "$settings; set net:max-retries 1; cls -1 -F; bye" "$FTP_HOST" > /tmp/top.txt; then break; fi
             if [ "$attempt" = 3 ]; then
               echo "::error::Couldn't log in to Hostinger FTP after 3 tries; rerun the deploy later."
               exit 1
