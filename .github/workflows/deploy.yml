@@ -209,12 +209,25 @@ jobs:
           check_host=yes
           [[ "$FTP_HOST" =~ ^[0-9.]+(:[0-9]+)?$ ]] && check_host=no
           echo "Certificate name check: $check_host"
-          settings="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_TLS; set ssl:check-hostname $check_host; set net:max-retries 3; set net:timeout 30; set cmd:fail-exit true"
+          settings="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_TLS; set ssl:check-hostname $check_host; set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5; set net:reconnect-interval-max 20; set cmd:fail-exit true"
           ftp() { lftp --env-password -u "$FTP_USER" -e "$settings; $1; bye" "$FTP_HOST"; }
+
+          # Log in first, and stop early if Hostinger refuses: before, a failed login fell
+          # through to the folder search below, which tried every folder with retries and
+          # took ~20 minutes to fail. Three tries, a minute apart, then give up.
+          for attempt in 1 2 3; do
+            if ftp "cls -1 -F" > /tmp/top.txt; then break; fi
+            if [ "$attempt" = 3 ]; then
+              echo "::error::Couldn't log in to Hostinger FTP after 3 tries; rerun the deploy later."
+              exit 1
+            fi
+            echo "::warning::FTP login failed (try $attempt of 3); trying again in 60 seconds."
+            sleep 60
+          done
 
           # Find the site's folder. The login may start in the account's home (with
           # domains/<domain>/public_html) or in the site's own folder.
-          echo "FTP login folder:"; ftp "cls -1 -F" | tee /tmp/top.txt
+          echo "FTP login folder:"; cat /tmp/top.txt
           dir=""
           for d in $FTP_DIR "domains/$domain/public_html" public_html .; do
             ftp "cd $d; cls -1 -F" > /tmp/list.txt 2>/dev/null || continue
