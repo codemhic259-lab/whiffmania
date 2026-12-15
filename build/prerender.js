@@ -1,5 +1,5 @@
 import { Window } from 'happy-dom';
-import { renderSections } from '../src/sections/index.js';
+import { renderSections, SECTIONS } from '../src/sections/index.js';
 import { faqFor } from '../src/lib/content.js';
 import { h2hFaq } from './h2h-html.js';
 import { characterFaq } from './character-html.js';
@@ -81,7 +81,12 @@ export async function prerenderPage(html, page, siteUrl, data = loadBuildData())
       document.body.innerHTML = match[2];
 
       const errors = [];
+      // Sections marked prerender: false stay empty here; the browser fills them in.
+      const containers = [...document.querySelectorAll('[data-section]')].filter(
+        (el) => SECTIONS[el.dataset.section]?.prerender !== false,
+      );
       const cleanups = await renderSections(document, async (names) => pick(data, names), {
+        containers,
         page: pageKey(page),
         game: page.game?.id,
         player: page.player?.slug,

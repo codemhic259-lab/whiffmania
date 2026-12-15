@@ -9,7 +9,9 @@ import { icsCalendar, icsPath } from '../src/lib/calendar.js';
 
 const KEEP_PAST_MS = 30 * 24 * 60 * 60 * 1000; // the feed drops events a month after they end
 
-function entryFor(s, siteUrl) {
+// DTSTAMP is the data's last update, not the build time: a build-time stamp changed every
+// .ics file on every deploy, so they were all uploaded again each time.
+function entryFor(s, siteUrl, stamp) {
   const page = s.guide ?? '/events/';
   const url = siteUrl ? `${siteUrl}${page}` : s.url;
   const description = [
@@ -19,21 +21,26 @@ function entryFor(s, siteUrl) {
   ]
     .filter(Boolean)
     .join('\n');
-  return { showdown: s, url, description };
+  return { showdown: s, url, description, ...(stamp && { stamp }) };
 }
 
-export function calendarFiles(siteUrl, showdowns = loadBuildData().showdowns, now = Date.now()) {
+export function calendarFiles(
+  siteUrl,
+  showdowns = loadBuildData().showdowns,
+  now = Date.now(),
+  stamp = loadBuildData().meta?.updatedAt,
+) {
   const files = Object.fromEntries(
     showdowns.map((s) => [
       icsPath(s).slice(1),
-      icsCalendar([entryFor(s, siteUrl)], { name: s.name }),
+      icsCalendar([entryFor(s, siteUrl, stamp)], { name: s.name }),
     ]),
   );
   const current = showdowns.filter(
     (s) => new Date(s.endsAt ?? s.startsAt).getTime() > now - KEEP_PAST_MS,
   );
   files['calendar/events.ics'] = icsCalendar(
-    current.map((s) => entryFor(s, siteUrl)),
+    current.map((s) => entryFor(s, siteUrl, stamp)),
     { name: 'Whiffmania: fighting game events' },
   );
   return files;

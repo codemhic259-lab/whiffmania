@@ -41,6 +41,19 @@ export default defineConfig({
     // Keep all assets as files so the strict CSP never needs data: fonts/scripts.
     assetsInlineLimit: 0,
     sourcemap: false,
-    rollupOptions: { input },
+    rollupOptions: {
+      input,
+      output: {
+        // Site data (src/data/*.json, loaded with import() in src/services/api.js) gets fixed
+        // names under /data/ instead of hashed ones. A hashed name changes with the data, and
+        // that changed the main script's name, so every daily data refresh changed (and
+        // re-uploaded) every page. /data/ is revalidated on each visit (public/_headers).
+        chunkFileNames: (chunk) => {
+          const id = chunk.facadeModuleId?.replace(/\\/g, '/') ?? '';
+          const data = id.match(/\/src\/data\/(.+)\.json$/);
+          return data ? `data/${data[1]}.js` : 'assets/[name]-[hash].js';
+        },
+      },
+    },
   },
 });

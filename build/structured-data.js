@@ -379,7 +379,8 @@ export function structuredData(page, data, siteUrl, faqItems = []) {
     inLanguage: 'en',
     isPartOf: { '@id': website['@id'] },
     publisher: { '@id': org['@id'] },
-    dateModified: page.lastmod ?? page.post?.updatedAt ?? data.meta.updatedAt,
+    // Only a page's own date: the site-wide data time changed every page's HTML each day.
+    dateModified: page.lastmod ?? page.post?.updatedAt,
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: `${base}${
