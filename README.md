@@ -104,9 +104,11 @@ or `both` puts the site back there instead. `wrangler.jsonc` serves `dist/`, ret
 `npm run build` runs `prebuild` first, which fetches start.gg data (when `STARTGG_TOKEN`
 is set) and syncs flags.
 
-Deploys run in **GitHub Actions** (`.github/workflows/deploy.yml`) on every push to
-`main`, by hand from the Actions tab, and hourly during event weekends
-(`live-results.yml`). start.gg player data is cached per day, so a deploy takes about
+Deploys run in **GitHub Actions** (`.github/workflows/deploy.yml`) three times a day
+(09:00, 15:00 and 21:00 PKT; a run is skipped in seconds when nothing changed), by hand from
+the Actions tab or `gh workflow run deploy.yml` for anything urgent, and from
+`live-results.yml`. Pushes to `main` don't deploy, to stay inside the private repo's 2,000
+Actions minutes a month. start.gg player data is cached per day, so a deploy takes about
 2–5 minutes, against 20–45 minutes for Cloudflare's own Workers Builds. Workers Builds
 should stay **switched off** (Cloudflare dashboard → the `whiffmania` Worker → _Settings →
 Build_ → disconnect the repository), or its slower build can finish after a newer GitHub

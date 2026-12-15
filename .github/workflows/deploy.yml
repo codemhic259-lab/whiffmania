@@ -1,8 +1,14 @@
 name: Deploy
 
-# Builds the site and deploys it to Cloudflare, Hostinger (FTP), or both. Runs on every push to main (merged pull
-# requests included), by hand from the Actions tab, and from the hourly live-results
-# workflow during event weekends.
+# Builds the site and deploys it to Cloudflare, Hostinger (FTP), or both. Runs three times a
+# day on a schedule (04:00, 10:00 and 16:00 UTC = 09:00, 15:00 and 21:00 PKT), by hand from
+# the Actions tab or `gh workflow run deploy.yml` (for anything urgent), and from the
+# live-results, weekly power rankings and careers workflows.
+#
+# Pushes to main do NOT deploy: the repo is private from 1 January 2027 and has 2,000 Actions
+# minutes a month, and a deploy per push used ~2,500 (Dec 2026, ~6 deploys a day at ~11 min).
+# A scheduled run is skipped in seconds when nothing changed since the last real deploy, unless
+# that deploy is 20+ hours old (so start.gg data still refreshes at least once a day).
 #
 # Fast because start.gg player data (the slow part of a build) is cached per day: the
 # first deploy of the day fetches it (about 5 minutes), later deploys reuse it and only
@@ -21,24 +27,8 @@ name: Deploy
 # Optional: BLUESKY_HANDLE and BLUESKY_APP_PASSWORD, to post new blog posts to Bluesky
 # after each deploy.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'README.md'
-      - 'content/SOURCES.md'
-      - 'content/blog/_*.md'
-      - 'build/fankit/**/README.md'
-      # Changes that don't touch the built site (this file itself is still watched).
-      - 'tests/**'
-      - 'prd.md'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/careers.yml'
-      - '.github/workflows/cloudflare-*.yml'
-      - '.github/workflows/live-results.yml'
-      - '.github/workflows/player-photos.yml'
-      - '.github/workflows/pr-gatekeeper.yml'
-      - '.github/workflows/weekly-power-post.yml'
+  schedule:
+    - cron: '0 4,10,16 * * *' # 09:00, 15:00, 21:00 PKT
   workflow_dispatch:
     inputs:
       full_upload:
@@ -68,17 +58,53 @@ permissions:
   contents: read
 
 jobs:
+  # Scheduled runs only: skip when main hasn't changed since the last deploy that really ran.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" != schedule ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Newest successful Deploy run whose deploy job actually ran (skipped runs also
+          # count as "success", so look at the job).
+          last=""
+          for id in $(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?status=success&per_page=15" -q '.workflow_runs[].id'); do
+            done_at=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs" -q '.jobs[] | select(.name == "deploy" and .conclusion == "success") | .completed_at')
+            if [ -n "$done_at" ]; then
+              last="$(gh api "repos/$GH_REPO/actions/runs/$id" -q .head_sha) $done_at"
+              break
+            fi
+          done
+          last_sha=${last%% *}; last_at=${last#* }
+          age=$(( $(date -u +%s) - $(date -u -d "${last_at:-1970-01-01T00:00:00Z}" +%s) ))
+          echo "Last real deploy: ${last:-none}; age ${age}s; main is $SHA"
+          if [ "$last_sha" = "$SHA" ] && [ "$age" -lt 72000 ]; then
+            echo "Nothing new since the last deploy: skipping."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # One deploy at a time, and the newest commit always ends up live: a waiting deploy
-    # replaces an older waiting one, and a push also cancels a deploy that is still running,
-    # so a burst of commits costs one deploy, not one each. Cancelling mid-upload is safe:
-    # the server's manifest is uploaded last, so the next deploy redoes the unfinished part.
-    # Manual and live-results deploys never cancel a running one.
+    # replaces an older waiting one. A running deploy is never cancelled.
     concurrency:
       group: deploy-site
-      cancel-in-progress: ${{ github.event_name == 'push' }}
+      cancel-in-progress: false
     env:
       TARGET: ${{ vars.DEPLOY_TARGET || 'cloudflare' }}
       SITE_URL: ${{ vars.SITE_URL }}
