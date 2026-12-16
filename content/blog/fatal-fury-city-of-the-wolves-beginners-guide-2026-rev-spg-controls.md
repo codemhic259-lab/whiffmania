@@ -30,6 +30,8 @@ New to _Fatal Fury: City of the Wolves_? The game has two meters to learn: the *
 
 City of the Wolves has two control types. **Arcade Style** uses traditional motion inputs. **Smart Style** lets you do special moves and supers with simpler button presses: for example, a REV Art is two attack buttons together, or a direction plus the two buttons. For supers, Smart Style also accepts the Arcade inputs. Each of our explainers lists both versions.
 
+If you want new hardware, our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides compare the popular options and the platforms each one supports. They're written with Tekken 8 and Street Fighter 6 in mind, but the controllers aren't tied to one game.
+
 ## Step 2: Learn the REV Meter
 
 **REV Arts** are stronger versions of special moves, **REV Accel** chains them into other REV Arts or a REV Blow, and the **REV Blow** is an attack on the ground or in the air. All of them, and **REV Guard**, fill the **REV Meter**, which also rises when you block normally. When it reaches its **maximum**, your character **overheats**: REV actions can't be used, and blocking drains your guard gauge. So the meter is a budget: spend it, then let it cool. Read the full [REV system guide](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/).
