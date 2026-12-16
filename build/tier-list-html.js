@@ -16,6 +16,10 @@ const fmtDate = (iso) => dateFmt.format(new Date(`${iso}T00:00:00Z`));
 const pct = (share) => `${(share * 100).toFixed(1)}%`;
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+/** "A, B and C". */
+const andList = (names) =>
+  names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+
 /** One-sentence summary, used for the lede and the meta description. */
 export function tierSummary(list, game) {
   const top = list.rows[0];
@@ -23,7 +27,7 @@ export function tierSummary(list, game) {
   const s = list.rows.filter((r) => r.tier === 'S').map((r) => r.name);
   const lead =
     s.length > 1
-      ? `${s.slice(0, -1).join(', ')} and ${s.at(-1)} lead our ${game.name} tier list`
+      ? `${andList(s)} lead our ${game.name} tier list`
       : `${top.name} leads our ${game.name} tier list with ${plural(top.top8, 'top-8 finish', 'top-8 finishes')}`;
   return `${lead}, from ${plural(list.total, 'top-8 finish', 'top-8 finishes')} at offline events with ${list.minEntrants}+ entrants since ${fmtDate(list.since)}.`;
 }
@@ -93,7 +97,7 @@ export function tierFaq(list, game) {
     {
       id: 'faq-tier-best',
       question: `Who is the best character in ${game.name} right now?`,
-      answer: `By tournament results, ${s.length ? s.map((r) => r.name).join(', ') : top.name} ${s.length > 1 ? 'are' : 'is'} on top: ${top.name} has the most top-8 finishes (${top.top8}, ${pct(top.share)} of all counted) and ${plural(top.wins, 'win')} at offline events with ${list.minEntrants}+ entrants since ${fmtDate(list.since)}. Results also reflect who plays a character, so check how many different players are behind each one.`,
+      answer: `By tournament results, ${s.length ? andList(s.map((r) => r.name)) : top.name} ${s.length > 1 ? 'are' : 'is'} on top: ${top.name} has the most top-8 finishes (${top.top8}, ${pct(top.share)} of all counted) and ${plural(top.wins, 'win')} at offline events with ${list.minEntrants}+ entrants since ${fmtDate(list.since)}. Results also reflect who plays a character, so check how many different players are behind each one.`,
     },
     {
       id: 'faq-tier-method',
@@ -118,6 +122,24 @@ const faqHtml = (items) =>
     .join('')}</div>`;
 
 export const NEW_FIGHTER_DAYS = 90;
+
+/** src/data/tier-guides.json: { games: { <gameId>: { links: [{ text, path }], characters: { <name>: path } } } }. */
+export function loadTierGuides(file = new URL('../src/data/tier-guides.json', import.meta.url)) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).games ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/** "More on <game>:" line under the tiers: power rankings and hand-picked guides. */
+export function guideLinksHtml(game, links = []) {
+  if (!links.length) return '';
+  const items = links
+    .map((l) => `<a class="text-link" href="${esc(l.path)}">${esc(l.text)}</a>`)
+    .join(' · ');
+  return `<p class="source-line">More on ${esc(game.name)}: ${items}</p>`;
+}
 
 /** src/data/new-fighters.json: { games: { <gameId>: [{ name, from?, released, path? }] } }. */
 export function loadNewFighters(file = new URL('../src/data/new-fighters.json', import.meta.url)) {
@@ -156,7 +178,7 @@ export function newFightersHtml(fighters = [], list, now = Date.now()) {
 export function tierListBodyHtml(
   list,
   game,
-  { characterPath, playerPath, others = [], newFighters = [], now = Date.now() },
+  { characterPath, playerPath, others = [], newFighters = [], guides = [], now = Date.now() },
 ) {
   if (!list.rows.length) {
     return `<section class="section"><div class="container"><p class="empty-state">Not enough recent major results to rank ${esc(game.name)} characters yet.</p></div></section>`;
@@ -172,6 +194,7 @@ export function tierListBodyHtml(
     <header class="section-head"><h2 id="tier-board-title">Tiers</h2></header>
     ${tierRows(list, characterPath)}
     ${newFightersHtml(newFighters, list, now)}
+    ${guideLinksHtml(game, guides)}
     <p class="muted small">Number = top-8 finishes. ${plural(list.total, 'finish', 'finishes')} from ${plural(list.players, 'player')} across ${plural(list.events, 'event')}, ${fmtDate(list.since)} to ${fmtDate(list.until)}.</p>
   </div>
 </section>
