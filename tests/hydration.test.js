@@ -16,8 +16,14 @@ describe('which sections the browser re-renders', () => {
         'search',
         'showdowns',
         'trailer',
+        'updated',
       ].sort(),
     );
+  });
+
+  it('leaves the "Data updated" time to the browser, so data refreshes do not change every page', () => {
+    expect(SECTIONS.updated.prerender).toBe(false);
+    expect(isLiveSection('updated', document)).toBe(true);
   });
 
   it('never re-renders brackets: the jump menu is wired on the prerendered HTML', () => {

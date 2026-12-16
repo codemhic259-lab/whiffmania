@@ -3,6 +3,7 @@
  * (/tier-list/). Data comes from build/tier-list.js.
  */
 import { escapeHtml as esc } from './blog.js';
+import { readFileSync } from 'node:fs';
 import { TIERS } from './tier-list.js';
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', {
@@ -116,11 +117,47 @@ const faqHtml = (items) =>
     )
     .join('')}</div>`;
 
+export const NEW_FIGHTER_DAYS = 90;
+
+/** src/data/new-fighters.json: { games: { <gameId>: [{ name, from?, released, path? }] } }. */
+export function loadNewFighters(file = new URL('../src/data/new-fighters.json', import.meta.url)) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).games ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * "Not ranked yet" line for fighters released in the last NEW_FIGHTER_DAYS with no credited
+ * top-8 finishes: a results tier list can't place them, so say so instead of leaving them out.
+ * Never shown before the release date.
+ */
+export function newFightersHtml(fighters = [], list, now = Date.now()) {
+  const ranked = new Set(list.rows.map((r) => r.name.toLowerCase()));
+  const shown = fighters.filter((f) => {
+    const t = new Date(`${f.released}T00:00:00Z`).getTime();
+    return t <= now && now - t < NEW_FIGHTER_DAYS * 86_400_000 && !ranked.has(f.name.toLowerCase());
+  });
+  if (!shown.length) return '';
+  const items = shown.map((f) => {
+    const name = f.path
+      ? `<a class="text-link" href="${esc(f.path)}">${esc(f.name)}</a>`
+      : esc(f.name);
+    return `${name}${f.from ? ` (from ${esc(f.from)})` : ''}, released ${fmtDate(f.released)}`;
+  });
+  return `<p class="source-line">Not ranked yet: ${items.join('; ')}. New fighters appear here once they have top-8 finishes at qualifying events.</p>`;
+}
+
 /**
  * Body of /tier-list/<game>/.
  * @param {{ characterPath: (name: string) => string|null, playerPath: (startggId: string) => string|null, others: Array<{ game: object }> }} links
  */
-export function tierListBodyHtml(list, game, { characterPath, playerPath, others = [] }) {
+export function tierListBodyHtml(
+  list,
+  game,
+  { characterPath, playerPath, others = [], newFighters = [], now = Date.now() },
+) {
   if (!list.rows.length) {
     return `<section class="section"><div class="container"><p class="empty-state">Not enough recent major results to rank ${esc(game.name)} characters yet.</p></div></section>`;
   }
@@ -134,6 +171,7 @@ export function tierListBodyHtml(list, game, { characterPath, playerPath, others
   <div class="container">
     <header class="section-head"><h2 id="tier-board-title">Tiers</h2></header>
     ${tierRows(list, characterPath)}
+    ${newFightersHtml(newFighters, list, now)}
     <p class="muted small">Number = top-8 finishes. ${plural(list.total, 'finish', 'finishes')} from ${plural(list.players, 'player')} across ${plural(list.events, 'event')}, ${fmtDate(list.since)} to ${fmtDate(list.until)}.</p>
   </div>
 </section>

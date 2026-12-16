@@ -76,7 +76,15 @@ export const SECTIONS = {
     needs: () => ['meta', 'games', 'rankings', 'showdowns', 'brackets'],
     render: (el, data) => renderHeroStats(el, data),
   },
-  updated: { needs: () => ['meta'], render: (el, data) => renderUpdated(el, data) },
+  updated: {
+    // Filled in by the browser only: the time changes with every data refresh, and in the
+    // HTML it changed every page (so every deploy re-uploaded the whole site).
+    live: true,
+    prerender: false,
+    players: false,
+    needs: () => ['meta'],
+    render: (el, data) => renderUpdated(el, data),
+  },
   'game-filter': {
     live: true,
     players: false, // never links player names

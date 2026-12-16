@@ -1,0 +1,4 @@
+{
+  "_note": "Recently released fighters with no tier list results yet, per game: shown on /tier-list/<game>/ from their release date for 90 days, until they have top-8 finishes. Each needs a source-backed release date. See build/tier-list-html.js newFightersHtml.",
+  "games": {}
+}

@@ -5,12 +5,13 @@
  *  - Page navigations: network-first, so readers always get fresh news when online;
  *    falls back to the cached page offline.
  *  - /assets/* (content-hashed, immutable): cache-first.
+ *  - /data/* (site data, same names between deploys): network-first, cache offline.
  *  - Other same-origin GETs (icons, manifest): stale-while-revalidate.
  * Cross-origin requests are never touched.
  *
  * Bump CACHE_VERSION to force old caches to be dropped.
  */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE = `wm-${CACHE_VERSION}`;
 const PAGES = ['/', '/news/', '/rankings/', '/events/', '/results/', '/brackets/', '/interviews/'];
 // Game hubs (/games/<id>/) are cached the first time they are visited.
@@ -92,6 +93,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    event.respondWith(networkFirst(request));
+  } else if (url.pathname.startsWith('/data/')) {
     event.respondWith(networkFirst(request));
   } else if (url.pathname.startsWith('/assets/')) {
     event.respondWith(cacheFirst(request));

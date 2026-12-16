@@ -5,6 +5,11 @@
  * Stateless: it reads the live site's RSS feed, then the account's own recent posts, and
  * only posts blog posts from the last MAX_AGE_DAYS that the account hasn't linked yet.
  *
+ * The post text is the article's meta description (its one-sentence, answer-first summary,
+ * read from the page, since the feed may shorten it), plus hashtags; the card shows the
+ * title and image. Player spotlights are skipped (routine, no engagement). At most
+ * MAX_PER_RUN posts go out per deploy, so a batch is spread over the day's deploys.
+ *
  * Needs BLUESKY_HANDLE (e.g. whiffmania.bsky.social) and BLUESKY_APP_PASSWORD (an app
  * password from Bluesky's Settings → Privacy and security → App passwords, never the
  * account password). Without them it does nothing. DRY_RUN=1 prints instead of posting.
@@ -14,13 +19,14 @@ import { fileURLToPath } from 'node:url';
 
 const SERVICE = 'https://bsky.social/xrpc';
 const MAX_AGE_DAYS = 3;
-const MAX_PER_RUN = 8;
+const MAX_PER_RUN = 2;
+const MAX_TEXT = 280; // Bluesky allows 300 graphemes
 
 const HASHTAGS = [
   [/tekken/i, ['Tekken8']],
   [/street fighter|capcom cup|\bsf6\b/i, ['SF6']],
   [/fatal fury|snk world championship/i, ['FatalFury']],
-  [/guilty gear|arc world tour/i, ['GGST']],
+  [/guilty gear|arc world tour|\bggst\b/i, ['GGST']],
 ];
 
 const decode = (s) =>
@@ -49,12 +55,23 @@ export function blogItems(xml) {
     .filter((i) => i.category === 'Blog' && /\/blog\/[a-z0-9-]+\/$/.test(i.link));
 }
 
-/** The post text (title plus hashtags) and the hashtag facets Bluesky needs. */
+/** Routine posts that aren't worth a Bluesky post. */
+export const shouldPost = (item) => !/\bspotlight:/i.test(item.title);
+
+/** A page's full meta description, or '' (the feed may shorten descriptions). */
+export function pageDescription(html) {
+  const m = String(html).match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  return m ? decode(m[1].replace(/&#x27;/g, "'")) : '';
+}
+
+/** The post text (summary, else title, plus hashtags) and the hashtag facets Bluesky needs. */
 export function postText(item) {
   const tags = ['FGC'];
-  for (const [re, add] of HASHTAGS) if (re.test(item.title)) tags.unshift(...add);
+  let lead = item.summary || item.title;
+  if ([...lead].length > MAX_TEXT - 40) lead = item.title;
+  for (const [re, add] of HASHTAGS) if (re.test(`${item.title} ${lead}`)) tags.unshift(...add);
   const unique = [...new Set(tags)];
-  const text = `${item.title}\n\n${unique.map((t) => `#${t}`).join(' ')}`;
+  const text = `${lead}\n\n${unique.map((t) => `#${t}`).join(' ')}`;
   const bytes = new TextEncoder();
   const facets = [];
   let from = 0;
@@ -122,9 +139,11 @@ async function main() {
     }
   }
 
-  const todo = recent.filter((i) => !posted.has(i.link)).slice(0, MAX_PER_RUN);
+  const todo = recent.filter((i) => shouldPost(i) && !posted.has(i.link)).slice(0, MAX_PER_RUN);
   console.log(`${recent.length} recent blog posts, ${todo.length} to post`);
   for (const item of todo) {
+    const page = await fetch(item.link).catch(() => null);
+    item.summary = page?.ok ? pageDescription(await page.text()) : '';
     const { text, facets } = postText(item);
     if (dryRun) {
       console.log(`--- ${item.link}\n${text}`);
@@ -160,7 +179,8 @@ async function main() {
             external: {
               uri: item.link,
               title: item.title,
-              description: item.description.slice(0, 300),
+              // The post text already is the description; don't repeat it on the card.
+              description: '',
               ...(thumb ? { thumb } : {}),
             },
           },
