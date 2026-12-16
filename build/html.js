@@ -30,7 +30,7 @@ import {
   postHubLinkHtml,
 } from './patch-notes.js';
 import { isMoveListPost, moveListSummary, postMoveListLinkHtml } from './move-lists.js';
-import { tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
+import { loadNewFighters, tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
@@ -374,9 +374,13 @@ export function transformPage(html, page, siteUrl) {
     ),
   );
   if (page.kind === 'tier') {
-    out = out
-      .replace('<!-- TIER_LEDE -->', text(tierSummary(page.tier, page.game)))
-      .replace('<!-- TIER_BODY -->', tierListBodyHtml(page.tier, page.game, tierLinks(page.game)));
+    out = out.replace('<!-- TIER_LEDE -->', text(tierSummary(page.tier, page.game))).replace(
+      '<!-- TIER_BODY -->',
+      tierListBodyHtml(page.tier, page.game, {
+        ...tierLinks(page.game),
+        newFighters: loadNewFighters()[page.game.id] ?? [],
+      }),
+    );
   }
   out = out.replace('<!-- TIER_INDEX -->', tierIndexHtml(TIER_LISTS));
   if (page.kind === 'country') {

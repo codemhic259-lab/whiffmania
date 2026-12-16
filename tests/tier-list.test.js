@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { tierList, currentTitle, TIERS } from '../build/tier-list.js';
-import { tierFaq, tierSummary, tierListBodyHtml } from '../build/tier-list-html.js';
+import {
+  loadNewFighters,
+  newFightersHtml,
+  tierFaq,
+  tierSummary,
+  tierListBodyHtml,
+} from '../build/tier-list-html.js';
 import { PAGES, TIER_LISTS, GAMES } from '../build/pages.js';
 
 const NOW = Date.parse('2026-12-01T12:00:00Z');
@@ -101,6 +107,36 @@ describe('tournament tier list', () => {
     const empty = tierList([], 'T8', { now: NOW });
     expect(empty.rows).toEqual([]);
     expect(tierListBodyHtml(empty, { name: 'Tekken 8' }, {})).toContain('Not enough recent');
+  });
+});
+
+describe('new fighters line', () => {
+  const list = { rows: [{ name: 'Dragunov' }] };
+  const reina = {
+    name: 'Reina',
+    from: 'Tekken 8',
+    released: '2026-12-17',
+    path: '/blog/reina/',
+  };
+  const at = (iso) => Date.parse(`${iso}T12:00:00Z`);
+
+  it('is hidden before the release date', () => {
+    expect(newFightersHtml([reina], list, at('2026-12-16'))).toBe('');
+  });
+
+  it('shows the fighter from release day with a link and the date', () => {
+    const html = newFightersHtml([reina], list, at('2026-12-17'));
+    expect(html).toContain('Not ranked yet: <a class="text-link" href="/blog/reina/">Reina</a>');
+    expect(html).toContain('(from Tekken 8), released 17 December 2026');
+  });
+
+  it('is hidden after 90 days or once the fighter is ranked', () => {
+    expect(newFightersHtml([reina], list, at('2027-03-17'))).toBe('');
+    expect(newFightersHtml([reina], { rows: [{ name: 'reina' }] }, at('2026-12-20'))).toBe('');
+  });
+
+  it('reads the data file as games keyed by id', () => {
+    expect(typeof loadNewFighters()).toBe('object');
   });
 });
 
