@@ -235,32 +235,6 @@
     "readMinutes": 5
   },
   {
-    "id": "n-evo-2026-ggst",
-    "game": "guilty-gear-strive",
-    "title": "RedDitto wins Guilty Gear -Strive- at Evo 2026",
-    "summary": "RedDitto beat Verix in the Las Vegas grand final, with NitroNY finishing third.",
-    "category": "Esports",
-    "source": {
-      "name": "Shacknews",
-      "url": "https://www.shacknews.com/article/149792/evo-2026-results-winners-top-8"
-    },
-    "publishedAt": "2026-06-29T07:00:00Z",
-    "readMinutes": 3
-  },
-  {
-    "id": "n-wwj-5-2026",
-    "game": "street-fighter-6",
-    "title": "Inaba beats Hikaru 3–2 to win World Warrior Japan Round 5",
-    "summary": "Inaba took the last regular Japan World Warrior event on 29 November, while runner-up Hikaru topped the five-event points total and booked a direct Capcom Cup 13 place. The second Japan spot is decided at the Regional Final on 13 December.",
-    "category": "Esports",
-    "source": {
-      "name": "Esports World: World Warrior Japan #5 results",
-      "url": "https://esports-world.jp/report/68586"
-    },
-    "publishedAt": "2026-11-29T12:00:00Z",
-    "readMinutes": 2
-  },
-  {
     "id": "n-sf6-ed-lily-outfit-4",
     "game": "street-fighter-6",
     "title": "Ed and Lily get Outfit 4 beach costumes on 17 December",
@@ -324,5 +298,31 @@
     },
     "publishedAt": "2026-12-09T00:00:00Z",
     "readMinutes": 1
+  },
+  {
+    "id": "n-wwj-regional-final-2026",
+    "game": "street-fighter-6",
+    "title": "Kawano wins the World Warrior Japan Regional Final and the last Japan Capcom Cup 13 spot",
+    "summary": "Kawano topped the eight-player offline final on 13 December, with Fujimura second and kincho third, joining points leader Hikaru as Japan's second World Warrior qualifier for Capcom Cup 13.",
+    "category": "Esports",
+    "source": {
+      "name": "Kakuge Checker: CPT 2026 World Warrior Japan Regional Final",
+      "url": "https://kakuge-checker.com/topic/view/09123/"
+    },
+    "publishedAt": "2026-12-13T14:30:00Z",
+    "readMinutes": 1
+  },
+  {
+    "id": "n-ggst-ver-2-04",
+    "game": "guilty-gear-strive",
+    "title": "Guilty Gear -Strive- Ver. 2.04 adds Ragna, NEXUS controls and balance changes",
+    "summary": "The 11 December patch adds Ragna the Bloodedge, a dedicated Deflect Shield button and NEXUS controls, and trims Gold Psych Burst and airborne reversals. Blazing Pass Duel 4 also began and runs to 18 March 2027.",
+    "category": "Game",
+    "source": {
+      "name": "Guilty Gear -Strive- official site: Ver. 2.04 patch notes",
+      "url": "https://www.guiltygear.com/ggst/en/news/post-5378/"
+    },
+    "publishedAt": "2026-12-11T00:00:00Z",
+    "readMinutes": 2
   }
 ]
