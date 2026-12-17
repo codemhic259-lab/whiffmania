@@ -49,8 +49,7 @@ His start.gg record for 2026 includes three titles and several podiums:
 | 12 September | 2026 STL DOJO #2               | 2nd   | 77       |
 | 19 September | Manila Madness 5               | 1st   | 349      |
 | 7 November   | Headstomper 2026               | 3rd   | 139      |
-| 14 November  | TGU 2026                       | 3rd   | 187      |
-| 15 November  | Thaiger Uppercut 2026          | 3rd   | —        |
+| 14 November  | Thaiger Uppercut 2026 (TGU)    | 3rd   | 187      |
 
 At Thaiger Uppercut he lost the winners final to Meo-IL (3-1) and the losers final to Atif (3-2), according to our player page. Read the [Thaiger Uppercut results](/blog/tekken-8-thaiger-uppercut-2026-results-atif-wins/).
 

@@ -53,6 +53,10 @@ section so the list never runs dry.
   the explainer only when the game has no news topic today.
 - Use the normal structure (section 3). The title is the question or a direct answer to
   it, such as "Tekken 8 Heat system explained: Heat Burst, Heat Smash and more".
+- Player spotlights: a player page has two results tables, our hand-checked "Top-8
+  placements" and start.gg's "Career top-8 finishes". They overlap. The same game, the
+  same place and dates a day or two apart is one finish, even if the names differ
+  (start.gg's "TGU 2026" is Thaiger Uppercut 2026). List it once, under the full name.
 
 ## 2. Facts
 
