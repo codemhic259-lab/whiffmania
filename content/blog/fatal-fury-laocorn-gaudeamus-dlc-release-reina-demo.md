@@ -48,7 +48,7 @@ The event itself is covered in our [SNK World Championship 2026 Finals preview](
 
 ### When was Laocorn Gaudeamus released in Fatal Fury: City of the Wolves?
 
-He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, Reina followed as the sixth on 17 December 2026.
+He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, and Reina followed as the sixth on 17 December 2026.
 
 ### Who is the last Season 3 character?
 
