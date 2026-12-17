@@ -33,13 +33,13 @@ The board ranks each player on their best four Master or Master+ results, best t
 
 start.gg lists these recent Tekken 8 top-8 finishes:
 
-- **7th:** TGU 2026, 14 November 2026 (187 entrants)
+- **7th:** Thaiger Uppercut 2026 (TGU), 14 November 2026 (187 entrants)
 - **7th:** STARS CUP Dojo 2026, 17 October 2026 (112 entrants)
 - **1st:** VSFighting XIV, 24 July 2026 (339 entrants)
 - **2nd:** Evo Japan 2026 presented by Levtech, 1 May 2026 (882 entrants)
 - **3rd:** BeePro Cup 2025, 22 November 2025 (84 entrants)
 
-Our player page also lists a **7th-place finish at Thaiger Uppercut 2026** (14-15 November 2026) for the same weekend as TGU 2026. For the winner of that event, see our [Thaiger Uppercut results](/blog/tekken-8-thaiger-uppercut-2026-results-atif-wins/).
+Thaiger Uppercut was the last TEKKEN World Tour event of 2026; see our [Thaiger Uppercut results](/blog/tekken-8-thaiger-uppercut-2026-results-atif-wins/) for who won it.
 
 ## How does KNEE do against other top players?
 
@@ -76,7 +76,7 @@ On start.gg, 215-64 in Tekken 8 sets (77%), with 4 titles and 16 top-8 finishes 
 
 ### What has KNEE won in 2026?
 
-Per start.gg, KNEE won VSFighting XIV on 24 July 2026, was runner-up at Evo Japan 2026 on 1 May 2026 and placed 7th at TGU 2026 on 14 November 2026.
+Per start.gg, KNEE won VSFighting XIV on 24 July 2026, was runner-up at Evo Japan 2026 on 1 May 2026 and placed 7th at Thaiger Uppercut 2026 on 14 November 2026.
 
 ### Which team is KNEE on?
 
