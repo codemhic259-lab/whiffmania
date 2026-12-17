@@ -2,7 +2,7 @@
 title: Fatal Fury Laocorn Gaudeamus DLC is out: Reina demo next
 description: "Laocorn Gaudeamus joined Fatal Fury: City of the Wolves on 19 November 2026 as Season Pass 3's fifth fighter. Reina, the last, followed on 17 December."
 publishedAt: 2026-11-21T07:00:00Z
-updatedAt: 2026-12-17T12:00:00Z
+updatedAt: 2026-12-17T12:30:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
@@ -11,6 +11,7 @@ sources:
   - EventHubs: Laocorn secret super animation | https://www.eventhubs.com/news/2026/nov/20/laocorn-gear-secret-animation-ffcotw/
   - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
   - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
+  - SNK: Reina makes her debut as a Season Pass 3 DLC character (press release, 17 December 2026) | https://www.snk-corp.co.jp/us/press/2026/fatal-fury-city-of-the-wolves-x-tekken-8-the-purple-lightning-unleashed-reina-makes-her-debut-as-a-season-pass-3-dlc-character-an-animated-trailer-directed-by-legendary-animator-masami-obari-a/
 ---
 
 **Laocorn Gaudeamus** became available in **Fatal Fury: City of the Wolves** on **19 November 2026**. He is the **fifth DLC character** of **Season Pass 3**, and his only previous appearance was in the 1994 film _Fatal Fury: The Motion Picture_. The last Season 3 fighter, **Reina** from Tekken 8, followed on **17 December 2026**, after a hands-on demo was scheduled for DreamHack Stockholm on **27–29 November 2026**.
@@ -48,7 +49,7 @@ The event itself is covered in our [SNK World Championship 2026 Finals preview](
 
 ### When was Laocorn Gaudeamus released in Fatal Fury: City of the Wolves?
 
-He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC character in Season Pass 3, and Reina followed as the sixth on 17 December 2026.
+He was released on Thursday, 19 November 2026, according to Saiga NAK. He is the fifth DLC release in Season Pass 3. Reina followed on 17 December 2026 as the last Season 3 fighter; SNK calls her the seventh, counting Mikey and Draken as two.
 
 ### Who is the last Season 3 character?
 

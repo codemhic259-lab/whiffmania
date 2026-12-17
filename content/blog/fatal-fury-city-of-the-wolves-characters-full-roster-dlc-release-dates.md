@@ -2,7 +2,7 @@
 title: 'Fatal Fury City of the Wolves characters: full roster (2026)'
 description: "Fatal Fury: City of the Wolves has 35 fighters as of 17 December 2026: 17 at launch plus 18 DLC across three Season Passes, ending with Tekken 8's Reina."
 publishedAt: 2026-12-12T15:30:00Z
-updatedAt: 2026-12-17T12:00:00Z
+updatedAt: 2026-12-17T12:30:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
@@ -14,6 +14,7 @@ sources:
   - Final Weapon: Mikey and Draken now available | https://finalweapon.net/2026/10/22/fatal-fury-city-of-the-wolves-dlc-characters-mikey-and-draken-now-available/
   - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Season 4 Announcement Trailer | https://www.youtube.com/watch?v=O_elBaGKwW4
+  - SNK: Reina makes her debut as a Season Pass 3 DLC character (press release, 17 December 2026) | https://www.snk-corp.co.jp/us/press/2026/fatal-fury-city-of-the-wolves-x-tekken-8-the-purple-lightning-unleashed-reina-makes-her-debut-as-a-season-pass-3-dlc-character-an-animated-trailer-directed-by-legendary-animator-masami-obari-a/
 ---
 
 _Fatal Fury: City of the Wolves_ has **35 playable fighters** as of **17 December 2026**: the **17** it launched with on **24 April 2025**, plus **18 DLC fighters** from **Season Passes 1, 2 and 3**. The last of them, **Reina** from _Tekken 8_, arrived on **17 December 2026** and completes Season 3. **Season 4** starts in **January 2027**. Below is every character, grouped by season, with release dates.
