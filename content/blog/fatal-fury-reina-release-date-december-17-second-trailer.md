@@ -1,14 +1,17 @@
 ---
-title: Fatal Fury CotW Reina release date: 17 Dec, moves and trailer
-description: Reina joins Fatal Fury: City of the Wolves on 17 December 2026. How the Tekken 8 guest plays, what her second trailer shows, and what Season 4 brings.
+title: 'Fatal Fury CotW Reina release date: out now, 17 Dec 2026'
+description: Reina is out now in Fatal Fury: City of the Wolves, released by SNK on 17 December 2026. How to get the Tekken 8 guest, her price, her moves and her trailers.
 publishedAt: 2026-11-29T18:30:00Z
 game: fatal-fury-city-of-the-wolves
 pin: true
-updatedAt: 2026-12-12T10:18:00Z
+updatedAt: 2026-12-17T12:45:00Z
 art: tekken-reina
 thumb: release
 author: C0de
 sources:
+  - SNK: Reina makes her debut as a Season Pass 3 DLC character (press release, 17 December 2026) | https://www.snk-corp.co.jp/us/press/2026/fatal-fury-city-of-the-wolves-x-tekken-8-the-purple-lightning-unleashed-reina-makes-her-debut-as-a-season-pass-3-dlc-character-an-animated-trailer-directed-by-legendary-animator-masami-obari-a/
+  - SNK: FATAL FURY CotW Ver.3.5.3 patch notes | https://www.snk-corp.co.jp/us/games/fatalfury-cotw/patchnotes/v3.5.3/
+  - 3DMGame: Reina available today | https://en.3dmgame.com/news/13880
   - SNK OFFICIAL on YouTube: FATAL FURY CotW ×TEKKEN8 Reina 2nd Trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Developer Match - REINA VS NIGHTMARE GEESE | https://www.youtube.com/watch?v=0eH34A28Esw
   - SNK: Reina, aka the Purple Lightning, is coming to FATAL FURY: City of the Wolves (press release) | https://www.snk-corp.co.jp/us/press/2026/from-tekken-reina-aka-the-purple-lightning-is-coming-to-fatal-fury-city-of-the-wolves-collaboration-teaser-out-now/
@@ -21,13 +24,15 @@ sources:
   - Worth Playing: Reina joins Fatal Fury: City of the Wolves next week | https://worthplaying.com/article/2026/12/10/news/151632-fatal-fury-city-of-the-wolves-season-3-tekken-8s-reina-as-final-playable-character-dlc-next-week-screens-trailer/
 ---
 
-**Reina**, the guest fighter from **Tekken 8**, arrives in **Fatal Fury: City of the Wolves** on **17 December 2026**. SNK gave the date with her **second trailer**, posted to its official YouTube channel on **29 November 2026**, the final day of the SNK World Championship 2026 Finals in Stockholm. She is the **sixth and last character of Season 3**.
+**Reina**, the guest fighter from **Tekken 8**, is **out now** in **Fatal Fury: City of the Wolves**. SNK released her on **17 December 2026**, saying in its press release that she "is available starting today" as part of **Season Pass 3**. She is the last Season 3 fighter; SNK calls her the **seventh**, counting Mikey and Draken as two. To celebrate, SNK posted an **animated trailer directed by Masami Obari**.
 
 ## Key facts
 
 - **Character:** Reina, from Tekken 8 (SNK's trailer calls her "the Purple Lightning")
-- **Release date:** 17 December 2026, per SNK's trailer description. SNK has not given a time.
-- **Season:** the sixth and final character of the Season 3 Pass
+- **Release date:** 17 December 2026: out now, per SNK's press release that day
+- **Season:** the last Season 3 fighter (SNK: the seventh Season 3 DLC character)
+- **How to get her:** Season Pass 3, or the Revenge Edition, which bundles the base game with Season Passes 1 to 3
+- **Launch trailer:** an animated trailer directed by Masami Obari, telling the story of Rock Howard and Reina
 - **Price:** Season Pass 3 costs $19.99 / €19.99, per SNK's announcement as reported by Worth Playing on 10 December 2026
 - **Modes:** she comes with her own Arcade Mode and Episodes of South Town stories
 - **Voices:** Kate Clarke (English) and Asami Seto (Japanese)
@@ -36,9 +41,15 @@ sources:
 - **Developer match:** SNK posted Reina vs Nightmare Geese gameplay on 10 December 2026 (Pacific time)
 - **What's next:** Season 4 starts in January 2027, SNK announced the same day
 
-## When does Reina come out in Fatal Fury: City of the Wolves?
+## When did Reina come out in Fatal Fury: City of the Wolves?
 
-On **17 December 2026**. Until now, SNK had only said "December": that is how EventHubs reported it when she was announced at Evo France 2026 in October, and again when her demo was confirmed in November. The description of SNK's second trailer is the first source to give the exact day. It doesn't give a release time, so check SNK's channels on the day.
+On **17 December 2026**. SNK's press release that day says she "is available starting today", and she is added by the game's **Ver. 3.5.3** update, whose patch notes say "From TEKKEN 8, Reina joins the roster!" Those notes also list her Arcade story, a Tekken 8 chapter in Episodes of South Town, a new stage and the boss Gao. 3DMGame also reported her as available on the day.
+
+SNK first said only "December", as EventHubs reported when she was announced at Evo France 2026 in October. The exact day came with her second trailer on 29 November 2026, the final day of the SNK World Championship 2026 Finals in Stockholm.
+
+## What is the Masami Obari trailer?
+
+For her launch, SNK released an [animated trailer](https://youtu.be/I_uvnGt-i08) directed by **Masami Obari**, who was character designer and chief animation director on the 1990s Fatal Fury anime. SNK says it shows "the story of Rock Howard and Reina". SNK also says a series of cosplay promotional videos, with Kokoro Shinozaki as Reina and Momo Momoto as Rock Howard, will be posted on its official social media channels in order from **18 December**.
 
 ## What does the second trailer show?
 
@@ -58,11 +69,11 @@ SNK says her "signature fast-paced, aggressive Tekken fighting style has been bl
 
 Fans got the first hands-on look at DreamHack Stockholm, where SNK had a Reina demo in its demo area during the SNK World Championship (27–29 November). In footage from the event, EventHubs saw her pause-screen move list, which includes **Demon Breath**, **Lightning Wheel** and **War God Kick**.
 
-EventHubs adds that the **Electric Wind God Fist**, a staple of the Mishima family in Tekken, appears to be one of her core moves, and that landing it lets her start a juggle. Several moves work as follow-ups from her **Wind God Step**, which EventHubs expects players to use to approach opponents. These are early impressions from demo footage, not official move details, so expect more once she is out.
+EventHubs adds that the **Electric Wind God Fist**, a staple of the Mishima family in Tekken, appears to be one of her core moves, and that landing it lets her start a juggle. Several moves work as follow-ups from her **Wind God Step**, which EventHubs expects players to use to approach opponents. These are early impressions from demo footage, not official move details; her in-game move list has the full set.
 
 ## How much does Reina cost?
 
-Reina is part of **Season Pass 3**, which costs **$19.99 / €19.99** for owners of the base game, according to SNK's announcement as reported by Worth Playing. The same report says the **Revenge Edition**, which bundles the base game with Season Passes 1, 2 and 3, was **40% off at $29.99 / €29.99** (normally $49.99 / €49.99) on PS5, PS4, Xbox Series X|S, Steam and the Epic Games Store as of 10 December 2026. Check your store for the current price, and for the exact time she unlocks in your region.
+Reina is part of **Season Pass 3**, which costs **$19.99 / €19.99** for owners of the base game, according to SNK's announcement as reported by Worth Playing. The same report says the **Revenge Edition**, which bundles the base game with Season Passes 1, 2 and 3, was **40% off at $29.99 / €29.99** (normally $49.99 / €49.99) on PS5, PS4, Xbox Series X|S, Steam and the Epic Games Store as of 10 December 2026. SNK's launch-day press release repeats the same Revenge Edition sale price. Check your store for the current price.
 
 She launches with her own **Arcade Mode** and **Episodes of South Town** stories. Her English voice is **Kate Clarke** and her Japanese voice **Asami Seto**.
 
@@ -76,11 +87,11 @@ For the tournament itself, read our [SNK World Championship 2026 day 2 report](/
 
 ### What is Reina's release date in Fatal Fury: City of the Wolves?
 
-17 December 2026, according to the description of SNK's second Reina trailer, posted on 29 November 2026. SNK has not announced a release time.
+17 December 2026. She is out now: SNK's press release that day says she "is available starting today".
 
 ### Is Reina part of the Season 3 Pass?
 
-Yes. SNK's press release describes her as the sixth Season 3 DLC fighter, and she is the last character of Season 3.
+Yes. She is the last character of Season 3. SNK's October press release called her the sixth Season 3 DLC fighter, and its launch-day release calls her the seventh, counting Mikey and Draken as two.
 
 ### How much is Reina in Fatal Fury: City of the Wolves?
 
