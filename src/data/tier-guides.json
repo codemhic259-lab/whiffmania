@@ -1,0 +1,20 @@
+{
+  "_note": "Hand-picked links for /tier-list/<game>/: 'links' appear under the tiers; 'characters' link a character's name to a guide when it has no character page. Paths must be live pages.",
+  "games": {
+    "fatal-fury-city-of-the-wolves": {
+      "links": [
+        {
+          "text": "Full roster and DLC dates",
+          "path": "/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/"
+        },
+        {
+          "text": "Beginner's guide",
+          "path": "/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/"
+        }
+      ],
+      "characters": {
+        "Mr. Big": "/blog/fatal-fury-city-of-the-wolves-mr-big-guide-release-playstyle-swc-2026-third/"
+      }
+    }
+  }
+}

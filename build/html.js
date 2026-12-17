@@ -30,7 +30,13 @@ import {
   postHubLinkHtml,
 } from './patch-notes.js';
 import { isMoveListPost, moveListSummary, postMoveListLinkHtml } from './move-lists.js';
-import { loadNewFighters, tierIndexHtml, tierListBodyHtml, tierSummary } from './tier-list-html.js';
+import {
+  loadNewFighters,
+  loadTierGuides,
+  tierIndexHtml,
+  tierListBodyHtml,
+  tierSummary,
+} from './tier-list-html.js';
 import { characterSlug } from '../src/lib/characters.js';
 import { characterBodyHtml, characterListHtml, characterSummary } from './character-html.js';
 import { h2hBodyHtml, h2hListHtml, h2hSummary } from './h2h-html.js';
@@ -246,9 +252,14 @@ const tierLinks = (game) => {
   const chars = new Map(
     CHARACTER_PAGES.filter((c) => c.gameId === game.id).map((c) => [c.slug, c.path]),
   );
+  const extra = loadTierGuides()[game.id] ?? {};
+  const power = POWER_RANKINGS.find((p) => p.game.id === game.id)?.pr.rows.length
+    ? [{ text: 'Power rankings (top players)', path: `/power-rankings/${game.id}/` }]
+    : [];
   return {
     playerPath: (id) => bySgId.get(String(id)) ?? null,
-    characterPath: (name) => chars.get(characterSlug(name)) ?? null,
+    characterPath: (name) => chars.get(characterSlug(name)) ?? extra.characters?.[name] ?? null,
+    guides: [...power, ...(extra.links ?? [])],
     others: TIER_LISTS.filter((t) => t.game.id !== game.id && t.list.rows.length),
   };
 };

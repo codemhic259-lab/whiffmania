@@ -1,7 +1,10 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { tierList, currentTitle, TIERS } from '../build/tier-list.js';
 import {
+  guideLinksHtml,
   loadNewFighters,
+  loadTierGuides,
   newFightersHtml,
   tierFaq,
   tierSummary,
@@ -137,6 +140,24 @@ describe('new fighters line', () => {
 
   it('reads the data file as games keyed by id', () => {
     expect(typeof loadNewFighters()).toBe('object');
+  });
+});
+
+describe('tier list guide links', () => {
+  it('lists the links under the tiers, or nothing', () => {
+    const game = { name: 'Fatal Fury: City of the Wolves' };
+    expect(guideLinksHtml(game, [])).toBe('');
+    expect(guideLinksHtml(game, [{ text: 'Roster', path: '/blog/roster/' }])).toBe(
+      '<p class="source-line">More on Fatal Fury: City of the Wolves: <a class="text-link" href="/blog/roster/">Roster</a></p>',
+    );
+  });
+
+  it('only points at posts that exist', () => {
+    const slugs = new Set(readdirSync('content/blog').map((f) => f.replace(/\.md$/, '')));
+    for (const g of Object.values(loadTierGuides())) {
+      const paths = [...(g.links ?? []).map((l) => l.path), ...Object.values(g.characters ?? {})];
+      for (const path of paths) expect(slugs.has(path.replace(/^\/blog\/|\/$/g, ''))).toBe(true);
+    }
   });
 });
 

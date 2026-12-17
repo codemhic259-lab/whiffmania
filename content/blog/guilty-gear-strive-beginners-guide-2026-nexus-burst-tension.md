@@ -30,6 +30,8 @@ New to _Guilty Gear -Strive-_? Start with the new **NEXUS** controls, which arri
 
 From **10 December 2026 (PT)**, you can choose between **NEXUS** and **CLASSIC** controls, per Arc System Works. NEXUS adds a dedicated **SP (Special) button**: press it with a direction for your character's special moves, instead of motion inputs. You can also **press one attack button repeatedly** to string a combo together, and the follow-ups change depending on whether the first hit connects or is blocked. There's an official NEXUS Starter Guide video. Read our [NEXUS guide](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/).
 
+Thinking about an arcade stick or a leverless controller? Our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides compare the popular picks, with the platforms each one works on. They're written for Tekken 8 and Street Fighter 6, but the hardware works the same in Strive.
+
 ## Step 2: Spend your Tension
 
 The **Tension Gauge** builds through proactive play, such as moving forward and attacking, and resets at the start of each round. It pays for **Overdrives** (the strongest special attacks, **50%**) and **Roman Cancel**. Used while attacking, a Roman Cancel creates a shockwave that slows the opponent; used while blocking, it pushes them away to help you escape pressure. Arc System Works gives no Tension cost for it. The lesson: playing forward fills your meter.
