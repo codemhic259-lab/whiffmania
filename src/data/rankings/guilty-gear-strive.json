@@ -1,7 +1,7 @@
 {
   "game": "guilty-gear-strive",
   "title": "Arc World Tour 2026–2027 ranking",
-  "asOf": "2026-12-04T00:00:00Z",
+  "asOf": "2026-12-18T00:00:00Z",
   "source": {
     "name": "Arc System Works: AWT 2026–2027 ranking",
     "url": "https://www.arcsystemworks.jp/awt2026/ranking/ggst/"
@@ -17,50 +17,50 @@
   "standings": [
     {
       "rank": 1,
-      "player": "NitroNY",
       "team": "Fly",
+      "player": "NitroNY",
       "points": 708
     },
     {
       "rank": 2,
-      "player": "RedDitto",
       "team": "Ditto",
+      "player": "RedDitto",
       "points": 500
     },
     {
       "rank": 3,
-      "player": "Resil",
       "team": "YoKai",
+      "player": "Resil",
       "points": 495
     },
     {
       "rank": 4,
-      "player": "Andross_11",
       "team": "EDEN",
+      "player": "Andross_11",
       "points": 490
     },
     {
       "rank": 5,
-      "player": "Tyurara",
       "team": "ZETA",
+      "player": "Tyurara",
       "points": 473
     },
     {
       "rank": 6,
-      "player": "Jiro",
       "team": "E36",
+      "player": "Jiro",
       "points": 416
     },
     {
       "rank": 7,
-      "player": "Verix",
       "team": "BMS",
+      "player": "Verix",
       "points": 400
     },
     {
       "rank": 8,
-      "player": "Peluna",
       "team": "ONi",
+      "player": "Peluna",
       "points": 363
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "rank": 10,
-      "player": "御傍 GOBOU",
       "team": "LAGLESS",
+      "player": "御傍 GOBOU",
       "points": 297
     },
     {
@@ -81,33 +81,33 @@
     },
     {
       "rank": 12,
-      "player": "RedIAmNot",
-      "team": "ONi",
-      "points": 265
+      "team": "VAL",
+      "player": "Bodoque",
+      "points": 270
     },
     {
       "rank": 13,
-      "player": "Daru_I-No",
-      "team": "PAR",
-      "points": 264
+      "team": "ONi",
+      "player": "RedIAmNot",
+      "points": 265
     },
     {
       "rank": 14,
-      "player": "NAGE",
-      "team": "JIG",
-      "points": 258
+      "team": "PAR",
+      "player": "Daru_I-No",
+      "points": 264
     },
     {
       "rank": 15,
-      "player": "Kshuewhatdamoo",
-      "team": "EVX",
-      "points": 256
+      "team": "JIG",
+      "player": "NAGE",
+      "points": 258
     },
     {
       "rank": 16,
-      "player": "Bodoque",
-      "team": "VAL",
-      "points": 250
+      "team": "EVX",
+      "player": "Kshuewhatdamoo",
+      "points": 256
     }
   ]
 }
