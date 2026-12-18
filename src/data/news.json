@@ -1,5 +1,44 @@
 [
   {
+    "id": "n-t8-patch-30306-event-lounge",
+    "game": "tekken-8",
+    "title": "Patch v3.03.06 adds Event Lounge with a Tekken Ball Fest",
+    "summary": "The 16 December update introduces time-limited online lounges with event points and leaderboards, starting with a Tekken Ball Fest to 14 January and a Ghost vs Ghost Fest from 21 January. Replays made before the patch no longer play.",
+    "category": "Patch",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/16/tekken-8-patch-event-lounge/"
+    },
+    "publishedAt": "2026-12-16T00:00:00Z",
+    "readMinutes": 2
+  },
+  {
+    "id": "n-sf6-dec-17-balance-update",
+    "game": "street-fighter-6",
+    "title": "Street Fighter 6's 17 December update rebalances all 32 characters",
+    "summary": "Capcom's battle update tweaks every playable character and changes Drive Impact so a Perfect Parry no longer freezes the screen. It also brings the Ed, Lily and E. Honda Outfit 4s and the Precure collaboration.",
+    "category": "Patch",
+    "source": {
+      "name": "EventHubs",
+      "url": "https://www.eventhubs.com/news/2026/dec/16/street-fighter-6-patch-notes/"
+    },
+    "publishedAt": "2026-12-16T00:00:00Z",
+    "readMinutes": 3
+  },
+  {
+    "id": "n-ff-reina-out",
+    "game": "fatal-fury-city-of-the-wolves",
+    "title": "Reina is now playable in Fatal Fury: City of the Wolves",
+    "summary": "The Tekken 8 fighter is out as Season Pass 3's final character, with an animated debut trailer directed by Masami Obari.",
+    "category": "Game",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/news/fatalfury-cotw-reina-dlc-available/"
+    },
+    "publishedAt": "2026-12-18T00:00:00Z",
+    "readMinutes": 1
+  },
+  {
     "id": "n-ggst-ragna",
     "game": "guilty-gear-strive",
     "title": "Ragna the Bloodedge is Guilty Gear -Strive-'s next guest fighter",
@@ -196,32 +235,6 @@
     "readMinutes": 4
   },
   {
-    "id": "n-headstomper-2026",
-    "game": "tekken-8",
-    "title": "M. Zubair wins Headstomper 2026 in Malmö",
-    "summary": "The reigning EWC champion beat Falcons' Usama Abbasi 3-2 and 3-1 across a reset grand final, with Mulgold third and Qasim Meer fourth.",
-    "category": "Esports",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/nov/04/headstomper-2026-results/"
-    },
-    "publishedAt": "2026-11-08T21:08:00Z",
-    "readMinutes": 3
-  },
-  {
-    "id": "n-ff-reina",
-    "game": "fatal-fury-city-of-the-wolves",
-    "title": "Tekken 8’s Reina joins Fatal Fury: City of the Wolves in December",
-    "summary": "SNK confirmed Reina as the sixth and final Season 3 Pass fighter, due in December, and fans can try her first at a hands-on demo during the SNK World Championship at DreamHack Stockholm on 27–29 November.",
-    "category": "Game",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/"
-    },
-    "publishedAt": "2026-11-19T18:19:00Z",
-    "readMinutes": 2
-  },
-  {
     "id": "n-ggst-backyard-21",
     "game": "guilty-gear-strive",
     "title": "Guilty Gear -Strive- guest fighter due this winter, balance patch on the way",
@@ -233,32 +246,6 @@
     },
     "publishedAt": "2026-11-06T00:00:00Z",
     "readMinutes": 5
-  },
-  {
-    "id": "n-sf6-ed-lily-outfit-4",
-    "game": "street-fighter-6",
-    "title": "Ed and Lily get Outfit 4 beach costumes on 17 December",
-    "summary": "Street Fighter 6 adds Outfit 4 for both Ed and Lily on 17 December 2026, according to EventHubs. Capcom's own announcement page could not be reached, so the date rests on that report.",
-    "category": "Game",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/nov/30/ed-and-lilys-outfit-4-street-fighter-6-revealed/"
-    },
-    "publishedAt": "2026-11-30T23:44:00Z",
-    "readMinutes": 2
-  },
-  {
-    "id": "n-sf6-precure-collab",
-    "game": "street-fighter-6",
-    "title": "Star Detective Precure! collaboration arrives in Street Fighter 6 on 17 December",
-    "summary": "Capcom's Street Fighter 6 crossover with Star Detective Precure! starts on 17 December 2026 and brings a four-part adventure with Luke, Jamie and Kimberly in the anime's art style, plus avatar items. EventHubs says the Precure character will not be a playable fighter.",
-    "category": "Game",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/dec/04/sf6-star-detective-collaboration-soon/"
-    },
-    "publishedAt": "2026-12-04T21:48:00Z",
-    "readMinutes": 2
   },
   {
     "id": "n-care-esports-cup-14",
