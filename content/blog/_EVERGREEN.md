@@ -44,6 +44,7 @@ How to use this list:
 - ULSAN is done (15 Dec 2026); next for Tekken 8, NOBI (Team YAMASA, ninth with 1,550 points) or KNEE (DRX, tenth with 1,500) from our player pages, start.gg and the official leaderboard.
 - NOBI is done (16 Dec 2026); next for Tekken 8, KNEE (DRX, tenth with 1,500 points) or CBM (DNS, 11th with 1,460) from our player pages, start.gg and the official leaderboard.
 - KNEE is done (17 Dec 2026); next for Tekken 8, CBM (DNS, 11th with 1,460 points) or Mangja (Virtus.pro, 12th with 1,455) from our player pages, start.gg and the official leaderboard.
+- Tekken Event Lounge patch 3.03.06 is done (18 Dec 2026); next for Tekken 8, CBM (DNS, 11th with 1,460 points) or Mangja (Virtus.pro, 12th with 1,455) from our player pages, start.gg and the official leaderboard. Also: Ghost vs Ghost Fest (21 January to 18 February 2027) once Bandai Namco publishes the official notes.
 
 ## Street Fighter 6
 
@@ -71,6 +72,7 @@ How to use this list:
 - Tachikawa is next for Street Fighter 6 (see above). The Voice Actor x SF Leaguer tag showdown (27 Dec 2026) is done (15 Dec 2026); next: its result once Capcom or Saiga NAK publishes it.
 - Tachikawa is done (16 Dec 2026); next for Street Fighter 6, Hikaru or Inaba (World Warrior Japan) from our player pages and Saiga NAK, or VSPO! x SF6 Collaboration Online Lottery Vol. 1 (23 December 2026, saiganak.com/product/capkujionline-vspo-streetfighter6-vol1-announcement/).
 - Mecha Honda Outfit 4 is done (17 Dec 2026); next for Street Fighter 6, Hikaru or Inaba (World Warrior Japan) from our player pages and Saiga NAK, or the VSPO! x SF6 online lottery (23 December 2026).
+- The SF6 December 17 balance patch is done (18 Dec 2026, from Gfinity only); next for Street Fighter 6, per-character changes once Capcom's Battle Change List (streetfighter.com/6/buckler/en/battle_change) can be fetched, or Hikaru or Inaba (World Warrior Japan) spotlights from our player pages and Saiga NAK.
 
 ## Fatal Fury: City of the Wolves
 
@@ -99,6 +101,7 @@ How to use this list:
 - Fatal Fury Ver. 3.4.1 is done (15 Dec 2026); next: Reina's moves once she releases on 17 December 2026 (snk-corp.co.jp), or the Tokyo Revengers collaboration pages of SNK's patch notes.
 - Mr. Big's guide is done (16 Dec 2026); next for Fatal Fury, another launch character's guide from SNK's release press pages (for example Season Pass 2 or 3 fighters) or Reina's moves once she releases on 17 December 2026 (snk-corp.co.jp/us/games/fatalfury-cotw/characters/reina.php).
 - Versus mode, Special Versus and Starting the Game are done (17 Dec 2026); next for Fatal Fury, the manual's Screen Layout and Icons pages (snk-corp.co.jp/webmanual/fatalfury-cotw/) or its PlayStation Tournaments page.
+- Fatal Fury's screen layout page is done (18 Dec 2026); next: the manual's Icons section (snk-corp.co.jp/webmanual/fatalfury-cotw/, once its text is read), the Help and Settings pages, or Reina's command list once SNK's cl_reina.pdf can be read.
 
 ## Guilty Gear -Strive-
 
@@ -126,6 +129,7 @@ How to use this list:
 - NAGE is done (15 Dec 2026); next for Guilty Gear -Strive-, T Y (11th with 292 points; no player page yet) or Daru_I-No (PAR, 13th with 264) from start.gg and arcsystemworks.jp.
 - T Y is done (16 Dec 2026); next for Guilty Gear -Strive-, Daru_I-No (PAR, 13th with 264 points) or tatuma (9th with 330) from start.gg and arcsystemworks.jp; tatuma has no player page yet.
 - tatuma is done (17 Dec 2026); next for Guilty Gear -Strive-, Daru_I-No (PAR, 13th with 264 points; player page exists) or GOBOU (LAGLESS, 10th with 297) from our player pages, start.gg and arcsystemworks.jp.
+- Daru_I-No is done (18 Dec 2026); next for Guilty Gear -Strive-, GOBOU (LAGLESS, 10th with 297 points) or RedIAmNot (ONi, 13th with 265) from our player pages, start.gg and arcsystemworks.jp.
 
 ## All games
 
