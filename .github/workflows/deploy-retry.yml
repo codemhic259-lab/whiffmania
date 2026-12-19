@@ -1,15 +1,18 @@
 # Reruns a deploy once when it failed only because Hostinger refused the FTP login.
 #
-# From 15-17 Dec 2026, about 1 deploy in 7 couldn't log in: every try on that runner
+# From 15-19 Dec 2026, about 1 deploy in 7 couldn't log in: every try on that runner
 # failed, and a rerun on a fresh runner always got in. This makes that rerun instead of
-# a person. It only fires for the FTP login error, and only after a first attempt, so it
-# can't loop. A skipped run costs no Actions minutes.
+# a person. deploy.yml's retry job starts it, only after a refused login on a first
+# attempt, so it can't loop. (It used to listen for workflow_run, but GitHub doesn't fire
+# that for runs the bot started, which is nearly every deploy.)
 name: Deploy retry
 
 on:
-  workflow_run:
-    workflows: [Deploy]
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'The failed run to rerun (Deploy, or Live results)'
+        required: true
 
 permissions:
   actions: write
@@ -17,24 +20,29 @@ permissions:
 
 jobs:
   rerun:
-    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Rerun if the FTP login was refused
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ID: ${{ inputs.run_id }}
         run: |
+          # The run is still finishing its retry job; a run can only be rerun once complete.
+          for i in $(seq 1 50); do
+            [ "$(gh api "repos/$REPO/actions/runs/$RUN_ID" -q .status)" = completed ] && break
+            sleep 10
+          done
           refused=0
           for url in $(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" -q '.jobs[] | select(.conclusion == "failure") | .check_run_url'); do
             n=$(gh api "$url/annotations" -q '[.[] | select(.message | test("Couldn.t log in to Hostinger FTP"))] | length')
             [ "${n:-0}" -gt 0 ] && refused=1
           done
-          if [ "$refused" = 1 ]; then
-            echo "::notice::Hostinger refused the FTP login; rerunning deploy $RUN_ID on a fresh runner."
+          attempt=$(gh api "repos/$REPO/actions/runs/$RUN_ID" -q .run_attempt)
+          if [ "$refused" = 1 ] && [ "$attempt" = 1 ]; then
+            echo "::notice::Hostinger refused the FTP login; rerunning run $RUN_ID on a fresh runner."
             gh run rerun "$RUN_ID" --failed --repo "$REPO"
           else
-            echo "Deploy $RUN_ID failed for another reason; not rerunning."
+            echo "Run $RUN_ID: not an FTP login refusal on a first attempt; not rerunning."
           fi

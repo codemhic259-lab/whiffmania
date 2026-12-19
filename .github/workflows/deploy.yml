@@ -71,6 +71,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      ftp_refused: ${{ steps.hostinger.outputs.ftp_refused }}
     # One deploy at a time, and the newest commit always ends up live: a waiting deploy
     # replaces an older waiting one, and a push also cancels a deploy that is still running,
     # so a burst of commits costs one deploy, not one each. Cancelling mid-upload is safe:
@@ -195,6 +197,7 @@ jobs:
         run: node scripts/indexnow.mjs prepare
 
       - name: Deploy to Hostinger
+        id: hostinger
         if: env.TARGET != 'cloudflare'
         env:
           FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
@@ -220,13 +223,14 @@ jobs:
           # took ~20 minutes to fail. Each try is a single attempt (net:max-retries 1).
           # Two tries, 30 seconds apart: from 15-17 Dec, when a login failed every later try
           # on the same runner failed too, while a rerun on a fresh runner always got in. So
-          # give up fast; deploy-retry.yml reruns this job once on a new runner.
+          # give up fast; the retry job below has deploy-retry.yml rerun it once on a new runner.
           for attempt in 1 2; do
             if lftp --env-password -u "$FTP_USER" -e "$settings; set net:max-retries 1; cls -1 -F; bye" "$FTP_HOST" > /tmp/top.txt; then break; fi
             if [ "$attempt" = 2 ]; then
               # The runner's public address, to check whether Hostinger refuses some ranges.
               ip=$(curl -s --max-time 10 https://api.ipify.org || echo unknown)
               echo "::error::Couldn't log in to Hostinger FTP after 2 tries (runner address $ip); rerun the deploy later."
+              echo "ftp_refused=1" >> "$GITHUB_OUTPUT"
               exit 1
             fi
             echo "::warning::FTP login failed (try $attempt of 2); trying again in 30 seconds."
@@ -320,3 +324,22 @@ jobs:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: node scripts/post-bluesky.mjs
+
+  # When Hostinger refused the FTP login, start deploy-retry.yml, which reruns this deploy
+  # once on a fresh runner. It's started from here because GitHub doesn't fire workflow_run
+  # for runs the bot started, and the bot starts nearly every deploy. Callers of this
+  # workflow (live-results.yml) must grant actions: write for this job.
+  retry:
+    needs: deploy
+    if: failure() && needs.deploy.outputs.ftp_refused == '1' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Ask deploy-retry.yml to rerun this deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: gh workflow run deploy-retry.yml --repo "$REPO" --ref main -f run_id="$RUN_ID"

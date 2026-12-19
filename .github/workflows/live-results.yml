@@ -24,6 +24,8 @@ on:
 
 permissions:
   contents: read
+  # Only for deploy.yml's retry job, which starts deploy-retry.yml after a refused FTP login.
+  actions: write
 
 jobs:
   list-events:
