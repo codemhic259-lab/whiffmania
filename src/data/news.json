@@ -261,19 +261,6 @@
     "readMinutes": 3
   },
   {
-    "id": "n-sf6-mecha-honda-outfit-4",
-    "game": "street-fighter-6",
-    "title": "Mecha Honda is E. Honda's Outfit 4, arriving 17 December",
-    "summary": "Street Fighter 6 adds a mecha-themed Outfit 4 for E. Honda on 17 December 2026, the same day as the Ed and Lily costumes, according to EventHubs. The outlet's page did not link a Capcom announcement, so the date rests on that report.",
-    "category": "Game",
-    "source": {
-      "name": "EventHubs",
-      "url": "https://www.eventhubs.com/news/2026/dec/07/mecha-honda-outfit-4-sf6/"
-    },
-    "publishedAt": "2026-12-07T23:55:00Z",
-    "readMinutes": 2
-  },
-  {
     "id": "n-sf6-voice-actor-tag-showdown",
     "game": "street-fighter-6",
     "title": "Capcom sets Street Fighter 6 voice actors against SF League pros in a 27 December tag showdown",
@@ -310,6 +297,19 @@
       "url": "https://www.guiltygear.com/ggst/en/news/post-5378/"
     },
     "publishedAt": "2026-12-11T00:00:00Z",
+    "readMinutes": 2
+  },
+  {
+    "id": "n-cc13-field-set",
+    "game": "street-fighter-6",
+    "title": "Capcom Cup 13's 48-player field is set for March in Tokyo",
+    "summary": "Capcom has confirmed all 48 competitors, from Sahara and the SF League world champions to Premier winners, the Premier points leaders and 26 World Warrior qualifiers. The event runs 10–14 March 2027 at Ryogoku Kokugikan, with a second round of ticket sales opening 18 December.",
+    "category": "Tournament",
+    "source": {
+      "name": "Saiga NAK: Capcom Cup 13 players announcement",
+      "url": "https://saiganak.com/event/capcomcup13-players-announcement/"
+    },
+    "publishedAt": "2026-12-15T00:00:00Z",
     "readMinutes": 2
   }
 ]
