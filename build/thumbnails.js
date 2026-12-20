@@ -19,6 +19,8 @@ const KIT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fankit');
 export const THUMB_WIDTH = 1200;
 export const THUMB_HEIGHT = 630;
 export const THUMB_SMALL = 640;
+/** Extra widths, so cards (~400px) and the wide featured image (~760px) don't fetch a bigger file than they show. */
+export const THUMB_EXTRA = [400, 800];
 
 /** Per-game look. `mark` is the big background lettering. */
 export const THEMES = {
@@ -371,7 +373,7 @@ function artDataUri(file) {
 }
 
 /**
- * Render a post's thumbnail: { jpg } for sharing, { webp, webpSmall } for the site.
+ * Render a post's thumbnail: { jpg } for sharing, { webp, webpSmall, webp400, webp800 } for the site.
  * @param {{ title: string, game: string, art?: { file: string, kit: { notice: string } } | null }} post
  */
 export async function renderThumbnail(post, { jpg = true, webp = true } = {}) {
@@ -395,6 +397,8 @@ export async function renderThumbnail(post, { jpg = true, webp = true } = {}) {
     webpSmall: webp
       ? await image.clone().resize(THUMB_SMALL).webp({ quality: 78 }).toBuffer()
       : null,
+    webp400: webp ? await image.clone().resize(400).webp({ quality: 78 }).toBuffer() : null,
+    webp800: webp ? await image.clone().resize(800).webp({ quality: 78 }).toBuffer() : null,
   };
 }
 

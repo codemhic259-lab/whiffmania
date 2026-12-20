@@ -115,6 +115,10 @@ describe('news thumbnails', () => {
     expect(imgs).toHaveLength(2);
     expect(imgs[0].getAttribute('src')).toBe(newsThumbPaths({ id: 'n-test' }).webp);
     expect(imgs[1].getAttribute('src')).toBe(newsThumbPaths({ id: 'n-two' }).webpSmall);
+    const two = newsThumbPaths({ id: 'n-two' });
+    expect(imgs[1].getAttribute('srcset')).toBe(
+      `${two.webp400} 400w, ${two.webpSmall} 640w, ${two.webp800} 800w, ${two.webp} 1200w`,
+    );
     imgs[1].dispatchEvent(new Event('error'));
     expect(el.querySelectorAll('.news-thumb')).toHaveLength(1);
     expect(el.querySelector('.story-cover')).toBeTruthy();
@@ -178,6 +182,12 @@ describe('thumbnails', () => {
     const paths = postThumbPaths(post);
     expect(cardPath({ kind: 'post', post })).toBe(paths.jpg);
     expect(postCardHtml(post, GAMES)).toContain(paths.webpSmall);
+    // Cards (~400px) and covers (~820px) can each pick a copy close to their size.
+    for (const html of [postCardHtml(post, GAMES), postBodyHtml(post)]) {
+      expect(html).toContain(`${paths.webp400} 400w`);
+      expect(html).toContain(`${paths.webp800} 800w`);
+      expect(html).toContain(`${paths.webp} 1200w`);
+    }
     expect(postBodyHtml(post)).toContain(paths.webp);
   });
 

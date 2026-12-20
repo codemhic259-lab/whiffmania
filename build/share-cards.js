@@ -258,7 +258,7 @@ export function shareCards() {
           { jpg: false },
         );
         const paths = newsThumbPaths(item);
-        for (const key of ['webp', 'webpSmall']) {
+        for (const key of ['webp', 'webpSmall', 'webp400', 'webp800']) {
           this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
         }
       }
@@ -267,7 +267,7 @@ export function shareCards() {
           // Posts get a designed thumbnail: share JPEG plus WebP copies for the site.
           const files = await renderThumbnail(page.post);
           const paths = postThumbPaths(page.post);
-          for (const key of ['jpg', 'webp', 'webpSmall']) {
+          for (const key of ['jpg', 'webp', 'webpSmall', 'webp400', 'webp800']) {
             this.emitFile({ type: 'asset', fileName: paths[key].slice(1), source: files[key] });
           }
           continue;

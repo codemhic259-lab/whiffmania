@@ -1,7 +1,13 @@
 /** Where a post's generated thumbnail is published (rendered by build/thumbnails.js). */
 export const postThumbPaths = (post) => {
   const base = `/og/post-${post.slug}`;
-  return { jpg: `${base}.jpg`, webp: `${base}.webp`, webpSmall: `${base}-640w.webp` };
+  return {
+    jpg: `${base}.jpg`,
+    webp: `${base}.webp`,
+    webpSmall: `${base}-640w.webp`,
+    webp400: `${base}-400w.webp`,
+    webp800: `${base}-800w.webp`,
+  };
 };
 
 /** A character page's header and share image. */

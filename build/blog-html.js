@@ -19,12 +19,13 @@ const dateLabel = (iso) => dateFmt.format(new Date(iso));
 const gameOf = (games, id) => games.find((g) => g.id === id);
 
 /**
- * A photo <img>. When an 800px copy exists, browsers pick it on phones (and for cards,
- * which are never wider than ~400px) and the full size only on wide screens.
+ * A photo <img>. When smaller copies exist (img.variants, or a photo's 800px img.small),
+ * browsers pick the smallest that fills the slot: cards are ~400px, covers up to 820px.
  */
 const photoImg = (img, { alt, lazy, sizes = '(max-width: 860px) 100vw, 820px' }) => {
-  const srcset = img.small
-    ? ` srcset="${esc(img.small.src)} ${img.small.width}w, ${esc(img.src)} ${img.width}w" sizes="${esc(sizes)}"`
+  const variants = img.variants ?? (img.small ? [img.small] : []);
+  const srcset = variants.length
+    ? ` srcset="${[...variants, { src: img.src, width: img.width }].map((v) => `${esc(v.src)} ${v.width}w`).join(', ')}" sizes="${esc(sizes)}"`
     : '';
   return `<img src="${esc(img.src)}"${srcset} width="${img.width}" height="${img.height}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} />`;
 };
@@ -36,14 +37,18 @@ const photoImg = (img, { alt, lazy, sizes = '(max-width: 860px) 100vw, 820px' })
 export const photoFigureHtml = (img, className = 'post-photo') =>
   `<figure class="${esc(className)}">${photoImg(img, { alt: img.alt })}<figcaption>${img.caption ? `${esc(img.caption)} ` : ''}Photo: <a class="text-link" href="${esc(img.sourceUrl)}" rel="noopener">${esc(img.credit)}</a>, ${esc(img.license)}</figcaption></figure>`;
 
-/** A post's generated thumbnail as an image (1200×630, with a 640px copy). */
+/** A post's generated thumbnail as an image (1200×630, with 400, 640 and 800px copies). */
 const thumbImage = (post) => {
   const p = postThumbPaths(post);
   return {
     src: p.webp,
     width: 1200,
     height: 630,
-    small: { src: p.webpSmall, width: 640 },
+    variants: [
+      { src: p.webp400, width: 400 },
+      { src: p.webpSmall, width: 640 },
+      { src: p.webp800, width: 800 },
+    ],
   };
 };
 
