@@ -56,7 +56,7 @@ The **Arc World Tour 2026–2027 Finals** crown the _Guilty Gear -Strive-_ world
 
 ## March and April: Evo Brazil and Evo Japan
 
-**Evo Brazil 2027**, the first Evo in Brazil, runs **26–28 March** at the **Expo Center Norte** in **São Paulo**, with a R$1,000,000 prize pool. _Tekken 8_, _Street Fighter 6_, _Guilty Gear -Strive-_ and _Fatal Fury: City of the Wolves_ are all among its eight main games, according to Inven Global, which reported Evo's announcement. Entry is R$50 per game, with registration at evobrazil.gg. Evo hasn't published the full schedule yet.
+**Evo Brazil 2027**, the first Evo in Brazil, runs **26–28 March** at the **Expo Center Norte** in **São Paulo**, with a R$1,000,000 prize pool. _Tekken 8_, _Street Fighter 6_, _Guilty Gear -Strive-_ and _Fatal Fury: City of the Wolves_ are all among its eight main games, according to Inven Global, which reported Evo's announcement. Entry is R$50 per game, with registration at evobrazil.gg. Evo hasn't published the full schedule yet. See our [Evo Brazil 2027 guide](/blog/evo-brazil-2027-dates-tickets-registration-games/) and the [event page](/events/evo-brazil-2027/).
 
 **Evo Japan 2027** follows from **29 April to 1 May** at **Tokyo Big Sight**, again with all four of our games among its seven main titles. Competing takes a 3-day pass (¥10,000 early bird until 19 January) plus a ¥1,500 entry per game, and registration closes on **15 March**. See our [Evo Japan 2027 guide](/blog/street-fighter-6-evo-japan-2027-dates-tickets-registration/) and the [event page](/events/evo-japan-2027/).
 

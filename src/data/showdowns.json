@@ -244,6 +244,36 @@
     "url": "https://esports-world.jp/report/68586"
   },
   {
+    "id": "s-evo-brazil-2027",
+    "game": "tekken-8",
+    "name": "Evo Brazil 2027",
+    "tier": "Evo",
+    "city": "São Paulo",
+    "venue": "Expo Center Norte",
+    "country": "Brazil",
+    "startsAt": "2027-03-26T00:00:00-03:00",
+    "endsAt": "2027-03-28T00:00:00-03:00",
+    "timeZone": "America/Sao_Paulo",
+    "allDay": true,
+    "detail": "First Evo in Brazil; Tekken 8, SF6, Strive and Fatal Fury",
+    "url": "https://www.invenglobal.com/articles/27768/evo-brazil-confirmed-for-march-2027-in-s%C3%A3o-paulo-with-r1m-prize-pool",
+    "guide": "/events/evo-brazil-2027/"
+  },
+  {
+    "id": "s-evo-brazil-2027-first-batch-ends",
+    "game": "tekken-8",
+    "name": "Evo Brazil 2027 first ticket batch ends",
+    "tier": "Deadline",
+    "city": "Online",
+    "country": "evobrazil.gg",
+    "startsAt": "2026-12-28T00:00:00-03:00",
+    "timeZone": "America/Sao_Paulo",
+    "allDay": true,
+    "detail": "R$240 for one day, R$650 for three; prices rise after",
+    "url": "https://www.einerd.com/evo-brazil-2027-sao-paulo-jogos-ingressos-premiacao/",
+    "guide": "/events/evo-brazil-2027/"
+  },
+  {
     "id": "s-evo-japan-2027",
     "game": "street-fighter-6",
     "name": "Evo Japan 2027",
