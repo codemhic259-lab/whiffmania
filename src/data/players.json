@@ -200,6 +200,15 @@
   },
   {
     "name": "CBM",
+    "photo": {
+      "src": "/players/photos/cbm.webp",
+      "alt": "CBM in a blue DNS team jersey and black glasses",
+      "width": 320,
+      "height": 320,
+      "credit": "CBM / DNS",
+      "license": "Used with permission",
+      "sourceUrl": "https://x.com/Tekken_CBM"
+    },
     "country": "KR",
     "countrySource": "https://www.esportsearnings.com/players/43558-cherryberrymango-kim-jae-hyun/results-by-team"
   },
