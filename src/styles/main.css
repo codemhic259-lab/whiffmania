@@ -487,7 +487,7 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 44px 0 40px;
+  padding: 28px 0 32px;
   overflow: hidden;
   isolation: isolate;
   border-bottom: 1px solid var(--border);
@@ -603,18 +603,54 @@ a.stat:hover {
 }
 
 @media (min-width: 960px) {
+  /* Compact so the whole hero fits above the fold on a 1366×768 laptop and the
+     next section starts on screen. */
   .hero {
-    padding: 72px 0 64px;
+    padding: 32px 0 64px;
   }
 
   .hero-inner {
     grid-template-columns: 1.35fr 1fr;
     align-items: center;
-    gap: 48px;
+    gap: 40px;
   }
 
+  .hero-title {
+    font-size: clamp(2.4rem, 1.2rem + 2.2vw, 3.4rem);
+    max-width: 22ch;
+  }
+
+  .hero-tagline {
+    margin-top: 10px;
+    font-size: 1.15rem;
+  }
+
+  .hero .lede {
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+
+  /* Stats in a 2×2 grid instead of a tall column of four. */
   .hero-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-stats .stat {
+    padding: 12px 14px 12px 18px;
+  }
+
+  .hero-stats .stat-value {
+    font-size: 1.2rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .hero-stats .stat-hint {
+    font-size: 0.8rem;
   }
 }
 
@@ -3825,7 +3861,7 @@ body[data-game] {
   .hero--games .hero-art span {
     top: 0;
     width: 14px;
-    height: calc(100% - 8px);
+    height: calc(100% - 4px);
     background: var(--c);
     transform: skewX(-16deg);
     /* Soft light around each slash, in its own colour. */
@@ -3846,29 +3882,571 @@ body[data-game] {
     right: 27%;
   }
 
-  /* Four-colour "health bar" along the bottom edge (four solid blocks). */
-  .hero-bar {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    height: 8px;
+  /* Hovering a game (its card or its link in the games bar) lights up that
+     game's slash and dims the other three. */
+  .hero--games .hero-art span {
+    transition:
+      opacity 0.2s,
+      box-shadow 0.2s;
   }
-  .hero-bar b {
-    flex: 1;
+  body:has(:is(.game-card, .games-nav a[href^='/games/']):hover) .hero--games .hero-art span {
+    opacity: 0.3;
   }
-  .hero-bar b:nth-child(1) {
+  body:has(:is(.game-card[data-game-card='tekken-8'], .games-nav a[href='/games/tekken-8/']):hover)
+    .hero--games
+    .hero-art
+    span:nth-child(1),
+  body:has(
+      :is(
+        .game-card[data-game-card='street-fighter-6'],
+        .games-nav a[href='/games/street-fighter-6/']
+      ):hover
+    )
+    .hero--games
+    .hero-art
+    span:nth-child(2),
+  body:has(
+      :is(
+        .game-card[data-game-card='fatal-fury-city-of-the-wolves'],
+        .games-nav a[href='/games/fatal-fury-city-of-the-wolves/']
+      ):hover
+    )
+    .hero--games
+    .hero-art
+    span:nth-child(3),
+  body:has(
+      :is(
+        .game-card[data-game-card='guilty-gear-strive'],
+        .games-nav a[href='/games/guilty-gear-strive/']
+      ):hover
+    )
+    .hero--games
+    .hero-art
+    span:nth-child(4) {
+    opacity: 1;
+    box-shadow:
+      0 0 22px 5px color-mix(in srgb, var(--c) 75%, transparent),
+      0 0 60px 14px color-mix(in srgb, var(--c) 40%, transparent);
+  }
+}
+
+/* The four slashes (desktop and phone) strike in one after another on load (the clip box is
+   wider than the slash so its glow isn't cut off). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero--games .hero-art span {
+    animation: hero-slash 0.45s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+  }
+  .hero--games .hero-art span:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero--games .hero-art span:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero--games .hero-art span:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+}
+
+@keyframes hero-slash {
+  from {
+    clip-path: inset(-80px -80px 100% -80px);
+  }
+  to {
+    clip-path: inset(-80px);
+  }
+}
+
+/* ==========================================================================
+   Home hero HUD: two framed health bars meeting at a round timer, as in a
+   fighting game. Yellow is health; the red layer behind it is recent damage,
+   which lags behind and then drains. Phones show it across the top of the
+   hero, desktops along the bottom (sizes above).
+   ========================================================================== */
+.hero-bar {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: calc(100% - 32px);
+  height: 30px;
+  transform: translateX(-50%);
+}
+.hero-bar .hp {
+  flex: 1;
+  display: flex;
+  height: 15px;
+  padding: 2px;
+  background: var(--text);
+}
+.hero-bar .hp-p1 {
+  padding-left: 11px;
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero-bar .hp-p2 {
+  padding-right: 11px;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 100%, 0 100%);
+}
+.hero-bar .hp-track {
+  position: relative;
+  flex: 1;
+}
+.hero-bar .hp-fill,
+.hero-bar .hp-dmg {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.hero-bar .hp-p1 .hp-fill,
+.hero-bar .hp-p1 .hp-dmg {
+  transform-origin: right;
+}
+.hero-bar .hp-p2 .hp-fill,
+.hero-bar .hp-p2 .hp-dmg {
+  transform-origin: left;
+}
+.hero-bar .hp-fill {
+  background: #f5c400;
+  /* Solid lighter band along the top: the shine on a health bar. */
+  box-shadow: inset 0 3px 0 #ffe36b;
+}
+.hero-bar .hp-dmg {
+  background: var(--c1);
+}
+/* Still frame: a round in progress. Shown when motion is reduced; the round
+   animation below replaces it otherwise. */
+.hero-bar .hp-p1 .hp-fill {
+  transform: scaleX(0.72);
+}
+.hero-bar .hp-p1 .hp-dmg {
+  transform: scaleX(0.81);
+}
+.hero-bar .hp-p2 .hp-fill {
+  transform: scaleX(0.58);
+}
+.hero-bar .hp-p2 .hp-dmg {
+  transform: scaleX(0.72);
+}
+.hero-timer {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 30px;
+  background: var(--text);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%, 0 50%);
+}
+.hero-timer > b {
+  grid-area: 1 / 1;
+}
+.hero-timer .t-num {
+  counter-reset: hud-t var(--hud-t, 99);
+}
+.hero-timer .t-num::after {
+  content: counter(hud-t);
+}
+.hero-timer .t-ko {
+  opacity: 0;
+  letter-spacing: 0.04em;
+}
+
+/* The four game colours as a thin strip along the bottom of the hero. */
+.hero-strip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 4px;
+}
+.hero-strip b {
+  flex: 1;
+}
+.hero-strip b:nth-child(1) {
+  background: var(--c1);
+}
+.hero-strip b:nth-child(2) {
+  background: var(--c2);
+}
+.hero-strip b:nth-child(3) {
+  background: var(--c3);
+}
+.hero-strip b:nth-child(4) {
+  background: var(--c4);
+}
+
+/* One six-second round, played once on load: the bars fill, the players trade
+   hits (the yellow drops at once, the red behind it drains a moment later, and
+   the bar shakes), the timer ticks down, and P2 is knocked out, so the timer
+   turns red and shows KO. It then holds on that frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bar .hp-p1 .hp-fill {
+    animation: hud-p1-fill 6s both;
+  }
+  .hero-bar .hp-p1 .hp-dmg {
+    animation: hud-p1-dmg 6s both;
+  }
+  .hero-bar .hp-p2 .hp-fill {
+    animation: hud-p2-fill 6s both;
+  }
+  .hero-bar .hp-p2 .hp-dmg {
+    animation: hud-p2-dmg 6s both;
+  }
+  .hero-bar .hp-p1 {
+    animation: hud-p1-shake 6s linear both;
+  }
+  .hero-bar .hp-p2 {
+    animation: hud-p2-shake 6s linear both;
+  }
+  .hero-timer {
+    animation: hud-ko-bg 6s linear both;
+  }
+  .hero-timer .t-num {
+    animation: hud-clock 6s linear both;
+  }
+  .hero-timer .t-ko {
+    animation: hud-ko 6s both;
+  }
+}
+
+@property --hud-t {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 99;
+}
+
+/* Timeline (6s, so 1% = 60ms): fill 0–0.9s; P2 hit at 1.5s, P1 hit at 2.4s,
+   P2 hit at 3.3s, P2 knocked out at 4.3s (KO shows at 4.47s). */
+@keyframes hud-clock {
+  0%,
+  19.9% {
+    --hud-t: 99;
+  }
+  20%,
+  36.6% {
+    --hud-t: 98;
+  }
+  36.7%,
+  53.2% {
+    --hud-t: 97;
+  }
+  53.3%,
+  69.9% {
+    --hud-t: 96;
+  }
+  70%,
+  74.4% {
+    --hud-t: 95;
+    opacity: 1;
+  }
+  74.5%,
+  100% {
+    --hud-t: 95;
+    opacity: 0;
+  }
+}
+
+@keyframes hud-ko {
+  0%,
+  74.4% {
+    opacity: 0;
+    scale: 1.7;
+  }
+  74.5% {
+    opacity: 1;
+    scale: 1.7;
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  79%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hud-ko-bg {
+  0%,
+  74.4% {
+    background: var(--text);
+  }
+  74.5%,
+  100% {
     background: var(--c1);
   }
-  .hero-bar b:nth-child(2) {
-    background: var(--c2);
+}
+
+@keyframes hud-p1-fill {
+  0% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .hero-bar b:nth-child(3) {
-    background: var(--c3);
+  15%,
+  40% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1);
   }
-  .hero-bar b:nth-child(4) {
-    background: var(--c4);
+  42.5%,
+  100% {
+    transform: scaleX(0.78);
+  }
+}
+
+@keyframes hud-p1-dmg {
+  0% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  15%,
+  46.7% {
+    transform: scaleX(1);
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  100% {
+    transform: scaleX(0.78);
+  }
+}
+
+@keyframes hud-p2-fill {
+  0% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  15%,
+  25% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1);
+  }
+  27.5%,
+  55% {
+    transform: scaleX(0.7);
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1);
+  }
+  57.5%,
+  71.7% {
+    transform: scaleX(0.35);
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1);
+  }
+  74.2%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hud-p2-dmg {
+  0% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  15%,
+  31.7% {
+    transform: scaleX(1);
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  61.7% {
+    transform: scaleX(0.7);
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  78.3% {
+    transform: scaleX(0.35);
+    animation-timing-function: ease-in-out;
+  }
+  86.7%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* A short shake on each hit (translate, so it adds to the bar's own layout). */
+@keyframes hud-p1-shake {
+  0%,
+  40% {
+    translate: 0;
+  }
+  40.6% {
+    translate: -4px 1px;
+  }
+  41.2% {
+    translate: 3px -1px;
+  }
+  41.8% {
+    translate: -2px 0;
+  }
+  42.5%,
+  100% {
+    translate: 0;
+  }
+}
+
+@keyframes hud-p2-shake {
+  0%,
+  25%,
+  27.5%,
+  55%,
+  57.5%,
+  71.7%,
+  75%,
+  100% {
+    translate: 0;
+  }
+  25.6%,
+  55.6% {
+    translate: 4px 1px;
+  }
+  26.2%,
+  56.2% {
+    translate: -3px -1px;
+  }
+  26.8%,
+  56.8% {
+    translate: 2px 0;
+  }
+  72.3% {
+    translate: 6px 1px;
+  }
+  73% {
+    translate: -5px -1px;
+  }
+  73.7% {
+    translate: 3px 0;
+  }
+  74.3% {
+    translate: -2px 0;
+  }
+}
+
+/* Phones: the HUD runs across the top of the hero, and the stat cards move up
+   under the tagline as a compact 2×2 grid, ahead of the longer intro. */
+@media (max-width: 959px) {
+  .hero {
+    padding-top: 62px;
+  }
+  .hero-inner {
+    gap: 0;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero-copy .eyebrow {
+    order: 1;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-title {
+    order: 2;
+    margin-top: 8px;
+    font-size: clamp(2rem, 1.2rem + 4vw, 2.6rem);
+  }
+  .hero-tagline {
+    order: 3;
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+  .hero-stats {
+    order: 4;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .hero-stats .stat {
+    padding: 10px 10px 10px 14px;
+  }
+  .hero-stats .stat-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-stats .stat-value {
+    font-size: 1.05rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .hero-stats .stat-hint {
+    font-size: 0.74rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  /* The intro repeats what the stat cards show, so phones don't display it.
+     It stays in the page's HTML, and desktops still show it. */
+  .hero .lede {
+    display: none;
+  }
+
+  /* Dotted panel and the four glowing slashes beside the headline. */
+  .hero--games::before {
+    display: block;
+    top: 92px;
+    right: -14%;
+    width: 46%;
+    height: 140px;
+    background-color: var(--surface-2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%23d5dae3'/%3E%3C/svg%3E");
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero--games .hero-art span {
+    top: 92px;
+    bottom: auto;
+    left: auto;
+    width: 9px;
+    height: 140px;
+    background: var(--c);
+    transform: skewX(-16deg);
+    box-shadow:
+      0 0 10px 1px color-mix(in srgb, var(--c) 55%, transparent),
+      0 0 24px 4px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  .hero--games .hero-art span:nth-child(1) {
+    right: 18%;
+  }
+  .hero--games .hero-art span:nth-child(2) {
+    right: 14%;
+  }
+  .hero--games .hero-art span:nth-child(3) {
+    right: 10%;
+  }
+  .hero--games .hero-art span:nth-child(4) {
+    right: 6%;
+  }
+}
+
+@media (min-width: 960px) {
+  /* Desktop: the HUD sits along the bottom edge, full container width, with the
+     four game colours as a thin strip underneath. */
+  .hero-bar {
+    top: auto;
+    bottom: 10px;
+    width: min(100% - 48px, 1200px);
+    height: 40px;
+  }
+  .hero-bar .hp {
+    height: 20px;
+    padding: 3px;
+  }
+  .hero-bar .hp-p1 {
+    padding-left: 18px;
+    clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero-bar .hp-p2 {
+    padding-right: 18px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+  }
+  .hero-timer {
+    width: 60px;
+    height: 40px;
+    font-size: 1.45rem;
   }
 }
 
