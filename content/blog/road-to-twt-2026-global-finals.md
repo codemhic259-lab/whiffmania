@@ -1,8 +1,8 @@
 ---
 title: Tekken World Tour 2026 Finals: schedule, players and how to watch
-description: The TWT 2026 Global Finals run 14–17 January 2027 at Evo Singapore. Day-by-day schedule, the final leaderboard, streams, tickets and the 15 December LCQ deadline.
+description: The TWT 2026 Global Finals run 14–17 January 2027 at Evo Singapore. Day-by-day schedule, the final leaderboard, streams and tickets.
 publishedAt: 2026-11-18T11:00:00Z
-updatedAt: 2026-12-07T15:00:00Z
+updatedAt: 2026-12-21T12:00:00Z
 pin: true
 game: tekken-8
 art: tekken-kazuya
@@ -17,7 +17,7 @@ sources:
   - EventHubs: Thaiger Uppercut 2026 results | https://www.eventhubs.com/news/2026/nov/13/tgu-2026-results/
 ---
 
-The **TEKKEN World Tour 2026 Global Finals** take place on **14–17 January 2027** at the **Marina Bay Sands Expo & Convention Centre, Singapore**, inside **Evo Singapore 2027**. The Final Bracket is on **Sunday 17 January**. You can watch on [twitch.tv/tekken](https://www.twitch.tv/tekken) and Bandai Namco Esports' YouTube channel, and Last Chance Qualifier registration closes on **15 December 2026**.
+The **TEKKEN World Tour 2026 Global Finals** take place on **14–17 January 2027** at the **Marina Bay Sands Expo & Convention Centre, Singapore**, inside **Evo Singapore 2027**. The Final Bracket is on **Sunday 17 January**. You can watch on [twitch.tv/tekken](https://www.twitch.tv/tekken) and Bandai Namco Esports' YouTube channel, and Last Chance Qualifier registration closed on **15 December 2026**.
 
 ## Key facts
 
@@ -27,7 +27,7 @@ The **TEKKEN World Tour 2026 Global Finals** take place on **14–17 January 202
 - **Leaderboard leader:** [Farzeen](/players/farzeen/), 2,065 points
 - **Streams:** [Twitch](https://www.twitch.tv/tekken) and [YouTube](https://www.youtube.com/@BNEEsports)
 - **Tickets:** venue passes at [evosingapore.gg/tickets](https://evosingapore.gg/tickets), which cover Evo Singapore and the Global Finals
-- **LCQ deadline:** 15 December 2026
+- **LCQ deadline:** 15 December 2026 (closed)
 
 ## TWT 2026 Global Finals schedule
 
@@ -82,7 +82,7 @@ The LCQ is open to anyone, but it needs two things:
 1. A **venue pass** for Evo Singapore 2027, from [evosingapore.gg/tickets](https://evosingapore.gg/tickets).
 2. A **separate start.gg registration** for the LCQ at [start.gg/evosingapore](https://www.start.gg/tournament/evo-singapore-2027/), made after you buy the pass.
 
-Registration **closes on 15 December 2026**, per the [TWT finals page](https://tekkenworldtour.com/finals).
+Registration **closed on 15 December 2026**, per the [TWT finals page](https://tekkenworldtour.com/finals).
 
 ## How points worked
 
@@ -104,6 +104,6 @@ Farzeen, with 2,065 points, 5 ahead of Mulgold and 15 ahead of Atif.
 
 ### Can anyone play at the TWT Finals?
 
-Yes, through the Last Chance Qualifier on 16 January. It needs a venue pass and a separate start.gg registration by 15 December 2026, and its winner goes into the Final Bracket.
+Not any more. The open route was the Last Chance Qualifier on 16 January, and its registration closed on 15 December 2026. Players who registered in time can still win it and go into the Final Bracket.
 
 Follow the event on our [TWT 2026 Global Finals page](/events/tekken-world-tour-2026-global-finals/) and the [Tekken 8 hub](/games/tekken-8/).

@@ -2,9 +2,11 @@
 title: Fatal Fury DLC schedule: Arslan Ash says monthly is too fast
 description: Arslan Ash said on X on 3 December 2026 that Fatal Fury's one-new-fighter-a-month DLC feels "a little overwhelming" and asked for one every two months.
 publishedAt: 2026-12-07T06:38:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
+  - SNK: Reina makes her debut as a Season Pass 3 DLC character | https://www.snk-corp.co.jp/us/press/2026/fatal-fury-city-of-the-wolves-x-tekken-8-the-purple-lightning-unleashed-reina-makes-her-debut-as-a-season-pass-3-dlc-character-an-animated-trailer-directed-by-legendary-animator-masami-obari-a/
   - EventHubs: Arslan Ash argues Fatal Fury releases DLC fighters too frequently | https://www.eventhubs.com/news/2026/dec/06/debate-fatal-fury-dlc-schedule/
   - EventHubs: Reina demo at DreamHack Stockholm | https://www.eventhubs.com/news/2026/nov/19/reina-demo-ffcotw-dreamhack-stockholm/
   - SNK OFFICIAL on YouTube: Reina release date trailer | https://www.youtube.com/watch?v=yUfX76Br3I0
@@ -18,7 +20,7 @@ sources:
 - **Who:** Arslan Ash, quoted from his post on X dated 3 December 2026
 - **His proposal:** one new character every two months, plus better training tools
 - **SNK's stated pace:** "a one-character-per-month update schedule", per producer Shinya Tamaki, quoted by EventHubs from an interview at Evo Las Vegas earlier in 2026
-- **Next fighter:** Reina, due on 17 December 2026, the last character of Season Pass 3
+- **Latest fighter:** Reina, out since 17 December 2026, the last character of Season Pass 3
 - **Season 4:** starts in January 2027, per SNK's announcement trailer
 
 ## What did Arslan Ash say?
@@ -37,7 +39,7 @@ The EventHubs author, citing SteamDB, says the game's PC player count spikes wit
 
 ## What is next for the roster?
 
-**Reina** from _Tekken 8_ arrives on **17 December 2026**, according to SNK's second trailer, and finishes Season Pass 3. See our [Reina release post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/) and the [Laocorn Gaudeamus release](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/). [Season 4 begins in January 2027](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/).
+**Reina** from _Tekken 8_ came out on **17 December 2026**, as SNK's second trailer said, and finished Season Pass 3. See our [Reina release post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/) and the [Laocorn Gaudeamus release](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/). [Season 4 begins in January 2027](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/).
 
 ## Why does his view matter competitively?
 
@@ -51,7 +53,7 @@ He said monthly character releases feel "a little overwhelming" competitively, t
 
 ### How often does Fatal Fury release new characters?
 
-Producer Shinya Tamaki described a "one-character-per-month update schedule" at Evo Las Vegas in 2026. Reina is due on 17 December 2026.
+Producer Shinya Tamaki described a "one-character-per-month update schedule" at Evo Las Vegas in 2026. Reina followed on 17 December 2026.
 
 ### Has SNK responded to Arslan Ash?
 
@@ -59,4 +61,4 @@ The sources we checked contain no SNK response to his post.
 
 ### Who is the next Fatal Fury DLC character?
 
-Reina, due on 17 December 2026, according to SNK's trailer. Season 4 follows in January 2027.
+Reina came out on 17 December 2026 and was the last Season 3 fighter. Season 4 follows in January 2027.

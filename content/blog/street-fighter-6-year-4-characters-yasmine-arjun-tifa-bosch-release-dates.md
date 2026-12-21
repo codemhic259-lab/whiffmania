@@ -2,6 +2,7 @@
 title: SF6 Year 4 characters: Yasmine, Arjun, Tifa and Bosch dates
 description: Street Fighter 6 Year 4 has four fighters: Yasmine (3 August 2026), Arjun (13 October 2026), Tifa (26 January 2027) and Bosch (Spring 2027).
 publishedAt: 2026-12-11T06:58:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: street-fighter-6
 art: sf6-chun-li
 author: C0de
@@ -13,7 +14,7 @@ sources:
   - EventHubs: Tifa Lockhart gameplay trailer for Street Fighter 6 | https://www.eventhubs.com/news/2026/dec/10/tifa-lockhart-gameplay-trailer-sf6/
 ---
 
-**Street Fighter 6 Year 4** adds **four fighters**: **Yasmine** (3 August 2026), **Arjun** (13 October 2026), **Tifa Lockhart** (**26 January 2027**) and **Bosch** (Spring 2027). As of 11 December 2026, Yasmine and Arjun are out, Tifa is next, and Bosch is the last to arrive.
+**Street Fighter 6 Year 4** adds **four fighters**: **Yasmine** (3 August 2026), **Arjun** (13 October 2026), **Tifa Lockhart** (**26 January 2027**) and **Bosch** (Spring 2027). As of 21 December 2026, Yasmine and Arjun are out, Tifa is next, and Bosch is the last to arrive.
 
 ## Key facts
 
@@ -52,7 +53,7 @@ The Xbox page notes that additional content is released sequentially, so the pas
 
 Check each event's ruleset. Our [tournament rules and DLC legality post](/blog/street-fighter-6-tournament-rules-controls-dlc-legal-ewc-rulebook/) explains how the Esports World Cup handled DLC characters. For where Year 4 characters could show up next, see the [Capcom Cup 13 guide](/events/capcom-cup-13/), the [esports calendar](/blog/fighting-game-esports-calendar-2027-twt-capcom-cup-awt/) and the [Street Fighter 6 hub](/games/street-fighter-6/).
 
-Also coming on **17 December 2026** are the [Ed and Lily Outfit 4 costumes](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/) and the [Star Detective Precure collaboration](/blog/street-fighter-6-star-detective-precure-collab-december-17/).
+Also out since **17 December 2026** are the [Ed and Lily Outfit 4 costumes](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/) and the [Star Detective Precure collaboration](/blog/street-fighter-6-star-detective-precure-collab-december-17/).
 
 ## Frequently asked questions
 

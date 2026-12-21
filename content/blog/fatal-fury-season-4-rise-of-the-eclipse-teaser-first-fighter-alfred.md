@@ -2,10 +2,12 @@
 title: 'Fatal Fury Season 4 Rise of the Eclipse teaser: who is the pilot?'
 description: "SNK's Season 4 teaser for Fatal Fury: City of the Wolves shows a goggled pilot leaping from a plane. Fans think it's Alfred, but SNK hasn't named him."
 publishedAt: 2026-12-02T06:44:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 thumb: release
 author: C0de
 sources:
+  - SNK: Reina makes her debut as a Season Pass 3 DLC character | https://www.snk-corp.co.jp/us/press/2026/fatal-fury-city-of-the-wolves-x-tekken-8-the-purple-lightning-unleashed-reina-makes-her-debut-as-a-season-pass-3-dlc-character-an-animated-trailer-directed-by-legendary-animator-masami-obari-a/
   - EventHubs: Teaser for Season 4 of Fatal Fury: City of the Wolves seemingly reveals its first DLC fighter | https://www.eventhubs.com/news/2026/nov/30/teaser-season-4-ffcotw-alfred/
   - EventHubs: Season 4 starts in January, Reina gameplay trailer | https://www.eventhubs.com/news/2026/nov/29/season-4-ffcotw-january-reveal/
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Season 4 Announcement Trailer | https://www.youtube.com/watch?v=O_elBaGKwW4
@@ -21,7 +23,7 @@ sources:
 - **Season start:** January 2027, from SNK's Season 4 announcement trailer; no exact date has been given
 - **Shown in the teaser:** a pilot with short hair, a long scarf and goggles; blue eyes are revealed as the goggles come off
 - **Named by SNK:** nobody. The Alfred link is a fan reading reported by EventHubs
-- **Related:** Reina from _Tekken 8_ arrives on **17 December 2026**
+- **Related:** Reina from _Tekken 8_ came out on **17 December 2026**
 
 ## What does the Season 4 teaser actually show?
 
@@ -35,9 +37,9 @@ Possibly, but nothing official says so. EventHubs reports that fans think the pi
 
 SNK's announcement trailer, shown during the SNK World Championship 2026 finals, says the season begins in **January 2027** with more details to follow. We covered that announcement in our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/). We have not seen a price, a character count or a release schedule in the sources above.
 
-## What is coming before Season 4?
+## What came before Season 4?
 
-**Reina**, the _Tekken 8_ guest fighter, is dated for **17 December 2026**, after SNK's second trailer. Our post on the [Laocorn Gaudeamus release and Reina demo](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/) covers the previous DLC. The finals where the announcement was made are in our [SNK World Championship 2026 recap](/blog/snk-world-championship-2026-finals-recap/), where Go1 won the title. Every fighter released so far is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
+**Reina**, the _Tekken 8_ guest fighter, came out on **17 December 2026** and closed Season 3. Our post on the [Laocorn Gaudeamus release and Reina demo](/blog/fatal-fury-laocorn-gaudeamus-dlc-release-reina-demo/) covers the previous DLC. The finals where the announcement was made are in our [SNK World Championship 2026 recap](/blog/snk-world-championship-2026-finals-recap/), where Go1 won the title. Every fighter released so far is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 For players, the useful moves right now are practical ones: learn the current game systems in our [REV system guide](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/) and follow the [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) for the next announcement.
 

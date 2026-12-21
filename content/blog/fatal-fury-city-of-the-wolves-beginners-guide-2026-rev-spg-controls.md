@@ -2,6 +2,7 @@
 title: Fatal Fury City of the Wolves beginner's guide (2026)
 description: Everything a new Fatal Fury: City of the Wolves player needs in one place: controls, the REV Meter, S.P.G., supers, defence, modes, ranked play and the roster.
 publishedAt: 2026-12-08T16:00:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 pin: true
 author: C0de
@@ -84,7 +85,7 @@ To practise against a specific style, the **Clone** feature builds AI copies tha
 
 Pick the one you enjoy. If you want to see what wins tournaments, our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/) counts every top-8 finish at offline events with 64+ entrants over the last 12 months. As of 8 December 2026, **Mr. Big**, **Billy** and **Mr. Karate** lead it. It measures results, not difficulty.
 
-The roster keeps growing: **Reina** from _Tekken 8_ arrives on **17 December 2026** as the last Season 3 Pass character ([Reina release date](/blog/fatal-fury-reina-release-date-december-17-second-trailer/)), and **Season 4** starts in **January 2027** ([Season 4 teaser](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/)). SNK releases about one new fighter a month, a pace even [Arslan Ash finds fast](/blog/fatal-fury-city-of-the-wolves-dlc-schedule-arslan-ash-monthly-characters/). Every fighter so far, with release dates, is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
+The roster keeps growing: **Reina** from _Tekken 8_ joined on **17 December 2026** as the last Season 3 Pass character ([Reina release date](/blog/fatal-fury-reina-release-date-december-17-second-trailer/)), and **Season 4** starts in **January 2027** ([Season 4 teaser](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/)). SNK releases about one new fighter a month, a pace even [Arslan Ash finds fast](/blog/fatal-fury-city-of-the-wolves-dlc-schedule-arslan-ash-monthly-characters/). Every fighter so far, with release dates, is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
 ## Watching the pros
 
@@ -114,4 +115,4 @@ Your character overheats: REV actions can't be used and blocking drains your gua
 
 ### When does Reina come out in Fatal Fury?
 
-On 17 December 2026, as the last character of the Season 3 Pass. Season 4 starts in January 2027.
+She came out on 17 December 2026, as the last character of the Season 3 Pass. Season 4 starts in January 2027.

@@ -2,11 +2,12 @@
 title: Guilty Gear Strive guest is Ragna: Game Awards reveal
 description: Arc System Works revealed Ragna the Bloodedge from BlazBlue as Guilty Gear -Strive-'s Season 5 guest at The Game Awards on 10 December 2026; out 11 December.
 publishedAt: 2026-12-05T06:50:00Z
-updatedAt: 2026-12-11T16:30:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: guilty-gear-strive
 art: ggst-ky
 author: C0de
 sources:
+  - Inven Global: Ragna joins Guilty Gear -Strive- today | https://www.invenglobal.com/articles/29921/ragna-the-bloodedge-from-blazblue-joins-guilty-gear-strive-as-a-playable-dlc-character-today
   - EventHubs: The next guest character for Guilty Gear Strive will be revealed at The Game Awards 2026 | https://www.eventhubs.com/news/2026/dec/03/guest-character-ggstrive-game-awards/
   - Guilty Gear official X post of 3 December 2026 | https://x.com/GUILTYGEAR_PR/status/2128504781950111892
   - Noisy Pixel: Guilty Gear Strive adds NEXUS controls, guest fighter reveal | https://noisypixel.net/guilty-gear-strive-nexus-controls-guest-fighter-reveal/
@@ -18,13 +19,13 @@ sources:
   - Game Rant: Ragna revealed at The Game Awards 2026 | https://gamerant.com/guilty-gear-strive-new-guest-character-finally-revealed-who-tga-2026-the-game-awards/
 ---
 
-Arc System Works revealed **Ragna the Bloodedge** from the _BlazBlue_ series as the next playable guest character for _Guilty Gear -Strive-_ at **The Game Awards on 10 December 2026**. Gematsu says he "will launch on December 11 as part of Season Pass 5", and Game Rant lists the pass at $24.99 and Ragna alone at $6.99. The reveal was a short trailer, per Siliconera. For the full Season 5 lineup, see our [Season Pass 5 roster guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/).
+Arc System Works revealed **Ragna the Bloodedge** from the _BlazBlue_ series as the next playable guest character for _Guilty Gear -Strive-_ at **The Game Awards on 10 December 2026**. He came out on 11 December as part of Season Pass 5, as Gematsu reported he would, and Game Rant lists the pass at $24.99 and Ragna alone at $6.99. The reveal was a short trailer, per Siliconera. For the full Season 5 lineup, see our [Season Pass 5 roster guide](/blog/guilty-gear-strive-season-pass-5-characters-whats-left/).
 
 ## Key facts
 
 - **Revealed:** at The Game Awards on 10 December 2026, per the official post and Gematsu
 - **Who:** Ragna the Bloodedge, from _BlazBlue_
-- **Release:** 11 December 2026, per Gematsu and Siliconera
+- **Release:** out since 11 December 2026
 - **Season 5 slot:** the third fighter, with another in spring 2027, per EventHubs
 - **Same week:** the NEXUS control type, per Arc System Works, 10 December 2026 (PT)
 - **Platforms of the game:** PlayStation 4 and 5, Xbox One and Series X|S, Nintendo Switch and PC via Steam, per Noisy Pixel
@@ -57,7 +58,7 @@ At The Game Awards on 10 December 2026, per the official Guilty Gear account's e
 
 ### Who is the new Guilty Gear -Strive- guest character?
 
-Ragna the Bloodedge from the _BlazBlue_ series, per Gematsu, Siliconera and Game Rant. He launches on 11 December 2026.
+Ragna the Bloodedge from the _BlazBlue_ series, per Gematsu, Siliconera and Game Rant. He came out on 11 December 2026.
 
 ### Is the guest character part of Season 5?
 

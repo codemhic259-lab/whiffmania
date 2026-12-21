@@ -2,6 +2,7 @@
 title: SF6 voice actors vs SF League tag showdown, 27 December 2026
 description: Six Street Fighter 6 voice actors team up with SF League pros for a tag showdown on 27 December 2026 at 6:00 p.m. JST, live on Capcom's YouTube channel.
 publishedAt: 2026-12-15T06:40:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: street-fighter-6
 art: sf6-ryu
 author: C0de
@@ -50,7 +51,7 @@ Nothing in the announcement says so. It reads as a special exhibition rather tha
 
 ## What else is happening in Street Fighter 6 this week?
 
-Mecha Honda, Edmond Honda's fourth outfit, arrives on **17 December 2026** ([which characters have an Outfit 4](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/)), and the Star Detective Precure collaboration starts the same day ([our collab post](/blog/street-fighter-6-star-detective-precure-collab-december-17/)).
+Mecha Honda, Edmond Honda's fourth outfit, came out on **17 December 2026** ([which characters have an Outfit 4](/blog/street-fighter-6-ed-lily-outfit-4-december-17-which-characters-have-one/)), and the Star Detective Precure collaboration started the same day ([our collab post](/blog/street-fighter-6-star-detective-precure-collab-december-17/)).
 
 ## Frequently asked questions
 

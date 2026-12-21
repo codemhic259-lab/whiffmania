@@ -2,6 +2,7 @@
 title: Fatal Fury CotW Ver. 3.4.1: Laocorn episode and 3 new stages
 description: Fatal Fury: City of the Wolves Ver. 3.4.1 added Laocorn Gaudeamus, his South Town episode, three stages, a new song and Room Match fixes, per SNK's notes.
 publishedAt: 2026-12-15T06:52:00Z
+updatedAt: 2026-12-21T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 thumb: release
 author: C0de
@@ -58,7 +59,7 @@ SNK lists these fixes:
 
 ## What comes next?
 
-The last Season Pass 3 fighter, Reina from Tekken 8, is due on **17 December 2026**; see our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/) and the [Season 4 teaser](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/). The [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) lists everything else.
+The last Season Pass 3 fighter, Reina from Tekken 8, followed on **17 December 2026**; see our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/) and the [Season 4 teaser](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/). The [Fatal Fury hub](/games/fatal-fury-city-of-the-wolves/) lists everything else.
 
 ## Frequently asked questions
 
