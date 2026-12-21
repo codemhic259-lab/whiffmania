@@ -32,7 +32,7 @@ The Year 4 lineup was set out in a June 2026 trailer. Fighters Generation report
 Since then two of the dates have been fixed:
 
 - **Arjun:** Gematsu reported that he would launch on **13 October 2026**. Owners of the Year 4 Character Pass or Year 4 Ultimate Pass unlock him on that date, and Gematsu calls him the second Year 4 character.
-- **Tifa:** EventHubs reported on 10 December 2026 that she releases on **26 January 2027**, after her gameplay trailer at The Game Awards 2026. Our [Game Awards recap](/blog/the-game-awards-2026-fighting-games-guilty-gear-guest-nominees/) lists the other fighting game news from that night.
+- **Tifa:** EventHubs reported on 10 December 2026 that she releases on **26 January 2027**, after her gameplay trailer at The Game Awards 2026. Our [Tifa release date guide](/blog/street-fighter-6-tifa-release-date-price-moves/) has the passes, the Final Fantasy VII bundle and what her trailer shows. Our [Game Awards recap](/blog/the-game-awards-2026-fighting-games-guilty-gear-guest-nominees/) lists the other fighting game news from that night.
 
 Bosch has no exact day in the sources we checked, so we only say "Spring 2027". That is the window on the pass listing, and we will update this post when a date appears.
 
