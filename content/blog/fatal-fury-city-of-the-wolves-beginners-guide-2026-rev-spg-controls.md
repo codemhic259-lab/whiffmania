@@ -2,7 +2,7 @@
 title: Fatal Fury City of the Wolves beginner's guide (2026)
 description: Everything a new Fatal Fury: City of the Wolves player needs in one place: controls, the REV Meter, S.P.G., supers, defence, modes, ranked play and the roster.
 publishedAt: 2026-12-08T16:00:00Z
-updatedAt: 2026-12-21T12:00:00Z
+updatedAt: 2026-12-21T14:00:00Z
 game: fatal-fury-city-of-the-wolves
 pin: true
 author: C0de
@@ -32,6 +32,8 @@ New to _Fatal Fury: City of the Wolves_? The game has two meters to learn: the *
 City of the Wolves has two control types. **Arcade Style** uses traditional motion inputs. **Smart Style** lets you do special moves and supers with simpler button presses: for example, a REV Art is two attack buttons together, or a direction plus the two buttons. For supers, Smart Style also accepts the Arcade inputs. Each of our explainers lists both versions.
 
 If you want new hardware, our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides compare the popular options and the platforms each one supports. They're written with Tekken 8 and Street Fighter 6 in mind, but the controllers aren't tied to one game.
+
+If you'd rather not compare, three popular starting points: the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) arcade stick (PS5, PS4, PC), the cheaper [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) (PS5, PS4), or the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) leverless (PS5, PC). A pad is fine to learn on, though, and Smart Style puts specials on single buttons.
 
 ## Step 2: Learn the REV Meter
 

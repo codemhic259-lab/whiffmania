@@ -2,6 +2,7 @@
 title: "Street Fighter 6 beginner's guide (2026): Drive, controls, modes"
 description: "A new Street Fighter 6 player's guide: Classic, Modern or Dynamic controls, the Drive Gauge and Burnout, Super Arts, the three main modes, the roster and the pros."
 publishedAt: 2026-12-11T15:44:00Z
+updatedAt: 2026-12-21T14:00:00Z
 game: street-fighter-6
 pin: true
 art: sf6-ryu
@@ -38,6 +39,8 @@ Street Fighter 6 has three control types:
 - **Dynamic** is "designed for the most beginner of players to button-mash their way to victory", per PlayStation's guide. It's **limited to offline play in certain Fighting Ground modes**, so it's for casual games with friends, not for ranked or tournaments.
 
 **Modern is tournament-legal.** At the Esports World Cup 2026, Classic and Modern were allowed and Dynamic was not; see our [tournament rules guide](/blog/street-fighter-6-tournament-rules-controls-dlc-legal-ewc-rulebook/). Our [Modern vs Classic guide](/blog/street-fighter-6-modern-vs-classic-controls-which-to-use/) helps you choose. For hardware, our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides cover the popular options.
+
+The short version: the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) is a common first arcade stick (PS5, PS4, PC), the [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) costs less (PS5, PS4), and the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) is a popular leverless (PS5, PC). Modern controls work on a pad just as well, so new hardware can wait until you know you'll stick with the game.
 
 ## Step 2: Learn the Drive Gauge
 

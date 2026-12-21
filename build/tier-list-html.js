@@ -4,6 +4,7 @@
  */
 import { escapeHtml as esc } from './blog.js';
 import { readFileSync } from 'node:fs';
+import { affiliateLink, MONETIZATION } from './monetization.js';
 import { TIERS } from './tier-list.js';
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', {
@@ -132,6 +133,31 @@ export function loadTierGuides(file = new URL('../src/data/tier-guides.json', im
   }
 }
 
+/** Controller picks shown under every tier list (src/data/gear-picks.json). */
+export function loadGearPicks(file = new URL('../src/data/gear-picks.json', import.meta.url)) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * "Playing on a stick or leverless?" line: Amazon picks (tagged, marked sponsored) with the
+ * Associates disclosure, plus links to our gear guides. Hidden without an Amazon tag.
+ */
+export function gearPicksHtml(picks = [], m = MONETIZATION) {
+  if (!picks.length || !m.amazonTag) return '';
+  const items = picks.map((p) => {
+    const { href } = affiliateLink(p.href, m);
+    return `<a class="text-link" href="${esc(href)}" rel="sponsored nofollow noopener">${esc(p.name)}</a> (${esc(p.kind)}; ${esc(p.platforms)})`;
+  });
+  const list =
+    items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
+  return `<p class="source-line">Playing on a stick or leverless? Popular picks: ${list}. Our <a class="text-link" href="/blog/best-arcade-sticks-tekken-8-street-fighter-6/">arcade stick</a> and <a class="text-link" href="/blog/best-leverless-controllers-tekken-8-street-fighter-6/">leverless</a> guides compare them.</p>
+    <p class="muted small">As an Amazon Associate, Whiffmania earns from qualifying purchases.</p>`;
+}
+
 /** "More on <game>:" line under the tiers: power rankings and hand-picked guides. */
 export function guideLinksHtml(game, links = []) {
   if (!links.length) return '';
@@ -178,7 +204,15 @@ export function newFightersHtml(fighters = [], list, now = Date.now()) {
 export function tierListBodyHtml(
   list,
   game,
-  { characterPath, playerPath, others = [], newFighters = [], guides = [], now = Date.now() },
+  {
+    characterPath,
+    playerPath,
+    others = [],
+    newFighters = [],
+    guides = [],
+    gear = [],
+    now = Date.now(),
+  },
 ) {
   if (!list.rows.length) {
     return `<section class="section"><div class="container"><p class="empty-state">Not enough recent major results to rank ${esc(game.name)} characters yet.</p></div></section>`;
@@ -195,6 +229,7 @@ export function tierListBodyHtml(
     ${tierRows(list, characterPath)}
     ${newFightersHtml(newFighters, list, now)}
     ${guideLinksHtml(game, guides)}
+    ${gearPicksHtml(gear)}
     <p class="muted small">Number = top-8 finishes. ${plural(list.total, 'finish', 'finishes')} from ${plural(list.players, 'player')} across ${plural(list.events, 'event')}, ${fmtDate(list.since)} to ${fmtDate(list.until)}.</p>
   </div>
 </section>

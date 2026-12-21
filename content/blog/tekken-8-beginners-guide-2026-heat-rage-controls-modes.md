@@ -2,6 +2,7 @@
 title: Tekken 8 beginner's guide (2026): Heat, Rage, controls and modes
 description: Everything a new Tekken 8 player needs in one place: controls and Special Style, Heat, Rage, the recoverable gauge, online modes, the roster and how to follow the pros.
 publishedAt: 2026-12-11T14:15:00Z
+updatedAt: 2026-12-21T14:00:00Z
 game: tekken-8
 pin: true
 art: tekken-kazuya
@@ -33,6 +34,8 @@ New to _Tekken 8_? Learn five things first: how to switch between **Arcade Style
 Tekken 8 has two control types. **Arcade Style** is the classic one: each button is one limb. **Special Style** puts each character's recommended moves and combos on the attack buttons. You switch between them with **L1** at any time, in any mode, according to Bandai Namco's Basic Operations page.
 
 Special Style is **allowed at TEKKEN World Tour events**. What's banned there is programmable and turbo controllers, and combination inputs that don't come from the game's own settings. Our [controller settings guide](/blog/tekken-8-controller-settings-special-style-heat/) has the full rules, and our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides help if you want new hardware.
+
+Tekken 8 plays fine on a pad. If you're shopping anyway, the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) (PS5, PS4, PC) and the cheaper [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) (PS5, PS4) are common choices, and the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) is the popular leverless option (PS5, PC).
 
 ## Step 2: Learn Heat
 

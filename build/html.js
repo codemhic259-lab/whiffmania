@@ -32,6 +32,7 @@ import {
 import { isMoveListPost, moveListSummary, postMoveListLinkHtml } from './move-lists.js';
 import {
   loadNewFighters,
+  loadGearPicks,
   loadTierGuides,
   tierIndexHtml,
   tierListBodyHtml,
@@ -390,6 +391,7 @@ export function transformPage(html, page, siteUrl) {
       tierListBodyHtml(page.tier, page.game, {
         ...tierLinks(page.game),
         newFighters: loadNewFighters()[page.game.id] ?? [],
+        gear: loadGearPicks(),
       }),
     );
   }

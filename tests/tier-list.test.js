@@ -205,3 +205,23 @@ describe('character page titles', () => {
     ).toBe('Best Mr. Karate Players in Fatal Fury (2026) | Whiffmania');
   });
 });
+
+describe('gear picks under tier lists', () => {
+  it('links each pick to Amazon with the tag, sponsored rel and the Associates notice', async () => {
+    const { gearPicksHtml } = await import('../build/tier-list-html.js');
+    // The test environment swaps in its own URL class, so read the data file directly.
+    const picks = (await import('../src/data/gear-picks.json')).default;
+    expect(picks.length).toBeGreaterThan(0);
+    const html = gearPicksHtml(picks, { amazonTag: 'whiffmania-20' });
+    for (const p of picks) expect(html).toContain(p.name);
+    expect(html.match(/tag=whiffmania-20/g)).toHaveLength(picks.length);
+    expect(html.match(/rel="sponsored nofollow noopener"/g)).toHaveLength(picks.length);
+    expect(html).toContain('As an Amazon Associate');
+  });
+
+  it('shows nothing without an Amazon tag', async () => {
+    const { gearPicksHtml } = await import('../build/tier-list-html.js');
+    const picks = (await import('../src/data/gear-picks.json')).default;
+    expect(gearPicksHtml(picks, { amazonTag: '' })).toBe('');
+  });
+});

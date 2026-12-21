@@ -1,0 +1,20 @@
+[
+  {
+    "name": "HORI Fighting Stick α",
+    "kind": "arcade stick",
+    "platforms": "PS5, PS4, PC",
+    "href": "https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha"
+  },
+  {
+    "name": "HORI Fighting Stick Mini",
+    "kind": "budget stick",
+    "platforms": "PS5, PS4",
+    "href": "https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5"
+  },
+  {
+    "name": "Razer Kitsune",
+    "kind": "leverless",
+    "platforms": "PS5, PC",
+    "href": "https://www.amazon.com/s?k=Razer+Kitsune+leverless"
+  }
+]

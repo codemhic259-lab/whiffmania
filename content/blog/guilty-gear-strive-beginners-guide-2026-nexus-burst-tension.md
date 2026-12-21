@@ -2,6 +2,7 @@
 title: Guilty Gear Strive beginner's guide (2026): NEXUS and meters
 description: Everything a new Guilty Gear Strive player needs in one place: the new NEXUS controls, Burst and Tension, Wall Break, R.I.S.C., the roster and the pros.
 publishedAt: 2026-12-11T08:09:00Z
+updatedAt: 2026-12-21T14:00:00Z
 game: guilty-gear-strive
 pin: true
 author: C0de
@@ -31,6 +32,8 @@ New to _Guilty Gear -Strive-_? Start with the new **NEXUS** controls, which arri
 From **10 December 2026 (PT)**, you can choose between **NEXUS** and **CLASSIC** controls, per Arc System Works. NEXUS adds a dedicated **SP (Special) button**: press it with a direction for your character's special moves, instead of motion inputs. You can also **press one attack button repeatedly** to string a combo together, and the follow-ups change depending on whether the first hit connects or is blocked. There's an official NEXUS Starter Guide video. Read our [NEXUS guide](/blog/guilty-gear-strive-nexus-control-type-december-10-2026/).
 
 Thinking about an arcade stick or a leverless controller? Our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides compare the popular picks, with the platforms each one works on. They're written for Tekken 8 and Street Fighter 6, but the hardware works the same in Strive.
+
+Popular picks if you want one: the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) (PS5, PS4, PC), the budget [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) (PS5, PS4), and the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) leverless (PS5, PC). None of them is required: NEXUS was built to make Strive easier on any controller.
 
 ## Step 2: Spend your Tension
 
