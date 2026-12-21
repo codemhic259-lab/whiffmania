@@ -1,8 +1,8 @@
 ---
-title: 'Fatal Fury City of the Wolves characters: full roster (2026)'
-description: "Fatal Fury: City of the Wolves has 35 fighters as of 17 December 2026: 17 at launch plus 18 DLC across three Season Passes, ending with Tekken 8's Reina."
+title: 'Fatal Fury City of the Wolves characters: roster, DLC, Season 4'
+description: "All 35 Fatal Fury: City of the Wolves characters: 17 at launch plus 18 DLC up to Tekken 8's Reina. Season 4 starts in January 2027, with no fighters named yet."
 publishedAt: 2026-12-12T15:30:00Z
-updatedAt: 2026-12-17T12:30:00Z
+updatedAt: 2026-12-21T13:00:00Z
 game: fatal-fury-city-of-the-wolves
 author: C0de
 sources:
