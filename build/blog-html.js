@@ -8,6 +8,36 @@ import { authorLink, loadAuthors } from './authors.js';
 const AUTHORS = loadAuthors();
 import { AFFILIATE_DISCLOSURE } from './monetization.js';
 import { postThumbPaths } from './thumb-paths.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+/** Per-game links shown at the end of every post (src/data/more-on.json). */
+export function loadMoreOn(
+  file = join(dirname(fileURLToPath(import.meta.url)), '../src/data/more-on.json'),
+) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+const MORE_ON = loadMoreOn();
+
+/**
+ * "More on <game>:" line closing a post: the game's tier list, patch notes and guides, so
+ * every post links to the pages people search for. Leaves out a link to the post itself.
+ */
+export function moreOnHtml(post, moreOn = MORE_ON) {
+  const entry = moreOn[post.game];
+  if (!entry) return '';
+  const self = `/blog/${post.slug}/`;
+  const links = entry.links.filter((l) => l.path !== self);
+  if (!links.length) return '';
+  return `<p class="source-line post-more-on">More on ${esc(entry.name)}: ${links
+    .map((l) => `<a class="text-link" href="${esc(l.path)}">${esc(l.text)}</a>`)
+    .join(' · ')}</p>`;
+}
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -103,7 +133,7 @@ export function postBodyHtml(post, live = '') {
   const disclosure = post.sponsored
     ? `<p class="affiliate-disclosure">${esc(AFFILIATE_DISCLOSURE)}</p>`
     : '';
-  return `${disclosure}${cover(post, true)}${live}${toc}<div class="prose post-body">${post.html}</div>`;
+  return `${disclosure}${cover(post, true)}${live}${toc}<div class="prose post-body">${post.html}</div>${moreOnHtml(post)}`;
 }
 
 export function postSourcesHtml(post) {

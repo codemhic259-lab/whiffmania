@@ -1,0 +1,52 @@
+{
+  "fatal-fury-city-of-the-wolves": {
+    "name": "Fatal Fury: City of the Wolves",
+    "links": [
+      { "text": "Tier list", "path": "/tier-list/fatal-fury-city-of-the-wolves/" },
+      { "text": "Power rankings", "path": "/power-rankings/fatal-fury-city-of-the-wolves/" },
+      {
+        "text": "Full roster",
+        "path": "/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/"
+      },
+      {
+        "text": "Beginner's guide",
+        "path": "/blog/fatal-fury-city-of-the-wolves-beginners-guide-2026-rev-spg-controls/"
+      }
+    ]
+  },
+  "tekken-8": {
+    "name": "Tekken 8",
+    "links": [
+      { "text": "Tier list", "path": "/tier-list/tekken-8/" },
+      { "text": "Patch notes", "path": "/patch-notes/tekken-8/" },
+      { "text": "Power rankings", "path": "/power-rankings/tekken-8/" },
+      {
+        "text": "Beginner's guide",
+        "path": "/blog/tekken-8-beginners-guide-2026-heat-rage-controls-modes/"
+      }
+    ]
+  },
+  "street-fighter-6": {
+    "name": "Street Fighter 6",
+    "links": [
+      { "text": "Tier list", "path": "/tier-list/street-fighter-6/" },
+      { "text": "Power rankings", "path": "/power-rankings/street-fighter-6/" },
+      {
+        "text": "Beginner's guide",
+        "path": "/blog/street-fighter-6-beginners-guide-2026-drive-gauge-controls-modes/"
+      }
+    ]
+  },
+  "guilty-gear-strive": {
+    "name": "Guilty Gear -Strive-",
+    "links": [
+      { "text": "Tier list", "path": "/tier-list/guilty-gear-strive/" },
+      { "text": "Patch notes", "path": "/patch-notes/guilty-gear-strive/" },
+      { "text": "Move lists", "path": "/move-lists/guilty-gear-strive/" },
+      {
+        "text": "Beginner's guide",
+        "path": "/blog/guilty-gear-strive-beginners-guide-2026-nexus-burst-tension/"
+      }
+    ]
+  }
+}

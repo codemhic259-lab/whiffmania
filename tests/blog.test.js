@@ -257,3 +257,22 @@ Not part of the FAQ.`;
     expect(parsePost('p', post(FRONT, body), GAME_IDS).faq).toHaveLength(2);
   });
 });
+
+describe('More on <game> links at the end of posts', () => {
+  it('ends every post of a covered game with links to pages that exist', async () => {
+    const { moreOnHtml, loadMoreOn } = await import('../build/blog-html.js');
+    const { PAGES } = await import('../build/pages.js');
+    const moreOn = loadMoreOn();
+    const paths = new Set(PAGES.map((p) => p.path));
+    for (const [game, entry] of Object.entries(moreOn)) {
+      for (const l of entry.links) expect(paths.has(l.path), `${game}: ${l.path}`).toBe(true);
+    }
+    const posts = PAGES.filter((p) => p.kind === 'post' && moreOn[p.post.game]);
+    expect(posts.length).toBeGreaterThan(100);
+    for (const { post } of posts) {
+      const html = moreOnHtml(post, moreOn);
+      expect(html).toContain('More on ');
+      expect(html).not.toContain(`href="/blog/${post.slug}/"`);
+    }
+  });
+});
