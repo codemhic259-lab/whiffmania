@@ -47,6 +47,7 @@ How to use this list:
 - Tekken Event Lounge patch 3.03.06 is done (18 Dec 2026); next for Tekken 8, CBM (DNS, 11th with 1,460 points) or Mangja (Virtus.pro, 12th with 1,455) from our player pages, start.gg and the official leaderboard. Also: Ghost vs Ghost Fest (21 January to 18 February 2027) once Bandai Namco publishes the official notes.
 - CBM is done (19 Dec 2026); next for Tekken 8, Mangja (Virtus.pro, 12th with 1,455 points) or Meo-IL (NIP, 13th with 1,440) from our player pages, start.gg and the official leaderboard.
 - Mangja is done (20 Dec 2026); next for Tekken 8, Meo-IL (NIP, 13th with 1,440 points) or kkokkoma (14th with 1,400) from our player pages, start.gg and the official leaderboard.
+- Meo-IL is done (21 Dec 2026); next for Tekken 8, kkokkoma (14th with 1,400 points) or Yagami (15th with 1,350) from our player pages, start.gg and the official leaderboard.
 
 ## Street Fighter 6
 
@@ -77,6 +78,7 @@ How to use this list:
 - The SF6 December 17 balance patch is done (18 Dec 2026, from Gfinity only); next for Street Fighter 6, per-character changes once Capcom's Battle Change List (streetfighter.com/6/buckler/en/battle_change) can be fetched, or Hikaru or Inaba (World Warrior Japan) spotlights from our player pages and Saiga NAK.
 - Evo Japan 2027 dates, tickets and registration is done (19 Dec 2026); next for Street Fighter 6, the SF6 character release dates for Years 1 to 3 once an official Capcom page can be fetched (outlets disagree on Elena's date), or Hikaru or Inaba (World Warrior Japan) spotlights once start.gg data exists.
 - Yamaguchi is done (20 Dec 2026); next for Street Fighter 6, Shigematsu (Evo Las Vegas Premier winner) or Hinao (Battle Arena Melbourne Premier winner) from our player pages, start.gg and DashFight's Capcom Cup 13 list.
+- Hinao is done (21 Dec 2026); next for Street Fighter 6, Shigematsu (our player page lists an Evo Las Vegas Premier route but start.gg shows 2nd at Evo 2026; check Capcom or DashFight first) or Hikaru and Inaba (World Warrior Japan) from our player pages and Saiga NAK.
 
 ## Fatal Fury: City of the Wolves
 
@@ -108,6 +110,7 @@ How to use this list:
 - Fatal Fury's screen layout page is done (18 Dec 2026); next: the manual's Icons section (snk-corp.co.jp/webmanual/fatalfury-cotw/, once its text is read), the Help and Settings pages, or Reina's command list once SNK's cl_reina.pdf can be read.
 - Ver. 3.5.3 (Gao, Secluded Training Ground, Tekken menu art) is done (19 Dec 2026); next for Fatal Fury, Reina's command list once SNK's cl_reina.pdf can be read, the manual's Icons and Help pages, or the Tokyo Revengers collaboration pages of SNK's patch notes.
 - The web manual's Settings page is done (20 Dec 2026); next for Fatal Fury, the manual's Help page (snk-corp.co.jp/webmanual/fatalfury-cotw/help/), Friend List page (friendlist/) or Icons page (icon/), once their text is read.
+- The manual's Icons and Friend List pages are done (21 Dec 2026); next for Fatal Fury, the Wolves' Destiny and EOST pages (snk-corp.co.jp/webmanual/fatalfury-cotw/wolvesdestiny/ and eost/), the PlayStation Tournament page, or Reina's command list once SNK's cl_reina.pdf can be read.
 
 ## Guilty Gear -Strive-
 
@@ -138,6 +141,7 @@ How to use this list:
 - Daru_I-No is done (18 Dec 2026); next for Guilty Gear -Strive-, GOBOU (LAGLESS, 10th with 297 points) or RedIAmNot (ONi, 13th with 265) from our player pages, start.gg and arcsystemworks.jp.
 - GOBOU is done (19 Dec 2026); next for Guilty Gear -Strive-, RedIAmNot (ONi, 13th with 265 points) or Bodoque (VAL, 12th with 270) from our player pages, start.gg and arcsystemworks.jp.
 - RedIAmNot is done (20 Dec 2026); next for Guilty Gear -Strive-, Bodoque (VAL, 12th with 270 points) from our player page, start.gg and arcsystemworks.jp.
+- Blazing Pass Duel 4's reward list is done (21 Dec 2026); next for Guilty Gear -Strive-, Bodoque (VAL, 12th with 270 points) once start.gg data exists for the player page, or the Developer's Backyard Vol. 22 and Season 5 final character reveal (guiltygear.com/ggst/en/news/) once Arc System Works publishes them.
 
 ## All games
 
