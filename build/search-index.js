@@ -3,7 +3,7 @@
  * for the in-browser site search (src/lib/search.js, src/sections/search.js).
  * URLs are site paths, so the file needs no site URL and works on every deployment.
  */
-import { indexablePages } from './pages.js';
+import { PAGES, indexablePages } from './pages.js';
 import { loadBuildData, loadLeagues } from './data.js';
 
 const KIND = {
@@ -18,7 +18,8 @@ const KIND = {
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
 
 export function buildSearchIndex(
-  pages = indexablePages(),
+  // Every head-to-head page stays searchable on the site, even those kept out of Google.
+  pages = [...indexablePages(), ...PAGES.filter((p) => p.kind === 'h2h' && p.noindex)],
   data = loadBuildData(),
   leagues = loadLeagues(),
 ) {

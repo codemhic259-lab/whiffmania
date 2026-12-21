@@ -214,3 +214,21 @@ describe('head-to-head meetings by event', () => {
     expect(html).toContain('1 other set counts in the table above but isn’t listed here.');
   });
 });
+
+describe('head-to-head pages in search engines', () => {
+  it('offers only rivalries with at least H2H_INDEX_MIN_SETS sets to search engines', async () => {
+    const { H2H_INDEX_MIN_SETS } = await import('../src/lib/h2h.js');
+    const { indexablePages } = await import('../build/pages.js');
+    const h2h = PAGES.filter((p) => p.kind === 'h2h');
+    expect(h2h.length).toBe(H2H_PAIRS.length);
+    for (const p of h2h) expect(Boolean(p.noindex)).toBe(p.pair.sets < H2H_INDEX_MIN_SETS);
+    const indexed = new Set(indexablePages().map((p) => p.path));
+    for (const p of h2h) expect(indexed.has(p.path)).toBe(p.pair.sets >= H2H_INDEX_MIN_SETS);
+  });
+
+  it('keeps every head-to-head page in the on-site search', async () => {
+    const { buildSearchIndex } = await import('../build/search-index.js');
+    const index = JSON.stringify(buildSearchIndex());
+    for (const p of H2H_PAIRS) expect(index).toContain(`/head-to-head/${p.slug}/`);
+  });
+});

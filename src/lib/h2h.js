@@ -10,6 +10,13 @@
 /** Pairs need at least this many sets for a page. */
 export const H2H_MIN_SETS = 5;
 
+/**
+ * Pairs need at least this many sets to be offered to search engines (sitemap, index).
+ * Smaller ones stay on the site for readers but are noindex: in Dec 2026 they were over
+ * half the sitemap and Google left most of them "Discovered - currently not indexed".
+ */
+export const H2H_INDEX_MIN_SETS = 10;
+
 /** URL slug for a pair: the two player slugs in alphabetical order. */
 export const pairSlug = (slugA, slugB) => [slugA, slugB].sort().join('-vs-');
 

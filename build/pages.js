@@ -15,7 +15,7 @@ import {
 } from '../src/lib/players.js';
 import { loadPosts } from './blog.js';
 import { loadEvents } from './events.js';
-import { h2hPairs, pairHistories } from '../src/lib/h2h.js';
+import { H2H_INDEX_MIN_SETS, h2hPairs, pairHistories } from '../src/lib/h2h.js';
 import { h2hSummary } from './h2h-html.js';
 import { characterPages } from '../src/lib/characters.js';
 import { characterSummary } from './character-html.js';
@@ -530,6 +530,8 @@ export const h2hPage = (pair) => ({
   pair,
   file: `head-to-head/${pair.slug}/index.html`,
   path: `/head-to-head/${pair.slug}/`,
+  // Short rivalries stay for readers but out of search engines (see H2H_INDEX_MIN_SETS).
+  ...(pair.sets < H2H_INDEX_MIN_SETS ? { noindex: true } : {}),
   parent: { name: 'Players', path: '/players/' },
   title: seoTitle(
     `${pair.a.name} vs ${pair.b.name}: Head-to-Head Record & Stats`,
