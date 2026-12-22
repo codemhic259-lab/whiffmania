@@ -4,6 +4,7 @@ description: 'Last-minute gifts for Tekken 8, Street Fighter 6, Fatal Fury and G
 publishedAt: 2026-12-22T12:00:00Z
 game: street-fighter-6
 art: sf6-luke
+pin: true
 author: C0de
 sources:
   - Steam Support: Gifting on Steam | https://help.steampowered.com/faqs/view/2C02-3563-B72F-F117
