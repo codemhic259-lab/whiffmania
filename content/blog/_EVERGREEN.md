@@ -48,6 +48,7 @@ How to use this list:
 - CBM is done (19 Dec 2026); next for Tekken 8, Mangja (Virtus.pro, 12th with 1,455 points) or Meo-IL (NIP, 13th with 1,440) from our player pages, start.gg and the official leaderboard.
 - Mangja is done (20 Dec 2026); next for Tekken 8, Meo-IL (NIP, 13th with 1,440 points) or kkokkoma (14th with 1,400) from our player pages, start.gg and the official leaderboard.
 - Meo-IL is done (21 Dec 2026); next for Tekken 8, kkokkoma (14th with 1,400 points) or Yagami (15th with 1,350) from our player pages, start.gg and the official leaderboard.
+- kkokkoma is done (22 Dec 2026); next for Tekken 8, Yagami (15th with 1,350 points) or Tetsu (16th with 1,340) from our player pages, start.gg and the official leaderboard.
 
 ## Street Fighter 6
 
@@ -79,6 +80,7 @@ How to use this list:
 - Evo Japan 2027 dates, tickets and registration is done (19 Dec 2026); next for Street Fighter 6, the SF6 character release dates for Years 1 to 3 once an official Capcom page can be fetched (outlets disagree on Elena's date), or Hikaru or Inaba (World Warrior Japan) spotlights once start.gg data exists.
 - Yamaguchi is done (20 Dec 2026); next for Street Fighter 6, Shigematsu (Evo Las Vegas Premier winner) or Hinao (Battle Arena Melbourne Premier winner) from our player pages, start.gg and DashFight's Capcom Cup 13 list.
 - Hinao is done (21 Dec 2026); next for Street Fighter 6, Shigematsu (our player page lists an Evo Las Vegas Premier route but start.gg shows 2nd at Evo 2026; check Capcom or DashFight first) or Hikaru and Inaba (World Warrior Japan) from our player pages and Saiga NAK.
+- Shigematsu is done (22 Dec 2026); next for Street Fighter 6, MenaRD (Evo 2026 winner; player page exists) from our player page, start.gg, Shacknews and Red Bull. Note: our Shigematsu player page says "Evo Las Vegas Premier win", but Shacknews shows MenaRD won and Shigematsu was 2nd.
 
 ## Fatal Fury: City of the Wolves
 
@@ -111,6 +113,7 @@ How to use this list:
 - Ver. 3.5.3 (Gao, Secluded Training Ground, Tekken menu art) is done (19 Dec 2026); next for Fatal Fury, Reina's command list once SNK's cl_reina.pdf can be read, the manual's Icons and Help pages, or the Tokyo Revengers collaboration pages of SNK's patch notes.
 - The web manual's Settings page is done (20 Dec 2026); next for Fatal Fury, the manual's Help page (snk-corp.co.jp/webmanual/fatalfury-cotw/help/), Friend List page (friendlist/) or Icons page (icon/), once their text is read.
 - The manual's Icons and Friend List pages are done (21 Dec 2026); next for Fatal Fury, the Wolves' Destiny and EOST pages (snk-corp.co.jp/webmanual/fatalfury-cotw/wolvesdestiny/ and eost/), the PlayStation Tournament page, or Reina's command list once SNK's cl_reina.pdf can be read.
+- 22 Dec 2026: no sourceable topic left from the web manual (EOST and Wolves' Destiny are covered by the game modes post). Next for Fatal Fury: Season 4 details once SNK publishes them, Reina's command list once cl_reina.pdf can be read, or a player spotlight once a player page exists for H-Dope or Laggia.
 
 ## Guilty Gear -Strive-
 
@@ -142,6 +145,7 @@ How to use this list:
 - GOBOU is done (19 Dec 2026); next for Guilty Gear -Strive-, RedIAmNot (ONi, 13th with 265 points) or Bodoque (VAL, 12th with 270) from our player pages, start.gg and arcsystemworks.jp.
 - RedIAmNot is done (20 Dec 2026); next for Guilty Gear -Strive-, Bodoque (VAL, 12th with 270 points) from our player page, start.gg and arcsystemworks.jp.
 - Blazing Pass Duel 4's reward list is done (21 Dec 2026); next for Guilty Gear -Strive-, Bodoque (VAL, 12th with 270 points) once start.gg data exists for the player page, or the Developer's Backyard Vol. 22 and Season 5 final character reveal (guiltygear.com/ggst/en/news/) once Arc System Works publishes them.
+- 22 Dec 2026: no news and every system explainer covered. Next for Guilty Gear -Strive-: the Season Pass 5 final character reveal once Arc System Works announces it, or a Bodoque spotlight once start.gg data exists for the player page.
 
 ## All games
 
