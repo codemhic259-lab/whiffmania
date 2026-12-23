@@ -11,6 +11,7 @@ import { postThumbPaths } from './thumb-paths.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { loadPromo, promoHtml } from './promo.js';
 
 /** Per-game links shown at the end of every post (src/data/more-on.json). */
 export function loadMoreOn(
@@ -23,6 +24,7 @@ export function loadMoreOn(
   }
 }
 const MORE_ON = loadMoreOn();
+const PROMO = loadPromo();
 
 /**
  * "More on <game>:" line closing a post: the game's tier list, patch notes and guides, so
@@ -133,7 +135,7 @@ export function postBodyHtml(post, live = '') {
   const disclosure = post.sponsored
     ? `<p class="affiliate-disclosure">${esc(AFFILIATE_DISCLOSURE)}</p>`
     : '';
-  return `${disclosure}${cover(post, true)}${live}${toc}<div class="prose post-body">${post.html}</div>${moreOnHtml(post)}`;
+  return `${disclosure}${cover(post, true)}${live}${toc}<div class="prose post-body">${post.html}</div>${moreOnHtml(post)}${promoHtml(PROMO, { self: `/blog/${post.slug}/` })}`;
 }
 
 export function postSourcesHtml(post) {

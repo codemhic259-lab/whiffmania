@@ -3,6 +3,7 @@
  * (/tier-list/). Data comes from build/tier-list.js.
  */
 import { escapeHtml as esc } from './blog.js';
+import { promoHtml } from './promo.js';
 import { readFileSync } from 'node:fs';
 import { affiliateLink, MONETIZATION } from './monetization.js';
 import { TIERS } from './tier-list.js';
@@ -211,6 +212,7 @@ export function tierListBodyHtml(
     newFighters = [],
     guides = [],
     gear = [],
+    promo = null,
     now = Date.now(),
   },
 ) {
@@ -230,6 +232,7 @@ export function tierListBodyHtml(
     ${newFightersHtml(newFighters, list, now)}
     ${guideLinksHtml(game, guides)}
     ${gearPicksHtml(gear)}
+    ${promoHtml(promo, { now })}
     <p class="muted small">Number = top-8 finishes. ${plural(list.total, 'finish', 'finishes')} from ${plural(list.players, 'player')} across ${plural(list.events, 'event')}, ${fmtDate(list.since)} to ${fmtDate(list.until)}.</p>
   </div>
 </section>

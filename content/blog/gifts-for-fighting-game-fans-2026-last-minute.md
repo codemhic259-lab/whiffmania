@@ -53,7 +53,7 @@ For someone who plays every day, a dedicated controller is the classic fighting 
 - [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5): a smaller, cheaper stick (PS5, PS4)
 - [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless): a leverless controller, with buttons instead of a stick (PS5, PC)
 
-Check which console they play on before buying: most of these work on some platforms and not others. And a controller isn't required: every one of these games is playable on a normal pad.
+Our [arcade stick guide](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless guide](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) compare more options. Check which console they play on before buying: most of these work on some platforms and not others. And a controller isn't required: every one of these games is playable on a normal pad.
 
 ## FAQ
 

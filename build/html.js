@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { loadPromo } from './promo.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -392,6 +393,7 @@ export function transformPage(html, page, siteUrl) {
         ...tierLinks(page.game),
         newFighters: loadNewFighters()[page.game.id] ?? [],
         gear: loadGearPicks(),
+        promo: loadPromo(),
       }),
     );
   }
