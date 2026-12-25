@@ -51,6 +51,7 @@ How to use this list:
 - kkokkoma is done (22 Dec 2026); next for Tekken 8, Yagami (15th with 1,350 points) or Tetsu (16th with 1,340) from our player pages, start.gg and the official leaderboard.
 - Yagami is done (23 Dec 2026); next for Tekken 8, Tetsu (16th with 1,340 points) or EDGE (T1, 17th with 1,320) from our player pages, start.gg and the official leaderboard.
 - Tetsu is done (24 Dec 2026); next for Tekken 8, EDGE (T1, 17th with 1,320 points) or JoeCrush (PAR, 18th with 1,300; no player page yet) from our player pages, start.gg and the official leaderboard.
+- EDGE is done (25 Dec 2026); next for Tekken 8, JoeCrush (PAR, 18th with 1,300 points; no player page yet) or AK (19th with 1,230; player page exists) from start.gg and the official leaderboard.
 
 ## Street Fighter 6
 
@@ -85,6 +86,7 @@ How to use this list:
 - Shigematsu is done (22 Dec 2026); next for Street Fighter 6, MenaRD (Evo 2026 winner; player page exists) from our player page, start.gg, Shacknews and Red Bull. Note: our Shigematsu player page says "Evo Las Vegas Premier win", but Shacknews shows MenaRD won and Shigematsu was 2nd.
 - MenaRD is done (23 Dec 2026); next for Street Fighter 6, Craime (EWC 2026 champion, Evo 2026 fourth; player page exists) or Dogura and CrossoverRD (Evo 2026 top 8) from start.gg, Shacknews and Saiga NAK's Capcom Cup 13 list.
 - Craime is done (24 Dec 2026); next for Street Fighter 6, Dogura and CrossoverRD (Evo 2026 top 8; no player pages yet) from start.gg, Shacknews and Saiga NAK's Capcom Cup 13 list, or the SF6 and Final Fantasy VII Steam bundle (Square Enix and Capcom, discounted until 7 April 2027) once an official page is fetched.
+- SF6's game modes are done (25 Dec 2026, from Steam and Game Informer); next for Street Fighter 6, Fighting Ground's sub-modes (Arcade, Versus, Training, Extreme Battle) once an official Capcom page can be fetched, or the Year 1 to Year 3 character release dates from Capcom's own pages. Daigo, Hikaru and Kawano have player pages but no start.gg data yet, so no spotlights.
 
 ## Fatal Fury: City of the Wolves
 
@@ -120,6 +122,7 @@ How to use this list:
 - 22 Dec 2026: no sourceable topic left from the web manual (EOST and Wolves' Destiny are covered by the game modes post). Next for Fatal Fury: Season 4 details once SNK publishes them, Reina's command list once cl_reina.pdf can be read, or a player spotlight once a player page exists for H-Dope or Laggia.
 - PlayStation Tournaments is done (23 Dec 2026); next for Fatal Fury, Season 4 details once SNK publishes them, or the manual's Credits and Controls pages (snk-corp.co.jp/webmanual/fatalfury-cotw/ps5ctrl/, ps4ctrl/, xsxctrl/) if their text adds to our controls coverage.
 - The SNK LEGACY fan vote is done (24 Dec 2026); next for Fatal Fury, the vote result once SNK announces it after 4 January 2027 (fatalfury-cotw-fanvote.com), or Season 4's first fighter once SNK names them.
+- 25 Dec 2026: no post. Reina (released 17 Dec), the editions and the web manual are all covered. Next for Fatal Fury: Season 4's first fighter Alfred and its January 2027 details once SNK publishes a press release (snk-corp.co.jp/us/press/), or the SNK LEGACY fan vote result after 4 January 2027.
 
 ## Guilty Gear -Strive-
 
@@ -154,6 +157,7 @@ How to use this list:
 - 22 Dec 2026: no news and every system explainer covered. Next for Guilty Gear -Strive-: the Season Pass 5 final character reveal once Arc System Works announces it, or a Bodoque spotlight once start.gg data exists for the player page.
 - Andross_11 is done (23 Dec 2026); next for Guilty Gear -Strive-, RedDitto's AWT 2026-2027 second place (500 points; covered by his Evo spotlight, so a new angle is needed) or Bodoque once start.gg data exists for his player page.
 - Guilty Gear -Strive- Ver. 2.05 is done (24 Dec 2026); next: a refreshed known-issues list once Arc System Works updates post-5386, Bodoque's spotlight once start.gg data exists for his player page, or the Ragna the Bloodedge move list once Arc System Works publishes it.
+- Season Pass 2 is done (25 Dec 2026; Bridget, Sin Kiske, Bedman?, Asuka R#); next for Guilty Gear -Strive-, Season Pass 1's Jack-O', Happy Chaos, Baiken and Testament release dates (Gematsu and Arc System Works pages), or Bodoque's spotlight once start.gg data exists for his player page.
 
 ## All games
 
