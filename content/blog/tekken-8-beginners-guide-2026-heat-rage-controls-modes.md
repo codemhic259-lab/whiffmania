@@ -1,8 +1,8 @@
 ---
-title: Tekken 8 beginner's guide (2026): Heat, Rage, controls and modes
+title: Tekken 8 beginner's guide (2027): Heat, Rage, controls and modes
 description: Everything a new Tekken 8 player needs in one place: controls and Special Style, Heat, Rage, the recoverable gauge, online modes, the roster and how to follow the pros.
 publishedAt: 2026-12-11T14:15:00Z
-updatedAt: 2026-12-21T14:00:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: tekken-8
 pin: true
 art: tekken-kazuya
@@ -76,7 +76,7 @@ The best character for you is the one you enjoy. If you want to see what wins at
 
 ## Keep up with patches
 
-Bandai Namco updates the game regularly, and balance changes can shift which moves are strong. Our [v3.03.01 patch notes summary](/blog/tekken-8-patch-notes-v3-03-01-roger-jr-replays-ghost-data/) covers the latest update.
+Bandai Namco updates the game regularly, and balance changes can shift which moves are strong. Our [Tekken 8 patch notes page](/patch-notes/tekken-8/) always shows the latest update; the newest, [patch 3.03.06](/blog/tekken-8-patch-3-03-06-event-lounge-tekken-ball-fest/) on 17 December 2026, added the Event Lounge.
 
 ## Watching the pros
 

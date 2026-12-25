@@ -1,8 +1,8 @@
 ---
-title: Fatal Fury City of the Wolves beginner's guide (2026)
+title: Fatal Fury City of the Wolves beginner's guide (2027)
 description: Everything a new Fatal Fury: City of the Wolves player needs in one place: controls, the REV Meter, S.P.G., supers, defence, modes, ranked play and the roster.
 publishedAt: 2026-12-08T16:00:00Z
-updatedAt: 2026-12-21T14:00:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: fatal-fury-city-of-the-wolves
 pin: true
 author: C0de

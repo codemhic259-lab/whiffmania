@@ -1,7 +1,8 @@
 ---
-title: 'SF6 Drive Gauge explained (2026): Drive Rush, Parry, Burnout'
+title: 'SF6 Drive Gauge explained (2027): Drive Rush, Parry, Burnout'
 description: "SF6's Drive Gauge has six bars: Drive Impact costs 1, Drive Reversal and Overdrive 2, Drive Rush 1 from a parry or 3 from a normal. Run out and you're in Burnout."
 publishedAt: 2026-12-11T19:14:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: street-fighter-6
 art: sf6-juri
 author: C0de
@@ -47,7 +48,7 @@ How to beat it: answer with your own Drive Impact, jump, or hit it three times q
 
 **Drive Parry** repels the opponent's attack, including projectiles, and refills some of your gauge when it catches something. Hotspawn gives the cost as **5,000 points (half a bar)** on activation, then **3,000 per second** while you hold it.
 
-- **Perfect Parry:** parry within the first **two frames** of the attack landing and the screen slows down, giving you a guaranteed punish at reduced damage.
+- **Perfect Parry:** parry within the first **two frames** of the attack landing and the screen slows down, giving you a guaranteed punish at reduced damage. The exception, since the [17 December 2026 patch](/blog/street-fighter-6-december-17-patch-drive-impact-perfect-parry-changes/), is **Drive Impact**: perfect-parrying one no longer freezes the screen, and your recovery is -3 frames, the same as a normal Drive Parry.
 - **Throws beat it:** a throw on someone parrying counts as a **Punish Counter**, per Hotspawn, and DashFight warns that you take much more damage.
 
 ## Drive Rush (1 bar from a parry, 3 from a normal)

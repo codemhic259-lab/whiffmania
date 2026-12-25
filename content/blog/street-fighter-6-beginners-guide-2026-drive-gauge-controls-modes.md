@@ -1,8 +1,8 @@
 ---
-title: "Street Fighter 6 beginner's guide (2026): Drive, controls, modes"
+title: "Street Fighter 6 beginner's guide (2027): Drive, controls, modes"
 description: "A new Street Fighter 6 player's guide: Classic, Modern or Dynamic controls, the Drive Gauge and Burnout, Super Arts, the three main modes, the roster and the pros."
 publishedAt: 2026-12-11T15:44:00Z
-updatedAt: 2026-12-21T14:00:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: street-fighter-6
 pin: true
 art: sf6-ryu

@@ -1,7 +1,8 @@
 ---
-title: 'SF6 Modern vs Classic controls (2026): which should you use?'
+title: 'SF6 Modern vs Classic controls (2027): which should you use?'
 description: 'SF6 Modern controls do special moves with one button plus a direction, at reduced damage; Classic is six buttons with motion inputs. Both are tournament-legal.'
 publishedAt: 2026-12-11T19:14:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: street-fighter-6
 art: sf6-ken
 author: C0de

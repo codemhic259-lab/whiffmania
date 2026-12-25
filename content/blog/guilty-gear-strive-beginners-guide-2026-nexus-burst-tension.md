@@ -1,8 +1,8 @@
 ---
-title: Guilty Gear Strive beginner's guide (2026): NEXUS and meters
+title: Guilty Gear Strive beginner's guide (2027): NEXUS and meters
 description: Everything a new Guilty Gear Strive player needs in one place: the new NEXUS controls, Burst and Tension, Wall Break, R.I.S.C., the roster and the pros.
 publishedAt: 2026-12-11T08:09:00Z
-updatedAt: 2026-12-21T14:00:00Z
+updatedAt: 2026-12-25T16:00:00Z
 game: guilty-gear-strive
 pin: true
 author: C0de

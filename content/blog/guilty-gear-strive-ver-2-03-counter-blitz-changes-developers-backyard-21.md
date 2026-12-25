@@ -3,6 +3,7 @@ title: Guilty Gear -Strive- Ver. 2.03 Counter Blitz buff and what's next
 description: Ver. 2.03 cut Guilty Gear -Strive- Counter Blitz startup from 10F to 4F, and Developer's Backyard Vol. 21 confirms a new control type and a winter 2026 guest.
 publishedAt: 2026-12-01T06:56:00Z
 game: guilty-gear-strive
+patch: true
 art: ggst-may
 author: C0de
 sources:

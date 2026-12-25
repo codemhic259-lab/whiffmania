@@ -1,8 +1,9 @@
 ---
-title: 'SF6 December 17 patch: Drive Impact perfect parry changes'
+title: 'SF6 patch notes, 17 December 2026: Drive Impact parry changes'
 description: Street Fighter 6's 17 December 2026 patch ends the screen freeze on a perfect-parried Drive Impact, sets recovery to -3 frames and cuts the Drive Gauge gain.
 publishedAt: 2026-12-18T06:54:00Z
 game: street-fighter-6
+patch: true
 art: sf6-akuma
 author: C0de
 sources:

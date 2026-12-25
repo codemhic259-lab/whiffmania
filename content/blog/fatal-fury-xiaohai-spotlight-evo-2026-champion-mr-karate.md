@@ -16,7 +16,7 @@ sources:
 - **2026 City of the Wolves titles:** Evo Japan 2026 (433 entrants), Evo 2026 (444), CEO 2026 (249)
 - **SNK World Championship 2026:** 2nd, losing the grand final 3-2 to Go1
 - **Also in 2026:** 3rd at Evo France and Ultimate Fighting Arena (City of the Wolves); 1st at Combo Breaker (Street Fighter 6)
-- **Character:** Mr. Karate, per EventHubs
+- **Character:** Mr. Karate, per EventHubs (see our [Mr. Karate guide](/blog/fatal-fury-city-of-the-wolves-mr-karate-guide-moves-2027/))
 - **City of the Wolves on start.gg:** 150-27 in sets (85%), 11 titles and 19 top 8s from 30 events
 - **Street Fighter 6 on start.gg:** 138-33 in sets (81%), 4 titles
 

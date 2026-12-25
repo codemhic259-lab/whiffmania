@@ -1,5 +1,5 @@
 ---
-title: Arc World Tour 2026–2027 Finals
+title: Arc World Tour Finals 2027
 description: The Guilty Gear -Strive- world finals at Terminal 5 in New York City, 5–7 March 2027: how players qualify, the points race, the Last Chance Qualifier and dates.
 updatedAt: 2026-11-23T12:00:00Z
 game: guilty-gear-strive

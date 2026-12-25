@@ -1,8 +1,9 @@
 ---
-title: 'Tekken 8 patch 3.03.06: Event Lounge and Tekken Ball Fest'
+title: 'Tekken 8 patch notes 3.03.06: Event Lounge and Tekken Ball Fest'
 description: Tekken 8 patch 3.03.06 adds Event Lounge from 17 December 2026, starting with Tekken Ball Fest to 14 January 2027, and no longer plays pre-patch replays.
 publishedAt: 2026-12-18T06:50:00Z
 game: tekken-8
+patch: true
 art: tekken-king
 author: C0de
 sources:

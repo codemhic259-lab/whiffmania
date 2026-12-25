@@ -1,5 +1,5 @@
 ---
-title: Capcom Cup 13
+title: Capcom Cup 13 (2027)
 description: The Street Fighter 6 world championship at Ryogoku Kokugikan, Tokyo, 10–13 March 2027, with the Street Fighter League World Championship 2026: schedule, qualified players and tickets.
 updatedAt: 2026-11-22T00:00:00Z
 game: street-fighter-6
