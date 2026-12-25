@@ -1,5 +1,18 @@
 [
   {
+    "id": "n-sf6-juri-hayabusa",
+    "game": "street-fighter-6",
+    "title": "Suzuki reveals a Juri-themed Hayabusa, limited to 30 units in Japan",
+    "summary": "The Street Fighter 6 collaboration bike, first shown at Capcom Cup 12, opens reservations on 15 February 2027 and goes on sale around April. Suzuki says an overseas release may follow, with no details yet.",
+    "category": "Industry",
+    "source": {
+      "name": "Saiga NAK",
+      "url": "https://saiganak.com/product/suzuki-hayabusa-tunedbyjuri-sales-announcement-dec2026/"
+    },
+    "publishedAt": "2026-12-24T00:00:00Z",
+    "readMinutes": 2
+  },
+  {
     "id": "n-t8-patch-30306-event-lounge",
     "game": "tekken-8",
     "title": "Patch v3.03.06 adds Event Lounge with a Tekken Ball Fest",
@@ -259,19 +272,6 @@
     },
     "publishedAt": "2026-12-07T09:00:00Z",
     "readMinutes": 3
-  },
-  {
-    "id": "n-sf6-voice-actor-tag-showdown",
-    "game": "street-fighter-6",
-    "title": "Capcom sets Street Fighter 6 voice actors against SF League pros in a 27 December tag showdown",
-    "summary": "Six teams, each pairing an SF6 character voice actor with a Street Fighter League player, play tag matches for the No. 1 tag team title, streamed on Capcom's YouTube channel at 6:00 pm JST on 27 December.",
-    "category": "Event",
-    "source": {
-      "name": "Saiga NAK",
-      "url": "https://saiganak.com/event/streetfighter-6-best-tag-team-battle-dec2026-announcement/"
-    },
-    "publishedAt": "2026-12-09T00:00:00Z",
-    "readMinutes": 1
   },
   {
     "id": "n-wwj-regional-final-2026",
