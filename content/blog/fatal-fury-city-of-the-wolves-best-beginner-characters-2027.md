@@ -70,7 +70,7 @@ Billy is the pick if you want something simple that is also winning. He's on Dia
 
 Game Rant ranks Marco fifth and says his "shoto skills will be familiar to players familiar with 2D fighting games". If you've played Street Fighter, he's the closest thing to home.
 
-**At tournaments:** A tier, with 10 top-8 finishes and 4 wins, from Basher (4), GO1 (3) and Lokof (3). GO1 won the [SNK World Championship 2026](/blog/fatal-fury-snk-world-championship-2026-go1-wins-final-results/). Marco's [character page](/characters/fatal-fury-city-of-the-wolves/marco/) has the full list.
+**At tournaments:** A tier, with 10 top-8 finishes and 4 wins, from Basher (4), GO1 (3) and Lokof (3). GO1 won the [SNK World Championship 2026](/blog/fatal-fury-snk-world-championship-2026-go1-wins-final-results/). Marco's [character page](/characters/fatal-fury-city-of-the-wolves/marco/) has the full list, and our [Marco guide](/blog/fatal-fury-city-of-the-wolves-marco-rodrigues-guide-moves-2027/) covers his moves and game plan.
 
 ## What about Mai and B. Jenet?
 
