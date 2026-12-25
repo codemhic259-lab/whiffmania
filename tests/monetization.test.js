@@ -85,6 +85,16 @@ describe('affiliate links', () => {
     expect(affiliateLink('https://amazon.com.evil.test/dp/1', ON).sponsored).toBe(false);
   });
 
+  it('marks amzn.to short links sponsored without changing them', () => {
+    expect(affiliateLink('https://amzn.to/4abcXYZ', ON)).toEqual({
+      href: 'https://amzn.to/4abcXYZ',
+      sponsored: true,
+    });
+    expect(affiliateLink('https://amzn.to/4abcXYZ', OFF).sponsored).toBe(false);
+    expect(affiliateLink('http://amzn.to/4abcXYZ', ON).sponsored).toBe(false);
+    expect(affiliateLink('https://amzn.to.evil.test/x', ON).sponsored).toBe(false);
+  });
+
   it('marks sponsored links and adds a disclosure to the post', () => {
     const md =
       'Buy a [stick](https://www.amazon.co.uk/dp/B01) or read [this](https://example.com).';

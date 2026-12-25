@@ -112,7 +112,8 @@ const AMAZON_HOST =
 
 /**
  * An outbound link in a post: Amazon product links get the associate tag and are marked
- * sponsored when a tag is configured; everything else is unchanged.
+ * sponsored when a tag is configured, amzn.to short links are marked sponsored as they are;
+ * everything else is unchanged.
  * @returns {{ href: string, sponsored: boolean }}
  */
 export function affiliateLink(href, m = MONETIZATION) {
@@ -123,9 +124,10 @@ export function affiliateLink(href, m = MONETIZATION) {
   } catch {
     return { href, sponsored: false };
   }
-  if (url.protocol !== 'https:' || !AMAZON_HOST.test(url.hostname)) {
-    return { href, sponsored: false };
-  }
+  if (url.protocol !== 'https:') return { href, sponsored: false };
+  // SiteStripe short links (amzn.to) already carry our tag; keep them as they are.
+  if (url.hostname === 'amzn.to') return { href: url.toString(), sponsored: true };
+  if (!AMAZON_HOST.test(url.hostname)) return { href, sponsored: false };
   url.searchParams.set('tag', m.amazonTag);
   return { href: url.toString(), sponsored: true };
 }
