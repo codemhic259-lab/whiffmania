@@ -33,7 +33,7 @@ From **10 December 2026 (PT)**, you can choose between **NEXUS** and **CLASSIC**
 
 Thinking about an arcade stick or a leverless controller? Our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides compare the popular picks, with the platforms each one works on. They're written for Tekken 8 and Street Fighter 6, but the hardware works the same in Strive.
 
-Popular picks if you want one: the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) (PS5, PS4, PC), the budget [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) (PS5, PS4), and the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) leverless (PS5, PC). None of them is required: NEXUS was built to make Strive easier on any controller.
+Popular picks if you want one: the [HORI Fighting Stick α](https://www.amazon.com/dp/B09RQV4786) (PS5, PS4, PC), the budget [HORI Fighting Stick Mini](https://www.amazon.com/dp/B0CKB9WK3F) (PS5, PS4), and the [Razer Kitsune](https://www.amazon.com/dp/B0CCX2DMXV) leverless (PS5, PC). None of them is required: NEXUS was built to make Strive easier on any controller. If you'd rather stay on a pad, our [best fight pads guide](/blog/best-fight-pad-tekken-8-street-fighter-6/) compares six-button options.
 
 ## Step 2: Spend your Tension
 

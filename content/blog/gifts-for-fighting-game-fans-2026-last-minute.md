@@ -49,9 +49,9 @@ A physical copy is a nice thing to unwrap, even if it turns up a few days late. 
 
 For someone who plays every day, a dedicated controller is the classic fighting game gift. Three popular picks:
 
-- [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha): a full-size arcade stick (PS5, PS4, PC)
-- [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5): a smaller, cheaper stick (PS5, PS4)
-- [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless): a leverless controller, with buttons instead of a stick (PS5, PC)
+- [HORI Fighting Stick α](https://www.amazon.com/dp/B09RQV4786): a full-size arcade stick (PS5, PS4, PC)
+- [HORI Fighting Stick Mini](https://www.amazon.com/dp/B0CKB9WK3F): a smaller, cheaper stick (PS5, PS4)
+- [Razer Kitsune](https://www.amazon.com/dp/B0CCX2DMXV): a leverless controller, with buttons instead of a stick (PS5, PC)
 
 Our [arcade stick guide](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless guide](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) compare more options. Check which console they play on before buying: most of these work on some platforms and not others. And a controller isn't required: every one of these games is playable on a normal pad.
 

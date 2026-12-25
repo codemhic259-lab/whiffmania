@@ -35,7 +35,7 @@ Tekken 8 has two control types. **Arcade Style** is the classic one: each button
 
 Special Style is **allowed at TEKKEN World Tour events**. What's banned there is programmable and turbo controllers, and combination inputs that don't come from the game's own settings. Our [controller settings guide](/blog/tekken-8-controller-settings-special-style-heat/) has the full rules, and our [arcade stick](/blog/best-arcade-sticks-tekken-8-street-fighter-6/) and [leverless controller](/blog/best-leverless-controllers-tekken-8-street-fighter-6/) guides help if you want new hardware.
 
-Tekken 8 plays fine on a pad. If you're shopping anyway, the [HORI Fighting Stick α](https://www.amazon.com/s?k=HORI+Fighting+Stick+Alpha) (PS5, PS4, PC) and the cheaper [HORI Fighting Stick Mini](https://www.amazon.com/s?k=HORI+Fighting+Stick+Mini+PS5) (PS5, PS4) are common choices, and the [Razer Kitsune](https://www.amazon.com/s?k=Razer+Kitsune+leverless) is the popular leverless option (PS5, PC).
+Tekken 8 plays fine on a pad (our [best fight pads guide](/blog/best-fight-pad-tekken-8-street-fighter-6/) has dedicated options). If you're shopping anyway, the [HORI Fighting Stick α](https://www.amazon.com/dp/B09RQV4786) (PS5, PS4, PC) and the cheaper [HORI Fighting Stick Mini](https://www.amazon.com/dp/B0CKB9WK3F) (PS5, PS4) are common choices, and the [Razer Kitsune](https://www.amazon.com/dp/B0CCX2DMXV) is the popular leverless option (PS5, PC).
 
 ## Step 2: Learn Heat
 
