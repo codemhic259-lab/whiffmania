@@ -1,8 +1,8 @@
 ---
-title: 'Fatal Fury Season 4 Rise of the Eclipse teaser: who is the pilot?'
-description: "SNK's Season 4 teaser for Fatal Fury: City of the Wolves shows a goggled pilot leaping from a plane. Fans think it's Alfred, but SNK hasn't named him."
+title: 'Fatal Fury Season 4: release date, Alfred and what we know'
+description: 'Fatal Fury: City of the Wolves Season 4, Rise of the Eclipse, starts in January 2027. The start date, the Alfred teaser, the collaborations SNK promised, and price news.'
 publishedAt: 2026-12-02T06:44:00Z
-updatedAt: 2026-12-21T12:00:00Z
+updatedAt: 2026-12-25T12:00:00Z
 game: fatal-fury-city-of-the-wolves
 thumb: release
 author: C0de
@@ -12,18 +12,30 @@ sources:
   - EventHubs: Season 4 starts in January, Reina gameplay trailer | https://www.eventhubs.com/news/2026/nov/29/season-4-ffcotw-january-reveal/
   - SNK OFFICIAL on YouTube: FATAL FURY CotW Season 4 Announcement Trailer | https://www.youtube.com/watch?v=O_elBaGKwW4
   - SNK OFFICIAL on YouTube (channel) | https://www.youtube.com/@SNK_OfficialChannel
+  - The Fighting Games: Season 4 will feature "truly surprising" collaborations, SNK says | https://thefightinggames.com/news/fatal-fury-city-of-the-wolves-season-4-collaborations
+  - The Outerhaven: SNK announces Fatal Fury: City of the Wolves Season 4 | https://www.theouterhaven.net/fatal-fury-city-of-the-wolves-season-4-announced/
 ---
 
-**SNK** has released a short teaser for **Season 4** of _Fatal Fury: City of the Wolves_, called **"Rise of the Eclipse"** by EventHubs, and it appears to show the season's **first DLC fighter**. A pilot with a long scarf and thick goggles jumps from a plane, and his goggles come off to show blue eyes. EventHubs says fans believe he is **Alfred**, but the teaser never names him and SNK has not confirmed a Season 4 character, so treat the identity as **unconfirmed**.
+**Season 4** of _Fatal Fury: City of the Wolves_, **"Rise of the Eclipse"**, starts in **January 2027**. SNK hasn't given an exact day, a price or a character list yet. Its teaser shows a goggled pilot leaping from a plane, and fans believe he is **Alfred**, but SNK hasn't named him. At the SNK World Championship, SNK's Eisuke Ogura also promised collaborations that "will truly surprise you".
 
 ## Key facts
 
-- **What happened:** SNK posted a teaser on its YouTube channel after announcing Season 4, according to EventHubs (30 November 2026)
-- **Season name:** "Rise of the Eclipse", as reported by EventHubs
 - **Season start:** January 2027, from SNK's Season 4 announcement trailer; no exact date has been given
+- **Season name:** "Rise of the Eclipse"
+- **Price and Season Pass 4 details:** not announced; The Fighting Games expects SNK to share them from January 2027
+- **Number of characters:** not announced
+- **Collaborations:** planned, per SNK's Eisuke Ogura; the guests haven't been named
 - **Shown in the teaser:** a pilot with short hair, a long scarf and goggles; blue eyes are revealed as the goggles come off
 - **Named by SNK:** nobody. The Alfred link is a fan reading reported by EventHubs
 - **Related:** Reina from _Tekken 8_ came out on **17 December 2026**
+
+## When does Fatal Fury Season 4 come out?
+
+In **January 2027**. SNK's announcement trailer, shown during the SNK World Championship 2026 finals in Stockholm (27–29 November), gives the month and no day. The Fighting Games reports that SNK is expected to share the full Season Pass 4 details and pricing from January. We covered the announcement in our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/), and we'll add the exact date here as soon as SNK announces it.
+
+## Will Season 4 have guest characters?
+
+Probably. SNK game designer **Eisuke Ogura** said on stage at the SNK World Championship finals that "we have some collaborations planned that will truly surprise you", according to The Fighting Games, which credits Jonathan "KrispyKaiser" Campana's live English translation. He didn't say who. Season 3 ended with a guest from another series, **Reina** from _Tekken 8_, so a crossover fighter in Season 4 wouldn't be a first. Any names you see online are guesses until SNK confirms them.
 
 ## What does the Season 4 teaser actually show?
 
@@ -31,11 +43,7 @@ Per EventHubs' description, an aeroplane flies through the sky and a pilot sits 
 
 ## Is the pilot Alfred?
 
-Possibly, but nothing official says so. EventHubs reports that fans think the pilot is Alfred and gives his background: he first appeared as an unplayable boss in _Real Bout Fatal Fury 2: The Newcomers_, became the protagonist of _Real Bout Garou Densetsu Special Dominated Mind_, was playable in _Fatal Fury: First Contact_, and served as a Special Striker in _The King of Fighters '99 Evolution_. Until SNK names him, we do not list him on the roster.
-
-## When does Season 4 start?
-
-SNK's announcement trailer, shown during the SNK World Championship 2026 finals, says the season begins in **January 2027** with more details to follow. We covered that announcement in our [Reina release date post](/blog/fatal-fury-reina-release-date-december-17-second-trailer/). We have not seen a price, a character count or a release schedule in the sources above.
+Possibly, but nothing official says so. The Outerhaven notes that the teaser nearly mirrors the opening animation of _Dominated Mind_, the 32-bit port of _Real Bout Fatal Fury Special_, which is one reason fans link it to him. EventHubs reports that fans think the pilot is Alfred and gives his background: he first appeared as an unplayable boss in _Real Bout Fatal Fury 2: The Newcomers_, became the protagonist of _Real Bout Garou Densetsu Special Dominated Mind_, was playable in _Fatal Fury: First Contact_, and served as a Special Striker in _The King of Fighters '99 Evolution_. Until SNK names him, we do not list him on the roster.
 
 ## What came before Season 4?
 

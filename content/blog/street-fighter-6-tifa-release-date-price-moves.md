@@ -1,7 +1,8 @@
 ---
-title: 'Street Fighter 6 Tifa release date: 26 Jan 2027, price, moves'
-description: Tifa Lockhart from Final Fantasy VII Remake joins Street Fighter 6 on 26 January 2027. How to get her, what each pass includes, and what her trailer shows.
+title: 'Street Fighter 6 Tifa release date and time, price and moves'
+description: Tifa joins Street Fighter 6 on 26 January 2027. What time she unlocks, how to get her, what each pass includes, and what her gameplay trailer shows.
 publishedAt: 2026-12-21T15:00:00Z
+updatedAt: 2026-12-25T12:00:00Z
 game: street-fighter-6
 art: sf6-chun-li
 author: C0de
@@ -12,13 +13,16 @@ sources:
   - Steam: Street Fighter 6 x FINAL FANTASY VII Tifa Collab Bundle | https://store.steampowered.com/bundle/101072/Street_Fighter_6_x_FINAL_FANTASY_VII_Tifa_Collab_Bundle/
   - Xbox Store: Street Fighter 6 Year 4 Character Pass | https://www.xbox.com/en-US/games/store/street-fighter-6-year-4-character-pass/9nnh62bfpvvv
   - Fighters Generation: Street Fighter 6 Year 4 animated trailer | https://www.fightersgeneration.com/news1/sf6-june26.htm
+  - Capcom via Games Press: Street Fighter 6 Year 4 cuts loose with Yasmine arriving today | https://www.gamespress.com/Street-Fighter-6-Year-4-Cuts-Loose-with-Yasmine-Arriving-Today
+  - Capcom on Steam: Arjun joins Street Fighter 6 on October 13 | https://store.steampowered.com/news/app/1364780/view/676256891013169832
 ---
 
 **Tifa Lockhart** joins _Street Fighter 6_ on **Tuesday, 26 January 2027**, according to Capcom's announcement. She is the third of the four **Year 4** fighters, and the version in the game is Tifa from the **Final Fantasy VII Remake** series. Owners of the **Year 4 Character Pass** or **Ultimate Pass** get her automatically on release day; everyone else can buy her on her own with **Fighter Coins**.
 
 ## Key facts
 
-- **Release date:** Tuesday, 26 January 2027 (no time announced yet)
+- **Release date:** Tuesday, 26 January 2027
+- **Release time:** not announced yet; we'll add it here as soon as Capcom posts it
 - **From:** Final Fantasy VII Remake, fighting with Zangan-ryu martial arts
 - **Year 4 Character Pass:** includes her; listed at $29.99 on Xbox
 - **Ultimate Pass:** includes her, plus Outfits 2 and 3 for all four Year 4 fighters and 5,800 Drive Tickets
@@ -28,6 +32,16 @@ sources:
 ## When does Tifa come out in Street Fighter 6?
 
 On **26 January 2027**. Capcom's post is titled "The third Year 4 character, Tifa, arrives on January 26, 2027!", and EventHubs reported the same date from the gameplay trailer shown at The Game Awards 2026. The Year 4 passes on Steam still list her as "Tifa Update - Early 2027", which was the window before the exact day was announced. Capcom hasn't given a release time yet; we'll add it here when it does.
+
+## What time does Tifa come out?
+
+Capcom hasn't announced a time yet. Its posts for Tifa give only the date, and the same was true for the two Year 4 fighters before her: Capcom's announcements for **Yasmine** (3 August 2026) and **Arjun** (13 October 2026) gave a day but no hour in the posts we checked.
+
+What the last release does tell us is that a new character arrives with a game update. Capcom's launch-day release for Yasmine said she came out alongside **Battle Balance adjustments for the whole roster**, with her second outfit unlockable through her **Acquisition Gauge in Avatar Arcade Mode** or with Fighter Coins. Capcom hasn't said whether Tifa's launch follows the same pattern.
+
+If you own a Year 4 pass, you don't need to buy her again on the day: she is added to your roster automatically once the update is out.
+
+We'll put the exact time, in several time zones, at the top of this post as soon as Capcom announces it.
 
 ## How do I get Tifa, and how much does she cost?
 
@@ -63,7 +77,11 @@ Four fighters: **Yasmine** (out 3 August 2026), **Arjun** (out 13 October 2026),
 
 ### When is Tifa coming to Street Fighter 6?
 
-26 January 2027, according to Capcom. No release time has been announced.
+26 January 2027, according to Capcom.
+
+### What time does Tifa release in Street Fighter 6?
+
+Capcom hasn't announced a time yet. Previous Year 4 fighters arrived with a game update on their release day. We'll add the time here when Capcom gives it.
 
 ### Is Tifa in the Year 4 Character Pass?
 
