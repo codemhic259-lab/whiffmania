@@ -104,7 +104,7 @@ SNK's July 2026 press release lists these digital prices. Stores can differ, and
 
 ## Who is the best character right now?
 
-By tournament results, **Mr. Big, Billy and Mr. Karate** lead our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/), which counts top-8 finishes at offline events with 64 or more entrants. Two of the three are DLC fighters. To see who wins with them, check the [Fatal Fury power rankings](/power-rankings/fatal-fury-city-of-the-wolves/).
+By tournament results, **Mr. Big, Billy and Mr. Karate** lead our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/), which counts top-8 finishes at offline events with 64 or more entrants. Two of the three are DLC fighters. To see who wins with them, check the [Fatal Fury power rankings](/power-rankings/fatal-fury-city-of-the-wolves/). New to the game? Our [best beginner characters](/blog/fatal-fury-city-of-the-wolves-best-beginner-characters-2027/) guide picks the easiest fighters to learn, and which of them also win.
 
 ## Who is coming in Season 4?
 

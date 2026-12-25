@@ -85,7 +85,7 @@ To practise against a specific style, the **Clone** feature builds AI copies tha
 
 ## Which character should I play?
 
-Pick the one you enjoy. If you want to see what wins tournaments, our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/) counts every top-8 finish at offline events with 64+ entrants over the last 12 months. As of 8 December 2026, **Mr. Big**, **Billy** and **Mr. Karate** lead it. It measures results, not difficulty.
+Pick the one you enjoy. If you'd like a shortlist, our [best beginner characters](/blog/fatal-fury-city-of-the-wolves-best-beginner-characters-2027/) guide compares Rock, Terry, Preecha, Hotaru, Billy and Marco. If you want to see what wins tournaments, our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/) counts every top-8 finish at offline events with 64+ entrants over the last 12 months. As of 8 December 2026, **Mr. Big**, **Billy** and **Mr. Karate** lead it. It measures results, not difficulty.
 
 The roster keeps growing: **Reina** from _Tekken 8_ joined on **17 December 2026** as the last Season 3 Pass character ([Reina release date](/blog/fatal-fury-reina-release-date-december-17-second-trailer/)), and **Season 4** starts in **January 2027** ([Season 4 teaser](/blog/fatal-fury-season-4-rise-of-the-eclipse-teaser-first-fighter-alfred/)). SNK releases about one new fighter a month, a pace even [Arslan Ash finds fast](/blog/fatal-fury-city-of-the-wolves-dlc-schedule-arslan-ash-monthly-characters/). Every fighter so far, with release dates, is on our [full roster page](/blog/fatal-fury-city-of-the-wolves-characters-full-roster-dlc-release-dates/).
 
