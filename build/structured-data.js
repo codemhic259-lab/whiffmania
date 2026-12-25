@@ -228,6 +228,21 @@ function mainEntityFor(page, data, base = '') {
     };
   }
   if (page.kind === 'player') return personNode(page.player, base, data.games);
+  if (page.kind === 'author') {
+    // Google's ProfilePage needs mainEntity: the person (or newsroom) the page is about.
+    const a = page.author;
+    const isPerson = a.type === 'Person';
+    return {
+      '@type': isPerson ? 'Person' : 'Organization',
+      '@id': `${base}${page.path}#${isPerson ? 'person' : 'organization'}`,
+      name: a.name,
+      url: `${base}${page.path}`,
+      description: a.bio,
+      ...(isPerson && a.role ? { jobTitle: a.role } : {}),
+      ...(isPerson ? { worksFor: { '@id': `${base}/#organization` } } : {}),
+      ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}),
+    };
+  }
   if (page.id === 'players') {
     return {
       '@type': 'ItemList',

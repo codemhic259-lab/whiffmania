@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { authorLink, authorNode, authorPath, loadAuthors } from '../build/authors.js';
 import { AUTHORS, PAGES, POSTS } from '../build/pages.js';
 import { postMetaHtml } from '../build/blog-html.js';
+import { structuredData } from '../build/structured-data.js';
+import { loadBuildData } from '../build/data.js';
 
 describe('authors', () => {
   const authors = loadAuthors();
@@ -48,6 +50,18 @@ describe('authors', () => {
   it('has one page per author', () => {
     for (const a of AUTHORS) {
       expect(PAGES.some((p) => p.kind === 'author' && p.path === authorPath(a))).toBe(true);
+    }
+  });
+
+  it('gives each author ProfilePage a mainEntity, as Google requires', () => {
+    const data = loadBuildData();
+    for (const page of PAGES.filter((p) => p.kind === 'author')) {
+      const ld = structuredData(page, data, 'https://whiffmania.com');
+      const profile = ld['@graph'].find((n) => n['@type'] === 'ProfilePage');
+      expect(profile.mainEntity, page.path).toMatchObject({
+        name: page.author.name,
+        url: `https://whiffmania.com${page.path}`,
+      });
     }
   });
 
