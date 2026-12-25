@@ -64,7 +64,7 @@ Game Rant ranks Hotaru first, for her "quick and easy combo strikes". TheGamer c
 
 Billy is the pick if you want something simple that is also winning. He's on Diaphone's easy list, and EventHubs noted back in 2025 that he "might actually be top tier at a competitive level". The results since have proved it.
 
-**At tournaments:** S tier, second only to Mr. Big, with 14 top-8 finishes and 3 wins. Most of those come from one player, Dany "El Maza" (10), so the numbers lean on him. See who else plays Billy on his [character page](/characters/fatal-fury-city-of-the-wolves/billy/).
+**At tournaments:** S tier, second only to Mr. Big, with 14 top-8 finishes and 3 wins. Most of those come from one player, Dany "El Maza" (10), so the numbers lean on him. See who else plays Billy on his [character page](/characters/fatal-fury-city-of-the-wolves/billy/), or read our full [Billy Kane guide](/blog/fatal-fury-city-of-the-wolves-billy-kane-guide-moves-2027/) for his moves and weaknesses.
 
 ## Marco Rodrigues: a classic fireball character
 
