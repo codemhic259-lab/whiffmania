@@ -1,5 +1,5 @@
 ---
-title: 'Guilty Gear Strive Season 5 characters: Jam, Robo-Ky, Ragna, +1'
+title: 'Guilty Gear Strive Season 5 characters: all 4 fighters and dates'
 description: All Guilty Gear Strive Season 5 characters: Jam, Robo-Ky and BlazBlue guest Ragna are out now, and a fourth fighter is due in spring 2027. Dates and price.
 publishedAt: 2026-11-27T06:35:00Z
 updatedAt: 2026-12-21T13:00:00Z

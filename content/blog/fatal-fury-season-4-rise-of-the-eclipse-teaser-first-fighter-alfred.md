@@ -1,5 +1,5 @@
 ---
-title: 'Fatal Fury Season 4: release date, Alfred and what we know'
+title: 'Fatal Fury Season 4 characters, release date and Alfred'
 description: 'Fatal Fury: City of the Wolves Season 4, Rise of the Eclipse, starts in January 2027. The start date, the Alfred teaser, the collaborations SNK promised, and price news.'
 publishedAt: 2026-12-02T06:44:00Z
 updatedAt: 2026-12-25T12:00:00Z

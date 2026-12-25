@@ -1,8 +1,8 @@
 ---
-title: 'Guilty Gear Strive (GGST) patch notes: Ver. 2.04, Dec 2026'
-description: 'The latest GGST patch is Ver. 2.04 (11 December 2026): Ragna joins, NEXUS controls arrive, Gold Psych Burst drops to +16F, and Sol, Ky, May and more change.'
+title: 'GGST patch notes Ver. 2.04: Ragna, NEXUS (newer: Ver. 2.05)'
+description: 'Ver. 2.04 (11 December 2026) added Ragna, NEXUS controls and balance changes for Sol, Ky, May and more. The newest patch is Ver. 2.05 (22 December).'
 publishedAt: 2026-12-11T06:50:00Z
-updatedAt: 2026-12-21T13:00:00Z
+updatedAt: 2026-12-25T12:00:00Z
 game: guilty-gear-strive
 art: ggst-ky
 author: C0de
@@ -12,7 +12,7 @@ sources:
   - EventHubs: Ragna revealed as the next guest character | https://www.eventhubs.com/news/2026/dec/10/ragna-guest-guilty-gear-strive/
 ---
 
-**Guilty Gear -Strive- Ver. 2.04** went live on **11 December 2026**, according to Arc System Works' official patch notes. It adds **Ragna the Bloodedge**, moves the battle version from **5.03 to 5.04**, and rebalances the system and a long list of characters, including a big cut to **Gold Psych Burst** advantage on hit, from **+32F to +16F**. It is the latest Strive patch as of 21 December 2026; earlier ones are on our [Guilty Gear Strive patch notes page](/patch-notes/guilty-gear-strive/).
+**Guilty Gear -Strive- Ver. 2.04** went live on **11 December 2026**, according to Arc System Works' official patch notes. It adds **Ragna the Bloodedge**, moves the battle version from **5.03 to 5.04**, and rebalances the system and a long list of characters, including a big cut to **Gold Psych Burst** advantage on hit, from **+32F to +16F**. It was the latest Strive patch until **Ver. 2.05** on 22 December 2026, a bug-fix patch covered in our [Ver. 2.05 patch notes](/blog/guilty-gear-strive-ver-2-05-patch-notes-december-22-goldlewis-bridget/). Every Strive patch is on our [Guilty Gear Strive patch notes page](/patch-notes/guilty-gear-strive/).
 
 ## Key facts
 

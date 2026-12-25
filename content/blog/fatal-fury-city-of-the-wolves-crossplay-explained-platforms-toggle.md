@@ -1,5 +1,5 @@
 ---
-title: Fatal Fury City of the Wolves crossplay: platforms and the toggle
+title: 'Fatal Fury City of the Wolves crossplay: yes, platforms, toggle'
 description: Fatal Fury: City of the Wolves has cross-platform play on PlayStation, Xbox, Steam and Epic Games: SNK's manual says you switch it on or off in Fighter's Hub.
 publishedAt: 2026-12-10T07:10:00Z
 game: fatal-fury-city-of-the-wolves
