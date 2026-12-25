@@ -2,14 +2,16 @@
 title: 'Fatal Fury CotW Ver. 3.5.3: Gao boss, new stage and Tekken music'
 description: Fatal Fury: City of the Wolves Ver. 3.5.3 adds Gao as the second Boss Challenge boss, the Secluded Training Ground stage, Tekken menu art and music, per SNK.
 publishedAt: 2026-12-19T06:58:00Z
+updatedAt: 2026-12-25T12:00:00Z
 game: fatal-fury-city-of-the-wolves
+patch: true
 author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves Ver. 3.5.3 patch notes | https://www.snk-corp.co.jp/us/games/fatalfury-cotw/patchnotes/v3.5.3/
   - SNK: Reina makes her debut as a Season Pass 3 DLC character (press release) | https://www.snk-corp.co.jp/us/press/2026/tekken-8-newcomer-reina-the-mysterious-purple-lightning-electrifies-in-fatal-fury-city-of-the-wolves-character-trailer-out-now/
 ---
 
-**Ver. 3.5.3** of _Fatal Fury: City of the Wolves_ is the update that adds **Reina** from Tekken 8, and it brings more than the fighter. SNK's patch notes list a new stage, **Secluded Training Ground**, a second Boss Challenge boss named **Gao**, a **Tekken** menu theme and a new Tekken music album. The notes list **no balance changes**.
+**Ver. 3.5.3** of _Fatal Fury: City of the Wolves_ is the update that adds **Reina** from Tekken 8, and it brings more than the fighter. SNK's patch notes list a new stage, **Secluded Training Ground**, a second Boss Challenge boss named **Gao**, a **Tekken** menu theme and a new Tekken music album. On the battle side there is one adjustment, to **Kim Dong Hwan**, plus bug fixes for **Cristiano Ronaldo** and **Ken Ryuguji**.
 
 ## Key facts
 
@@ -17,7 +19,7 @@ sources:
 - **Headline addition:** Reina, from Tekken 8, as a playable fighter
 - **New stage:** Secluded Training Ground
 - **New boss:** Gao, the second boss in Boss Challenge, alongside Nightmare Geese
-- **Balance changes:** none listed
+- **Battle changes:** Kim Dong Hwan's Lane Leap (Heavy) adjusted; fixes for Cristiano Ronaldo and Ken Ryuguji
 - **Reina's launch:** SNK's press release gives 17 December 2026
 
 ## What does Ver. 3.5.3 add besides Reina?
@@ -48,9 +50,27 @@ SNK lists three non-battle fixes and one small addition:
 - **PS4:** fixed a bug that stopped some players from joining a match as spectators.
 - **PC:** SNK adjusted certain processes to reduce temporary frame rate drops during matches, and says it is still investigating.
 
-## Does the patch change how characters play?
+## What are the battle changes in Ver. 3.5.3?
 
-The notes list no balance changes. The battle-related section of the page contains only images with no text, so we cannot say whether anything in battle changed beyond what the text lists. For how the fighting system works, start with our [REV system explainer](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/).
+SNK's notes show the battle changes as images in a "Battle-related" section at the bottom of the page. There is one adjustment and six bug fixes, all for three characters.
+
+**Kim Dong Hwan** (adjustment):
+
+- **Lane Leap (Heavy):** bigger attack hitbox, and shorter forward travel distance.
+
+**Cristiano Ronaldo** (fix):
+
+- **Echo Shot (REV Ver.):** the counter state could end too early under certain conditions.
+
+**Ken Ryuguji** (fixes):
+
+- **Jumping Heavy Kick:** the opponent's hitbox could disappear mid-animation when doing a Wild Punish against an airborne opponent.
+- **Clear the Way!**, **Clear the Way! (Redline)** and **All Warmed Up!:** the moves could hit opponents behind him.
+- **I'm Done Holding Back!:** the move wasn't invulnerable to attacks as intended.
+
+No other character changed. For how the fighting system works, start with our [REV system explainer](/blog/fatal-fury-city-of-the-wolves-rev-system-explained/).
+
+Correction, 25 December 2026: an earlier version of this post said the patch had no balance changes, because we missed the battle section, which SNK posts as images. It has been corrected.
 
 ## Frequently asked questions
 
@@ -60,7 +80,7 @@ Reina as a playable fighter, her Arcade story and a Tekken EOST episode, a Tekke
 
 ### Are there balance changes in Ver. 3.5.3?
 
-No. SNK's patch notes list none.
+One: Kim Dong Hwan's Lane Leap (Heavy) has a bigger hitbox and shorter forward travel. The other battle changes are bug fixes for Cristiano Ronaldo and Ken Ryuguji.
 
 ### Who is Gao in City of the Wolves?
 

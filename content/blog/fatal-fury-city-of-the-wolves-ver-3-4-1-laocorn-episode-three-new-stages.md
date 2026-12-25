@@ -4,6 +4,7 @@ description: Fatal Fury: City of the Wolves Ver. 3.4.1 added Laocorn Gaudeamus, 
 publishedAt: 2026-12-15T06:52:00Z
 updatedAt: 2026-12-21T12:00:00Z
 game: fatal-fury-city-of-the-wolves
+patch: true
 thumb: release
 author: C0de
 sources:

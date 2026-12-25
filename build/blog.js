@@ -27,6 +27,9 @@
  *   pin: true                                  (optional: keep the post first in its game
  *                                               hub's blog section, for evergreen pages people
  *                                               search for, like a season's roster)
+ *   patch: true                                (optional: list it on the game's patch notes
+ *                                               hub, for update posts whose slug doesn't
+ *                                               contain "patch-notes"; see patch-notes.js)
  *   live: b-event-lcq, b-event-top-8           (optional: makes it a live blog. Bracket ids
  *                                               from startgg-events.json; each rebuild
  *                                               adds their latest results, see live-blog.js)
@@ -356,6 +359,7 @@ export function parsePost(
       throw new Error(`thumb must be one of ${THUMBS.join(', ')}`);
     }
     if (meta.pin !== undefined && meta.pin !== 'true') throw new Error('pin must be true');
+    if (meta.patch !== undefined && meta.patch !== 'true') throw new Error('patch must be true');
     const live =
       meta.live === undefined
         ? []
@@ -386,6 +390,7 @@ export function parsePost(
       thumb: meta.thumb ?? null,
       ...(live.length && { live }),
       ...(meta.pin === 'true' && { pin: true }),
+      ...(meta.patch === 'true' && { patch: true }),
       faq: extractFaq(body),
       sponsored,
       html,

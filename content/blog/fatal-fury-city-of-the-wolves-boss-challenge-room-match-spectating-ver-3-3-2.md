@@ -3,6 +3,7 @@ title: 'Fatal Fury CotW Boss Challenge and Room Match spectating'
 description: Fatal Fury: City of the Wolves added Boss Challenge, with Nightmare Geese as the first boss, and Room Match spectating in Ver. 3.3.2 on 19 October 2026, per SNK.
 publishedAt: 2026-12-13T06:58:00Z
 game: fatal-fury-city-of-the-wolves
+patch: true
 author: C0de
 sources:
   - SNK: Fatal Fury City of the Wolves Ver. 3.3.2 patch notes | https://snk-corp.co.jp/us/games/fatalfury-cotw/patchnotes/v3.3.2/

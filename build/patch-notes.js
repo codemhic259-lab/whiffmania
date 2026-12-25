@@ -4,7 +4,9 @@
  * Each game's hub is one permanent URL for "<game> patch notes" searches. It shows the
  * newest patch post's key facts at the top and lists every earlier patch post, so it stays
  * current without hand edits: a blog post is a patch post when its slug contains
- * "patch-notes". A game gets a hub once it has at least one.
+ * "patch-notes" or its front matter has `patch: true` (for update posts named after
+ * their content, like Fatal Fury's "ver-3-5-3-gao-boss"). A game gets a hub once it has
+ * at least one.
  */
 
 const esc = (s) =>
@@ -17,12 +19,12 @@ const esc = (s) =>
 const SEARCH_NAMES = {
   'tekken-8': 'Tekken 8',
   'street-fighter-6': 'SF6',
-  'fatal-fury-city-of-the-wolves': 'Fatal Fury CotW',
+  'fatal-fury-city-of-the-wolves': 'Fatal Fury',
   'guilty-gear-strive': 'GGST',
 };
 export const searchName = (game) => SEARCH_NAMES[game.id] ?? game.short ?? game.name;
 
-export const isPatchPost = (post) => post.slug.includes('patch-notes');
+export const isPatchPost = (post) => post.patch === true || post.slug.includes('patch-notes');
 
 export const patchPath = (game) => `/patch-notes/${game.id}/`;
 
@@ -66,7 +68,7 @@ export const hubTitle = (hub) =>
 export function hubSummary(hub) {
   const { description } = hub.posts[0];
   // Patch post descriptions usually open with the patch itself; don't say it twice.
-  return /patch/i.test(description.slice(0, 40))
+  return /patch/i.test(description.slice(0, 40)) || description.startsWith(hub.game.name)
     ? `Latest update: ${description}`
     : `Latest ${hub.game.name} patch notes: ${description}`;
 }

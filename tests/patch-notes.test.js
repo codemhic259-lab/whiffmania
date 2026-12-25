@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   hubBodyHtml,
   hubForPost,
+  hubSummary,
   hubIndexHtml,
   hubTitle,
   isPatchPost,
@@ -36,6 +37,22 @@ const posts = [
 ];
 
 describe('patch notes hubs', () => {
+  it("doesn't repeat the game name in the hub summary", () => {
+    const game = { id: 'fatal-fury-city-of-the-wolves', name: 'Fatal Fury: City of the Wolves' };
+    const hub = {
+      game,
+      posts: [{ description: 'Fatal Fury: City of the Wolves Ver. 3.5.3 adds Gao.' }],
+    };
+    expect(hubSummary(hub)).toBe(
+      'Latest update: Fatal Fury: City of the Wolves Ver. 3.5.3 adds Gao.',
+    );
+  });
+
+  it('counts posts flagged patch: true as patch posts', () => {
+    expect(isPatchPost({ slug: 'fatal-fury-ver-3-5-3-gao-boss', patch: true })).toBe(true);
+    expect(isPatchPost({ slug: 'fatal-fury-ver-3-5-3-gao-boss' })).toBe(false);
+  });
+
   it('groups patch posts by game, newest first, and skips games without one', () => {
     const hubs = patchHubs(posts, games);
     expect(hubs.map((h) => h.game.id)).toEqual(['tekken-8', 'guilty-gear-strive']);
