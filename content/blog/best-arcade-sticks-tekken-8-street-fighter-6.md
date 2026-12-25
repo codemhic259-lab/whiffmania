@@ -1,7 +1,8 @@
 ---
-title: Best arcade sticks for Tekken 8 and SF6 (2026)
-description: Four arcade sticks for Tekken 8 and Street Fighter 6 compared from makers' specs: platforms, lever and button parts, mod options and tournament rules.
+title: 'Best arcade stick for Tekken 8 and SF6 (2027): 4 picks'
+description: 'HORI Fighting Stick α ($219.99) for PS5, Victrix PRO FS ($399.99) with Sanwa parts, HORI Mini ($69.99) on a budget and 8BitDo for Switch and PC, plus tournament rules.'
 publishedAt: 2026-11-21T13:40:00Z
+updatedAt: 2026-12-25T15:00:00Z
 game: street-fighter-6
 author: C0de
 sources:
@@ -15,7 +16,7 @@ sources:
 
 For most PlayStation and PC players, the **HORI Fighting Stick α** is the best all-round arcade stick: **Hayabusa** lever and buttons, a case that opens for upgrades, and swappable artwork. The **Victrix PRO FS** is the premium pick with **Sanwa** parts and a detachable joystick. The **HORI Fighting Stick Mini** is the cheapest way to start on PS5, and the **8BitDo Arcade Stick** is the wireless pick for **Switch and PC**.
 
-Every spec below comes from the manufacturer's own page, checked on **21 November 2026**. Prices are the makers' listed US prices on that date and can change, especially during sales; Amazon's price may differ.
+Every spec below comes from the manufacturer's own page, rechecked on **25 December 2026**. Prices are the makers' listed US prices on that date and can change, especially during sales; Amazon's price may differ.
 
 ## Key facts
 
@@ -37,11 +38,11 @@ The **[HORI Fighting Stick Mini](https://stores.horiusa.com/SPF-038U)** is offic
 
 ## Which arcade stick is best for Switch or PC?
 
-The **[8BitDo Arcade Stick](https://www.8bitdo.com/arcade-stick)** is made for **Switch and PC**: 8BitDo lists Switch 1 and 2 and Windows 10, and connects by **Bluetooth, 2.4G or USB-C cable**. Its 1,000 mAh battery is rated for up to 40 hours on 2.4G. It weighs 2,100 g. It isn't listed for PS5 or Xbox. It has turbo and two macro buttons (P1/P2), which are **not allowed in tournaments**, so leave them unassigned if you compete. [See the 8BitDo Arcade Stick on Amazon](https://www.amazon.com/s?k=8BitDo+Arcade+Stick).
+The **[8BitDo Arcade Stick](https://www.8bitdo.com/arcade-stick)** is made for **Switch and PC**: 8BitDo lists Switch 1 and 2 and Windows 10, and connects by **Bluetooth, 2.4G or USB-C cable**. It weighs 2,100 g. It isn't listed for PS5 or Xbox. It has turbo and two macro buttons (P1/P2), which are **not allowed in tournaments**, so leave them unassigned if you compete. [See the 8BitDo Arcade Stick on Amazon](https://www.amazon.com/s?k=8BitDo+Arcade+Stick).
 
 ## Can you use an arcade stick in tournaments?
 
-Yes, within each event's rules. **Evo** prohibits hardware "programmable input entry, rapid-fire, modifiers, macros" and similar aids, and allows only macros from the game's own controller settings ([Evo rules](https://evo.gg/rules)). The **TEKKEN World Tour** rules also ban programmable and turbo controllers. They allow combination inputs only if the game's own controller settings provide them ([TWT rules](https://www.bandainamcoent.com/legal/community-events/official-rules-twt)).
+Yes, within each event's rules. **Evo** prohibits hardware "programmable input entry, rapid-fire, modifiers, macros" and similar aids, and allows only macros from the game's own controller settings ([Evo rules](https://evo.gg/rules)). The **TEKKEN World Tour 2026** rules also ban "programmable and turbo controllers". They allow combination inputs only if the game's own controller settings provide them ([TWT rules](https://www.bandainamcoent.com/legal/community-events/official-rules-twt)).
 
 ## Stick or leverless?
 
@@ -55,7 +56,7 @@ The HORI Fighting Stick α is the best all-round PS5 pick, with Hayabusa parts a
 
 ### What is the cheapest PS5 arcade stick here?
 
-The HORI Fighting Stick Mini, listed at $69.99 by HORI on 21 November 2026. It has an 8-button layout and no touchpad.
+The HORI Fighting Stick Mini, listed at $69.99 by HORI on 25 December 2026. It has an 8-button layout and no touchpad.
 
 ### Does the 8BitDo Arcade Stick work on PS5?
 
