@@ -6,6 +6,7 @@ import {
   hubIndexHtml,
   hubTitle,
   isPatchPost,
+  patchVersion,
   keyFactsHtml,
   patchHubs,
 } from '../build/patch-notes.js';
@@ -68,6 +69,21 @@ describe('patch notes hubs', () => {
   it('uses search wording and the latest patch month in the title', () => {
     const [, ggst] = patchHubs(posts, games);
     expect(hubTitle(ggst)).toBe('GGST Patch Notes: Latest Update (December 2026)');
+  });
+
+  it('leads the title with the latest version number when the post title has one', () => {
+    const game = { id: 'guilty-gear-strive', short: 'GGST' };
+    const latest = {
+      title: 'Guilty Gear Strive Ver. 2.05 patch notes',
+      publishedAt: '2026-12-24T00:00:00Z',
+    };
+    expect(hubTitle({ game, posts: [latest] })).toBe('GGST Patch Notes Ver. 2.05 (December 2026)');
+    expect(patchVersion({ title: 'Tekken 8 patch notes 3.03.06: Event Lounge' })).toBe('3.03.06');
+    expect(patchVersion({ title: 'Tekken 8 patch v3.03.01: Roger Jr.' })).toBe('3.03.01');
+    expect(patchVersion({ title: 'Fatal Fury CotW Ver. 3.5.3: Gao boss' })).toBe('3.5.3');
+    expect(
+      patchVersion({ title: 'SF6 patch notes, 17 December 2026: Drive Impact' }),
+    ).toBeUndefined();
   });
 
   it('shows the latest key facts and lists earlier patches', () => {

@@ -61,8 +61,19 @@ const day = (iso) =>
 const monthYear = (iso) =>
   new Date(iso).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const hubTitle = (hub) =>
-  `${searchName(hub.game)} Patch Notes: Latest Update (${monthYear(hub.posts[0].publishedAt)})`;
+/** Version number in a patch post's title ("Ver. 2.05", "3.03.06", "v3.03.01"), if any. */
+export const patchVersion = (post) =>
+  String(post.title).match(/(?:^|[\s(])(?:Ver\.?\s*|v)?(\d+\.\d+(?:\.\d+)*)\b/i)?.[1];
+
+// Searchers compare version numbers, so lead with the latest one when we know it.
+export const hubTitle = (hub) => {
+  const [latest] = hub.posts;
+  const version = patchVersion(latest);
+  const when = monthYear(latest.publishedAt);
+  return version
+    ? `${searchName(hub.game)} Patch Notes Ver. ${version} (${when})`
+    : `${searchName(hub.game)} Patch Notes: Latest Update (${when})`;
+};
 
 /** One-sentence summary: the lede and the meta description. */
 export function hubSummary(hub) {

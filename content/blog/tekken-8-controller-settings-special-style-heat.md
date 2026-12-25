@@ -1,6 +1,6 @@
 ---
 title: Tekken 8 controller settings: Special Style, Heat and TWT rules
-description: How Tekken 8's Special Style and Heat buttons work, which settings TEKKEN World Tour events allow, and Bandai Namco's own tips for smoother play on PC.
+description: "Is Special Style allowed in Tekken 8 tournaments? Yes, at TEKKEN World Tour events; turbo and programmable controllers aren't. Plus the Heat button and PC settings."
 publishedAt: 2026-11-21T13:45:00Z
 game: tekken-8
 art: tekken-king

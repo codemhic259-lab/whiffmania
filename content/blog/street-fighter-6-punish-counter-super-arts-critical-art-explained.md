@@ -1,6 +1,6 @@
 ---
 title: 'SF6 Punish Counter and Super Arts explained (2027)'
-description: 'An SF6 Punish Counter hits an opponent recovering from an attack and drains their Drive Gauge. Super Arts use three stocks; Level 3 is a Critical Art at 25% health.'
+description: 'What is a Punish Counter in SF6? A hit on an opponent recovering from their own move: extra damage, longer hitstun, Drive Gauge drain. Plus Super Arts and Critical Arts.'
 publishedAt: 2026-12-12T08:42:00Z
 updatedAt: 2026-12-25T16:00:00Z
 game: street-fighter-6
