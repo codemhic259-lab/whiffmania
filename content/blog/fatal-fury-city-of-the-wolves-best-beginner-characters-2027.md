@@ -78,7 +78,7 @@ Both are on Diaphone's easy list. Game Rant ranks B. Jenet sixth and says that c
 
 ## Which characters are harder to learn?
 
-Diaphone names **[Gato](/blog/fatal-fury-city-of-the-wolves-gato-guide-moves-2027/)**, **Tizoc**, **Salvatore Ganacci** and **Cristiano Ronaldo** as harder, with Ganacci and Ronaldo the hardest overall, according to EventHubs. EventHubs also calls **Kain** "a rather technical character". Not everyone agrees: TheGamer puts Gato, Ronaldo and Ganacci on its easy list. If one of them is the character you love, play them anyway. You'll just need more time in training mode.
+Diaphone names **[Gato](/blog/fatal-fury-city-of-the-wolves-gato-guide-moves-2027/)**, **Tizoc**, **Salvatore Ganacci** and **[Cristiano Ronaldo](/blog/fatal-fury-city-of-the-wolves-cristiano-ronaldo-guide-moves-2027/)** as harder, with Ganacci and Ronaldo the hardest overall, according to EventHubs. EventHubs also calls **Kain** "a rather technical character". Not everyone agrees: TheGamer puts Gato, Ronaldo and Ganacci on its easy list. If one of them is the character you love, play them anyway. You'll just need more time in training mode.
 
 ## Does the character matter as much as the controls?
 
