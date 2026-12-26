@@ -22,7 +22,7 @@ sources:
 
 ## Which characters does Score rate highest?
 
-EventHubs says Score treats Mr. Karate, Rock, Gato and Mr. Big as the game's strongest characters. It does not say which of them sit in S+ and which in S. Of those four, Rock was the only one who did not reach the SWC top 8, according to EventHubs.
+EventHubs says Score treats Mr. Karate, Rock, [Gato](/blog/fatal-fury-city-of-the-wolves-gato-guide-moves-2027/) and Mr. Big as the game's strongest characters. It does not say which of them sit in S+ and which in S. Of those four, Rock was the only one who did not reach the SWC top 8, according to EventHubs.
 
 The S tier in the article holds eight fighters: Cristiano Ronaldo, Kim Kaphwan, Duck King, Wolfgang Krauser, Billy Kane, Joe Higashi, Preecha and Kenshiro. Manjiro "Mikey" Sano is in A. The article does not say where the other characters, including the rest of the roster, are placed. See the full images through EventHubs.
 
