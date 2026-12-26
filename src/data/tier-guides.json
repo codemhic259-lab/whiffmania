@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-picked links for /tier-list/<game>/: 'links' appear under the tiers; 'characters' link a character's name to a guide when it has no character page. Paths must be live pages.",
+  "_note": "Hand-picked links for /tier-list/<game>/: 'links' appear under the tiers; 'characters' link a character's name to a guide when it has no character page; 'guides' add a 'Guide' link next to the character in the ranked table. Names match the tier list. Paths must be live pages.",
   "games": {
     "fatal-fury-city-of-the-wolves": {
       "links": [
@@ -18,6 +18,15 @@
       ],
       "characters": {
         "Mr. Big": "/blog/fatal-fury-city-of-the-wolves-mr-big-guide-release-playstyle-swc-2026-third/"
+      },
+      "guides": {
+        "Mr. Big": "/blog/fatal-fury-city-of-the-wolves-mr-big-guide-release-playstyle-swc-2026-third/",
+        "Billy": "/blog/fatal-fury-city-of-the-wolves-billy-kane-guide-moves-2027/",
+        "Mr. Karate": "/blog/fatal-fury-city-of-the-wolves-mr-karate-guide-moves-2027/",
+        "Gato": "/blog/fatal-fury-city-of-the-wolves-gato-guide-moves-2027/",
+        "Marco": "/blog/fatal-fury-city-of-the-wolves-marco-rodrigues-guide-moves-2027/",
+        "Rock": "/blog/fatal-fury-city-of-the-wolves-rock-howard-guide-moves-2027/",
+        "Cristiano": "/blog/fatal-fury-city-of-the-wolves-cristiano-ronaldo-guide-moves-2027/"
       }
     }
   }

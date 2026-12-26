@@ -106,6 +106,19 @@ describe('tournament tier list', () => {
     expect(html).toMatch(/Zafina[\s\S]*?1 player/);
   });
 
+  it('adds a Guide link next to characters that have a guide', () => {
+    const game = { id: 'tekken-8', name: 'Tekken 8', short: 'T8' };
+    const html = tierListBodyHtml(list, game, {
+      characterPath: () => null,
+      playerPath: () => null,
+      guidePath: (n) => (n === 'Dragunov' ? '/blog/dragunov-guide/' : null),
+    });
+    expect(html).toContain(
+      '<a class="tier-guide" href="/blog/dragunov-guide/" aria-label="Dragunov guide">Guide</a>',
+    );
+    expect(html.match(/class="tier-guide"/g)).toHaveLength(1);
+  });
+
   it('has an empty state instead of an empty table', () => {
     const empty = tierList([], 'T8', { now: NOW });
     expect(empty.rows).toEqual([]);
@@ -155,7 +168,11 @@ describe('tier list guide links', () => {
   it('only points at posts that exist', () => {
     const slugs = new Set(readdirSync('content/blog').map((f) => f.replace(/\.md$/, '')));
     for (const g of Object.values(loadTierGuides())) {
-      const paths = [...(g.links ?? []).map((l) => l.path), ...Object.values(g.characters ?? {})];
+      const paths = [
+        ...(g.links ?? []).map((l) => l.path),
+        ...Object.values(g.characters ?? {}),
+        ...Object.values(g.guides ?? {}),
+      ];
       for (const path of paths) expect(slugs.has(path.replace(/^\/blog\/|\/$/g, ''))).toBe(true);
     }
   });

@@ -4992,6 +4992,25 @@ main > article ~ section {
   white-space: nowrap;
 }
 
+.tier-guide {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tier-guide:hover,
+.tier-guide:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 /* Phones: rank, character and tier on one line, then labelled numbers. */
 @media (max-width: 700px) {
   .tier-table td[data-label='Rank'],

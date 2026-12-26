@@ -58,7 +58,14 @@ function tierRows(list, characterPath) {
   }).join('')}</div>`;
 }
 
-function detailTable(list, characterPath, playerPath) {
+const guideLink = (name, guidePath) => {
+  const path = guidePath?.(name);
+  return path
+    ? ` <a class="tier-guide" href="${esc(path)}" aria-label="${esc(name)} guide">Guide</a>`
+    : '';
+};
+
+function detailTable(list, characterPath, playerPath, guidePath) {
   const rows = list.rows
     .map((r, i) => {
       const who = r.players
@@ -73,7 +80,7 @@ function detailTable(list, characterPath, playerPath) {
           : '';
       return `<tr class="result-row">
 <td data-label="Rank">${i + 1}</td>
-<td data-label="Character"><strong>${characterLink(r.name, characterPath)}</strong>${solo}</td>
+<td data-label="Character"><strong>${characterLink(r.name, characterPath)}</strong>${guideLink(r.name, guidePath)}${solo}</td>
 <td data-label="Tier"><span class="tier-badge" data-tier="${r.tier}">${r.tier}</span></td>
 <td data-label="Top 8s">${r.top8} <span class="muted small">(${pct(r.share)})</span></td>
 <td data-label="Wins">${r.wins}</td>
@@ -125,7 +132,11 @@ const faqHtml = (items) =>
 
 export const NEW_FIGHTER_DAYS = 90;
 
-/** src/data/tier-guides.json: { games: { <gameId>: { links: [{ text, path }], characters: { <name>: path } } } }. */
+/**
+ * src/data/tier-guides.json: { games: { <gameId>: { links: [{ text, path }],
+ * characters: { <name>: path }, guides: { <name>: path } } } }. 'guides' adds a "Guide" link
+ * next to the character in the ranked table.
+ */
 export function loadTierGuides(file = new URL('../src/data/tier-guides.json', import.meta.url)) {
   try {
     return JSON.parse(readFileSync(file, 'utf8')).games ?? {};
@@ -208,6 +219,7 @@ export function tierListBodyHtml(
   {
     characterPath,
     playerPath,
+    guidePath = () => null,
     others = [],
     newFighters = [],
     guides = [],
@@ -239,7 +251,7 @@ export function tierListBodyHtml(
 <section class="section section-alt" aria-labelledby="tier-table-title">
   <div class="container">
     <header class="section-head"><h2 id="tier-table-title">Every character, ranked</h2></header>
-    ${detailTable(list, characterPath, playerPath)}
+    ${detailTable(list, characterPath, playerPath, guidePath)}
   </div>
 </section>
 <section class="section" aria-labelledby="tier-method-title">

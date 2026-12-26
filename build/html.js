@@ -262,6 +262,7 @@ const tierLinks = (game) => {
   return {
     playerPath: (id) => bySgId.get(String(id)) ?? null,
     characterPath: (name) => chars.get(characterSlug(name)) ?? extra.characters?.[name] ?? null,
+    guidePath: (name) => extra.guides?.[name] ?? null,
     guides: [...power, ...(extra.links ?? [])],
     others: TIER_LISTS.filter((t) => t.game.id !== game.id && t.list.rows.length),
   };
