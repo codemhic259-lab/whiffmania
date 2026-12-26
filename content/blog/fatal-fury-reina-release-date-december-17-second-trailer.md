@@ -3,7 +3,6 @@ title: 'Fatal Fury CotW Reina release date: out now, 17 Dec 2026'
 description: Reina is out now in Fatal Fury: City of the Wolves, released by SNK on 17 December 2026. How to get the Tekken 8 guest, her price, her moves and her trailers.
 publishedAt: 2026-11-29T18:30:00Z
 game: fatal-fury-city-of-the-wolves
-pin: true
 updatedAt: 2026-12-17T12:45:00Z
 art: tekken-reina
 thumb: release

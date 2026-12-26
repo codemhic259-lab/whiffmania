@@ -4,7 +4,6 @@ description: At The Game Awards 2026, Ragna was revealed as Guilty Gear Strive's
 publishedAt: 2026-12-08T17:34:00Z
 updatedAt: 2026-12-11T05:01:00Z
 game: guilty-gear-strive
-pin: true
 author: C0de
 sources:
   - Dexerto: The Game Awards 2026 nominees, full list | https://www.dexerto.com/gaming/the-game-awards-2026-3428374

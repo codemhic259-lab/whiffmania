@@ -4,6 +4,7 @@ description: 'HORI Fighting Commander OCTA ($59.99) for PS5 or Xbox, Victrix Pro
 publishedAt: 2026-12-25T19:00:00Z
 game: street-fighter-6
 author: C0de
+pin: true
 sources:
   - HORI: Fighting Commander OCTA for PlayStation 5, PlayStation 4 and Windows | https://stores.horiusa.com/fighting-commander-octa-for-playstation-5-playstation-4-and-windows-11-10/
   - HORI: Fighting Commander OCTA for Xbox Series X and S and Xbox One | https://stores.horiusa.com/fighting-commander-octa-designed-for-xbox-series-x-s-xbox-one/
