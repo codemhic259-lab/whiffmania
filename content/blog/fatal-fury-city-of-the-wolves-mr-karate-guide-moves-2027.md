@@ -76,7 +76,7 @@ The Dream Cancel Wiki lists three:
 
 **Xiaohai** of Falcons played Mr. Karate in the grand final of the **SNK World Championship 2026**, losing 3-2 to GO1, per EventHubs. Our [Xiaohai spotlight](/blog/fatal-fury-xiaohai-spotlight-evo-2026-champion-mr-karate/) covers their Evo Japan, Evo 2026 and CEO 2026 titles.
 
-On our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/), Mr. Karate is **S tier**, third behind Mr. Big and Billy, with **13 top-8 finishes** (10.7% of all counted) and **5 wins** at offline events with 64 or more entrants over the last 12 months:
+On our [Fatal Fury tier list](/tier-list/fatal-fury-city-of-the-wolves/), Mr. Karate is **S tier**, third behind [Mr. Big](/blog/fatal-fury-city-of-the-wolves-mr-big-guide-release-playstyle-swc-2026-third/) and Billy, with **13 top-8 finishes** (10.7% of all counted) and **5 wins** at offline events with 64 or more entrants over the last 12 months:
 
 - **Xiaohai:** 5 top-8 finishes
 - **Fenritti:** 4

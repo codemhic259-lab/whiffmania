@@ -11,7 +11,7 @@ sources:
   - start.gg tournament results, via the Whiffmania Fatal Fury tier list | https://whiffmania.com/tier-list/fatal-fury-city-of-the-wolves/
 ---
 
-**Billy Kane** is a mid-range fighter in _Fatal Fury: City of the Wolves_ who controls space with the **longest pokes in the game**, according to the Dream Cancel Wiki. He's easy to pick up, and he wins: Billy is **S tier** on our results-based tier list, second only to Mr. Big. The trade-off is defence. He has **no reversal (DP)**, and the wiki calls his defence "downright terrible", so he plays best when he keeps opponents at the end of his staff.
+**Billy Kane** is a mid-range fighter in _Fatal Fury: City of the Wolves_ who controls space with the **longest pokes in the game**, according to the Dream Cancel Wiki. He's easy to pick up, and he wins: Billy is **S tier** on our results-based tier list, second only to [Mr. Big](/blog/fatal-fury-city-of-the-wolves-mr-big-guide-release-playstyle-swc-2026-third/). The trade-off is defence. He has **no reversal (DP)**, and the wiki calls his defence "downright terrible", so he plays best when he keeps opponents at the end of his staff.
 
 ## Key facts
 
