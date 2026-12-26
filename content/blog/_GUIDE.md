@@ -121,6 +121,8 @@ quote it. Both reward the same thing: a clear answer, early, with evidence.
   post (the season roster, the release-date post, the event guide) gets a link from the new
   post near the top. When a post becomes a big search page (Search Console), add
   `pin: true` to its front matter so it stays first in its game hub's blog section.
+  To show a post first in the homepage's "From the blog" section, add `featured: true`
+  (the newest featured post wins).
 - When news lands on a topic that already has a post (a reveal, a release, a result),
   update that post (new title if the answer changed, `updatedAt`, answer-first opening)
   instead of only writing a new one, and link the two. Keep its file name and URL.

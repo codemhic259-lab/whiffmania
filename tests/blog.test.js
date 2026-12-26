@@ -8,7 +8,7 @@ import {
   renderMarkdown,
   safeHref,
 } from '../build/blog.js';
-import { postBodyHtml, postCardHtml } from '../build/blog-html.js';
+import { homePosts, postBodyHtml, postCardHtml } from '../build/blog-html.js';
 import { buildFeed } from '../build/site-files.js';
 import { blogPostingNode } from '../build/structured-data.js';
 import games from '../src/data/games.json';
@@ -274,5 +274,15 @@ describe('More on <game> links at the end of posts', () => {
       expect(html).toContain('More on ');
       expect(html).not.toContain(`href="/blog/${post.slug}/"`);
     }
+  });
+});
+
+describe('homepage posts', () => {
+  const posts = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }, { slug: 'd', featured: true }];
+  it('puts the featured post first, then the newest', () => {
+    expect(homePosts(posts).map((p) => p.slug)).toEqual(['d', 'a', 'b']);
+  });
+  it('shows the newest three when nothing is featured', () => {
+    expect(homePosts(posts.slice(0, 3)).map((p) => p.slug)).toEqual(['a', 'b', 'c']);
   });
 });

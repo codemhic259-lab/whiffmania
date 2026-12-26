@@ -57,6 +57,7 @@ import {
   morePostsHtml,
   photoFigureHtml,
   postBodyHtml,
+  homePosts,
   postListHtml,
   postMetaHtml,
   postSourcesHtml,
@@ -282,7 +283,7 @@ export function transformPage(html, page, siteUrl) {
     );
   out = out
     .replace('<!-- BLOG_LIST -->', postListHtml(POSTS, GAMES))
-    .replace('<!-- BLOG_LATEST -->', postListHtml(POSTS.slice(0, 3), GAMES))
+    .replace('<!-- BLOG_LATEST -->', postListHtml(homePosts(POSTS), GAMES))
     .replace('<!-- SUPPORT_LINK -->', supportLinkHtml())
     .replace('<!-- SUPPORT_CARD -->', supportCardHtml())
     .replace('<!-- NEWSLETTER -->', newsletterHtml())

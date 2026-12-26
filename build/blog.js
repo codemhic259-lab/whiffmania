@@ -360,6 +360,9 @@ export function parsePost(
     }
     if (meta.pin !== undefined && meta.pin !== 'true') throw new Error('pin must be true');
     if (meta.patch !== undefined && meta.patch !== 'true') throw new Error('patch must be true');
+    if (meta.featured !== undefined && meta.featured !== 'true') {
+      throw new Error('featured must be true');
+    }
     const live =
       meta.live === undefined
         ? []
@@ -391,6 +394,7 @@ export function parsePost(
       ...(live.length && { live }),
       ...(meta.pin === 'true' && { pin: true }),
       ...(meta.patch === 'true' && { patch: true }),
+      ...(meta.featured === 'true' && { featured: true }),
       faq: extractFaq(body),
       sponsored,
       html,

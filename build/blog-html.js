@@ -159,6 +159,17 @@ export function postCardHtml(post, games) {
 </article>`;
 }
 
+/**
+ * The homepage's three posts: the newest `featured: true` post first (a guide we want
+ * seen, such as a gear guide), then the newest of the rest.
+ */
+export function homePosts(posts, count = 3) {
+  const featured = posts.find((p) => p.featured);
+  return featured
+    ? [featured, ...posts.filter((p) => p !== featured)].slice(0, count)
+    : posts.slice(0, count);
+}
+
 export function postListHtml(posts, games) {
   if (!posts.length) return '<p class="empty-state">No posts yet.</p>';
   return `<div class="post-grid">${posts.map((p) => postCardHtml(p, games)).join('\n')}</div>`;
