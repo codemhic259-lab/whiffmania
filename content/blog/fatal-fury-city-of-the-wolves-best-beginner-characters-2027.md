@@ -40,7 +40,7 @@ The three rankings are from the game's launch year, so they don't cover the DLC 
 
 Rock is the safest first pick. TheGamer and Game Rant both point out that the game's tutorial has you play as him, so you'll already know his basics. TheGamer ranks him first and calls his playstyle "downright easy". Game Rant is more careful: it says he "has some tricky moves that require some practice to master".
 
-**At tournaments:** A tier, with 9 top-8 finishes and 1 win, mostly from mi2ha4 (6) and SHADOW X (3).
+**At tournaments:** A tier, with 9 top-8 finishes and 1 win, mostly from mi2ha4 (6) and SHADOW X (3). Our [Rock Howard guide](/blog/fatal-fury-city-of-the-wolves-rock-howard-guide-moves-2027/) has his full move list.
 
 ## Terry Bogard: the straightforward all-rounder
 
